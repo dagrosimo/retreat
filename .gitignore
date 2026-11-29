@@ -3,6 +3,7 @@
 !robots.txt
 !llms.txt
 *.md
+!README.md
 Планы на города/
 
 # Original unindexed archive folders (clean web assets live in media/)

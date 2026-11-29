@@ -43,6 +43,11 @@
     // Berlin 1831 <-> 1900 Veil Curtain
     berlinVeilLayer: 'l1',
     berlinVeilPos: 52,
+    // Frankfurt 1848 Totentanz & Rival Worlds
+    frankfurtPlateId: 'tp1',
+    frankfurtAutoPlay: false,
+    frankfurtTimer: null,
+    frankfurtDiptychId: 'poles',
     // City Hero mobile reel
     reelIndex: 0,
     reelTimer: null,
@@ -291,6 +296,8 @@
         ? { ru: 'Резиденция 1738', ua: 'Резиденція 1738', de: 'Residenz 1738', en: 'Altstadt 1738' }
         : cid === 'berlin'
         ? { ru: 'Ось Шинкеля', ua: 'Вісь Шинкеля', de: 'Schinkel-Achse', en: 'Schinkel Axis' }
+        : cid === 'frankfurt'
+        ? { ru: 'Ось 1848 · Штедель', ua: 'Вісь 1848 · Штедель', de: 'Altstadt & Städel 1848', en: '1848 & Städel Axis' }
         : { ru: 'Пожар 1842', ua: 'Пожежа 1842', de: 'Brand 1842', en: '1842 Fire' };
     const fireBtn = document.getElementById('btn-toggle-fire');
     if (fireBtn) fireBtn.textContent = zoneLabels[state.lang];
@@ -319,6 +326,13 @@
               ua: ['Точки Берліна (01–07)', 'Музейний острів і Вісь Шинкеля', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen Berlin (01–07)', 'Museumsinsel & Schinkel-Achse', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Berlin Stops (01–07)', 'Museum Island & Schinkel Axis', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'frankfurt'
+          ? {
+              ru: ['Точки Франкфурта (01–07)', 'Ось 1848: Старый город и Штедель', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Франкфурта (01–07)', 'Вісь 1848: Старе місто і Штедель', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Frankfurt (01–07)', 'Altstadt, Rothschild-Ufer & Städel 1848', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Frankfurt Stops (01–07)', 'Altstadt, Rothschild Shore & Städel 1848', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : {
               ru: ['Точки Гамбурга (01–07)', 'Зона пожара 1842 и маршрут', 'ПКМ / Ctrl + мышь — вращение 3D'],
@@ -807,9 +821,12 @@
         ua: '4–10 УЧАСНИКІВ · ЗАЛ І МУЗЕЇ'
       }[state.lang];
 
+      const schedNotice =
+        city.durationDays === 5 ? tr.scheduleNotice.replace(/\b4(?=-|\s)/g, '5') : tr.scheduleNotice;
+
       bodyHtml = `
         <div class="schedule-panel">
-          <div class="weekend-callout">${tr.scheduleNotice}</div>
+          <div class="weekend-callout">${schedNotice}</div>
           <div class="days-grid">
             ${city.days
               .map((day, idx) => {
@@ -822,12 +839,19 @@
                         de: ['MORGEN · ANREISE', 'TAG · AUFTAKT & PROGRAMM', 'ABEND · EINFÜHRUNG & GESPRÄCH'],
                         en: ['MORNING · ARRIVAL', 'AFTERNOON · OPENING WALK', 'EVENING · INTRODUCTION & TALK']
                       }[state.lang]
-                    : day.dayNum === 5
+                    : day.dayNum === 5 && city.id === 'berlin'
                     ? {
                         ru: ['УТРО · ЗАКРЫТОЕ СОБРАНИЕ', 'АКТ · МОМЕНТ УЗНАВАНИЯ', 'ФИНАЛ · ПАМЯТНЫЙ ЗНАК И ОТЪЕЗД'],
                         ua: ['РАНОК · ЗАКРИТІ ЗБОРИ', 'АКТ · МОМЕНТ УПІЗНАННЯ', 'ФІНАЛ · ПАМ’ЯТНИЙ ЗНАК І ВІД’ЇЗД'],
                         de: ['MORGEN · GESCHLOSSENE RUNDE', 'AKT · MOMENT DES ERKENNENS', 'ABSCHLUSS · ERINNERUNG & ABREISE'],
                         en: ['MORNING · CLOSED ROOM', 'ACT · MOMENT OF RECOGNITION', 'CLOSING · KEEPSAKE & DEPARTURE']
+                      }[state.lang]
+                    : day.dayNum === 5
+                    ? {
+                        ru: ['УТРО · НАТУРНОЕ ЧТЕНИЕ', 'ДЕНЬ · ФИНАЛЬНАЯ СЕССИЯ В ЗАЛЕ', 'ВЕЧЕР · ЭПИЛОГ И ОТЪЕЗД'],
+                        ua: ['РАНОК · НАТУРНЕ ЧИТАННЯ', 'ДЕНЬ · ФІНАЛЬНА СЕСІЯ В ЗАЛІ', 'ВЕЧІР · ЕПІЛОГ І ВІД’ЇЗД'],
+                        de: ['MORGEN · ORTSLEKTÜRE', 'TAG · SCHLUSSSEMINAR IM SAAL', 'ABEND · EPILOG & ABREISE'],
+                        en: ['MORNING · SITE READING', 'AFTERNOON · FINAL HALL SEMINAR', 'EVENING · EPILOGUE & DEPARTURE']
                       }[state.lang]
                     : isFinalDay4
                     ? {
@@ -923,6 +947,8 @@
         ? ['1738', '1782', '1839', '1855']
         : mode === 'berlin'
         ? ['1813', '1831', '1834', '1846']
+        : mode === 'frankfurt'
+        ? ['1815', '1859', '1836', '1848']
         : ['1840', '1842', '1843'];
     const caps =
       mode === 'stuttgart'
@@ -938,6 +964,13 @@
             de: ['Schinkel · Akropolis', 'Hummel · Granitschale', 'Gaertner · Panorama', 'Foto-Inventur'],
             ru: ['Шинкель · Собор', 'Хуммель · Гранитная чаша', 'Гертнер · Панорама', 'Срыв покрова'],
             ua: ['Шинкель · Собор', 'Хуммель · Гранітна чаша', 'Гертнер · Панорама', 'Десакралізація']
+          }[state.lang]
+        : mode === 'frankfurt'
+        ? {
+            en: ['Main · Gates', 'Rothschilds · Dignity', 'Städel · Germania', '1848 · Totentanz'],
+            de: ['Main · Tore', 'Rothschilds · Würde', 'Städel · Germania', '1848 · Totentanz'],
+            ru: ['Майн и ворота', 'Ротшильды · Оппенгейм', 'Назарейцы · Фейт', '1848 · Пляска Ретеля'],
+            ua: ['Майн і брами', 'Ротшильди · Оппенгейм', 'Назарейці · Фейт', '1848 · Танець Ретеля']
           }[state.lang]
         : DATA.i18n[state.lang].hero.triptych;
 
@@ -1157,6 +1190,116 @@
     if (lossEl) lossEl.textContent = loc(layer, 'loss');
     if (thesisEl) thesisEl.textContent = loc(layer, 'thesis');
     if (jumpBtn) jumpBtn.setAttribute('data-veil-landmark', layer.landmarkId);
+  }
+
+  /* ------------------------------------------------------------------------
+     Frankfurt Signature Interactive: 1848 Totentanz (6 Plates) & Diptychs
+     ------------------------------------------------------------------------ */
+  function renderFrankfurtPlate(plateId) {
+    const fi = DATA.frankfurtInteractive;
+    if (!fi || !document.getElementById('frankfurt-trial')) return;
+    const plates = fi.plates || [];
+    const plate = plates.find((p) => p.id === plateId) || plates[0];
+    if (!plate) return;
+    state.frankfurtPlateId = plate.id;
+
+    document.querySelectorAll('[data-fr-plate]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-fr-plate') === plate.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+    });
+
+    const mediaWrap = document.querySelector('#fr-plate-stage .fr-plate-media');
+    const imgEl = document.getElementById('fr-plate-img');
+    const badgeEl = document.getElementById('fr-plate-badge');
+    const motifEl = document.getElementById('fr-plate-motif');
+    const titleEl = document.getElementById('fr-plate-title');
+    const excerptEl = document.getElementById('fr-plate-excerpt');
+    const jumpBtn = document.getElementById('fr-jump-map');
+
+    if (mediaWrap) mediaWrap.setAttribute('data-lightbox-src', plate.image);
+    if (imgEl) {
+      imgEl.src = asset(plate.image);
+      imgEl.alt = loc(plate, 'title');
+    }
+    if (badgeEl) badgeEl.textContent = `№${plate.num} · ${plate.year}`;
+    if (motifEl) motifEl.textContent = loc(plate, 'motif');
+    if (titleEl) titleEl.textContent = loc(plate, 'title');
+    if (excerptEl) excerptEl.textContent = loc(plate, 'excerpt');
+    if (jumpBtn) jumpBtn.setAttribute('data-fr-landmark', plate.landmarkId);
+  }
+
+  function stepFrankfurtPlate(delta) {
+    const fi = DATA.frankfurtInteractive;
+    if (!fi || !fi.plates || !fi.plates.length) return;
+    const idx = fi.plates.findIndex((p) => p.id === state.frankfurtPlateId);
+    const nextIdx = ((idx === -1 ? 0 : idx) + delta + fi.plates.length) % fi.plates.length;
+    renderFrankfurtPlate(fi.plates[nextIdx].id);
+  }
+
+  function toggleFrankfurtAutoPlay() {
+    const fi = DATA.frankfurtInteractive;
+    const btn = document.getElementById('btn-fr-auto');
+    if (!fi || !fi.plates) return;
+    if (!state.frankfurtAutoPlay && prefersReducedMotion()) {
+      stepFrankfurtPlate(1);
+      return;
+    }
+    state.frankfurtAutoPlay = !state.frankfurtAutoPlay;
+    if (state.frankfurtTimer) {
+      clearInterval(state.frankfurtTimer);
+      state.frankfurtTimer = null;
+    }
+    if (btn) {
+      btn.textContent = {
+        en: state.frankfurtAutoPlay ? '⏸ Pause Tour' : '▶ Step-by-Step Tour (6 Plates)',
+        de: state.frankfurtAutoPlay ? '⏸ Pause' : '▶ Bildfolge abspielen (6 Blätter)',
+        ru: state.frankfurtAutoPlay ? '⏸ Пауза' : '▶ Авто-показ цикла (6 листов)',
+        ua: state.frankfurtAutoPlay ? '⏸ Пауза' : '▶ Авто-показ циклу (6 аркушів)'
+      }[state.lang];
+      btn.classList.toggle('is-active', state.frankfurtAutoPlay);
+      btn.setAttribute('aria-pressed', String(state.frankfurtAutoPlay));
+    }
+    if (state.frankfurtAutoPlay) {
+      state.frankfurtTimer = setInterval(() => {
+        stepFrankfurtPlate(1);
+      }, 4200);
+    }
+  }
+
+  function renderFrankfurtDiptych(dipId) {
+    const fi = DATA.frankfurtInteractive;
+    if (!fi || !fi.diptychs || !document.getElementById('fr-diptych')) return;
+    const dip = fi.diptychs.find((d) => d.id === dipId) || fi.diptychs[0];
+    state.frankfurtDiptychId = dip.id;
+
+    document.querySelectorAll('[data-fr-diptych]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-fr-diptych') === dip.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('fr-dip-headline');
+    if (headlineEl) headlineEl.textContent = loc(dip, 'headline');
+
+    [
+      ['left', dip.left],
+      ['right', dip.right]
+    ].forEach(([side, item]) => {
+      const media = document.querySelector(`#fr-dip-${side}-img`)?.closest('.fr-diptych-card__media');
+      const img = document.getElementById(`fr-dip-${side}-img`);
+      const tag = document.getElementById(`fr-dip-${side}-tag`);
+      const title = document.getElementById(`fr-dip-${side}-title`);
+      const thesis = document.getElementById(`fr-dip-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1684,7 +1827,7 @@
     }
 
     if (statusEl) statusEl.textContent = tr.sentWarn;
-    stampTicket({ en: 'TICKET READY', de: 'BEREIT', ru: 'БИЛЕТ ГОТОВ', ua: 'КВИТОК ГОТОВ' }[state.lang]);
+    stampTicket({ en: 'TICKET READY', de: 'BEREIT', ru: 'БИЛЕТ ГОТОВ', ua: 'КВИТОК ГОТОВИЙ' }[state.lang]);
     renderDirectFallbackActions(payloadText, city);
   }
 
@@ -1972,6 +2115,45 @@
         return;
       }
 
+      const frPlateBtn = e.target.closest('[data-fr-plate]');
+      if (frPlateBtn) {
+        if (state.frankfurtAutoPlay) toggleFrankfurtAutoPlay();
+        renderFrankfurtPlate(frPlateBtn.getAttribute('data-fr-plate'));
+        return;
+      }
+
+      if (e.target.closest('#fr-prev')) {
+        if (state.frankfurtAutoPlay) toggleFrankfurtAutoPlay();
+        stepFrankfurtPlate(-1);
+        return;
+      }
+
+      if (e.target.closest('#fr-next')) {
+        if (state.frankfurtAutoPlay) toggleFrankfurtAutoPlay();
+        stepFrankfurtPlate(1);
+        return;
+      }
+
+      if (e.target.closest('#btn-fr-auto')) {
+        toggleFrankfurtAutoPlay();
+        return;
+      }
+
+      const frMapBtn = e.target.closest('[data-fr-landmark]');
+      if (frMapBtn) {
+        const lmId = frMapBtn.getAttribute('data-fr-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
+      const frDipBtn = e.target.closest('[data-fr-diptych]');
+      if (frDipBtn) {
+        renderFrankfurtDiptych(frDipBtn.getAttribute('data-fr-diptych'));
+        return;
+      }
+
       const lbById = e.target.closest('[data-lightbox-id]');
       if (lbById) {
         openLightboxById(lbById.getAttribute('data-lightbox-id'));
@@ -2118,6 +2300,10 @@
       if (document.getElementById('berlin-veil')) {
         renderBerlinVeilLayer('l1');
         setBerlinVeilPos(52, false);
+      }
+      if (document.getElementById('frankfurt-trial')) {
+        renderFrankfurtPlate('tp1');
+        renderFrankfurtDiptych('poles');
       }
       renderCompareModule();
       updateAutoPlayButtonLabel();

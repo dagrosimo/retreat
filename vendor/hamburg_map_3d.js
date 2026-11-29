@@ -115,6 +115,13 @@
     bearing: -14
   };
 
+  const FRANKFURT_VIEW = {
+    center: [8.6815, 50.1082],
+    zoom: 14.3,
+    pitch: 50,
+    bearing: -14
+  };
+
   const GERMANY_BOUNDS = [
     [2.8, 45.2],
     [20.2, 56.2]
@@ -136,6 +143,12 @@
   const BERLIN_BOUNDS = [
     [13.368, 52.505],
     [13.432, 52.532]
+  ];
+
+  // Tight invisible walls covering Frankfurt Altstadt, Rothschild-Palais, Judengasse & Städel Museumsufer
+  const FRANKFURT_BOUNDS = [
+    [8.652, 50.094],
+    [8.712, 50.124]
   ];
 
   const CITY_3D_PRESETS = {
@@ -162,6 +175,14 @@
       bounds: BERLIN_BOUNDS,
       accent: '#2C4A52',
       zoneLayers: ['berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label']
+    },
+    frankfurt: {
+      view: FRANKFURT_VIEW,
+      homeZoom: 13.9,
+      mobileZoom: 13.5,
+      bounds: FRANKFURT_BOUNDS,
+      accent: '#6E2B35',
+      zoneLayers: ['frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label']
     }
   };
 
@@ -317,6 +338,48 @@
       ua: 'Parochialstraße · Гертнер',
       de: 'Parochialstraße · Gaertner',
       en: 'Parochialstraße · Gaertner'
+    },
+    'fr-1': {
+      ru: 'Майнуфер · Eiserner Steg',
+      ua: 'Майнуфер · Eiserner Steg',
+      de: 'Mainufer · Eiserner Steg',
+      en: 'Mainufer · Eiserner Steg'
+    },
+    'fr-2': {
+      ru: 'Исторический музей · Рёмерберг',
+      ua: 'Історичний музей · Ремерберг',
+      de: 'Historisches Museum · Römerberg',
+      en: 'Historisches Museum · Römerberg'
+    },
+    'fr-3': {
+      ru: 'Еврейский музей · Ротшильды',
+      ua: 'Єврейський музей · Ротшильди',
+      de: 'Jüdisches Museum · Rothschild',
+      en: 'Jüdisches Museum · Rothschild'
+    },
+    'fr-4': {
+      ru: 'Музей Юденгассе · Синагога',
+      ua: 'Музей Юденгассе · Синагога',
+      de: 'Museum Judengasse · Börneplatz',
+      en: 'Museum Judengasse · Börneplatz'
+    },
+    'fr-5': {
+      ru: 'Штедель · Назарейцы',
+      ua: 'Штедель · Назарейці',
+      de: 'Städel Museum · Nazarener',
+      en: 'Städel Museum · Nazarenes'
+    },
+    'fr-6': {
+      ru: 'Паульскирхе (1848)',
+      ua: 'Паульскірхе (1848)',
+      de: 'Paulskirche (1848)',
+      en: 'Paulskirche (1848)'
+    },
+    'fr-7': {
+      ru: 'Кайзердом · Конференц-зал',
+      ua: 'Кайзердом · Конференц-зал',
+      de: 'Kaiserdom · Konferenzraum',
+      en: 'Kaiserdom · Seminar Hall'
     }
   };
 
@@ -389,6 +452,28 @@
             [13.4138, 52.5154],
             [13.3915, 52.5146],
             [13.3915, 52.5225]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Historical Frankfurt Altstadt, Rothschild-Palais, Judengasse & Städel Museumsufer Zone (1815–1848)
+  const FRANKFURT_1848_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'ALTSTADT · STÄDEL · 1848' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [8.6718, 50.1128],
+            [8.6915, 50.1132],
+            [8.6920, 50.1088],
+            [8.6852, 50.1048],
+            [8.6720, 50.1018],
+            [8.6718, 50.1128]
           ]]
         }
       }
@@ -1214,6 +1299,7 @@
       const wantHamburg = !locked || locked === 'hamburg';
       const wantStuttgart = !locked || locked === 'stuttgart';
       const wantBerlin = !locked || locked === 'berlin';
+      const wantFrankfurt = !locked || locked === 'frankfurt';
 
       if (wantHamburg) {
         map.addSource('great-fire-1842', { type: 'geojson', data: GREAT_FIRE_1842_GEOJSON });
@@ -1296,6 +1382,33 @@
         });
       }
 
+      if (wantFrankfurt) {
+        map.addSource('frankfurt-1848-zone', { type: 'geojson', data: FRANKFURT_1848_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'frankfurt-zone-fill',
+          type: 'fill',
+          source: 'frankfurt-1848-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#6E2B35', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'frankfurt-zone-outline',
+          type: 'line',
+          source: 'frankfurt-1848-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#6E2B35', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'frankfurt-zone-label',
+          type: 'symbol',
+          source: 'frankfurt-1848-zone',
+          minzoom: 13.0,
+          maxzoom: 15.8,
+          layout: { 'text-field': 'ALTSTADT · STÄDEL · 1848', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#5C212A', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
       // 5. EXPEDITION WALKING ROUTES (scoped cleanly to active/requested cities)
       const allCities = this.getCitiesData();
       const getLm = (cid) => {
@@ -1305,6 +1418,7 @@
       const hhLandmarks = wantHamburg ? getLm('hamburg') : [];
       const stLandmarks = wantStuttgart ? getLm('stuttgart') : [];
       const blnLandmarks = wantBerlin ? getLm('berlin') : [];
+      const frLandmarks = wantFrankfurt ? getLm('frankfurt') : [];
 
       if (wantHamburg) {
         const hhCoreCoords = hhLandmarks.filter((l) => l.id !== 'hm-7' && Array.isArray(l.lngLat)).map((l) => l.lngLat);
@@ -1374,11 +1488,28 @@
         }, beforeBuildings);
       }
 
+      if (wantFrankfurt) {
+        const frCoreCoords = frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        map.addSource('frankfurt-route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: frCoreCoords } }
+        });
+        map.addLayer({
+          id: 'frankfurt-route-core',
+          type: 'line',
+          source: 'frankfurt-route',
+          minzoom: 11.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#6E2B35', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+      }
+
       // 6. GROUND HALO ANCHORS UNDER LANDMARKS
       const allGeoLandmarks = [
         ...stLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#7A2E3A' })),
         ...hhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#C23B1A' })),
-        ...blnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2C4A52' }))
+        ...blnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2C4A52' })),
+        ...frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' }))
       ];
 
       map.addSource('landmark-halos', {
@@ -1706,7 +1837,8 @@
       const layers = [
         'great-fire-fill', 'great-fire-outline', 'great-fire-label',
         'stuttgart-zone-fill', 'stuttgart-zone-outline', 'stuttgart-zone-label',
-        'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label'
+        'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label',
+        'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label'
       ];
       layers.forEach((layerId) => {
         if (this.map.getLayer(layerId)) {

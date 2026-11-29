@@ -920,6 +920,21 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_bln, imgs_bln)
 
+    if city["id"] == "frankfurt":
+        caps_fr = {
+            "en": ["1815 · Main & Gates", "1859 · Rothschilds", "1836 · Städel Germania", "1848 · Rethel Totentanz"],
+            "de": ["1815 · Main & Tore", "1859 · Rothschilds", "1836 · Städel-Germania", "1848 · Rethel Totentanz"],
+            "ru": ["1815 · Майн и ворота", "1859 · Ротшильды", "1836 · «Германия»", "1848 · Пляска Ретеля"],
+            "ua": ["1815 · Майн і брами", "1859 · Ротшильди", "1836 · «Германія»", "1848 · Танець Ретеля"],
+        }[lang]
+        imgs_fr = [
+            ("fr-art-1", "media/frankfurt/fr-01-morgenstern-gate.jpg", "1815"),
+            ("fr-art-6", "media/frankfurt/fr-06-oppenheim-rothschild-entrust.jpg", "1859"),
+            ("fr-art-11", "media/frankfurt/fr-11-veit-germania.jpg", "1836"),
+            ("fr-art-18", "media/frankfurt/fr-18-rethel-totentanz-3.jpg", "1848"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_fr, imgs_fr)
+
     # Upcoming city clean concept showcase
     return f"""
         <aside class="hero-showcase hero-showcase--city hero-showcase--stub">
@@ -995,6 +1010,108 @@ def render_stuttgart_interactive(data: dict[str, Any], lang: str, root_prefix: s
             </div>
           </div>
         </article>
+      </div>
+    </section>"""
+
+
+def render_frankfurt_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
+    fi = data["frankfurtInteractive"]
+    plates = fi["plates"]
+    diptychs = fi["diptychs"]
+    first_p = plates[0]
+    first_d = diptychs[0]
+
+    btn_auto = {
+        "en": "▶ Step-by-Step Tour (6 Plates)",
+        "de": "▶ Bildfolge abspielen (6 Blätter)",
+        "ru": "▶ Авто-показ цикла (6 листов)",
+        "ua": "▶ Авто-показ циклу (6 аркушів)",
+    }[lang]
+    btn_map = {
+        "en": "Show on 3D Map ↓",
+        "de": "Auf der 3D-Karte zeigen ↓",
+        "ru": "Показать точку на 3D-карте ↓",
+        "ua": "Показати на 3D-карті ↓",
+    }[lang]
+    prev_lbl = {"en": "← Prev Plate", "de": "← Vorheriges", "ru": "← Пред. лист", "ua": "← Попер. аркуш"}[lang]
+    next_lbl = {"en": "Next Plate →", "de": "Nächstes →", "ru": "След. лист →", "ua": "Наст. аркуш →"}[lang]
+
+    rail = "".join(
+        f"""
+          <button type="button" role="radio" aria-checked="{'true' if i == 0 else 'false'}" class="timeloop-node{' is-active' if i == 0 else ''}" data-fr-plate="{esc(p['id'])}">
+            <span class="timeloop-node__year">{esc(p['num'])} · {esc(p['year'])}</span>
+            <strong class="timeloop-node__name">{esc(loc(p, 'short', lang))}</strong>
+          </button>"""
+        for i, p in enumerate(plates)
+    )
+
+    dip_tabs = "".join(
+        f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" class="pill-btn{" is-active" if i == 0 else ""}" data-fr-diptych="{esc(d["id"])}">{esc(loc(d, "tab", lang))}</button>'
+        for i, d in enumerate(diptychs)
+    )
+
+    return f"""
+    <section class="compare-section frankfurt-trial-section" id="frankfurt-trial">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">{esc(loc(fi, 'eyebrow', lang))}</p>
+            <h2 class="section-title">{esc(loc(fi, 'title', lang))}</h2>
+            <p class="section-lead">{esc(loc(fi, 'lead', lang))}</p>
+          </div>
+          <div class="compare-mode-switch">
+            <button type="button" class="pill-btn" id="btn-fr-auto" aria-pressed="false">{esc(btn_auto)}</button>
+          </div>
+        </div>
+
+        <div class="fr-totentanz-rail" id="fr-totentanz-rail" role="radiogroup" aria-label="Alfred Rethel Auch ein Totentanz six plates">{rail}
+        </div>
+
+        <article class="timeloop-stage fr-plate-stage" id="fr-plate-stage" aria-live="polite">
+          <div class="timeloop-stage__media fr-plate-media" data-lightbox-src="{esc(first_p['image'])}">
+            <img id="fr-plate-img" src="{esc(root_prefix + first_p['image'])}" alt="{esc(loc(first_p, 'title', lang))}" />
+            <span class="plate-year-badge" id="fr-plate-badge">№{esc(first_p['num'])} · {esc(first_p['year'])}</span>
+          </div>
+          <div class="timeloop-stage__body">
+            <span class="mono-label timeloop-echo fr-motif-box" id="fr-plate-motif">{esc(loc(first_p, 'motif', lang))}</span>
+            <h3 id="fr-plate-title">{esc(loc(first_p, 'title', lang))}</h3>
+            <p class="timeloop-excerpt" id="fr-plate-excerpt">{esc(loc(first_p, 'excerpt', lang))}</p>
+            <div class="timeloop-stage__actions">
+              <button type="button" class="pill-btn" id="fr-prev">{esc(prev_lbl)}</button>
+              <button type="button" class="pill-btn" id="fr-next">{esc(next_lbl)}</button>
+              <button type="button" class="btn btn--outline" id="fr-jump-map" data-fr-landmark="{esc(first_p['landmarkId'])}">{esc(btn_map)}</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="fr-diptych-wrap" id="fr-diptych">
+          <div class="fr-diptych-head">
+            <div class="fr-diptych-tabs" role="tablist" aria-label="Frankfurt visual diptych comparisons">{dip_tabs}</div>
+            <h3 class="fr-diptych__headline" id="fr-dip-headline">{esc(loc(first_d, 'headline', lang))}</h3>
+          </div>
+          <div class="fr-diptych-grid">
+            <article class="fr-diptych-card">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_d['left']['image'])}">
+                <img id="fr-dip-left-img" src="{esc(root_prefix + first_d['left']['image'])}" alt="{esc(loc(first_d['left'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="fr-dip-left-tag">{esc(loc(first_d['left'], 'tag', lang))}</span>
+                <h4 id="fr-dip-left-title">{esc(loc(first_d['left'], 'title', lang))}</h4>
+                <p id="fr-dip-left-thesis">{esc(loc(first_d['left'], 'thesis', lang))}</p>
+              </div>
+            </article>
+            <article class="fr-diptych-card fr-diptych-card--alt">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_d['right']['image'])}">
+                <img id="fr-dip-right-img" src="{esc(root_prefix + first_d['right']['image'])}" alt="{esc(loc(first_d['right'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="fr-dip-right-tag">{esc(loc(first_d['right'], 'tag', lang))}</span>
+                <h4 id="fr-dip-right-title">{esc(loc(first_d['right'], 'title', lang))}</h4>
+                <p id="fr-dip-right-thesis">{esc(loc(first_d['right'], 'thesis', lang))}</p>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>"""
 
@@ -1356,6 +1473,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         zone_labels_map = {
             "stuttgart": {"ru": "Резиденция 1738", "ua": "Резиденція 1738", "de": "Residenz 1738", "en": "Altstadt 1738"},
             "berlin": {"ru": "Ось Шинкеля", "ua": "Вісь Шинкеля", "de": "Schinkel-Achse", "en": "Schinkel Axis"},
+            "frankfurt": {"ru": "Ось 1848 · Штедель", "ua": "Вісь 1848 · Штедель", "de": "Altstadt & Städel 1848", "en": "1848 & Städel Axis"},
             "hamburg": {"ru": "Пожар 1842", "ua": "Пожежа 1842", "de": "Brand 1842", "en": "1842 Fire"},
         }
         zone_btn_lbl = zone_labels_map.get(city["id"], zone_labels_map["hamburg"])[lang]
@@ -1460,6 +1578,8 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         interactive_html = render_stuttgart_interactive(data, lang, root_prefix)
     elif city["id"] == "berlin":
         interactive_html = render_berlin_interactive(data, lang, root_prefix)
+    elif city["id"] == "frankfurt":
+        interactive_html = render_frankfurt_interactive(data, lang, root_prefix)
     elif city["id"] == "hamburg":
         interactive_html = render_hamburg_interactive(data, lang, root_prefix)
 
@@ -1468,6 +1588,8 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         nav_trial_link = '<a href="#city-trial">1738 ↺ 1855</a>'
     elif city["id"] == "berlin":
         nav_trial_link = '<a href="#berlin-veil">1831 ↔ 1900</a>'
+    elif city["id"] == "frankfurt":
+        nav_trial_link = '<a href="#frankfurt-trial">1848 · Totentanz</a>'
     elif city["id"] == "hamburg":
         nav_trial_link = '<a href="#compare">1840 ↔ 1843</a>'
 
@@ -1492,6 +1614,12 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "ru": "Шторка 1831 ↔ 1900 ↓",
             "ua": "Шторка 1831 ↔ 1900 ↓",
         },
+        "frankfurt": {
+            "en": "Try 1848 Totentanz ↓",
+            "de": "1848 Totentanz Kostprobe ↓",
+            "ru": "Интерактив 1848 · Ретель ↓",
+            "ua": "Інтерактив 1848 · Ретель ↓",
+        },
     }
     if city["id"] == "stuttgart":
         cta_primary_href = "#city-trial"
@@ -1502,6 +1630,9 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "berlin":
         cta_primary_href = "#berlin-veil"
         cta_primary_lbl = trial_cta_labels["berlin"][lang]
+    elif city["id"] == "frankfurt":
+        cta_primary_href = "#frankfurt-trial"
+        cta_primary_lbl = trial_cta_labels["frankfurt"][lang]
     else:
         cta_primary_href = "#dossier"
         cta_primary_lbl = tr["nav"]["dossier"] + " ↓"
