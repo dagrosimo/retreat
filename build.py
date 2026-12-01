@@ -423,6 +423,29 @@ def render_footer_and_chrome(
 </html>"""
 
 
+def _format_days(days: int, lang: str) -> str:
+    if lang == "de":
+        return f"{days} Tage"
+    if lang == "ru":
+        if days % 10 == 1 and days % 100 != 11:
+            return f"{days} день"
+        if 2 <= (days % 10) <= 4 and not (12 <= (days % 100) <= 14):
+            return f"{days} дня"
+        return f"{days} дней"
+    if lang == "ua":
+        if days % 10 == 1 and days % 100 != 11:
+            return f"{days} день"
+        if 2 <= (days % 10) <= 4 and not (12 <= (days % 100) <= 14):
+            return f"{days} дні"
+        return f"{days} днів"
+    return f"{days} days"
+
+
+def _short_date(raw_date: str) -> str:
+    base = raw_date.split(" (")[0].strip()
+    return base.replace(", 2027", "").replace(" 2027", "").strip()
+
+
 def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix: str, is_root_alias: bool = False) -> str:
     tr = data["i18n"][lang]
     v3 = tr["v3"]
@@ -432,24 +455,90 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
     cities = data["cities"]
     tracks = data["tracks"]
 
-    # Featured 2 upcoming full cities in Hero (Stuttgart #01 + Hamburg #02)
-    featured = [c for c in cities if not c.get("isLabStub")][:2]
-    featured_cards_html = ""
-    for c in featured:
+    # Hero Season Index: all 7 cities in chronological order with direct links
+    hero_index_rows_html = ""
+    for c in cities:
+        is_stub = bool(c.get("isLabStub"))
+        c_href = f"{root_prefix}{url_lang}/{c['id']}/"
+        short_dt = _short_date(loc(c, "dates", lang))
+        badge_txt = v3["heroIndexSoon"] if is_stub else v3["heroIndexReady"]
+        row_cls = "hero-index__row is-stub" if is_stub else "hero-index__row"
+        hero_index_rows_html += f"""
+              <li>
+                <a href="{esc(c_href)}" class="{row_cls}" style="--idx-accent: {esc(c['accentColor'])}" data-city-link>
+                  <span class="mono-label hero-index__num">№{esc(c['issueNo'])}</span>
+                  <span class="hero-index__dot" aria-hidden="true"></span>
+                  <span class="hero-index__main">
+                    <strong class="hero-index__city">{esc(loc(c, 'name', lang))}</strong>
+                    <span class="mono-label hero-index__date">{esc(short_dt)}</span>
+                  </span>
+                  <span class="mono-label hero-index__badge">{esc(badge_txt)}</span>
+                  <span class="hero-index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>"""
+
+    # Exhibition Catalogue (#routes): Tier 1 (Open 3D programs) + Tier 2 (Upcoming waitlist announcements)
+    active_cities = [c for c in cities if not c.get("isLabStub")]
+    upcoming_cities = [c for c in cities if c.get("isLabStub")]
+
+    active_route_cards_html = ""
+    for idx, c in enumerate(active_cities):
         trk = get_track(data, c["trackId"])
         c_href = f"{root_prefix}{url_lang}/{c['id']}/"
-        featured_cards_html += f"""
-            <a href="{esc(c_href)}" class="featured-dep-card" style="--dep-accent: {esc(c['accentColor'])}">
-              <div class="featured-dep-card__img">
-                <img src="{esc(root_prefix + c['heroImage'])}" alt="{esc(loc(c, 'name', lang))}" loading="eager" />
-                <span class="mono-label featured-dep-card__num">№{esc(c['issueNo'])}</span>
+        days_lbl = _format_days(int(c.get("durationDays", 4)), lang)
+        img_loading = "eager" if idx < 2 else "lazy"
+        badge_3d = (
+            f'<span class="mono-label route-card__badge-3d">{esc(v3["routesBadge3D"])}</span>'
+            if c.get("has3DMap")
+            else ""
+        )
+        active_route_cards_html += f"""
+            <a href="{esc(c_href)}" class="route-card route-card--active" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="active" data-city-link>
+              <div class="route-card__media">
+                <img src="{esc(root_prefix + c['heroImage'])}" alt="{esc(loc(c, 'name', lang))}" loading="{img_loading}" />
+                <span class="mono-label route-card__num">№{esc(c['issueNo'])}</span>
+                {badge_3d}
               </div>
-              <div class="featured-dep-card__body">
-                <span class="track-pill" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
-                <strong class="featured-dep-card__city">{esc(loc(c, 'name', lang))}</strong>
-                <span class="mono-label featured-dep-card__dates">{esc(loc(c, 'dates', lang))}</span>
-                <p class="featured-dep-card__theme">{esc(loc(c, 'title', lang))}</p>
-                <span class="mono-label featured-dep-card__cta">{esc(v3['enterCityBtn'])}</span>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
+                  <span class="mono-label route-card__days">{esc(days_lbl)}</span>
+                </div>
+                <h3 class="route-card__city">{esc(loc(c, 'name', lang))}</h3>
+                <span class="mono-label route-card__dates">{esc(loc(c, 'dates', lang))}</span>
+                <p class="route-card__theme">{esc(loc(c, 'title', lang))}</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">{esc(v3['enterCityBtn'])}</span>
+                </div>
+              </div>
+            </a>"""
+
+    upcoming_route_cards_html = ""
+    for c in upcoming_cities:
+        trk = get_track(data, c["trackId"])
+        c_href = f"{root_prefix}{url_lang}/{c['id']}/"
+        days_lbl = _format_days(int(c.get("durationDays", 5)), lang)
+        upcoming_route_cards_html += f"""
+            <a href="{esc(c_href)}" class="route-card route-card--upcoming" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="upcoming" data-city-link>
+              <div class="route-card__cover" aria-hidden="true">
+                <div class="route-card__cover-top">
+                  <span class="mono-label">№{esc(c['issueNo'])}</span>
+                  <span class="mono-label">{esc(c['coords'])}</span>
+                </div>
+                <div class="route-card__cover-mark">№{esc(c['issueNo'])}</div>
+                <div class="route-card__cover-note mono-label">{esc(v3['routesStubCoverNote'])}</div>
+              </div>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
+                  <span class="mono-label route-card__days">{esc(days_lbl)}</span>
+                </div>
+                <h3 class="route-card__city">{esc(loc(c, 'name', lang))}</h3>
+                <span class="mono-label route-card__dates">{esc(loc(c, 'dates', lang))}</span>
+                <p class="route-card__theme">{esc(loc(c, 'title', lang))}</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">{esc(v3['routesPreviewCta'])}</span>
+                </div>
               </div>
             </a>"""
 
@@ -596,6 +685,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
       </a>
 
       <nav class="main-nav" aria-label="Section navigation">
+        <a href="#routes">{esc(tr['nav']['routes'])}</a>
         <a href="#hub">{esc(tr['nav']['map'])}</a>
         <a href="#principles">{esc(tr['nav']['how'])}</a>
         <a href="#speaker">{esc(tr['nav']['speaker'])}</a>
@@ -610,6 +700,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
       </div>
     </div>
     <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#routes">{esc(tr['nav']['routes'])}</a>
       <a href="#hub">{esc(tr['nav']['map'])}</a>
       <a href="#principles">{esc(tr['nav']['how'])}</a>
       <a href="#speaker">{esc(tr['nav']['speaker'])}</a>
@@ -618,7 +709,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
   </header>
 
   <main id="top">
-    <!-- 1. UNIVERSAL EDITORIAL HERO (Two Independent Curatorial Lines) -->
+    <!-- 1. UNIVERSAL EDITORIAL HERO + 2027 SEASON INDEX -->
     <section class="hero hero--hub" id="hero-section">
       <div class="container hero-grid hero-grid--hub">
         <div class="hero-copy">
@@ -626,27 +717,71 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
           <h1 class="hero-title">{esc(tr['hero']['title'])}</h1>
           <p class="hero-subtitle hero-subtitle--home">{esc(v3['homeHeroLead'])}</p>
           <div class="hero-track-pills">
-            {''.join(f'<a href="#hub" class="track-pill track-pill--link" data-track-lens="{esc(t["id"])}" style="--pill-accent:{esc(t["accentColor"])}">{esc(t["symbol"])} {esc(loc(t, "name", lang))}</a>' for t in tracks)}
+            {''.join(f'<a href="#routes" class="track-pill track-pill--link" data-track-lens="{esc(t["id"])}" style="--pill-accent:{esc(t["accentColor"])}">{esc(t["symbol"])} {esc(loc(t, "name", lang))}</a>' for t in tracks)}
           </div>
           <div class="hero-actions">
-            <a href="#hub" class="btn btn--primary" id="hero-cta-primary">{esc(v3['homeCtaPrimary'])}</a>
+            <a href="#routes" class="btn btn--primary" id="hero-cta-primary">{esc(v3['homeCtaPrimary'])}</a>
             <a href="#ticket-section" class="btn btn--outline">{esc(v3['homeCtaSecondary'])}</a>
           </div>
         </div>
 
-        <aside class="hero-departures" aria-label="{esc(v3['nextDeparturesLabel'])}">
-          <div class="hero-departures__head">
-            <span class="mono-label">{esc(v3['nextDeparturesLabel'])}</span>
+        <aside class="hero-index" aria-label="{esc(v3['heroIndexLabel'])}">
+          <div class="hero-index__head">
+            <span class="mono-label">{esc(v3['heroIndexLabel'])}</span>
             <span class="status-pulse" aria-hidden="true"></span>
           </div>
-          <div class="hero-departures__grid">
-{featured_cards_html}
-          </div>
+          <ol class="hero-index__list">
+{hero_index_rows_html}
+          </ol>
+          <a href="#routes" class="hero-index__foot mono-label">{esc(v3['heroIndexFootCta'])}</a>
         </aside>
       </div>
     </section>
 
-    <!-- 2. INTERACTIVE GERMANY ATLAS + 2-TRACK LENS SWITCHER + 2027 BOARD -->
+    <!-- 2. EXHIBITION CATALOGUE OF ALL 7 CITIES -->
+    <section class="routes-section" id="routes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="routes-eyebrow">{esc(v3['routesEyebrow'])}</p>
+          <h2 class="section-title" id="routes-title">{esc(v3['routesTitle'])}</h2>
+          <p class="section-lead" id="routes-lead">{esc(v3['routesLead'])}</p>
+        </div>
+
+        <div class="track-lens-bar" id="routes-lens-bar" role="tablist" aria-label="Curatorial tracks">
+          {track_btns}
+        </div>
+        <div class="track-manifesto-banner" id="routes-manifesto-banner" hidden>
+          <p id="routes-manifesto-text"></p>
+          <span class="mono-label" id="routes-future-note"></span>
+        </div>
+
+        <div class="routes-tier routes-tier--active" id="routes-tier-active">
+          <div class="routes-tier__head">
+            <span class="mono-label">{esc(v3['routesActiveHeading'])}</span>
+            <span class="mono-label routes-tier__count" data-tier-count="active">{len(active_cities)}</span>
+          </div>
+          <div class="routes-grid routes-grid--active" id="routes-grid-active">
+{active_route_cards_html}
+          </div>
+        </div>
+        {f'''
+        <div class="routes-tier routes-tier--upcoming" id="routes-tier-upcoming">
+          <div class="routes-tier__head">
+            <span class="mono-label">{esc(v3['routesUpcomingHeading'])}</span>
+            <span class="mono-label routes-tier__count" data-tier-count="upcoming">{len(upcoming_cities)}</span>
+          </div>
+          <div class="routes-grid routes-grid--upcoming" id="routes-grid-upcoming">
+{upcoming_route_cards_html}
+          </div>
+        </div>''' if upcoming_cities else ''}
+
+        <div class="routes-map-bridge">
+          <a href="#hub" class="routes-map-bridge__link mono-label">{esc(v3['routesToMapLink'])}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE GERMANY ATLAS + 2-TRACK LENS SWITCHER + 2027 BOARD -->
     <section class="hub-section" id="hub">
       <div class="container">
         <div class="section-head">

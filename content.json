@@ -36,7 +36,8 @@
         "compare": "1840 ↔ 1843",
         "how": "Формат",
         "speaker": "О ведущем",
-        "ticket": "Предзапись"
+        "ticket": "Предзапись",
+        "routes": "Маршруты"
       },
       "hero": {
         "eyebrow": "КАТАЛОГ ЭКСПЕДИЦИЙ · ВЫПУСК №01 · 2027",
@@ -361,7 +362,20 @@
         "nextInTrack": "СЛЕДУЮЩИЙ ГОРОД ЭТОЙ СЕРИИ →",
         "cityInteractiveEyebrow": "ПРОБНАЯ ЛЕКЦИЯ · ШТУТГАРТ (1738–1855)",
         "cityInteractiveTitle": "Петля времени Штутгарта: как восемь сюжетов зажигают друг друга",
-        "cityInteractiveLead": "Почувствуйте драматургию семинара Сергея: нажмите на любую точку цепи (или запустите авто-обход), чтобы проследить, как дело Зюсса, тюрьма Шубарта, побег Шиллера, спор скульпторов и диалектика Гегеля отзываются друг в друге — пока Мёрике не вернёт нас в осень 1787 года."
+        "cityInteractiveLead": "Почувствуйте драматургию семинара Сергея: нажмите на любую точку цепи (или запустите авто-обход), чтобы проследить, как дело Зюсса, тюрьма Шубарта, побег Шиллера, спор скульпторов и диалектика Гегеля отзываются друг в друге — пока Мёрике не вернёт нас в осень 1787 года.",
+        "heroIndexLabel": "ОГЛАВЛЕНИЕ СЕЗОНА 2027 · 7 ГОРОДОВ",
+        "heroIndexFootCta": "Смотреть каталог с картинами ↓",
+        "heroIndexReady": "3D · Открыт",
+        "heroIndexSoon": "Анонс",
+        "routesEyebrow": "КАТАЛОГ МАРШРУТОВ · СЕЗОН 2027",
+        "routesTitle": "Семь городов, семь музейных досье",
+        "routesLead": "Откройте любой город напрямую: внутри 3D-маршрут по точкам, интерактивная пробная лекция, программа по дням и визуальный архив.",
+        "routesActiveHeading": "Открытые программы и 3D-маршруты",
+        "routesUpcomingHeading": "Скоро откроются · Лист ожидания 2027",
+        "routesBadge3D": "3D-маршрут",
+        "routesPreviewCta": "Открыть анонс →",
+        "routesStubCoverNote": "Досье готовится · Лист ожидания",
+        "routesToMapLink": "Смотреть все 7 городов на интерактивной карте ↓"
       }
     },
     "ua": {
@@ -373,7 +387,8 @@
         "compare": "1840 ↔ 1843",
         "how": "Формат",
         "speaker": "Про ведучого",
-        "ticket": "Передзапис"
+        "ticket": "Передзапис",
+        "routes": "Маршрути"
       },
       "hero": {
         "eyebrow": "КАТАЛОГ ЕКСПЕДИЦІЙ · ВИПУСК №01 · 2027",
@@ -698,7 +713,20 @@
         "nextInTrack": "НАСТУПНЕ МІСТО ЦІЄЇ СЕРІЇ →",
         "cityInteractiveEyebrow": "ПРОБНА ЛЕКЦІЯ · ШТУТГАРТ (1738–1855)",
         "cityInteractiveTitle": "Петля часу Штутгарта: як вісім сюжетів запалюють один одного",
-        "cityInteractiveLead": "Відчуйте драматургію семінару Сергія: натисніть на будь-яку точку ланцюга, щоб побачити, як справа Зюсса, тюрма Шубарта, втеча Шиллера, спір скульпторів і діалектика Гегеля відгукуються один в одному."
+        "cityInteractiveLead": "Відчуйте драматургію семінару Сергія: натисніть на будь-яку точку ланцюга, щоб побачити, як справа Зюсса, тюрма Шубарта, втеча Шиллера, спір скульпторів і діалектика Гегеля відгукуються один в одному.",
+        "heroIndexLabel": "ЗМІСТ СЕЗОНУ 2027 · 7 МІСТ",
+        "heroIndexFootCta": "Дивитись каталог із картинами ↓",
+        "heroIndexReady": "3D · Відкрито",
+        "heroIndexSoon": "Анонс",
+        "routesEyebrow": "КАТАЛОГ МАРШРУТІВ · СЕЗОН 2027",
+        "routesTitle": "Сім міст, сім музейних досьє",
+        "routesLead": "Відкрийте будь-яке місто напряму: всередині 3D-маршрут за точками, інтерактивна пробна лекція, програма по днях та візуальний архів.",
+        "routesActiveHeading": "Відкриті програми та 3D-маршрути",
+        "routesUpcomingHeading": "Незабаром відкриються · Лист очікування 2027",
+        "routesBadge3D": "3D-маршрут",
+        "routesPreviewCta": "Відкрити анонс →",
+        "routesStubCoverNote": "Досьє готується · Лист очікування",
+        "routesToMapLink": "Дивитись усі 7 міст на інтерактивній карті ↓"
       }
     },
     "de": {
@@ -710,7 +738,8 @@
         "compare": "1840 ↔ 1843",
         "how": "Format",
         "speaker": "Dozent",
-        "ticket": "Voranmeldung"
+        "ticket": "Voranmeldung",
+        "routes": "Routen"
       },
       "hero": {
         "eyebrow": "EXPEDITIONSKATALOG · AUSGABE №01 · 2027",
@@ -1035,7 +1064,20 @@
         "nextInTrack": "NÄCHSTE STATION DIESER REIHE →",
         "cityInteractiveEyebrow": "INTERAKTIVE KOSTPROBE · STUTTGART",
         "cityInteractiveTitle": "Die Stuttgarter Zeitschleife: Wie 1738 bis 1855 nachhallt",
-        "cityInteractiveLead": "Erleben Sie Sergiis Seminar-Methode: Klicken Sie auf eine Station (oder starten Sie den Rundgang), um zu sehen, wie Willkür, Poesie, Denkmalstreit und Hegels Dialektik einander entzünden — bis Eduard Mörike den Kreis im Herbst 1787 schließt."
+        "cityInteractiveLead": "Erleben Sie Sergiis Seminar-Methode: Klicken Sie auf eine Station (oder starten Sie den Rundgang), um zu sehen, wie Willkür, Poesie, Denkmalstreit und Hegels Dialektik einander entzünden — bis Eduard Mörike den Kreis im Herbst 1787 schließt.",
+        "heroIndexLabel": "SAISON-INDEX 2027 · 7 STÄDTE",
+        "heroIndexFootCta": "Zum visuellen Katalog mit Werken ↓",
+        "heroIndexReady": "3D · Offen",
+        "heroIndexSoon": "Vorschau",
+        "routesEyebrow": "ROUTENKATALOG · SAISON 2027",
+        "routesTitle": "Sieben Städte, sieben Museumsdossiers",
+        "routesLead": "Öffnen Sie eine Stadt direkt für ihre 3D-Gehroute, interaktive Probevorlesung, den Tagesplan und das Bildarchiv.",
+        "routesActiveHeading": "Offene Programme & 3D-Routen",
+        "routesUpcomingHeading": "Kommende Ankündigungen 2027 · Warteliste",
+        "routesBadge3D": "3D-Route",
+        "routesPreviewCta": "Ankündigung öffnen →",
+        "routesStubCoverNote": "Dossier in Vorbereitung · Warteliste offen",
+        "routesToMapLink": "Alle 7 Städte auf der interaktiven Karte erkunden ↓"
       }
     },
     "en": {
@@ -1047,7 +1089,8 @@
         "compare": "1840 ↔ 1843",
         "how": "Format",
         "speaker": "Scholar",
-        "ticket": "Pre-Register"
+        "ticket": "Pre-Register",
+        "routes": "Routes"
       },
       "hero": {
         "eyebrow": "EXPEDITION CATALOGUE · ISSUE №01 · 2027",
@@ -1372,7 +1415,20 @@
         "nextInTrack": "NEXT STOP IN THIS LINE →",
         "cityInteractiveEyebrow": "INTERACTIVE LECTURE TRIAL · STUTTGART",
         "cityInteractiveTitle": "The Stuttgart Time-Loop: How 1738 Echoes Through 1855",
-        "cityInteractiveLead": "Try Sergii’s literary-philosophical seminar in action: click any turning point below (or press Auto-Walk) to trace how tyranny, poetry, sculpture, and Hegel’s dialectic ignite one another—before Eduard Mörike closes the circle back to autumn 1787."
+        "cityInteractiveLead": "Try Sergii’s literary-philosophical seminar in action: click any turning point below (or press Auto-Walk) to trace how tyranny, poetry, sculpture, and Hegel’s dialectic ignite one another—before Eduard Mörike closes the circle back to autumn 1787.",
+        "heroIndexLabel": "2027 SEASON INDEX · 7 CITIES",
+        "heroIndexFootCta": "View visual catalogue with paintings ↓",
+        "heroIndexReady": "3D · Open",
+        "heroIndexSoon": "Preview",
+        "routesEyebrow": "EXHIBITION CATALOGUE · SEASON 2027",
+        "routesTitle": "Seven cities, seven museum dossiers",
+        "routesLead": "Open any city directly for its 3D walking route, interactive trial lecture, day-by-day syllabus, and visual archive.",
+        "routesActiveHeading": "Open programs & 3D routes",
+        "routesUpcomingHeading": "Upcoming 2027 announcements · Early waitlist",
+        "routesBadge3D": "3D Route",
+        "routesPreviewCta": "Open announcement →",
+        "routesStubCoverNote": "Dossier in preparation · Waitlist open",
+        "routesToMapLink": "Explore all 7 cities on the interactive map ↓"
       }
     }
   },
@@ -6075,7 +6131,7 @@
   },
   "siteConfig": {
     "baseUrl": "https://dagrosimo.github.io/retreat",
-    "assetVersion": "20",
+    "assetVersion": "21",
     "formEndpoint": "",
     "hideClientBotToken": true,
     "analytics": {

@@ -18,8 +18,8 @@
   <meta property="og:image" content="https://dagrosimo.github.io/retreat/media/stuttgart/st-09-thorvaldsen-monument.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141311'/><text x='16' y='21' font-family='Georgia,serif' font-size='14' font-weight='bold' fill='%23F3EFE6' text-anchor='middle'>SG</text></svg>" />
-  <link rel="stylesheet" href="../vendor/fonts/fonts.css?v=20" />
-  <link rel="stylesheet" href="../styles.css?v=20" />
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css?v=21" />
+  <link rel="stylesheet" href="../styles.css?v=21" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,6 +144,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Section navigation">
+        <a href="#routes">Routen</a>
         <a href="#hub">Karte &amp; Zoom</a>
         <a href="#principles">Format</a>
         <a href="#speaker">Dozent</a>
@@ -158,6 +159,7 @@
       </div>
     </div>
     <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#routes">Routen</a>
       <a href="#hub">Karte &amp; Zoom</a>
       <a href="#principles">Format</a>
       <a href="#speaker">Dozent</a>
@@ -166,7 +168,7 @@
   </header>
 
   <main id="top">
-    <!-- 1. UNIVERSAL EDITORIAL HERO (Two Independent Curatorial Lines) -->
+    <!-- 1. UNIVERSAL EDITORIAL HERO + 2027 SEASON INDEX -->
     <section class="hero hero--hub" id="hero-section">
       <div class="container hero-grid hero-grid--hub">
         <div class="hero-copy">
@@ -174,53 +176,297 @@
           <h1 class="hero-title">Kuratierte Philosophie-Expeditionen in Deutschland</h1>
           <p class="hero-subtitle hero-subtitle--home">Zwei eigenständige Reihen — Dichter &amp; Denker sowie Maler &amp; Fotografen. Öffnen Sie jede Stadt für ihre eigene 3D-Karte, interaktive Kostprobe und das 4–5-Tage-Dossier — oder merken Sie sich direkt vor.</p>
           <div class="hero-track-pills">
-            <a href="#hub" class="track-pill track-pill--link" data-track-lens="writers" style="--pill-accent:#7A2E3A">◆ Dichter &amp; Denker</a><a href="#hub" class="track-pill track-pill--link" data-track-lens="artists" style="--pill-accent:#C23B1A">● Maler &amp; Fotografen</a>
+            <a href="#routes" class="track-pill track-pill--link" data-track-lens="writers" style="--pill-accent:#7A2E3A">◆ Dichter &amp; Denker</a><a href="#routes" class="track-pill track-pill--link" data-track-lens="artists" style="--pill-accent:#C23B1A">● Maler &amp; Fotografen</a>
           </div>
           <div class="hero-actions">
-            <a href="#hub" class="btn btn--primary" id="hero-cta-primary">Route 2027 wählen</a>
+            <a href="#routes" class="btn btn--primary" id="hero-cta-primary">Route 2027 wählen</a>
             <a href="#ticket-section" class="btn btn--outline">Direkt unverbindlich vormerken</a>
           </div>
         </div>
 
-        <aside class="hero-departures" aria-label="ERSTE ZWEI TERMINE · 2027">
-          <div class="hero-departures__head">
-            <span class="mono-label">ERSTE ZWEI TERMINE · 2027</span>
+        <aside class="hero-index" aria-label="SAISON-INDEX 2027 · 7 STÄDTE">
+          <div class="hero-index__head">
+            <span class="mono-label">SAISON-INDEX 2027 · 7 STÄDTE</span>
             <span class="status-pulse" aria-hidden="true"></span>
           </div>
-          <div class="hero-departures__grid">
+          <ol class="hero-index__list">
 
-            <a href="../de/stuttgart/" class="featured-dep-card" style="--dep-accent: #7A2E3A">
-              <div class="featured-dep-card__img">
-                <img src="../media/stuttgart/st-09-thorvaldsen-monument.jpg" alt="Stuttgart" loading="eager" />
-                <span class="mono-label featured-dep-card__num">№01</span>
-              </div>
-              <div class="featured-dep-card__body">
-                <span class="track-pill" style="--pill-accent: #7A2E3A">◆ Dichter &amp; Denker</span>
-                <strong class="featured-dep-card__city">Stuttgart</strong>
-                <span class="mono-label featured-dep-card__dates">28.–31. Januar 2027 (Do–So)</span>
-                <p class="featured-dep-card__theme">Literarisches Stuttgart: Aufklärung, Romantik &amp; Revolution des Geistes</p>
-                <span class="mono-label featured-dep-card__cta">Zur Stadtseite →</span>
-              </div>
-            </a>
-            <a href="../de/hamburg/" class="featured-dep-card" style="--dep-accent: #C23B1A">
-              <div class="featured-dep-card__img">
-                <img src="../media/hamburg/photo_6_2026-11-18_13-34-16.jpg" alt="Hamburg" loading="eager" />
-                <span class="mono-label featured-dep-card__num">№02</span>
-              </div>
-              <div class="featured-dep-card__body">
-                <span class="track-pill" style="--pill-accent: #C23B1A">● Maler &amp; Fotografen</span>
-                <strong class="featured-dep-card__city">Hamburg</strong>
-                <span class="mono-label featured-dep-card__dates">25.–28. Februar 2027 (Do–So)</span>
-                <p class="featured-dep-card__theme">Runges Licht und die Ruinen des alten Hamburg</p>
-                <span class="mono-label featured-dep-card__cta">Zur Stadtseite →</span>
-              </div>
-            </a>
-          </div>
+              <li>
+                <a href="../de/stuttgart/" class="hero-index__row" style="--idx-accent: #7A2E3A" data-city-link>
+                  <span class="mono-label hero-index__num">№01</span>
+                  <span class="hero-index__dot" aria-hidden="true"></span>
+                  <span class="hero-index__main">
+                    <strong class="hero-index__city">Stuttgart</strong>
+                    <span class="mono-label hero-index__date">28.–31. Januar</span>
+                  </span>
+                  <span class="mono-label hero-index__badge">3D · Offen</span>
+                  <span class="hero-index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="../de/hamburg/" class="hero-index__row" style="--idx-accent: #C23B1A" data-city-link>
+                  <span class="mono-label hero-index__num">№02</span>
+                  <span class="hero-index__dot" aria-hidden="true"></span>
+                  <span class="hero-index__main">
+                    <strong class="hero-index__city">Hamburg</strong>
+                    <span class="mono-label hero-index__date">25.–28. Februar</span>
+                  </span>
+                  <span class="mono-label hero-index__badge">3D · Offen</span>
+                  <span class="hero-index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="../de/dresden/" class="hero-index__row is-stub" style="--idx-accent: #3B5B6D" data-city-link>
+                  <span class="mono-label hero-index__num">№03</span>
+                  <span class="hero-index__dot" aria-hidden="true"></span>
+                  <span class="hero-index__main">
+                    <strong class="hero-index__city">Dresden</strong>
+                    <span class="mono-label hero-index__date">26.–29. März</span>
+                  </span>
+                  <span class="mono-label hero-index__badge">Vorschau</span>
+                  <span class="hero-index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="../de/berlin/" class="hero-index__row" style="--idx-accent: #2C4A52" data-city-link>
+                  <span class="mono-label hero-index__num">№04</span>
+                  <span class="hero-index__dot" aria-hidden="true"></span>
+                  <span class="hero-index__main">
+                    <strong class="hero-index__city">Berlin</strong>
+                    <span class="mono-label hero-index__date">23.–27. April</span>
+                  </span>
+                  <span class="mono-label hero-index__badge">3D · Offen</span>
+                  <span class="hero-index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="../de/frankfurt/" class="hero-index__row" style="--idx-accent: #6E2B35" data-city-link>
+                  <span class="mono-label hero-index__num">№05</span>
+                  <span class="hero-index__dot" aria-hidden="true"></span>
+                  <span class="hero-index__main">
+                    <strong class="hero-index__city">Frankfurt am Main</strong>
+                    <span class="mono-label hero-index__date">28. Mai – 1. Juni</span>
+                  </span>
+                  <span class="mono-label hero-index__badge">3D · Offen</span>
+                  <span class="hero-index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="../de/munich/" class="hero-index__row is-stub" style="--idx-accent: #9A6B26" data-city-link>
+                  <span class="mono-label hero-index__num">№06</span>
+                  <span class="hero-index__dot" aria-hidden="true"></span>
+                  <span class="hero-index__main">
+                    <strong class="hero-index__city">München</strong>
+                    <span class="mono-label hero-index__date">25.–29. Juni</span>
+                  </span>
+                  <span class="mono-label hero-index__badge">Vorschau</span>
+                  <span class="hero-index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="../de/vienna/" class="hero-index__row is-stub" style="--idx-accent: #6B3A4D" data-city-link>
+                  <span class="mono-label hero-index__num">№07</span>
+                  <span class="hero-index__dot" aria-hidden="true"></span>
+                  <span class="hero-index__main">
+                    <strong class="hero-index__city">Wien</strong>
+                    <span class="mono-label hero-index__date">23.–27. Juli</span>
+                  </span>
+                  <span class="mono-label hero-index__badge">Vorschau</span>
+                  <span class="hero-index__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+          </ol>
+          <a href="#routes" class="hero-index__foot mono-label">Zum visuellen Katalog mit Werken ↓</a>
         </aside>
       </div>
     </section>
 
-    <!-- 2. INTERACTIVE GERMANY ATLAS + 2-TRACK LENS SWITCHER + 2027 BOARD -->
+    <!-- 2. EXHIBITION CATALOGUE OF ALL 7 CITIES -->
+    <section class="routes-section" id="routes">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="routes-eyebrow">ROUTENKATALOG · SAISON 2027</p>
+          <h2 class="section-title" id="routes-title">Sieben Städte, sieben Museumsdossiers</h2>
+          <p class="section-lead" id="routes-lead">Öffnen Sie eine Stadt direkt für ihre 3D-Gehroute, interaktive Probevorlesung, den Tagesplan und das Bildarchiv.</p>
+        </div>
+
+        <div class="track-lens-bar" id="routes-lens-bar" role="tablist" aria-label="Curatorial tracks">
+          <button type="button" class="track-lens-btn is-active" data-track-lens="all">Alle Routen · 2027 (7)</button><button type="button" class="track-lens-btn" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym">◆</span> Dichter &amp; Denker (1)</button><button type="button" class="track-lens-btn" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym">●</span> Maler &amp; Fotografen (6)</button>
+        </div>
+        <div class="track-manifesto-banner" id="routes-manifesto-banner" hidden>
+          <p id="routes-manifesto-text"></p>
+          <span class="mono-label" id="routes-future-note"></span>
+        </div>
+
+        <div class="routes-tier routes-tier--active" id="routes-tier-active">
+          <div class="routes-tier__head">
+            <span class="mono-label">Offene Programme &amp; 3D-Routen</span>
+            <span class="mono-label routes-tier__count" data-tier-count="active">4</span>
+          </div>
+          <div class="routes-grid routes-grid--active" id="routes-grid-active">
+
+            <a href="../de/stuttgart/" class="route-card route-card--active" style="--route-accent: #7A2E3A" data-city-track="writers" data-city-tier="active" data-city-link>
+              <div class="route-card__media">
+                <img src="../media/stuttgart/st-09-thorvaldsen-monument.jpg" alt="Stuttgart" loading="eager" />
+                <span class="mono-label route-card__num">№01</span>
+                <span class="mono-label route-card__badge-3d">3D-Route</span>
+              </div>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: #7A2E3A">◆ Dichter &amp; Denker</span>
+                  <span class="mono-label route-card__days">4 Tage</span>
+                </div>
+                <h3 class="route-card__city">Stuttgart</h3>
+                <span class="mono-label route-card__dates">28.–31. Januar 2027 (Do–So)</span>
+                <p class="route-card__theme">Literarisches Stuttgart: Aufklärung, Romantik &amp; Revolution des Geistes</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">Zur Stadtseite →</span>
+                </div>
+              </div>
+            </a>
+            <a href="../de/hamburg/" class="route-card route-card--active" style="--route-accent: #C23B1A" data-city-track="artists" data-city-tier="active" data-city-link>
+              <div class="route-card__media">
+                <img src="../media/hamburg/photo_6_2026-11-18_13-34-16.jpg" alt="Hamburg" loading="eager" />
+                <span class="mono-label route-card__num">№02</span>
+                <span class="mono-label route-card__badge-3d">3D-Route</span>
+              </div>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Maler &amp; Fotografen</span>
+                  <span class="mono-label route-card__days">4 Tage</span>
+                </div>
+                <h3 class="route-card__city">Hamburg</h3>
+                <span class="mono-label route-card__dates">25.–28. Februar 2027 (Do–So)</span>
+                <p class="route-card__theme">Runges Licht und die Ruinen des alten Hamburg</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">Zur Stadtseite →</span>
+                </div>
+              </div>
+            </a>
+            <a href="../de/berlin/" class="route-card route-card--active" style="--route-accent: #2C4A52" data-city-track="artists" data-city-tier="active" data-city-link>
+              <div class="route-card__media">
+                <img src="../media/berlin/bln-08-hummel-bowl.jpg" alt="Berlin" loading="lazy" />
+                <span class="mono-label route-card__num">№04</span>
+                <span class="mono-label route-card__badge-3d">3D-Route</span>
+              </div>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Maler &amp; Fotografen</span>
+                  <span class="mono-label route-card__days">5 Tage</span>
+                </div>
+                <h3 class="route-card__city">Berlin</h3>
+                <span class="mono-label route-card__dates">23.–27. April 2027 (Fr–Di · 4 Tage + Tag-5-Morgen)</span>
+                <p class="route-card__theme">Die Granitschale in sakraler und profaner Realität</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">Zur Stadtseite →</span>
+                </div>
+              </div>
+            </a>
+            <a href="../de/frankfurt/" class="route-card route-card--active" style="--route-accent: #6E2B35" data-city-track="artists" data-city-tier="active" data-city-link>
+              <div class="route-card__media">
+                <img src="../media/frankfurt/fr-06-oppenheim-rothschild-entrust.jpg" alt="Frankfurt am Main" loading="lazy" />
+                <span class="mono-label route-card__num">№05</span>
+                <span class="mono-label route-card__badge-3d">3D-Route</span>
+              </div>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Maler &amp; Fotografen</span>
+                  <span class="mono-label route-card__days">5 Tage</span>
+                </div>
+                <h3 class="route-card__city">Frankfurt am Main</h3>
+                <span class="mono-label route-card__dates">28. Mai – 1. Juni 2027 (Fr–Di · 5 Tage)</span>
+                <p class="route-card__theme">Nazarener, Biedermeier &amp; Rothschilds: Frankfurt im Vorgefühl der Zeitenwende</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">Zur Stadtseite →</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <div class="routes-tier routes-tier--upcoming" id="routes-tier-upcoming">
+          <div class="routes-tier__head">
+            <span class="mono-label">Kommende Ankündigungen 2027 · Warteliste</span>
+            <span class="mono-label routes-tier__count" data-tier-count="upcoming">3</span>
+          </div>
+          <div class="routes-grid routes-grid--upcoming" id="routes-grid-upcoming">
+
+            <a href="../de/dresden/" class="route-card route-card--upcoming" style="--route-accent: #3B5B6D" data-city-track="artists" data-city-tier="upcoming" data-city-link>
+              <div class="route-card__cover" aria-hidden="true">
+                <div class="route-card__cover-top">
+                  <span class="mono-label">№03</span>
+                  <span class="mono-label">51°03′N · 13°44′E</span>
+                </div>
+                <div class="route-card__cover-mark">№03</div>
+                <div class="route-card__cover-note mono-label">Dossier in Vorbereitung · Warteliste offen</div>
+              </div>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Maler &amp; Fotografen</span>
+                  <span class="mono-label route-card__days">4 Tage</span>
+                </div>
+                <h3 class="route-card__city">Dresden</h3>
+                <span class="mono-label route-card__dates">26.–29. März 2027 (Fr–Mo)</span>
+                <p class="route-card__theme">Metaphysik des Nebels und Romantik der Ruine</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">Ankündigung öffnen →</span>
+                </div>
+              </div>
+            </a>
+            <a href="../de/munich/" class="route-card route-card--upcoming" style="--route-accent: #9A6B26" data-city-track="artists" data-city-tier="upcoming" data-city-link>
+              <div class="route-card__cover" aria-hidden="true">
+                <div class="route-card__cover-top">
+                  <span class="mono-label">№06</span>
+                  <span class="mono-label">48°08′N · 11°34′E</span>
+                </div>
+                <div class="route-card__cover-mark">№06</div>
+                <div class="route-card__cover-note mono-label">Dossier in Vorbereitung · Warteliste offen</div>
+              </div>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Maler &amp; Fotografen</span>
+                  <span class="mono-label route-card__days">5 Tage</span>
+                </div>
+                <h3 class="route-card__city">München</h3>
+                <span class="mono-label route-card__dates">25.–29. Juni 2027 (Fr–Di · 5 Tage)</span>
+                <p class="route-card__theme">München in drei Wirklichkeiten: Ludwig I., Nazarener &amp; Biedermeier</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">Ankündigung öffnen →</span>
+                </div>
+              </div>
+            </a>
+            <a href="../de/vienna/" class="route-card route-card--upcoming" style="--route-accent: #6B3A4D" data-city-track="artists" data-city-tier="upcoming" data-city-link>
+              <div class="route-card__cover" aria-hidden="true">
+                <div class="route-card__cover-top">
+                  <span class="mono-label">№07</span>
+                  <span class="mono-label">48°12′N · 16°22′E</span>
+                </div>
+                <div class="route-card__cover-mark">№07</div>
+                <div class="route-card__cover-note mono-label">Dossier in Vorbereitung · Warteliste offen</div>
+              </div>
+              <div class="route-card__body">
+                <div class="route-card__meta">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Maler &amp; Fotografen</span>
+                  <span class="mono-label route-card__days">5 Tage</span>
+                </div>
+                <h3 class="route-card__city">Wien</h3>
+                <span class="mono-label route-card__dates">23.–27. Juli 2027 (Fr–Di · 5 Tage)</span>
+                <p class="route-card__theme">Hypnose und Ordnung: Geheimnisse des Wiener Biedermeier</p>
+                <div class="route-card__foot">
+                  <span class="mono-label route-card__cta">Ankündigung öffnen →</span>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="routes-map-bridge">
+          <a href="#hub" class="routes-map-bridge__link mono-label">Alle 7 Städte auf der interaktiven Karte erkunden ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE GERMANY ATLAS + 2-TRACK LENS SWITCHER + 2027 BOARD -->
     <section class="hub-section" id="hub">
       <div class="container">
         <div class="section-head">
@@ -242,7 +488,7 @@
         <div class="mobile-city-tabs" id="mobile-city-tabs" role="tablist" aria-label="2027 Cities"></div>
 
         <div class="hub-grid">
-          <div class="map-frame map-frame--sticky" id="map-frame" data-lazy-map="1" data-asset-ver="20">
+          <div class="map-frame map-frame--sticky" id="map-frame" data-lazy-map="1" data-asset-ver="21">
             <div class="map-frame__meta">
               <span class="mono-label" id="map-meta-label">DEUTSCHLAND (16 LÄNDER) &amp; ERWEITERUNG WIEN</span>
               <span class="mono-label" id="map-active-coords">48°46′N · 09°11′E</span>
@@ -478,8 +724,8 @@
           </div>
           <div class="lecture-chronicle">
             <div class="lecture-chronicle__grid">
-              <img src="../media/sergii/sergii-studio-1.jpg?v=20" alt="Dr. Sergii Grygoryshyn" loading="lazy" />
-              <img src="../media/sergii/sergii-studio-2.jpg?v=20" alt="Dr. Sergii Grygoryshyn" loading="lazy" />
+              <img src="../media/sergii/sergii-studio-1.jpg?v=21" alt="Dr. Sergii Grygoryshyn" loading="lazy" />
+              <img src="../media/sergii/sergii-studio-2.jpg?v=21" alt="Dr. Sergii Grygoryshyn" loading="lazy" />
             </div>
             <span class="mono-label" id="lecture-caption">Sergii Grygoryshyn · Konzeption &amp; Leitung der Expeditionen 2027</span>
           </div>
@@ -696,7 +942,7 @@
     </div>
   </dialog>
 
-  <script src="../data.js?v=20"></script>
-  <script src="../app.js?v=20"></script>
+  <script src="../data.js?v=21"></script>
+  <script src="../app.js?v=21"></script>
 </body>
 </html>

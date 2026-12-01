@@ -476,6 +476,9 @@
       }
     });
     state.mapLoaded = true;
+    if (PAGE_TYPE === 'home' && state.activeTrack !== 'all' && state.dioramaStage && state.dioramaStage.setTrackFilter) {
+      state.dioramaStage.setTrackFilter(state.activeTrack);
+    }
     syncMapToolbarUI(initialMode, state.active3DCityId);
     renderLandmarksDock();
   }
@@ -601,21 +604,59 @@
   function setTrackLens(trackId) {
     state.activeTrack = trackId || 'all';
     document.querySelectorAll('[data-track-lens].track-lens-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-track-lens') === state.activeTrack);
+      const isActive = btn.getAttribute('data-track-lens') === state.activeTrack;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
 
-    const banner = document.getElementById('track-manifesto-banner');
-    const textEl = document.getElementById('track-manifesto-text');
-    const noteEl = document.getElementById('track-future-note');
-    if (banner) {
+    const banners = [
+      {
+        box: document.getElementById('routes-manifesto-banner'),
+        text: document.getElementById('routes-manifesto-text'),
+        note: document.getElementById('routes-future-note'),
+      },
+      {
+        box: document.getElementById('track-manifesto-banner'),
+        text: document.getElementById('track-manifesto-text'),
+        note: document.getElementById('track-future-note'),
+      },
+    ];
+    banners.forEach(({ box, text, note }) => {
+      if (!box) return;
       if (state.activeTrack === 'all') {
-        banner.hidden = true;
+        box.hidden = true;
       } else {
         const trk = getTrack(state.activeTrack);
-        banner.hidden = false;
-        banner.style.setProperty('--banner-accent', trk.accentColor);
-        if (textEl) textEl.textContent = loc(trk, 'manifesto');
-        if (noteEl) noteEl.textContent = loc(trk, 'futureNote');
+        box.hidden = false;
+        box.style.setProperty('--banner-accent', trk.accentColor);
+        if (text) text.textContent = loc(trk, 'manifesto');
+        if (note) note.textContent = loc(trk, 'futureNote');
+      }
+    });
+
+    // Filter Exhibition Catalogue (#routes) cards & keep tier headers/counts accurate
+    const routesSection = document.getElementById('routes');
+    if (routesSection) {
+      const counts = { active: 0, upcoming: 0 };
+      routesSection.querySelectorAll('.route-card[data-city-track]').forEach((card) => {
+        const matches = state.activeTrack === 'all' || card.getAttribute('data-city-track') === state.activeTrack;
+        card.hidden = !matches;
+        if (matches) {
+          const tier = card.getAttribute('data-city-tier') || 'active';
+          counts[tier] = (counts[tier] || 0) + 1;
+        }
+      });
+
+      ['active', 'upcoming'].forEach((tier) => {
+        const tierEl = document.getElementById(`routes-tier-${tier}`);
+        if (tierEl) tierEl.hidden = counts[tier] === 0;
+        const countEl = routesSection.querySelector(`[data-tier-count="${tier}"]`);
+        if (countEl) countEl.textContent = String(counts[tier]);
+      });
+
+      const activeGrid = document.getElementById('routes-grid-active');
+      if (activeGrid) {
+        activeGrid.classList.toggle('is-single', counts.active === 1);
       }
     }
 
@@ -2014,7 +2055,9 @@
 
       const lensBtn = e.target.closest('[data-track-lens]');
       if (lensBtn) {
-        ensureMapEngineLoaded();
+        if (lensBtn.closest('#hub')) {
+          ensureMapEngineLoaded();
+        }
         setTrackLens(lensBtn.getAttribute('data-track-lens'));
         return;
       }
