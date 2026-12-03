@@ -38,6 +38,13 @@ def esc(val: Any) -> str:
     return html.escape(str(val or ""), quote=True)
 
 
+def fmt_issue(issue_no: Any, spaced: bool = False) -> str:
+    s = str(issue_no or "").strip()
+    if s.isdigit():
+        return f"№ {s}" if spaced else f"№{s}"
+    return s
+
+
 def loc(obj: dict[str, Any] | None, base_key: str, lang: str) -> Any:
     if not obj:
         return ""
@@ -275,7 +282,7 @@ def render_ticket_section(
               <div class="ticket-preview__body">
                 <div class="ticket-top">
                   <span class="mono-label">FAHRKARTE · SERGII GRYGORYSHYN</span>
-                  <span class="mono-label" id="tp-issue">№ {esc(default_city['issueNo'])}</span>
+                  <span class="mono-label" id="tp-issue">{esc(fmt_issue(default_city['issueNo'], spaced=True))}</span>
                 </div>
                 <div class="ticket-route">
                   <span class="mono-label" id="tp-label-route">{esc(tr['ticketLabels']['route'])}</span>
@@ -362,10 +369,10 @@ def render_footer_and_chrome(
 
     short_date = loc(sticky_city, "dates", lang).split("(")[0].replace("2027", "").rstrip(", ").strip()
     sticky_sub = {
-        "en": "4–10 guests · No payment now",
-        "de": "4–10 Pers. · Unverbindlich",
-        "ru": "4–10 чел. · Без оплаты сейчас",
-        "ua": "4–10 осіб · Без оплати зараз",
+        "en": "6–12 guests · No payment now",
+        "de": "6–12 Pers. · Unverbindlich",
+        "ru": "6–12 чел. · Без оплаты сейчас",
+        "ua": "6–12 осіб · Без оплати зараз",
     }[lang]
     sticky_btn = {
         "en": "Pre-Register →",
@@ -455,8 +462,8 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
     cities = data["cities"]
     tracks = data["tracks"]
 
-    # Featured 2 upcoming full cities in Hero (Stuttgart #01 + Hamburg #02)
-    featured = [c for c in cities if not c.get("isLabStub")][:2]
+    # Featured 2 upcoming full active cities in Hero (Stuttgart #01 + Hamburg #02)
+    featured = [c for c in cities if c.get("status") == "active"][:2]
     featured_cards_html = ""
     for c in featured:
         trk = get_track(data, c["trackId"])
@@ -465,7 +472,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             <a href="{esc(c_href)}" class="featured-dep-card" style="--dep-accent: {esc(c['accentColor'])}" data-city-link>
               <div class="featured-dep-card__img">
                 <img src="{esc(root_prefix + c['heroImage'])}" alt="{esc(loc(c, 'name', lang))}" loading="eager" />
-                <span class="mono-label featured-dep-card__num">№{esc(c['issueNo'])}</span>
+                <span class="mono-label featured-dep-card__num">{esc(fmt_issue(c['issueNo']))}</span>
               </div>
               <div class="featured-dep-card__body">
                 <span class="track-pill" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
@@ -476,9 +483,9 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
               </div>
             </a>"""
 
-    # Exhibition Catalogue (#routes): Row 1 (Open 3D programs) + Row 2 (Upcoming waitlist announcements)
-    active_cities = [c for c in cities if not c.get("isLabStub")]
-    upcoming_cities = [c for c in cities if c.get("isLabStub")]
+    # Exhibition Catalogue (#routes): Row 1 (Active 2027 German departures) + Row 2 (Waitlist & Vienna special route)
+    active_cities = [c for c in cities if c.get("status") == "active"]
+    upcoming_cities = [c for c in cities if c.get("status") != "active"]
 
     active_route_cards_html = ""
     for idx, c in enumerate(active_cities):
@@ -496,7 +503,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             <a href="{esc(c_href)}" class="route-card route-card--active" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="{esc(root_prefix + c['heroImage'])}" alt="{esc(loc(c, 'name', lang))}" loading="{img_loading}" />
-                <span class="mono-label route-card__num">№{esc(c['issueNo'])}</span>
+                <span class="mono-label route-card__num">{esc(fmt_issue(c['issueNo']))}</span>
                 {badge_3d}
               </div>
               <div class="route-card__body">
@@ -516,18 +523,21 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         c_href = f"{root_prefix}{url_lang}/{c['id']}/"
         days_lbl = _format_days(int(c.get("durationDays", 5)), lang)
         short_dt = _short_date(loc(c, "dates", lang))
+        is_full_route = not c.get("isLabStub")
+        num_label = f"{fmt_issue(c['issueNo'])} · 3D" if (is_full_route and c.get("has3DMap")) else fmt_issue(c["issueNo"])
+        cta_label = v3["enterCityBtn"] if is_full_route else v3["routesPreviewCta"]
         upcoming_route_cards_html += f"""
             <a href="{esc(c_href)}" class="route-card route-card--upcoming" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="upcoming" data-city-link>
               <div class="route-card__body">
                 <div class="route-card__stub-top">
-                  <span class="mono-label route-card__stub-num">№{esc(c['issueNo'])}</span>
+                  <span class="mono-label route-card__stub-num">{esc(num_label)}</span>
                   <span class="mono-label route-card__days">{esc(short_dt)} · {esc(days_lbl)}</span>
                 </div>
                 <span class="track-pill track-pill--sm" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
                 <h3 class="route-card__city">{esc(loc(c, 'name', lang))}</h3>
                 <p class="route-card__theme">{esc(loc(c, 'title', lang))}</p>
                 <div class="route-card__foot">
-                  <span class="mono-label route-card__cta">{esc(v3['routesPreviewCta'])}</span>
+                  <span class="mono-label route-card__cta">{esc(cta_label)}</span>
                 </div>
               </div>
             </a>"""
@@ -566,7 +576,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         )
         board_cards_html += f"""
               <div class="city-card city-card--hub {'is-active' if idx == 0 else ''}" style="--card-accent: {esc(c['accentColor'])}" data-select-city="{esc(c['id'])}" data-city-track="{esc(c['trackId'])}" tabindex="0">
-                <span class="city-card__issue">№{esc(c['issueNo'])}</span>
+                <span class="city-card__issue">{esc(fmt_issue(c['issueNo']))}</span>
                 <div class="city-card__main">
                   <div class="city-card__top">
                     <strong class="city-card__name">{esc(loc(c, 'name', lang))}</strong>
@@ -946,7 +956,7 @@ def _render_quad_hero(city: dict[str, Any], lang: str, root_prefix: str, caps: l
 
           <aside class="hero-showcase hero-showcase--city">
             <div class="showcase-header">
-              <span class="mono-label">№{esc(city['issueNo'])} · {esc(loc(city, 'name', lang).upper())}</span>
+              <span class="mono-label">{esc(fmt_issue(city['issueNo']))} · {esc(loc(city, 'name', lang).upper())}</span>
               <span class="mono-label stamp-pill">{esc(loc(city, 'dates', lang).upper())}</span>
             </div>
             <div class="triptych triptych--quad">{quad}</div>
@@ -990,7 +1000,7 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
 
           <aside class="hero-showcase hero-showcase--city">
             <div class="showcase-header">
-              <span class="mono-label">№{esc(city['issueNo'])} · {esc(loc(city, 'name', lang).upper())}</span>
+              <span class="mono-label">{esc(fmt_issue(city['issueNo']))} · {esc(loc(city, 'name', lang).upper())}</span>
               <span class="mono-label stamp-pill">{esc(loc(city, 'dates', lang).upper())}</span>
             </div>
             <div class="triptych">
@@ -1074,11 +1084,26 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_dus, imgs_dus)
 
+    if city["id"] == "vienna":
+        caps_vie = {
+            "en": ["1832 · Amerling Glory", "1839 · Danhauser Revolt", "1838 · Schindler Draft", "1849 · Waldmüller Light"],
+            "de": ["1832 · Amerlings Glanz", "1839 · Danhausers Revolte", "1838 · Rekrutierung", "1849 · Waldmüllers Licht"],
+            "ru": ["1832 · Лоск Амерлинга", "1839 · Бунт Данхаузера", "1838 · Рекруты Шиндлера", "1849 · Свет Вальдмюллера"],
+            "ua": ["1832 · Блиск Амерлінга", "1839 · Бунт Данхаузера", "1838 · Рекрути Шиндлера", "1849 · Світло Вальдмюллера"],
+        }[lang]
+        imgs_vie = [
+            ("vie-art-3", "media/vienna/vie-03-amerling-franz-1832.jpg", "1832"),
+            ("vie-art-14", "media/vienna/vie-14-danhauser-testament-1839.jpg", "1839"),
+            ("vie-art-9", "media/vienna/vie-09-schindler-rekrutierung.jpg", "1838"),
+            ("vie-art-19", "media/vienna/vie-19-waldmueller-prater-1849.jpg", "1849"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_vie, imgs_vie)
+
     # Upcoming city clean concept showcase
     return f"""
         <aside class="hero-showcase hero-showcase--city hero-showcase--stub">
           <div class="showcase-header">
-            <span class="mono-label">№{esc(city['issueNo'])} · {esc(loc(city, 'region', lang).upper())}</span>
+            <span class="mono-label">{esc(fmt_issue(city['issueNo']))} · {esc(loc(city, 'region', lang).upper())}</span>
             <span class="mono-label stamp-pill">{esc(loc(city, 'dates', lang).upper())}</span>
           </div>
           <div class="stub-hero-img">
@@ -1316,6 +1341,73 @@ def render_dusseldorf_interactive(data: dict[str, Any], lang: str, root_prefix: 
               <button type="button" class="pill-btn" id="dus-next">{esc(next_lbl)}</button>
             </div>
             <button type="button" class="btn btn--outline" id="dus-jump-map" data-dus-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
+def render_vienna_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
+    vi = data["viennaInteractive"]
+    shifts = vi["shifts"]
+    first_s = shifts[0]
+
+    prev_lbl = {"en": "← Prev Shift", "de": "← Vorheriger", "ru": "← Пред. сдвиг", "ua": "← Попер. зсув"}[lang]
+    next_lbl = {"en": "Next Shift →", "de": "Nächster →", "ru": "След. сдвиг →", "ua": "Наст. зсув →"}[lang]
+    btn_map = {
+        "en": "Show on 3D Map ↓",
+        "de": "Auf der 3D-Karte zeigen ↓",
+        "ru": "Показать точку на 3D-карте ↓",
+        "ua": "Показати на 3D-карті ↓",
+    }[lang]
+
+    shift_tabs = "".join(
+        f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" class="pill-btn{" is-active" if i == 0 else ""}" data-vie-shift="{esc(s["id"])}">{esc(loc(s, "tab", lang))}</button>'
+        for i, s in enumerate(shifts)
+    )
+
+    return f"""
+    <section class="compare-section dusseldorf-trial-section vienna-trial-section" id="vienna-trial">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{esc(loc(vi, 'eyebrow', lang))}</p>
+          <h2 class="section-title">{esc(loc(vi, 'title', lang))}</h2>
+          <p class="section-lead">{esc(loc(vi, 'lead', lang))}</p>
+        </div>
+
+        <div class="fr-diptych-wrap fr-diptych-wrap--dus" id="vie-diptych" aria-live="polite">
+          <div class="fr-diptych-head">
+            <div class="fr-diptych-tabs dus-shift-tabs" role="tablist" aria-label="Four Viennese Biedermeier shifts">{shift_tabs}</div>
+            <h3 class="fr-diptych__headline" id="vie-shift-headline">{esc(loc(first_s, 'headline', lang))}</h3>
+          </div>
+          <div class="fr-diptych-grid">
+            <article class="fr-diptych-card">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['left']['image'])}">
+                <img id="vie-left-img" src="{esc(root_prefix + first_s['left']['image'])}" alt="{esc(loc(first_s['left'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="vie-left-tag">{esc(loc(first_s['left'], 'tag', lang))}</span>
+                <h4 id="vie-left-title">{esc(loc(first_s['left'], 'title', lang))}</h4>
+                <p id="vie-left-thesis">{esc(loc(first_s['left'], 'thesis', lang))}</p>
+              </div>
+            </article>
+            <article class="fr-diptych-card fr-diptych-card--alt">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['right']['image'])}">
+                <img id="vie-right-img" src="{esc(root_prefix + first_s['right']['image'])}" alt="{esc(loc(first_s['right'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="vie-right-tag">{esc(loc(first_s['right'], 'tag', lang))}</span>
+                <h4 id="vie-right-title">{esc(loc(first_s['right'], 'title', lang))}</h4>
+                <p id="vie-right-thesis">{esc(loc(first_s['right'], 'thesis', lang))}</p>
+              </div>
+            </article>
+          </div>
+          <div class="dus-diptych-foot">
+            <div class="dus-diptych-nav">
+              <button type="button" class="pill-btn" id="vie-prev">{esc(prev_lbl)}</button>
+              <button type="button" class="pill-btn" id="vie-next">{esc(next_lbl)}</button>
+            </div>
+            <button type="button" class="btn btn--outline" id="vie-jump-map" data-vie-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
           </div>
         </div>
       </div>
@@ -1681,6 +1773,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "berlin": {"ru": "Ось Шинкеля", "ua": "Вісь Шинкеля", "de": "Schinkel-Achse", "en": "Schinkel Axis"},
             "frankfurt": {"ru": "Ось 1848 · Штедель", "ua": "Вісь 1848 · Штедель", "de": "Altstadt & Städel 1848", "en": "1848 & Städel Axis"},
             "dusseldorf": {"ru": "Академия и Альтштадт", "ua": "Академія й Альтштадт", "de": "Akademie & Altstadt", "en": "Academy & Altstadt"},
+            "vienna": {"ru": "Бельведер и Хофбург", "ua": "Бельведер і Гофбург", "de": "Belvedere & Hofburg", "en": "Belvedere & Hofburg"},
             "hamburg": {"ru": "Пожар 1842", "ua": "Пожежа 1842", "de": "Brand 1842", "en": "1842 Fire"},
         }
         zone_btn_lbl = zone_labels_map.get(city["id"], zone_labels_map["hamburg"])[lang]
@@ -1789,6 +1882,8 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         interactive_html = render_frankfurt_interactive(data, lang, root_prefix)
     elif city["id"] == "dusseldorf":
         interactive_html = render_dusseldorf_interactive(data, lang, root_prefix)
+    elif city["id"] == "vienna":
+        interactive_html = render_vienna_interactive(data, lang, root_prefix)
     elif city["id"] == "hamburg":
         interactive_html = render_hamburg_interactive(data, lang, root_prefix)
 
@@ -1802,6 +1897,9 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "dusseldorf":
         dus_nav_txt = {"en": "4 Shifts", "de": "4 Ausbrüche", "ru": "4 сдвига", "ua": "4 зсуви"}[lang]
         nav_trial_link = f'<a href="#dusseldorf-trial">{esc(dus_nav_txt)}</a>'
+    elif city["id"] == "vienna":
+        vie_nav_txt = {"en": "Hypnosis & Sun", "de": "Hypnose & Licht", "ru": "Гипноз и свет", "ua": "Гіпноз і світло"}[lang]
+        nav_trial_link = f'<a href="#vienna-trial">{esc(vie_nav_txt)}</a>'
     elif city["id"] == "hamburg":
         nav_trial_link = '<a href="#compare">1840 ↔ 1843</a>'
 
@@ -1838,6 +1936,12 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "ru": "Интерактив: 4 сдвига ↓",
             "ua": "Інтерактив: 4 зсуви ↓",
         },
+        "vienna": {
+            "en": "Try Hypnosis ↔ Sun ↓",
+            "de": "Hypnose ↔ Licht ↓",
+            "ru": "Интерактив: гипноз и свет ↓",
+            "ua": "Інтерактив: гіпноз і світло ↓",
+        },
     }
     if city["id"] == "stuttgart":
         cta_primary_href = "#city-trial"
@@ -1854,6 +1958,9 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "dusseldorf":
         cta_primary_href = "#dusseldorf-trial"
         cta_primary_lbl = trial_cta_labels["dusseldorf"][lang]
+    elif city["id"] == "vienna":
+        cta_primary_href = "#vienna-trial"
+        cta_primary_lbl = trial_cta_labels["vienna"][lang]
     else:
         cta_primary_href = "#dossier"
         cta_primary_lbl = tr["nav"]["dossier"] + " ↓"
@@ -1862,10 +1969,10 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     city_title = loc(city, "title", lang)
     h1_text = city_title if city_name.lower() in city_title.lower() else f"{city_name}: {city_title}"
     mobile_facts_suffix = {
-        "en": "4–10 GUESTS · HALL & MUSEUMS",
-        "de": "4–10 PERS. · SEMINAR & MUSEEN",
-        "ru": "4–10 ЧЕЛ. · ЗАЛ И МУЗЕИ",
-        "ua": "4–10 ОСІБ · ЗАЛ І МУЗЕЇ",
+        "en": "6–12 GUESTS · HALL & MUSEUMS",
+        "de": "6–12 PERS. · SEMINAR & MUSEEN",
+        "ru": "6–12 ЧЕЛ. · ЗАЛ И МУЗЕИ",
+        "ua": "6–12 ОСІБ · ЗАЛ І МУЗЕЇ",
     }[lang]
 
     body = f"""
@@ -1873,7 +1980,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
   <div class="archival-strip">
     <div class="container archival-strip__inner">
       <a href="{esc(home_href)}" class="mono-label city-back-crumb">{esc(v3['backToAllRoutes'])}</a>
-      <span class="mono-label archival-strip__right">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang).upper())} · №{esc(city['issueNo'])}</span>
+      <span class="mono-label archival-strip__right">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang).upper())} · {esc(fmt_issue(city['issueNo']))}</span>
     </div>
   </div>
 
@@ -1883,7 +1990,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         <span class="brand__mark">SG</span>
         <span class="brand__text">
           <strong>{esc(data['meta']['author'][lang])}</strong>
-          <small>{esc(city_name)} · №{esc(city['issueNo'])}</small>
+          <small>{esc(city_name)} · {esc(fmt_issue(city['issueNo']))}</small>
         </span>
       </a>
 
@@ -1918,7 +2025,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         <div class="hero-copy">
           <div class="city-hero-eyebrow-row">
             <span class="track-pill" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
-            <span class="mono-label">№{esc(city['issueNo'])} · {esc(loc(city, 'region', lang).upper())}</span>
+            <span class="mono-label">{esc(fmt_issue(city['issueNo']))} · {esc(loc(city, 'region', lang).upper())}</span>
           </div>
           {hook_html}
           <h1 class="hero-title">{esc(h1_text)}</h1>
@@ -1970,7 +2077,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         <a href="{esc(next_href)}" class="next-city-card" style="--next-accent: {esc(next_city['accentColor'])}">
           <div>
             <span class="mono-label">{esc(v3['nextInTrack'])}</span>
-            <h3>№{esc(next_city['issueNo'])} · {esc(loc(next_city, 'name', lang))}: {esc(loc(next_city, 'title', lang))}</h3>
+            <h3>{esc(fmt_issue(next_city['issueNo']))} · {esc(loc(next_city, 'name', lang))}: {esc(loc(next_city, 'title', lang))}</h3>
             <span class="mono-label">{esc(next_trk['symbol'])} {esc(loc(next_trk, 'name', lang))} · {esc(loc(next_city, 'dates', lang))}</span>
           </div>
           <span class="btn btn--outline">{esc(v3['enterCityBtn'])}</span>
@@ -2621,7 +2728,7 @@ def write_llms_txt(data: dict[str, Any]) -> None:
         "> Intimate 4–5-day philosophical, literary, and art-historical expeditions across Germany and Vienna led by PhD philosopher Sergii Grygoryshyn. Private central conference hall for morning and evening lectures, officially registered museum visits, and independent hotel booking by participants. Available in English, German, Russian, and Ukrainian.",
         "",
         f"- Author & Scholar: Sergii Grygoryshyn, PhD ({data['meta']['publicationsUrl']})",
-        "- Format: 4 days (Thu–Sun / Fri–Mon) or 5 days (Fri–Tue), small group of 4–10 guests, pre-registration without upfront payment",
+        "- Format: 3 days (Fri–Sun), 4 days (Thu–Sun / Fri–Mon), or 5 days (Fri–Tue / Waitlist), group of 6–12 guests, pre-registration without upfront payment",
         "- Telegram Organizer: @Grygoryshyn",
         "",
         "## Curatorial Lines (Series)",
@@ -2633,7 +2740,7 @@ def write_llms_txt(data: dict[str, Any]) -> None:
     lines.append("## 2027 Expedition Cities & Direct Pages")
     for c in data["cities"]:
         trk = get_track(data, c["trackId"])
-        lines.append(f"### №{c['issueNo']} {c['nameEn']} ({c['nameRu']} / {c['nameDe']}) — {c['datesEn']}")
+        lines.append(f"### {fmt_issue(c['issueNo'])} {c['nameEn']} ({c['nameRu']} / {c['nameDe']}) — {c['datesEn']}")
         lines.append(f"- Track: {trk['nameEn']}")
         lines.append(f"- Theme: {c['titleEn']} / {c['titleRu']}")
         lines.append(f"- Summary: {c['subtitleEn']}")

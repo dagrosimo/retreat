@@ -129,6 +129,13 @@
     bearing: -14
   };
 
+  const VIENNA_VIEW = {
+    center: [16.3755, 48.2005],
+    zoom: 13.65,
+    pitch: 50,
+    bearing: -14
+  };
+
   const GERMANY_BOUNDS = [
     [2.8, 45.2],
     [20.2, 56.2]
@@ -164,11 +171,18 @@
     [6.804, 51.244]
   ];
 
+  // Tight invisible walls covering Vienna Upper Belvedere, Hofburg, Albertina, KHM, Stephansdom & Prater/Stadtpark
+  const VIENNA_BOUNDS = [
+    [16.342, 48.182],
+    [16.408, 48.225]
+  ];
+
   const CITY_3D_PRESETS = {
     stuttgart: {
       view: STUTTGART_VIEW,
       homeZoom: 13.5,
       mobileZoom: 13.15,
+      minZoom: 12.6,
       bounds: STUTTGART_BOUNDS,
       accent: '#7A2E3A',
       zoneLayers: ['stuttgart-zone-fill', 'stuttgart-zone-outline', 'stuttgart-zone-label']
@@ -177,6 +191,7 @@
       view: HAMBURG_VIEW,
       homeZoom: 13.2,
       mobileZoom: 12.95,
+      minZoom: 12.2,
       bounds: HAMBURG_BOUNDS,
       accent: '#C23B1A',
       zoneLayers: ['great-fire-fill', 'great-fire-outline', 'great-fire-label']
@@ -185,6 +200,7 @@
       view: BERLIN_VIEW,
       homeZoom: 14.0,
       mobileZoom: 13.6,
+      minZoom: 13.2,
       bounds: BERLIN_BOUNDS,
       accent: '#2C4A52',
       zoneLayers: ['berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label']
@@ -193,6 +209,7 @@
       view: FRANKFURT_VIEW,
       homeZoom: 13.9,
       mobileZoom: 13.5,
+      minZoom: 13.0,
       bounds: FRANKFURT_BOUNDS,
       accent: '#6E2B35',
       zoneLayers: ['frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label']
@@ -201,9 +218,19 @@
       view: DUSSELDORF_VIEW,
       homeZoom: 13.85,
       mobileZoom: 13.4,
+      minZoom: 13.0,
       bounds: DUSSELDORF_BOUNDS,
       accent: '#3C5A4B',
       zoneLayers: ['dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label']
+    },
+    vienna: {
+      view: VIENNA_VIEW,
+      homeZoom: 13.65,
+      mobileZoom: 13.15,
+      minZoom: 12.9,
+      bounds: VIENNA_BOUNDS,
+      accent: '#6E2B35',
+      zoneLayers: ['vienna-zone-fill', 'vienna-zone-outline', 'vienna-zone-label']
     }
   };
 
@@ -439,6 +466,42 @@
       ua: 'Хофгартен · Пейзаж',
       de: 'Hofgarten · Landschaft',
       en: 'Hofgarten · Landscape'
+    },
+    'vie-1': {
+      ru: 'Верхний Бельведер',
+      ua: 'Верхній Бельведер',
+      de: 'Oberes Belvedere',
+      en: 'Upper Belvedere'
+    },
+    'vie-2': {
+      ru: 'Хофбург · Аудиенции',
+      ua: 'Гофбург · Аудієнції',
+      de: 'Hofburg · Audienzsaal',
+      en: 'Hofburg & Audience'
+    },
+    'vie-3': {
+      ru: 'Альбертина и Академия',
+      ua: 'Альбертіна й Академія',
+      de: 'Albertina & Akademie',
+      en: 'Albertina & Academy'
+    },
+    'vie-4': {
+      ru: 'Музей истории искусств',
+      ua: 'Музей історії мистецтв',
+      de: 'KHM & Ringstraße',
+      en: 'KHM & Rings'
+    },
+    'vie-5': {
+      ru: 'Петерскирхе и собор Св. Стефана',
+      ua: 'Петерскірхе і собор Св. Стефана',
+      de: 'Peterskirche & St. Stephan',
+      en: 'Peterskirche & Stephansdom'
+    },
+    'vie-6': {
+      ru: 'Пратер и Штадтпарк',
+      ua: 'Пратер і Штадтпарк',
+      de: 'Prater & Stadtpark',
+      en: 'Prater & Stadtpark'
     }
   };
 
@@ -556,6 +619,29 @@
             [6.7745, 51.2206],
             [6.7678, 51.2212],
             [6.7684, 51.2356]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Historical Vienna Biedermeier Zone: Belvedere, Hofburg, Albertina, Peterskirche/Stephansdom & Stadtpark
+  const VIENNA_BIEDERMEIER_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'BELVEDERE · HOFBURG\nWIENER BIEDERMEIER' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [16.3600, 48.2088],
+            [16.3735, 48.2112],
+            [16.3822, 48.2080],
+            [16.3832, 48.1900],
+            [16.3765, 48.1895],
+            [16.3595, 48.2022],
+            [16.3600, 48.2088]
           ]]
         }
       }
@@ -1057,7 +1143,7 @@
       ensureLocalProtocol();
       this.container.innerHTML = '';
 
-      const preset = this.getPreset(this.active3DCityId);
+      const preset = this.getPreset(this.lockedCityId || this.active3DCityId);
       const startCountry = this.mode === 'country';
       const countryView = this.getCountryView();
 
@@ -1068,7 +1154,7 @@
         zoom: startCountry ? countryView.zoom : this.getTargetCityZoom(preset),
         pitch: startCountry ? 0 : preset.view.pitch,
         bearing: startCountry ? 0 : preset.view.bearing,
-        minZoom: startCountry ? 3.8 : 12.0,
+        minZoom: startCountry ? 3.8 : (preset.minZoom || 12.6),
         maxZoom: startCountry ? 6.5 : 17.8,
         maxPitch: 64,
         maxBounds: startCountry ? GERMANY_BOUNDS : preset.bounds,
@@ -1385,6 +1471,7 @@
       const wantBerlin = !locked || locked === 'berlin';
       const wantFrankfurt = !locked || locked === 'frankfurt';
       const wantDusseldorf = !locked || locked === 'dusseldorf';
+      const wantVienna = !locked || locked === 'vienna';
 
       if (wantHamburg) {
         map.addSource('great-fire-1842', { type: 'geojson', data: GREAT_FIRE_1842_GEOJSON });
@@ -1521,6 +1608,33 @@
         });
       }
 
+      if (wantVienna) {
+        map.addSource('vienna-biedermeier-zone', { type: 'geojson', data: VIENNA_BIEDERMEIER_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'vienna-zone-fill',
+          type: 'fill',
+          source: 'vienna-biedermeier-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#6E2B35', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'vienna-zone-outline',
+          type: 'line',
+          source: 'vienna-biedermeier-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#6E2B35', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'vienna-zone-label',
+          type: 'symbol',
+          source: 'vienna-biedermeier-zone',
+          minzoom: 13.0,
+          maxzoom: 15.8,
+          layout: { 'text-field': 'BELVEDERE · HOFBURG\nWIENER BIEDERMEIER', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#5C212A', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
       // 5. EXPEDITION WALKING ROUTES (scoped cleanly to active/requested cities)
       const allCities = this.getCitiesData();
       const getLm = (cid) => {
@@ -1532,6 +1646,7 @@
       const blnLandmarks = wantBerlin ? getLm('berlin') : [];
       const frLandmarks = wantFrankfurt ? getLm('frankfurt') : [];
       const dusLandmarks = wantDusseldorf ? getLm('dusseldorf') : [];
+      const vieLandmarks = wantVienna ? getLm('vienna') : [];
 
       if (wantHamburg) {
         const hhCoreCoords = hhLandmarks.filter((l) => l.id !== 'hm-7' && Array.isArray(l.lngLat)).map((l) => l.lngLat);
@@ -1633,13 +1748,30 @@
         }, beforeBuildings);
       }
 
+      if (wantVienna) {
+        const vieCoreCoords = vieLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        map.addSource('vienna-route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: vieCoreCoords } }
+        });
+        map.addLayer({
+          id: 'vienna-route-core',
+          type: 'line',
+          source: 'vienna-route',
+          minzoom: 11.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#6E2B35', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+      }
+
       // 6. GROUND HALO ANCHORS UNDER LANDMARKS
       const allGeoLandmarks = [
         ...stLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#7A2E3A' })),
         ...hhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#C23B1A' })),
         ...blnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2C4A52' })),
         ...frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
-        ...dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3C5A4B' }))
+        ...dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3C5A4B' })),
+        ...vieLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' }))
       ];
 
       map.addSource('landmark-halos', {
@@ -1969,7 +2101,8 @@
         'stuttgart-zone-fill', 'stuttgart-zone-outline', 'stuttgart-zone-label',
         'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label',
         'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label',
-        'dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label'
+        'dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label',
+        'vienna-zone-fill', 'vienna-zone-outline', 'vienna-zone-label'
       ];
       layers.forEach((layerId) => {
         if (this.map.getLayer(layerId)) {
@@ -2002,10 +2135,11 @@
 
       const targetZoom = this.getTargetCityZoom(preset);
 
+      const cityMinZoom = preset.minZoom || 12.6;
       this.map.dragRotate.enable();
       this.map.touchPitch.enable();
       this.map.setMaxBounds(null);
-      this.map.setMinZoom(this.lockedCityId ? 12.0 : 4.5);
+      this.map.setMinZoom(this.lockedCityId ? cityMinZoom : 4.5);
       this.map.setMaxZoom(17.8);
 
       this.map.flyTo({
@@ -2021,7 +2155,7 @@
 
       this.map.once('moveend', () => {
         if (this.mode === 'city' && this.active3DCityId === targetId) {
-          this.map.setMinZoom(12.0);
+          this.map.setMinZoom(cityMinZoom);
           this.map.setMaxBounds(preset.bounds);
         }
       });
@@ -2082,10 +2216,11 @@
       this.setActiveLandmarkPin(landmarkId);
       this.onModeChange('city', targetCityId);
 
+      const cityMinZoom = preset.minZoom || 12.6;
       this.map.dragRotate.enable();
       this.map.touchPitch.enable();
       this.map.setMaxBounds(null);
-      this.map.setMinZoom(this.lockedCityId ? 12.0 : 4.5);
+      this.map.setMinZoom(this.lockedCityId ? cityMinZoom : 4.5);
       this.map.setMaxZoom(17.8);
 
       const targetZoom = lm.id === 'hm-7' ? 14.5 : (lm.zoom ? Math.min(lm.zoom, 15.8) : 15.5);
@@ -2105,7 +2240,7 @@
 
       this.map.once('moveend', () => {
         if (this.mode === 'city' && this.active3DCityId === targetCityId) {
-          this.map.setMinZoom(12.0);
+          this.map.setMinZoom(cityMinZoom);
           this.map.setMaxBounds(preset.bounds);
         }
       });

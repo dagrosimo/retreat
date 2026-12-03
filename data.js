@@ -28,12 +28,12 @@ window.EXPEDITIONS_DATA = {
       "fallbackHandle": "Grygoryshyn"
     },
     "publicationsUrl": "https://grygoryshyn.com/publications",
-    "groupSize": "4–10"
+    "groupSize": "6–12"
   },
   "i18n": {
     "ru": {
       "topStrip": "СЕРГЕЙ ГРИГОРИШИН · ФИЛОСОФСКИЕ ЭКСПЕДИЦИИ · ГЕРМАНИЯ · 2027",
-      "topStripRight": "ГРУППА 4–10 ЧЕЛ. · КОНФЕРЕНЦ-ЗАЛ И МУЗЕИ · ПРЕДЗАПИСЬ",
+      "topStripRight": "ГРУППА 6–12 ЧЕЛ. · КОНФЕРЕНЦ-ЗАЛ И МУЗЕИ · ПРЕДЗАПИСЬ",
       "nav": {
         "map": "Карта и зум",
         "dossier": "Программа",
@@ -47,12 +47,12 @@ window.EXPEDITIONS_DATA = {
         "eyebrow": "КАТАЛОГ ЭКСПЕДИЦИЙ · ВЫПУСК №01 · 2027",
         "storyHook": "«В 1840 году они позировали в мастерской, уверенные, что их мир вечен. Через два года город сгорел — а выживших запечатлела уже не кисть, а серебряная пластина дагеротипа».",
         "title": "Уютные философские экспедиции по Германии",
-        "subtitle": "Неделимые 4–5-дневные интеллектуальные погружения по личному графику к.ф.н. Сергея Григоришина. Лекции в арендованном конференц-зале в центре города и организованные визиты в музеи (группа 4–10 человек).",
+        "subtitle": "Неделимые 4–5-дневные интеллектуальные погружения по личному графику к.ф.н. Сергея Григоришина. Лекции в арендованном конференц-зале в центре города и организованные визиты в музеи (группа 6–12 человек).",
         "ctaPrimary": "Карта земель и городов 2027",
         "ctaSecondary": "Открыть маршрут №1: Штутгарт (28–31 янв)",
         "badgeTitle": "ИЗБРАННЫЙ АРХИВ · ГАМБУРГ (№02)",
         "badgeDates": "25–28 ФЕВРАЛЯ 2027",
-        "badgeStatus": "Предзапись открыта · №01 Штутгарт (янв), №02 Гамбург (фев), №04 Берлин (апр), №05 Франкфурт (май), №08 Дюссельдорф (авг) · 4–10 чел.",
+        "badgeStatus": "Предзапись открыта · №01 Штутгарт (янв), №02 Гамбург (фев), №04 Берлин (апр), №05 Франкфурт (май), №07 Дюссельдорф (авг) · 6–12 чел.",
         "triptych": [
           "Кисть · Уют",
           "Огонь · Слом",
@@ -75,21 +75,21 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "num": "03",
-            "head": "Группа 4–10 чел. и письма в музеи",
-            "body": "Формат расширяется до полноценной уютной группы от 4 до 10 участников с официальным направлением писем и аккредитацией экскурсии в музеях."
+            "head": "Группа 6–12 чел. и письма в музеи",
+            "body": "Формат расширяется до полноценной уютной группы от 6 до 12 участников с официальным направлением писем и аккредитацией экскурсии в музеях."
           },
           {
             "num": "04",
             "head": "Предварительная запись без оплаты",
-            "body": "Сейчас открыт сбор предварительных заявок. Оплата на сайте не взимается: стоимость программы, расписание зала и рекомендацию отеля мы направляем после набора минимальной четвёрки."
+            "body": "Сейчас открыт сбор предварительных заявок. Оплата на сайте не взимается: стоимость программы, расписание зала и рекомендацию отеля мы направляем после набора минимальной группы от 6 человек."
           }
         ],
-        "smallFormatNote": "Гарантия встречи даже для 1–2 участников: если в городе вместо группы 4–10 человек соберутся 1–2 гостя, поездка Сергея по личному графику не отменяется — мы предложим уютную 3-часовую музейную встречу и беседу за кофе."
+        "smallFormatNote": "Гарантия встречи даже для 1–2 участников: если в городе вместо группы 6–12 человек соберутся 1–2 гостя, поездка Сергея по личному графику не отменяется — мы предложим уютную 3-часовую музейную встречу и беседу за кофе."
       },
       "hub": {
         "eyebrow": "КАРТОГРАФИЯ МАРШРУТОВ · 2027",
         "title": "Атлас маршрутов 2027 и 3D-превью городов",
-        "lead": "Спокойно сравнивайте все 8 городов на карте и в расписании справа. Для Штутгарта, Гамбурга, Берлина, Франкфурта и Дюссельдорфа можно сразу открыть объёмное 3D-превью центра или перейти на полную страницу программы.",
+        "lead": "Спокойно сравнивайте все 7 городов Германии 2027 года и спецмаршрут в Вену (лист ожидания) на карте и в расписании справа. Для Штутгарта, Гамбурга, Берлина, Франкфурта, Дюссельдорфа и Вены уже открыты 3D-превью центра и полные программы.",
         "filters": {
           "all": "Все города (7)",
           "active": "Открыт набор",
@@ -174,7 +174,7 @@ window.EXPEDITIONS_DATA = {
         "backToCountry": "← К карте Германии и Австрии",
         "zoomToCity": "Приблизить карту центра →",
         "boardTitle": "ТАБЛО ОТПРАВЛЕНИЙ · ABFAHRTSTAFEL 2027",
-        "boardThreshold": "ГРУППА: 4–10 ЧЕЛ.",
+        "boardThreshold": "ГРУППА: 6–12 ЧЕЛ.",
         "legend": [
           "Идёт предзапись (январь)",
           "Формирование группы",
@@ -249,7 +249,7 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "label": "Масштаб группы",
-            "val": "4–10 участников · официальная заявка в музеи · свой конференц-зал"
+            "val": "6–12 участников · официальная заявка в музеи · свой конференц-зал"
           }
         ],
         "pubBtn": "Список научных публикаций (grygoryshyn.com)",
@@ -266,7 +266,7 @@ window.EXPEDITIONS_DATA = {
             "tag": "ОТКРЫТА ПРЕДЗАПИСЬ · 3–5 ДНЕЙ",
             "name": "Активные города: Штутгарт (янв) · Гамбург (фев) · Берлин (апр) · Франкфурт (май) · Дюссельдорф (авг)",
             "priceMain": "Предзапись",
-            "priceNote": "Группа 4–10 чел. · 3, 4 или 5 дней · стоимость подтверждается при наборе группы",
+            "priceNote": "Группа 6–12 чел. · 3, 4 или 5 дней · стоимость подтверждается при наборе группы",
             "features": [
               "Арендованный конференц-зал в центре города для утренних и вечерних сессий",
               "Авторские лекции, разбор первоисточников и рабочая тетрадь маршрута",
@@ -277,20 +277,20 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "id": "waitlist",
-            "tag": "СЛЕДУЮЩИЕ МАРШРУТЫ · МАРТ – ИЮЛЬ 2027",
+            "tag": "ЛИСТ ОЖИДАНИЯ · ДРЕЗДЕН · МЮНХЕН · ВЕНА",
             "name": "Ранний список: Дрезден · Мюнхен · Вена",
             "priceMain": "Без оплаты",
-            "priceNote": "4 дня (Дрезден) и 5 дней (Мюнхен, Вена) · март, июнь и июль 2027",
+            "priceNote": "Дрезден (мар 2027), Мюнхен (июн 2027) и спецмаршрут Вена (лист ожидания, даты по запросу)",
             "features": [
               "Фиксация вашего интереса к одному или нескольким городам маршрута",
               "Первое персональное уведомление, когда откроется набор в выбранный город",
               "Возможность указать желаемый язык группы (RU / UA / DE / EN)",
-              "Приоритетное место в десятке участников"
+              "Приоритетное место в группе 6–12 участников"
             ],
             "cta": "Выбрать город в форме ниже"
           }
         ],
-        "includedNote": "Никакой оплаты на сайте нет. Когда собирается минимальная группа от 4 человек, организатор (Сергей Григоришин) связывается с вами, подтверждает стоимость 3–5-дневной программы (лекции, аренда зала, музейные маршруты) и присылает рекомендацию отеля для самостоятельного бронирования.",
+        "includedNote": "Никакой оплаты на сайте нет. Когда собирается минимальная группа от 6 человек, организатор (Сергей Григоришин) связывается с вами, подтверждает стоимость 3–5-дневной программы (лекции, аренда зала, музейные маршруты) и присылает рекомендацию отеля для самостоятельного бронирования.",
         "ticketTitle": "Предварительная заявка-билет (Fahrkarte)",
         "ticketSubtitle": "Заполните билет ниже — мы лично свяжемся с вами в Telegram (@Grygoryshyn) или по E-mail для подтверждения места.",
         "badgeText": "ПРЕДЗАПИСЬ · ОПЛАТА НЕ ТРЕБУЕТСЯ",
@@ -319,7 +319,7 @@ window.EXPEDITIONS_DATA = {
           "status": "СТАТУС ЗАЯВКИ",
           "statusValue": "ПРЕДВАРИТЕЛЬНАЯ ЗАПИСЬ",
           "group": "РАЗМЕР ГРУППЫ",
-          "groupValue": "4–10 участников",
+          "groupValue": "6–12 участников",
           "person": "УЧАСТНИК / МЕСТ / ЯЗЫК",
           "msg": "СВОДКА БИЛЕТА"
         }
@@ -338,7 +338,7 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "q": "Что происходит после отправки предварительной заявки?",
-            "a": "Заявка поступает Сергею (@Grygoryshyn). Как только формируется ядро от 4 человек, мы связываемся с вами, подтверждаем даты и стоимость программы, а также присылаем рекомендацию отеля для самостоятельного бронирования."
+            "a": "Заявка поступает Сергею (@Grygoryshyn). Как только формируется ядро от 6 человек, мы связываемся с вами, подтверждаем даты и стоимость программы, а также присылаем рекомендацию отеля для самостоятельного бронирования."
           },
           {
             "q": "Нужно ли специальное философское образование?",
@@ -353,7 +353,7 @@ window.EXPEDITIONS_DATA = {
       },
       "v3": {
         "seoTitle": "Авторские философские и культурные экскурсии по Германии (2027) — Сергей Григоришин",
-        "seoDescription": "Уютные 3–5-дневные философские, литературные и искусствоведческие экспедиции по Германии и Вене (Штутгарт, Гамбург, Дрезден, Берлин, Франкфурт, Мюнхен, Вена, Дюссельдорф). Арендованный конференц-зал, музеи, 4–10 человек.",
+        "seoDescription": "Уютные 3–5-дневные философские, литературные и искусствоведческие экспедиции по 7 городам Германии (Штутгарт, Гамбург, Дрезден, Берлин, Франкфурт, Мюнхен, Дюссельдорф) и спецмаршрут в Вену с к.ф.н. Сергеем Григоришиным. Группы 6–12 человек.",
         "homeHeroEyebrow": "АТЛАС ЭКСПЕДИЦИЙ ПО ГЕРМАНИИ · 2027",
         "homeHeroLead": "Две самостоятельные серии — «Писатели и философы» и «Художники и фотографы». Выберите город, чтобы перейти на его страницу с 3D-маршрутом, интерактивом и программой — или сразу запишитесь.",
         "homeCtaPrimary": "Выбрать маршрут 2027",
@@ -372,20 +372,20 @@ window.EXPEDITIONS_DATA = {
         "heroIndexReady": "3D · Открыт",
         "heroIndexSoon": "Анонс",
         "routesEyebrow": "КАТАЛОГ МАРШРУТОВ · СЕЗОН 2027",
-        "routesTitle": "Восемь городов, восемь музейных досье",
+        "routesTitle": "Семь городов, семь музейных досье",
         "routesLead": "Откройте любой город напрямую: внутри 3D-маршрут по точкам, интерактивная пробная лекция, программа по дням и визуальный архив.",
         "routesActiveHeading": "Открытые программы и 3D-маршруты",
         "routesUpcomingHeading": "Скоро откроются · Лист ожидания 2027",
         "routesBadge3D": "3D-маршрут",
         "routesPreviewCta": "Открыть анонс →",
         "routesStubCoverNote": "Досье готовится · Лист ожидания",
-        "routesToMapLink": "Смотреть все 8 городов на интерактивной карте ↓",
-        "heroAllRoutesLink": "Все 8 маршрутов ↓"
+        "routesToMapLink": "Смотреть 7 городов и Вену на интерактивной карте ↓",
+        "heroAllRoutesLink": "Все 7 городов + Вена ↓"
       }
     },
     "ua": {
       "topStrip": "СЕРГІЙ ГРИГОРИШИН · ФІЛОСОФСЬКІ ЕКСПЕДИЦІЇ · НІМЕЧЧИНА · 2027",
-      "topStripRight": "ГРУПА 4–10 ОСІБ · КОНФЕРЕНЦ-ЗАЛ І МУЗЕЇ · ПЕРЕДЗАПИС",
+      "topStripRight": "ГРУПА 6–12 ОСІБ · КОНФЕРЕНЦ-ЗАЛ І МУЗЕЇ · ПЕРЕДЗАПИС",
       "nav": {
         "map": "Карта і зум",
         "dossier": "Програма",
@@ -399,12 +399,12 @@ window.EXPEDITIONS_DATA = {
         "eyebrow": "КАТАЛОГ ЕКСПЕДИЦІЙ · ВИПУСК №01 · 2027",
         "storyHook": "«У 1840 році вони позували в майстерні, впевнені, що їхній світ вічний. За два роки місто згоріло — а вцілілих зафіксував уже не пензель, а срібна пластина дагеротипа».",
         "title": "Затишні філософські експедиції Німеччиною",
-        "subtitle": "Неподільні 4–5-денні інтелектуальні занурення за особистим графіком к.ф.н. Сергія Григоришина. Лекції в орендованому конференц-залі в центрі міста та організовані візити до музеїв (група 4–10 осіб).",
+        "subtitle": "Неподільні 4–5-денні інтелектуальні занурення за особистим графіком к.ф.н. Сергія Григоришина. Лекції в орендованому конференц-залі в центрі міста та організовані візити до музеїв (група 6–12 осіб).",
         "ctaPrimary": "Карта земель і міст 2027",
         "ctaSecondary": "Відкрити маршрут №1: Штутгарт (28–31 січ)",
         "badgeTitle": "ВИБРАНИЙ АРХІВ · ГАМБУРГ (№02)",
         "badgeDates": "25–28 ЛЮТОГО 2027",
-        "badgeStatus": "Передзапис відкрито · №01 Штутгарт (січ), №02 Гамбург (лют), №04 Берлін (кві), №05 Франкфурт (тра), №08 Дюссельдорф (сер) · 4–10 осіб",
+        "badgeStatus": "Передзапис відкрито · №01 Штутгарт (січ), №02 Гамбург (лют), №04 Берлін (кві), №05 Франкфурт (тра), №07 Дюссельдорф (сер) · 6–12 осіб",
         "triptych": [
           "Пензель · Затишок",
           "Вогонь · Злам",
@@ -427,21 +427,21 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "num": "03",
-            "head": "Група 4–10 осіб і листи до музеїв",
-            "body": "Формат розширюється до повноцінної затишної групи від 4 до 10 учасників із офіційним зверненням та акредитацією екскурсії в музеях."
+            "head": "Група 6–12 осіб і листи до музеїв",
+            "body": "Формат розширюється до повноцінної затишної групи від 6 до 12 учасників із офіційним зверненням та акредитацією екскурсії в музеях."
           },
           {
             "num": "04",
             "head": "Попередній запис без оплати",
-            "body": "Зараз відкрито збір попередніх заявок. Оплата на сайті не стягується: вартість програми, розклад залу та рекомендацію готелю ми надсилаємо після формування мінімальної четвірки."
+            "body": "Зараз відкрито збір попередніх заявок. Оплата на сайті не стягується: вартість програми, розклад залу та рекомендацію готелю ми надсилаємо після формування мінімальної групи від 6 осіб."
           }
         ],
-        "smallFormatNote": "Гарантія зустрічі навіть для 1–2 учасників: якщо в місті замість групи 4–10 осіб зберуться 1–2 гості, поїздка Сергія за графіком не скасовується — ми запропонуємо затишну 3-годинну музейну зустріч та бесіду за кавою."
+        "smallFormatNote": "Гарантія зустрічі навіть для 1–2 учасників: якщо в місті замість групи 6–12 осіб зберуться 1–2 гості, поїздка Сергія за графіком не скасовується — ми запропонуємо затишну 3-годинну музейну зустріч та бесіду за кавою."
       },
       "hub": {
         "eyebrow": "КАРТОГРАФІЯ МАРШРУТІВ · 2027",
         "title": "Атлас маршрутів 2027 і 3D-прев’ю міст",
-        "lead": "Спокійно порівнюйте всі 8 міст на карті та у розкладі праворуч. Для Штутгарта, Гамбурга, Берліна, Франкфурта та Дюссельдорфа можна одразу відкрити 3D-перегляд центру або перейти на повну сторінку програми.",
+        "lead": "Спокійно порівнюйте всі 7 міст Німеччини 2027 року та спецмаршрут до Відня (лист очікування) на карті й у розкладі праворуч. Для Штутгарта, Гамбурга, Берліна, Франкфурта, Дюссельдорфа й Відня вже відкрито 3D-перегляд центру та повні програми.",
         "filters": {
           "all": "Усі міста (7)",
           "active": "Відкрито набір",
@@ -526,7 +526,7 @@ window.EXPEDITIONS_DATA = {
         "backToCountry": "← До карти Німеччини та Австрії",
         "zoomToCity": "Наблизити карту центру →",
         "boardTitle": "ТАБЛО ВІДПРАВЛЕНЬ · ABFAHRTSTAFEL 2027",
-        "boardThreshold": "ГРУПА: 4–10 ОСІБ",
+        "boardThreshold": "ГРУПА: 6–12 ОСІБ",
         "legend": [
           "Триває передзапис (січень)",
           "Формування групи",
@@ -601,7 +601,7 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "label": "Масштаб групи",
-            "val": "4–10 учасників · офіційна заявка до музеїв · свій конференц-зал"
+            "val": "6–12 учасників · офіційна заявка до музеїв · свій конференц-зал"
           }
         ],
         "pubBtn": "Список наукових публікацій (grygoryshyn.com)",
@@ -618,7 +618,7 @@ window.EXPEDITIONS_DATA = {
             "tag": "ВІДКРИТИЙ ПЕРЕДЗАПИС · 3–5 ДНІВ",
             "name": "Активні маршрути: Штутгарт (січ) · Гамбург (лют) · Берлін (кві) · Франкфурт (тра) · Дюссельдорф (сер)",
             "priceMain": "Передзапис",
-            "priceNote": "Група 4–10 осіб · 3, 4 або 5 днів · вартість підтверджується при формуванні групи",
+            "priceNote": "Група 6–12 осіб · 3, 4 або 5 днів · вартість підтверджується при формуванні групи",
             "features": [
               "Орендований конференц-зал у центрі міста для ранкових і вечірніх сесій",
               "Авторські лекції, розбір першоджерел та робочий зошит маршруту",
@@ -629,20 +629,20 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "id": "waitlist",
-            "tag": "НАСТУПНІ МАРШРУТИ · БЕРЕЗЕНЬ – ЛИПЕНЬ 2027",
+            "tag": "ЛИСТ ОЧІКУВАННЯ · ДРЕЗДЕН · МЮНХЕН · ВІДЕНЬ",
             "name": "Ранній список: Дрезден · Мюнхен · Відень",
             "priceMain": "Без оплати",
-            "priceNote": "4 дні (Дрезден) і 5 днів (Мюнхен, Відень) · березень, червень та липень 2027",
+            "priceNote": "Дрезден (бер 2027), Мюнхен (чер 2027) і спецмаршрут Відень (лист очікування, дати за запитом)",
             "features": [
               "Фіксація вашого інтересу до одного або кількох міст маршруту",
               "Перше персональне сповіщення, коли відкриється набір у обране місто",
               "Можливість вказати бажану мову групи (UA / RU / DE / EN)",
-              "Пріоритетне місце в десятці учасників"
+              "Пріоритетне місце у групі 6–12 учасників"
             ],
             "cta": "Обрати місто у формі нижче"
           }
         ],
-        "includedNote": "Оплата на сайті зараз не стягується. Коли збереться мінімальна група від 4 осіб, організатор (Сергій Григоришин) зв’яжеться з вами, підтвердить вартість 3–5-денної програми (лекції, оренда залу, музейні маршрути) та надішле рекомендацію готелю для самостійного бронювання.",
+        "includedNote": "Оплата на сайті зараз не стягується. Коли збереться мінімальна група від 6 осіб, організатор (Сергій Григоришин) зв’яжеться з вами, підтвердить вартість 3–5-денної програми (лекції, оренда залу, музейні маршрути) та надішле рекомендацію готелю для самостійного бронювання.",
         "ticketTitle": "Попередня заявка-квиток (Fahrkarte)",
         "ticketSubtitle": "Заповніть квиток нижче — ми особисто зв’яжемося з вами в Telegram (@Grygoryshyn) або через E-mail.",
         "badgeText": "ПЕРЕДЗАПИС · ОПЛАТА НЕ ПОТРІБНА",
@@ -671,7 +671,7 @@ window.EXPEDITIONS_DATA = {
           "status": "СТАТУС ЗАЯВКИ",
           "statusValue": "ПОПЕРЕДНІЙ ЗАПИС",
           "group": "РОЗМІР ГРУПИ",
-          "groupValue": "4–10 учасників",
+          "groupValue": "6–12 учасників",
           "person": "УЧАСНИК / МІСЦЬ / МОВА",
           "msg": "ЗВЕДЕННЯ КВИТКА"
         }
@@ -690,7 +690,7 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "q": "Що відбувається після надсилання попередньої заявки?",
-            "a": "Заявка надходить до Сергія (@Grygoryshyn). Щойно формується ядро від 4 осіб, ми зв’язуємося з вами, підтверджуємо дати й вартість програми та надсилаємо рекомендацію готелю для самостійного бронювання."
+            "a": "Заявка надходить до Сергія (@Grygoryshyn). Щойно формується ядро від 6 осіб, ми зв’язуємося з вами, підтверджуємо дати й вартість програми та надсилаємо рекомендацію готелю для самостійного бронювання."
           },
           {
             "q": "Чи потрібна спеціальна філософська освіта?",
@@ -705,7 +705,7 @@ window.EXPEDITIONS_DATA = {
       },
       "v3": {
         "seoTitle": "Авторські філософські та культурні екскурсії Німеччиною (2027) — Сергій Григоришин",
-        "seoDescription": "Затишні 3–5-денні філософські, літературні та мистецтвознавчі експедиції Німеччиною й Віднем (Штутгарт, Гамбург, Дрезден, Берлін, Франкфурт, Мюнхен, Відень, Дюссельдорф). Орендований конференц-зал, музеї, 4–10 осіб.",
+        "seoDescription": "Затишні 3–5-денні філософські, літературні та мистецтвознавчі експедиції 7 містами Німеччини (Штутгарт, Гамбург, Дрезден, Берлін, Франкфурт, Мюнхен, Дюссельдорф) і спецмаршрут до Відня з к.ф.н. Сергієм Григоришиним. Групи 6–12 осіб.",
         "homeHeroEyebrow": "АТЛАС ЕКСПЕДИЦІЙ НІМЕЧЧИНОЮ · 2027",
         "homeHeroLead": "Дві самостійні серії — «Письменники та філософи» і «Художники та фотографи». Оберіть місто на карті, щоб перейти на його сторінку з 3D-маршрутом та інтерактивом — або запишіться одразу.",
         "homeCtaPrimary": "Обрати маршрут 2027",
@@ -724,20 +724,20 @@ window.EXPEDITIONS_DATA = {
         "heroIndexReady": "3D · Відкрито",
         "heroIndexSoon": "Анонс",
         "routesEyebrow": "КАТАЛОГ МАРШРУТІВ · СЕЗОН 2027",
-        "routesTitle": "Вісім міст, вісім музейних досьє",
+        "routesTitle": "Сім міст, сім музейних досьє",
         "routesLead": "Відкрийте будь-яке місто напряму: всередині 3D-маршрут за точками, інтерактивна пробна лекція, програма по днях та візуальний архів.",
         "routesActiveHeading": "Відкриті програми та 3D-маршрути",
         "routesUpcomingHeading": "Незабаром відкриються · Лист очікування 2027",
         "routesBadge3D": "3D-маршрут",
         "routesPreviewCta": "Відкрити анонс →",
         "routesStubCoverNote": "Досьє готується · Лист очікування",
-        "routesToMapLink": "Дивитись усі 8 міст на інтерактивній карті ↓",
-        "heroAllRoutesLink": "Усі 8 маршрутів ↓"
+        "routesToMapLink": "Дивитись 7 міст і Відень на інтерактивній карті ↓",
+        "heroAllRoutesLink": "Усі 7 міст + Відень ↓"
       }
     },
     "de": {
       "topStrip": "SERGII GRYGORYSHYN · PHILOSOPHISCHE EXPEDITIONEN · DEUTSCHLAND · 2027",
-      "topStripRight": "GRUPPE 4–10 PERS. · KONFERENZRAUM & MUSEEN · VORANMELDUNG",
+      "topStripRight": "GRUPPE 6–12 PERS. · KONFERENZRAUM & MUSEEN · VORANMELDUNG",
       "nav": {
         "map": "Karte & Zoom",
         "dossier": "Programm",
@@ -751,12 +751,12 @@ window.EXPEDITIONS_DATA = {
         "eyebrow": "EXPEDITIONSKATALOG · AUSGABE №01 · 2027",
         "storyHook": "„1840 posierten sie im Atelier, überzeugt von der Ewigkeit ihrer bürgerlichen Welt. Zwei Jahre später brannte die Stadt nieder — und die Überlebenden hielt kein Pinsel mehr fest, sondern die Silberplatte des Daguerreotyps.“",
         "title": "Gemütliche philosophische Expeditionen in Deutschland",
-        "subtitle": "Ein unteilbares 4- bis 5-Tage-Studium nach dem persönlichen Forschungsplan von Dr. Sergii Grygoryshyn. Vorträge im zentral angemieteten Konferenzraum und offiziell angemeldete Museumsbesuche (4–10 Gäste).",
+        "subtitle": "Ein unteilbares 4- bis 5-Tage-Studium nach dem persönlichen Forschungsplan von Dr. Sergii Grygoryshyn. Vorträge im zentral angemieteten Konferenzraum und offiziell angemeldete Museumsbesuche (6–12 Gäste).",
         "ctaPrimary": "Länderkarte & Termine 2027",
         "ctaSecondary": "Route №1: Stuttgart (28.–31. Jan)",
         "badgeTitle": "AUSGEWÄHLTES ARCHIV · HAMBURG (№02)",
         "badgeDates": "25.–28. FEBRUAR 2027",
-        "badgeStatus": "Voranmeldung offen · Nr. 01 Stuttgart, Nr. 02 Hamburg, Nr. 04 Berlin, Nr. 05 Frankfurt, Nr. 08 Düsseldorf · 4–10 Pers.",
+        "badgeStatus": "Voranmeldung offen · Nr. 01 Stuttgart, Nr. 02 Hamburg, Nr. 04 Berlin, Nr. 05 Frankfurt, Nr. 07 Düsseldorf · 6–12 Pers.",
         "triptych": [
           "Pinsel · Idylle",
           "Feuer · Bruch",
@@ -779,8 +779,8 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "num": "03",
-            "head": "4–10 Gäste & Museumsanmeldung",
-            "body": "Die Gruppengröße liegt zwischen 4 und 10 Personen — klein genug für echte Gespräche, offiziell angemeldet bei den jeweiligen Museen."
+            "head": "6–12 Gäste & Museumsanmeldung",
+            "body": "Die Gruppengröße liegt zwischen 6 und 12 Personen — klein genug für echte Gespräche, offiziell angemeldet bei den jeweiligen Museen."
           },
           {
             "num": "04",
@@ -793,7 +793,7 @@ window.EXPEDITIONS_DATA = {
       "hub": {
         "eyebrow": "ROUTEN-KARTOGRAPHIE · 2027",
         "title": "Routen-Atlas 2027 & 3D-Stadtansichten",
-        "lead": "Vergleichen Sie alle 8 Reiseziele in Ruhe auf der Karte und rechts auf der Abfahrtstafel. Für Stuttgart, Hamburg, Berlin, Frankfurt und Düsseldorf können Sie direkt eine 3D-Vorschau öffnen oder das vollständige Stadtprogramm aufrufen.",
+        "lead": "Vergleichen Sie alle 7 deutschen Saisonziele 2027 sowie unsere Sonderroute Wien (Warteliste ohne 2027-Termin) auf der Karte und rechts auf der Abfahrtstafel. Für Stuttgart, Hamburg, Berlin, Frankfurt, Düsseldorf und Wien sind bereits 3D-Ansichten und Vollprogramme verfügbar.",
         "filters": {
           "all": "Alle Städte (7)",
           "active": "Voranmeldung offen",
@@ -878,7 +878,7 @@ window.EXPEDITIONS_DATA = {
         "backToCountry": "← Zur Übersicht DE & AT",
         "zoomToCity": "Stadtzentrum heranzoomen →",
         "boardTitle": "ABFAHRTSTAFEL · REISEPLAN 2027",
-        "boardThreshold": "GRUPPE: 4–10 PERS.",
+        "boardThreshold": "GRUPPE: 6–12 PERS.",
         "legend": [
           "Voranmeldung (Januar)",
           "Gruppenbildung",
@@ -953,7 +953,7 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "label": "Gruppenformat",
-            "val": "4–10 Gäste · offiziell angemeldete Museumsführung · eigener Konferenzraum"
+            "val": "6–12 Gäste · offiziell angemeldete Museumsführung · eigener Konferenzraum"
           }
         ],
         "pubBtn": "Publikationsverzeichnis (grygoryshyn.com)",
@@ -970,7 +970,7 @@ window.EXPEDITIONS_DATA = {
             "tag": "VORANMELDUNG OFFEN · 3–5 TAGE",
             "name": "Aktive Termine: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (Mai) · Düsseldorf (Aug)",
             "priceMain": "Voranmeldung",
-            "priceNote": "4–10 Gäste · 3, 4 oder 5 Tage · Honorarbestätigung bei Gruppenbildung",
+            "priceNote": "6–12 Gäste · 3, 4 oder 5 Tage · Honorarbestätigung bei Gruppenbildung",
             "features": [
               "Eigener zentraler Konferenzraum für Morgen- und Abendvorträge",
               "Kuratiertes Seminarprogramm, Quellendiskussion & Arbeitsheft",
@@ -981,20 +981,20 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "id": "waitlist",
-            "tag": "WEITERE STÄDTE · MÄRZ – JULI 2027",
+            "tag": "WARTELISTE · DRESDEN · MÜNCHEN · WIEN",
             "name": "Interessentenliste: Dresden · München · Wien",
             "priceMain": "Ohne Gebühr",
-            "priceNote": "4 Tage (Dresden) & 5 Tage (München, Wien) · März, Juni & Juli 2027",
+            "priceNote": "Dresden (Mär 2027), München (Jun 2027) & Sonderroute Wien (Warteliste, Termine auf Anfrage)",
             "features": [
               "Unverbindliche Interessenbekundung für Wunschstädte",
               "Erste Benachrichtigung beim Start der Anmeldung in der Stadt",
               "Wunschsprache der Gruppe wählbar (DE / EN / RU / UA)",
-              "Priorität innerhalb der 10 Plätze"
+              "Priorität innerhalb der 6–12 Plätze"
             ],
             "cta": "Stadt im Formular wählen"
           }
         ],
-        "includedNote": "Auf dieser Website erfolgt keine Zahlung. Sobald sich ab 4 Personen eine Gruppe bildet, meldet sich Dr. Sergii Grygoryshyn persönlich mit der genauen Programmgebühr (3–5 Tage inkl. Seminarraum und Museumsführungen) und der unverbindlichen Hotelempfehlung.",
+        "includedNote": "Auf dieser Website erfolgt keine Zahlung. Sobald sich ab 6 Personen eine Gruppe bildet, meldet sich Dr. Sergii Grygoryshyn persönlich mit der genauen Programmgebühr (3–5 Tage inkl. Seminarraum und Museumsführungen) und der unverbindlichen Hotelempfehlung.",
         "ticketTitle": "Voranmelde-Ticket (Fahrkarte)",
         "ticketSubtitle": "Tragen Sie Ihre Wünsche unten ein — die Rückmeldung erfolgt persönlich per E-Mail oder Telegram (@Grygoryshyn).",
         "badgeText": "VORANMELDUNG · KEINE ZAHLUNG",
@@ -1023,7 +1023,7 @@ window.EXPEDITIONS_DATA = {
           "status": "STATUS",
           "statusValue": "UNVERBINDLICHE VORANMELDUNG",
           "group": "GRUPPENGRÖSSE",
-          "groupValue": "4–10 Teilnehmende",
+          "groupValue": "6–12 Teilnehmende",
           "person": "GAST / PLÄTZE / SPRACHE",
           "msg": "TICKET-ZUSAMMENFASSUNG"
         }
@@ -1042,7 +1042,7 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "q": "Was passiert nach der Voranmeldung?",
-            "a": "Ihre Nachricht geht an Sergii Grygoryshyn (@Grygoryshyn). Sobald mindestens 4 Teilnehmende feststehen, bestätigen wir Ihnen die genauen Termine und die Programmgebühr und senden unsere zentrale Hotel-Empfehlung für Ihre eigene Buchung."
+            "a": "Ihre Nachricht geht an Sergii Grygoryshyn (@Grygoryshyn). Sobald mindestens 6 Teilnehmende feststehen, bestätigen wir Ihnen die genauen Termine und die Programmgebühr und senden unsere zentrale Hotel-Empfehlung für Ihre eigene Buchung."
           },
           {
             "q": "Braucht man philosophische Vorkenntnisse?",
@@ -1057,7 +1057,7 @@ window.EXPEDITIONS_DATA = {
       },
       "v3": {
         "seoTitle": "Philosophische & kulturelle Expeditionen in Deutschland (2027) — Dr. Sergii Grygoryshyn",
-        "seoDescription": "Gemütliche 3–5-tägige philosophische, literarische und kunsthistorische Expeditionen in Deutschland & Wien (Stuttgart, Hamburg, Dresden, Berlin, Frankfurt, München, Wien, Düsseldorf). Eigener Konferenzraum, Museen, 4–10 Gäste.",
+        "seoDescription": "Gemütliche 3- bis 5-tägige philosophische, literarische und kunsthistorische Expeditionen in 7 deutsche Städte (Stuttgart, Hamburg, Dresden, Berlin, Frankfurt, München, Düsseldorf) plus Sonderroute Wien mit Dr. Sergii Grygoryshyn. Gruppengröße 6–12 Personen.",
         "homeHeroEyebrow": "EXPEDITIONS-ATLAS DEUTSCHLAND · 2027",
         "homeHeroLead": "Zwei eigenständige Reihen — Dichter & Denker sowie Maler & Fotografen. Öffnen Sie jede Stadt für ihre eigene 3D-Karte, interaktive Kostprobe und das 4–5-Tage-Dossier — oder merken Sie sich direkt vor.",
         "homeCtaPrimary": "Route 2027 wählen",
@@ -1076,20 +1076,20 @@ window.EXPEDITIONS_DATA = {
         "heroIndexReady": "3D · Offen",
         "heroIndexSoon": "Vorschau",
         "routesEyebrow": "ROUTENKATALOG · SAISON 2027",
-        "routesTitle": "Acht Städte, acht Museumsdossiers",
+        "routesTitle": "Sieben Städte, sieben Museumsdossiers",
         "routesLead": "Öffnen Sie eine Stadt direkt für ihre 3D-Gehroute, interaktive Probevorlesung, den Tagesplan und das Bildarchiv.",
         "routesActiveHeading": "Offene Programme & 3D-Routen",
         "routesUpcomingHeading": "Kommende Ankündigungen 2027 · Warteliste",
         "routesBadge3D": "3D-Route",
         "routesPreviewCta": "Ankündigung öffnen →",
         "routesStubCoverNote": "Dossier in Vorbereitung · Warteliste offen",
-        "routesToMapLink": "Alle 8 Städte auf der interaktiven Karte erkunden ↓",
-        "heroAllRoutesLink": "Alle 8 Routen ↓"
+        "routesToMapLink": "Alle 7 Städte & Wien auf der interaktiven Karte erkunden ↓",
+        "heroAllRoutesLink": "Alle 7 Städte + Wien ↓"
       }
     },
     "en": {
       "topStrip": "SERGII GRYGORYSHYN · PHILOSOPHICAL EXPEDITIONS · GERMANY · 2027",
-      "topStripRight": "GROUP 4–10 GUESTS · CONFERENCE HALL & MUSEUMS · PRE-REGISTRATION",
+      "topStripRight": "GROUP 6–12 GUESTS · CONFERENCE HALL & MUSEUMS · PRE-REGISTRATION",
       "nav": {
         "map": "Map & Zoom",
         "dossier": "Program",
@@ -1103,12 +1103,12 @@ window.EXPEDITIONS_DATA = {
         "eyebrow": "EXPEDITION CATALOGUE · ISSUE №01 · 2027",
         "storyHook": "“In 1840 they posed in their studio, certain that their cozy world would endure forever. Two years later the city burned—and the survivors were captured not by brush, but on a silver daguerreotype plate.”",
         "title": "Intimate Philosophical Expeditions in Germany",
-        "subtitle": "An indivisible 4–5 day intellectual journey led by Ph.D. philosopher Sergii Grygoryshyn. Lectures in a rented central conference hall and officially registered museum visits (4–10 participants).",
+        "subtitle": "An indivisible 4–5 day intellectual journey led by Ph.D. philosopher Sergii Grygoryshyn. Lectures in a rented central conference hall and officially registered museum visits (6–12 participants).",
         "ctaPrimary": "Explore Map of German States & 2027 Dates",
         "ctaSecondary": "Explore Route №1: Stuttgart (Jan 28–31)",
         "badgeTitle": "FEATURED ARCHIVE · HAMBURG (№02)",
         "badgeDates": "FEBRUARY 25–28, 2027",
-        "badgeStatus": "Pre-registration open · #01 Stuttgart, #02 Hamburg, #04 Berlin, #05 Frankfurt, #08 Düsseldorf · 4–10 guests",
+        "badgeStatus": "Pre-registration open · #01 Stuttgart, #02 Hamburg, #04 Berlin, #05 Frankfurt, #07 Düsseldorf · 6–12 guests",
         "triptych": [
           "Brush · Comfort",
           "Fire · Rupture",
@@ -1131,21 +1131,21 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "num": "03",
-            "head": "Group of 4–10 & Museum Letters",
-            "body": "Groups range from 4 to 10 participants, with formal museum excursion notifications sent ahead to ensure seamless gallery access."
+            "head": "Group of 6–12 & Museum Letters",
+            "body": "Groups range from 6 to 12 participants, with formal museum excursion notifications sent ahead to ensure seamless gallery access."
           },
           {
             "num": "04",
             "head": "Pre-Registration Without Payment",
-            "body": "No payment is charged on this website. Once a minimum group of 4 forms, we confirm the program fee, seminar room schedule, and our hotel recommendation."
+            "body": "No payment is charged on this website. Once a minimum group of 6 forms, we confirm the program fee, seminar room schedule, and our hotel recommendation."
           }
         ],
-        "smallFormatNote": "Guaranteed Even for 1–2 Guests: If a city forms 1–2 participants instead of 4–10, Sergii’s scheduled research trip still goes ahead—and we offer a private 3-hour museum walk and seminar over coffee."
+        "smallFormatNote": "Guaranteed Even for 1–2 Guests: If a city forms 1–2 participants instead of 6–12, Sergii’s scheduled research trip still goes ahead—and we offer a private 3-hour museum walk and seminar over coffee."
       },
       "hub": {
         "eyebrow": "ROUTE CARTOGRAPHY · 2027",
         "title": "2027 Atlas of Routes & Live 3D Previews",
-        "lead": "Browse all 8 destinations calmly on the Germany & Austria atlas or select any departure on the right. For active 3D chapters (Stuttgart, Hamburg, Berlin, Frankfurt, and Düsseldorf), open an instant 3D street-level preview or step inside the city’s full editorial page.",
+        "lead": "Browse all 7 German 2027 destinations plus our Vienna special route (Waitlist, no 2027 dates) on the atlas and departure board. Live 3D street previews and full curatorial dossiers are ready for Stuttgart, Hamburg, Berlin, Frankfurt, Düsseldorf, and Vienna.",
         "filters": {
           "all": "All Cities (7)",
           "active": "Pre-Reg Open",
@@ -1230,7 +1230,7 @@ window.EXPEDITIONS_DATA = {
         "backToCountry": "← Back to Germany & Austria Map",
         "zoomToCity": "Zoom into City Center →",
         "boardTitle": "2027 DEPARTURE BOARD (ABFAHRTSTAFEL)",
-        "boardThreshold": "GROUP: 4–10 GUESTS",
+        "boardThreshold": "GROUP: 6–12 GUESTS",
         "legend": [
           "Pre-Reg Open (Jan)",
           "Forming Group",
@@ -1305,7 +1305,7 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "label": "Group Scale",
-            "val": "4–10 participants · formal museum group registration · private conference hall"
+            "val": "6–12 participants · formal museum group registration · private conference hall"
           }
         ],
         "pubBtn": "Academic Publications (grygoryshyn.com)",
@@ -1322,7 +1322,7 @@ window.EXPEDITIONS_DATA = {
             "tag": "OPEN PRE-REGISTRATION · 3–5 DAYS",
             "name": "Active Departures: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (May) · Düsseldorf (Aug)",
             "priceMain": "Pre-Register",
-            "priceNote": "4–10 guests · 3, 4, or 5 days · fee confirmed once group forms",
+            "priceNote": "6–12 guests · 3, 4, or 5 days · fee confirmed once group forms",
             "features": [
               "Private central conference room rented for morning and evening sessions",
               "Author lectures, primary-source discussions & printed route workbook",
@@ -1333,20 +1333,20 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "id": "waitlist",
-            "tag": "UPCOMING 2027 ROUTES · MAR–JUL",
+            "tag": "WAITLIST · DRESDEN · MUNICH · VIENNA",
             "name": "Early List: Dresden · Munich · Vienna",
             "priceMain": "Free Sign-Up",
-            "priceNote": "4 days (Dresden) & 5 days (Munich, Vienna) · Mar, Jun & Jul 2027",
+            "priceNote": "Dresden (Mar 2027), Munich (Jun 2027) & Vienna Special Route (Waitlist, dates on request)",
             "features": [
               "Register your interest in one or more cities on the 2027 route",
               "Priority notification when enrollment opens for the city",
               "Select preferred group language (EN / DE / RU / UA)",
-              "Priority spot among the 4–10 participants"
+              "Priority spot among the 6–12 participants"
             ],
             "cta": "Select City Below"
           }
         ],
-        "includedNote": "No payment is charged on this website. Once a group of 4+ forms, Sergii Grygoryshyn reaches out with the confirmed fee for the 3–5-day program (lectures, rented conference hall, and museum visits) and shares our recommended seminar hotel for independent booking.",
+        "includedNote": "No payment is charged on this website. Once a group of 6+ forms, Sergii Grygoryshyn reaches out with the confirmed fee for the 3–5-day program (lectures, rented conference hall, and museum visits) and shares our recommended seminar hotel for independent booking.",
         "ticketTitle": "Pre-Registration Ticket (Fahrkarte)",
         "ticketSubtitle": "Fill out your ticket below — we confirm availability personally via Telegram (@Grygoryshyn) or E-mail.",
         "badgeText": "PRE-REG · NO PAYMENT NOW",
@@ -1375,7 +1375,7 @@ window.EXPEDITIONS_DATA = {
           "status": "STATUS",
           "statusValue": "PRE-REGISTRATION ONLY",
           "group": "GROUP SIZE",
-          "groupValue": "4–10 Participants",
+          "groupValue": "6–12 Participants",
           "person": "GUEST / SEATS / LANG",
           "msg": "TICKET SUMMARY"
         }
@@ -1394,7 +1394,7 @@ window.EXPEDITIONS_DATA = {
           },
           {
             "q": "What happens after submitting pre-registration?",
-            "a": "Your details go to Sergii Grygoryshyn (@Grygoryshyn). Once 4+ guests are confirmed for a city, we confirm exact dates and program pricing and share our recommended hotel for your direct booking."
+            "a": "Your details go to Sergii Grygoryshyn (@Grygoryshyn). Once 6+ guests are confirmed for a city, we confirm exact dates and program pricing and share our recommended hotel for your direct booking."
           },
           {
             "q": "Do I need a background in philosophy or art history?",
@@ -1409,7 +1409,7 @@ window.EXPEDITIONS_DATA = {
       },
       "v3": {
         "seoTitle": "Philosophical & Cultural Expeditions in Germany (2027) — Sergii Grygoryshyn, PhD",
-        "seoDescription": "Intimate 3–5-day philosophical, literary, and art-historical expeditions across Germany & Vienna (Stuttgart, Hamburg, Dresden, Berlin, Frankfurt, Munich, Vienna, Düsseldorf). Private conference hall, museum studies, 4–10 guests.",
+        "seoDescription": "Intimate 3–5-day philosophical, literary, and art-historical expeditions across 7 German cities (Stuttgart, Hamburg, Dresden, Berlin, Frankfurt, Munich, Düsseldorf) plus a Vienna special waitlist route led by Ph.D. scholar Sergii Grygoryshyn. Groups of 6–12.",
         "homeHeroEyebrow": "GERMANY EXPEDITION ATLAS · 2027",
         "homeHeroLead": "Two independent curatorial lines — Writers & Philosophers and Artists & Photographers. Enter any city’s dedicated page for its 3D map, interactive visual lecture, and 4–5-day dossier, or pre-register right away.",
         "homeCtaPrimary": "Choose Your 2027 Route",
@@ -1428,15 +1428,15 @@ window.EXPEDITIONS_DATA = {
         "heroIndexReady": "3D · Open",
         "heroIndexSoon": "Preview",
         "routesEyebrow": "EXHIBITION CATALOGUE · SEASON 2027",
-        "routesTitle": "Eight cities, eight museum dossiers",
+        "routesTitle": "Seven cities, seven museum dossiers",
         "routesLead": "Open any city directly for its 3D walking route, interactive trial lecture, day-by-day syllabus, and visual archive.",
         "routesActiveHeading": "Open programs & 3D routes",
         "routesUpcomingHeading": "Upcoming 2027 announcements · Early waitlist",
         "routesBadge3D": "3D Route",
         "routesPreviewCta": "Open announcement →",
         "routesStubCoverNote": "Dossier in preparation · Waitlist open",
-        "routesToMapLink": "Explore all 8 cities on the interactive map ↓",
-        "heroAllRoutesLink": "All 8 routes ↓"
+        "routesToMapLink": "Explore the 7 cities & Vienna on the interactive map ↓",
+        "heroAllRoutesLink": "All 7 cities + Vienna ↓"
       }
     }
   },
@@ -1464,10 +1464,10 @@ window.EXPEDITIONS_DATA = {
       "datesEn": "Jan 28–31, 2027 (Thu–Sun)",
       "accentColor": "#7A2E3A",
       "status": "active",
-      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 4–10",
-      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 4–10",
-      "statusLabelDe": "VORANMELDUNG OFFEN · 4–10 PERS.",
-      "statusLabelEn": "PRE-REG OPEN · 4–10 GUESTS",
+      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 6–12",
+      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12",
+      "statusLabelDe": "VORANMELDUNG OFFEN · 6–12 PERS.",
+      "statusLabelEn": "PRE-REG OPEN · 6–12 GUESTS",
       "titleRu": "Литературный Штутгарт: Просвещение, романтизм и революция духа",
       "titleUa": "Літературний Штутгарт: Просвітництво, романтизм і революція духу",
       "titleDe": "Literarisches Stuttgart: Aufklärung, Romantik & Revolution des Geistes",
@@ -2004,8 +2004,8 @@ window.EXPEDITIONS_DATA = {
           "leadUa": "Збір у конференц-залі → StadtPalais і справа Оппенгеймера → Hospitalkirche та доля Шубарта",
           "leadDe": "Anreise & Auftakt → StadtPalais (Oppenheimer) → Hospitalkirche & Hohenasperg (Schubart)",
           "leadEn": "Arrival & Opening → StadtPalais (Oppenheimer) → Hospitalkirche & Hohenasperg (Schubart)",
-          "morningRu": "Прибытие группы (4–10 чел.) в Штутгарт, самостоятельное размещение (по нашей рекомендации или в выбранном отеле), встреча в центре у конференц-зала и получение рабочих тетрадей.",
-          "morningUa": "Прибуття групи (4–10 осіб) до Штутгарта, самостійне поселення, зустріч у конференц-залі в центрі міста та видача робочих зошитів.",
+          "morningRu": "Прибытие группы (6–12 чел.) в Штутгарт, самостоятельное размещение (по нашей рекомендации или в выбранном отеле), встреча в центре у конференц-зала и получение рабочих тетрадей.",
+          "morningUa": "Прибуття групи (6–12 осіб) до Штутгарта, самостійне поселення, зустріч у конференц-залі в центрі міста та видача робочих зошитів.",
           "morningDe": "Individuelle Anreise nach Stuttgart, Treffpunkt im zentralen Konferenzraum und Ausgabe der Expeditions-Arbeitsbücher.",
           "morningEn": "Independent arrival in Stuttgart, gathering at our central conference hall, and distribution of route workbooks.",
           "afternoonRu": "Визит в StadtPalais — Museum für Stuttgart (дело Йозефа Зюсса Оппенгеймера и двор XVIII века), мемориальный камень на бывшем Galgenberg и остановка у Hospitalkirche (памятник Шубарту; контекст крепости Гоэнасперг).",
@@ -2439,10 +2439,10 @@ window.EXPEDITIONS_DATA = {
       "datesEn": "Feb 25–28, 2027 (Thu–Sun)",
       "accentColor": "#C23B1A",
       "status": "active",
-      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 4–10",
-      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 4–10",
-      "statusLabelDe": "VORANMELDUNG OFFEN · 4–10 PERS.",
-      "statusLabelEn": "PRE-REG OPEN · 4–10 GUESTS",
+      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 6–12",
+      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12",
+      "statusLabelDe": "VORANMELDUNG OFFEN · 6–12 PERS.",
+      "statusLabelEn": "PRE-REG OPEN · 6–12 GUESTS",
       "titleRu": "Огонь Рунге и руины старого Гамбурга",
       "titleUa": "Вогонь Рунге і руїни старого Гамбурга",
       "titleDe": "Runges Licht und die Ruinen des alten Hamburg",
@@ -2492,7 +2492,7 @@ window.EXPEDITIONS_DATA = {
             "historyUa": "Набережна Юнгфернштіг біля озера Бінненальстер із кінця XVIII століття була головною вітриною купецького Гамбурга. У травні 1842 року саме тут проходила лінія оборони від великого вогню.",
             "historyDe": "Der Jungfernstieg an der Binnenalster war seit dem 18. Jahrhundert das repräsentative Herz des bürgerlichen Hamburg und im Mai 1842 die dramatische Verteidigungslinie gegen das Feuer.",
             "historyEn": "Since the late 18th century, Jungfernstieg along the Binnenalster served as the grand promenade of merchant Hamburg—and in May 1842 became the dramatic waterfront line against the Great Fire.",
-            "practiceRu": "Что происходит здесь в экспедиции: В День 1 группа (4–10 человек) собирается здесь на вводный вечер. В Дни 2, 3 и 4 каждое утро мы начинаем в нашем конференц-зале с 2-часовой установочной сессии с первоисточниками, а вечером возвращаемся сюда же для философского симпозиума по итогам музейного дня.",
+            "practiceRu": "Что происходит здесь в экспедиции: В День 1 группа (6–12 человек) собирается здесь на вводный вечер. В Дни 2, 3 и 4 каждое утро мы начинаем в нашем конференц-зале с 2-часовой установочной сессии с первоисточниками, а вечером возвращаемся сюда же для философского симпозиума по итогам музейного дня.",
             "practiceUa": "Що відбувається тут: У День 1 група збирається тут на вступний вечір. У Дні 2–4 щоранку ми працюємо в орендованому конференц-залі, а ввечері проводимо підсумковий симпозіум.",
             "practiceDe": "Vor Ort: Am Tag 1 Auftaktabend der Gruppe. An den Tagen 2–4 finden hier im Konferenzraum die morgendlichen Einführungsvorträge und abendlichen Symposien statt.",
             "practiceEn": "On site: Group opening evening on Day 1. On Days 2–4 our rented conference hall hosts morning conceptual lectures and evening Socratic discussions.",
@@ -2530,7 +2530,7 @@ window.EXPEDITIONS_DATA = {
             "historyUa": "Гамбурзький Кунстхалле виріс безпосередньо з діяльності Гамбурзької спілки художників, заснованої братами Генслер у 1832 році. Тут зберігається головне зібрання Філіпа Отто Рунге та майстрів гамбурзького бідермаєра.",
             "historyDe": "Die Hamburger Kunsthalle ging unmittelbar aus dem 1832 von den Brüdern Gensler mitbegründeten Künstlerverein hervor und bewahrt heute den weltweit wichtigsten Bestand zu Philipp Otto Runge.",
             "historyEn": "Growing directly out of the Hamburg Artists’ Association founded in 1832 by the Gensler brothers, the Kunsthalle houses the world’s premier collection of Philipp Otto Runge and Hamburg Biedermeier.",
-            "practiceRu": "Что происходит здесь в экспедиции: Мы заходим заранее аккредитованной группой (4–10 чел.) и проводим 2,5 часа в двух ключевых залах. Сначала стоим перед «Утром» (1808) и «Детьми Хюльзенбек» Рунге, разбирая его мистику света и «Цветовой шар». Затем переходим к полотну Гюнтера Генслера «Члены Гамбургского общества художников» (1840) и вживую изучаем лица тех, кого через день увидим на серебряном дагеротипе 1843 года.",
+            "practiceRu": "Что происходит здесь в экспедиции: Мы заходим заранее аккредитованной группой (6–12 чел.) и проводим 2,5 часа в двух ключевых залах. Сначала стоим перед «Утром» (1808) и «Детьми Хюльзенбек» Рунге, разбирая его мистику света и «Цветовой шар». Затем переходим к полотну Гюнтера Генслера «Члены Гамбургского общества художников» (1840) и вживую изучаем лица тех, кого через день увидим на серебряном дагеротипе 1843 года.",
             "practiceUa": "Що відбувається тут: Ми працюємо 2,5 години у двох ключових залах — біля циклу «Пори дня» («Ранок», 1808) Рунге та перед оригіналом картини Гюнтера Генслера 1840 року.",
             "practiceDe": "Vor Ort: Zweieinhalbstündige Werkbetrachtung vor den Originalen von Runges „Der Morgen“ (1808) und Günther Genslers Gruppenporträt von 1840.",
             "practiceEn": "On site: A 2.5-hour close reading in front of Runge’s original “Morning” (1808) and Günther Gensler’s 1840 group portrait of the Hamburg artists.",
@@ -2897,10 +2897,10 @@ window.EXPEDITIONS_DATA = {
           "titleUa": "День 1. Прибуття, збір групи та вступний вечір",
           "titleDe": "Tag 1. Anreise, Auftakt & Einführungsabend",
           "titleEn": "Day 1. Arrival, Gathering & Opening Evening",
-          "leadRu": "Сбор группы (4–10 человек) в центре города и вхождение в контекст",
-          "leadUa": "Збір групи (4–10 осіб) у центрі міста та входження в контекст",
+          "leadRu": "Сбор группы (6–12 человек) в центре города и вхождение в контекст",
+          "leadUa": "Збір групи (6–12 осіб) у центрі міста та входження в контекст",
           "leadDe": "Zusammenkunft der Gruppe im Zentrum",
-          "leadEn": "Gathering the group (4–10 guests) in the city center",
+          "leadEn": "Gathering the group (6–12 guests) in the city center",
           "morningRu": "Индивидуальное прибытие участников в Гамбург (поезда ICE / региональные маршруты / перелёт) и самостоятельное размещение (в рекомендованном базовом отеле или по выбору).",
           "morningUa": "Індивідуальне прибуття учасників до Гамбурга та самостійне розміщення.",
           "morningDe": "Individuelle Anreise nach Hamburg und eigener Hotel-Check-in.",
@@ -3506,10 +3506,10 @@ window.EXPEDITIONS_DATA = {
       "datesEn": "Apr 23–27, 2027 (Fri–Tue · 4 Days + Day 5 AM)",
       "accentColor": "#2C4A52",
       "status": "active",
-      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 4–10",
-      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 4–10",
-      "statusLabelDe": "VORANMELDUNG OFFEN · 4–10 PERS.",
-      "statusLabelEn": "PRE-REG OPEN · 4–10 GUESTS",
+      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 6–12",
+      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12",
+      "statusLabelDe": "VORANMELDUNG OFFEN · 6–12 PERS.",
+      "statusLabelEn": "PRE-REG OPEN · 6–12 GUESTS",
       "trackId": "artists",
       "titleRu": "Гранитная чаша в сакральной и профанной реальности",
       "titleUa": "Гранітна чаша у сакральній та профанній реальності",
@@ -4450,10 +4450,10 @@ window.EXPEDITIONS_DATA = {
       "datesEn": "May 28 – Jun 1, 2027 (Fri–Tue · 5 Days)",
       "accentColor": "#6E2B35",
       "status": "active",
-      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 4–10",
-      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 4–10",
-      "statusLabelDe": "VORANMELDUNG OFFEN · 4–10 PERS.",
-      "statusLabelEn": "PRE-REG OPEN · 4–10 GUESTS",
+      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 6–12",
+      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12",
+      "statusLabelDe": "VORANMELDUNG OFFEN · 6–12 PERS.",
+      "statusLabelEn": "PRE-REG OPEN · 6–12 GUESTS",
       "titleRu": "Назарейцы, бидермайер и Ротшильды: Франкфурт XIX века в предчувствии конца света",
       "titleUa": "Назарейці, бідермаєр і Ротшильди: Франкфурт XIX століття у передчутті кінця світу",
       "titleDe": "Nazarener, Biedermeier & Rothschilds: Frankfurt im Vorgefühl der Zeitenwende",
@@ -5672,124 +5672,8 @@ window.EXPEDITIONS_DATA = {
       "durationUa": "5 днів / 4 ночі"
     },
     {
-      "id": "vienna",
-      "issueNo": "07",
-      "nameRu": "Вена",
-      "nameUa": "Відень",
-      "nameDe": "Wien",
-      "nameEn": "Vienna",
-      "regionRu": "Австрия",
-      "regionUa": "Австрія",
-      "regionDe": "Österreich",
-      "regionEn": "Austria",
-      "coords": "48°12′N · 16°22′E",
-      "svgPos": 2,
-      "monthId": "jul27",
-      "datesRu": "23–27 июля 2027 (Пт–Вт · 5 дней)",
-      "datesUa": "23–27 липня 2027 (Пт–Вт · 5 днів)",
-      "datesDe": "23.–27. Juli 2027 (Fr–Di · 5 Tage)",
-      "datesEn": "Jul 23–27, 2027 (Fri–Tue · 5 Days)",
-      "accentColor": "#6B3A4D",
-      "status": "waitlist",
-      "statusLabelRu": "ПРЕДЗАПИСЬ · ПТ–ВТ · 5 ДНЕЙ",
-      "statusLabelUa": "ПЕРЕДЗАПИС · ПТ–ВТ · 5 ДНІВ",
-      "statusLabelDe": "WARTELISTE · FR–DI · 5 TAGE",
-      "statusLabelEn": "WAITLIST · FRI–TUE · 5 DAYS",
-      "trackId": "artists",
-      "titleRu": "Гипноз и порядок: тайны венского бидермайера",
-      "titleUa": "Гіпноз і порядок: таємниці віденського бідермаєра",
-      "titleDe": "Hypnose und Ordnung: Geheimnisse des Wiener Biedermeier",
-      "titleEn": "Hypnosis and Order: Secrets of Viennese Biedermeier",
-      "subtitleRu": "Портрет как покупка вечности, скрытый бунт бытового жанра, биополитика ранних смертей художников и прорыв Вальдмюллера сквозь гипнотический сон империи Габсбургов.",
-      "subtitleUa": "Портрет як купівля вічності, прихований бунт побутового жанру, біополітика ранніх смертей художників і пленерний прорив Вальдмюллера крізь гіпноз імперії.",
-      "subtitleDe": "Porträts als ‚Kauf der Ewigkeit‘, stille Rebellion der Genremalerei, die Biopolitik früher Künstlertode und Waldmüllers Ausbruch aus dem hypnotischen Schlaf des Empire.",
-      "subtitleEn": "Portraiture as purchasing eternity, hidden revolt inside genre painting, the biopolitics of early artist deaths, and Waldmüller’s rupture from imperial hypnosis.",
-      "isLabStub": true,
-      "has3DMap": false,
-      "labStageRu": "Программа 5 дней утверждена; архив картин Бельведера и Альбертины готовится к загрузке.",
-      "labStageUa": "Програму 5 днів затверджено; візуальний архів Бельведера та Альбертіни готується до завантаження.",
-      "labStageDe": "5-Tage-Dramaturgie steht; Bildarchiv für Belvedere & Albertina wird kuratiert.",
-      "labStageEn": "5-day curriculum drafted; Belvedere & Albertina archival plates pending curation.",
-      "cityMap": {
-        "waterLabel": "Donau",
-        "riverLabel": "Donau · Innere Stadt",
-        "landmarks": []
-      },
-      "labClues": [
-        {
-          "code": "ДЕНЬ 1 · ВЕНА",
-          "titleRu": "Покупка вечности: Крафт, Амерлинг и свет Вальдмюллера",
-          "titleUa": "Купівля вічності: Крафт, Амерлінг і світло Вальдмюллера",
-          "titleDe": "Kauf der Ewigkeit: Krafft, Amerling & Waldmüller",
-          "titleEn": "Purchasing Eternity: Krafft, Amerling & Waldmüller",
-          "descRu": "От государственного фасада императора у Петера Крафта и салонного лоска Амерлинга — к разоблачающему прямому солнцу Фердинанда Георга Вальдмюллера.",
-          "descUa": "Від державного фасаду Крафта й лоску Амерлінга до прямого сонця натури у Вальдмюллера.",
-          "descDe": "Vom staatlichen Thronkanon bei Johann Peter Krafft zum entlarvenden Sonnenlicht Waldmüllers.",
-          "descEn": "From Krafft’s imperial facade and Amerling’s velvet gloss to Waldmüller’s unforgiving open-air sunlight.",
-          "codeEn": "DAY 1 · VIENNA",
-          "codeDe": "TAG 1 · WIEN",
-          "codeRu": "ДЕНЬ 1 · ВЕНА",
-          "codeUa": "ДЕНЬ 1 · ВІДЕНЬ"
-        },
-        {
-          "code": "ДНИ 2–3 · БИОПОЛИТИКА",
-          "titleRu": "Скрытый бунт и загадка ранних смертей (Фенди, Шиндлер, Данхаузер)",
-          "titleUa": "Прихований бунт і загадка ранніх смертей (Фенді, Шиндлер, Данхаузер)",
-          "titleDe": "Verborgener Aufstand & Biopolitik der Wärme",
-          "titleEn": "Hidden Revolt & Biopolitics of Early Artist Deaths",
-          "descRu": "Как бытовой жанр сделал невидимых людей бессмертными — и почему сами его авторы замерзали в сырых комнатах Вены и уходили слишком рано.",
-          "descUa": "Як побутовий жанр увічнив простих людей і чому його творці помирали надто рано.",
-          "descDe": "Warum die Maler des armen Alltags (Fendi, Schindler, Treml, Danhauser) die Vergessenen verewigten und früh starben.",
-          "descEn": "How genre painters immortalized ordinary citizens—while inheriting the cold, frail rooms of their subjects.",
-          "codeEn": "DAYS 2–3 · BIOPOLITICS",
-          "codeDe": "TAGE 2–3 · BIOPOLITIK",
-          "codeRu": "ДНИ 2–3 · БИОПОЛИТИКА",
-          "codeUa": "ДНІ 2–3 · БІОПОЛІТИКА"
-        },
-        {
-          "code": "ДНИ 4–5 · ПРОБУЖДЕНИЕ",
-          "titleRu": "Карта империи Альта vs прыжок за пределы у Вальдмюллера",
-          "titleUa": "Карта імперії Альта проти стрибка Вальдмюллера",
-          "titleDe": "Alts Reichsvermessung vs. Aufbruch aus der Hypnose",
-          "titleEn": "Alt’s Imperial Survey vs. Waking from Hypnosis",
-          "descRu": "Тотальная фиксация Вены у Якоба и Рудольфа фон Альта, механика усыпления сознания в системе Меттерниха и финал пятого утра — выход из гипноза.",
-          "descUa": "Тотальна фіксація імперії у Альта і фінальний вихід із гіпнотичного сну.",
-          "descDe": "Zwischen totaler Raumkontrolle durch Jakob & Rudolf von Alt und dem Erwachen aus dem imperialen Schlaf.",
-          "descEn": "Total imperial cartography by Jakob and Rudolf von Alt clashing with Waldmüller’s transcendent break from imperial hypnosis.",
-          "codeEn": "DAYS 4–5 · AWAKENING",
-          "codeDe": "TAGE 4–5 · ERWACHEN",
-          "codeRu": "ДНИ 4–5 · ПРОБУЖДЕНИЕ",
-          "codeUa": "ДНІ 4–5 · ПРОБУДЖЕННЯ"
-        }
-      ],
-      "heroImage": "media/berlin/bln-03-schinkel-morgen.jpg",
-      "seo": {
-        "en": {
-          "title": "Vienna Philosophical Expedition (Jul 2027) — Secrets of Viennese Biedermeier",
-          "description": "Upcoming philosophical art expedition to Vienna with Sergii Grygoryshyn, PhD: Krafft, Amerling, Fendi, Schindler, Danhauser, Alt & Waldmüller."
-        },
-        "de": {
-          "title": "Wien-Expedition (Juli 2027) — Geheimnisse des Wiener Biedermeier",
-          "description": "Geplante Philosophie- und Kunstexpedition nach Wien mit Dr. Sergii Grygoryshyn: Krafft, Amerling, Fendi, Danhauser, Alt und Waldmüller."
-        },
-        "ru": {
-          "title": "Венская экспедиция (июль 2027) — Гипноз и порядок венского бидермайера",
-          "description": "Разрабатываемый маршрут по Вене XIX века с к.ф.н. Сергеем Григоришиным: Крафт, Амерлинг, Фенди, Шиндлер, Данхаузер, Альт и Вальдмюллер."
-        },
-        "ua": {
-          "title": "Віденська експедиція (липень 2027) — Таємниці віденського бідермаєра",
-          "description": "Маршрут у Відні з к.ф.н. Сергієм Григоришиним: Крафт, Амерлінг, Фенді, Данхаузер, Альт і Вальдмюллер."
-        }
-      },
-      "durationDays": 5,
-      "durationEn": "5 Days / 4 Nights",
-      "durationDe": "5 Tage / 4 Nächte",
-      "durationRu": "5 дней / 4 ночи",
-      "durationUa": "5 днів / 4 ночі"
-    },
-    {
       "id": "dusseldorf",
-      "issueNo": "08",
+      "issueNo": "07",
       "trackId": "artists",
       "nameRu": "Дюссельдорф",
       "nameUa": "Дюссельдорф",
@@ -5800,7 +5684,7 @@ window.EXPEDITIONS_DATA = {
       "regionDe": "Nordrhein-Westfalen",
       "regionEn": "North Rhine-Westphalia",
       "coords": "51°13′N · 06°46′E",
-      "svgPos": 8,
+      "svgPos": 3,
       "monthId": "aug27",
       "durationDays": 3,
       "durationEn": "3 Days / 2 Nights",
@@ -5813,10 +5697,10 @@ window.EXPEDITIONS_DATA = {
       "datesEn": "Aug 27–29, 2027 (Fri–Sun · 3 Days)",
       "accentColor": "#3C5A4B",
       "status": "active",
-      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 4–10",
-      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 4–10",
-      "statusLabelDe": "VORANMELDUNG OFFEN · 4–10 PERS.",
-      "statusLabelEn": "PRE-REG OPEN · 4–10 GUESTS",
+      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 6–12",
+      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12",
+      "statusLabelDe": "VORANMELDUNG OFFEN · 6–12 PERS.",
+      "statusLabelEn": "PRE-REG OPEN · 6–12 GUESTS",
       "titleRu": "Внутренний Дюссельдорф: как наполнить реальностью пустое пространство",
       "titleUa": "Внутрішній Дюссельдорф: як наповнити реальністю порожній простір",
       "titleDe": "Inneres Düsseldorf: Wie man einen leeren Raum mit Wirklichkeit füllt",
@@ -6746,6 +6630,1032 @@ window.EXPEDITIONS_DATA = {
           "description": "Затишна 3-денна філософсько-мистецька експедиція в Дюссельдорфі з к.ф.н. Сергієм Григоришиним: Шадов, Бозер, Хазенклевер, Хюбнер, Лессінг, Ретель, Ширмер і брати Ахенбах."
         }
       }
+    },
+    {
+      "id": "vienna",
+      "issueNo": "AT",
+      "trackId": "artists",
+      "nameRu": "Вена",
+      "nameUa": "Відень",
+      "nameDe": "Wien",
+      "nameEn": "Vienna",
+      "regionRu": "Австрия · Спецмаршрут",
+      "regionUa": "Австрія · Спецмаршрут",
+      "regionDe": "Österreich · Sonderroute",
+      "regionEn": "Austria · Special Route",
+      "coords": "48.2082° N, 16.3738° E",
+      "svgPos": 2,
+      "monthId": "waitlist",
+      "durationDays": 5,
+      "durationEn": "5 Days (4 full + Day 5 AM)",
+      "durationDe": "5 Tage (4 voll + Tag 5 vorm.)",
+      "durationRu": "5 дней (4 полных + утро 5-го)",
+      "durationUa": "5 днів (4 повних + ранок 5-го)",
+      "datesRu": "Лист ожидания · Даты по запросу (5 дней)",
+      "datesUa": "Лист очікування · Дати за запитом (5 днів)",
+      "datesDe": "Warteliste · Termine auf Anfrage (5 Tage)",
+      "datesEn": "Waitlist · Dates on Request (5 days)",
+      "accentColor": "#6E2B35",
+      "status": "waitlist",
+      "statusLabelRu": "ЛИСТ ОЖИДАНИЯ · БЕЗ ДАТ В 2027 · ГРУППА 6–12",
+      "statusLabelUa": "ЛИСТ ОЧІКУВАННЯ · БЕЗ ДАТ У 2027 · ГРУПА 6–12",
+      "statusLabelDe": "WARTELISTE · OHNE 2027-TERMIN · 6–12 PERS.",
+      "statusLabelEn": "WAITLIST ONLY · NO 2027 DATES · 6–12 GUESTS",
+      "titleRu": "Гипноз и порядок — тайны венского бидермайера",
+      "titleUa": "Гіпноз і порядок — таємниці віденського бідермаєра",
+      "titleDe": "Hypnose und Ordnung — Geheimnisse des Wiener Biedermeier",
+      "titleEn": "Hypnosis & Order — Secrets of Viennese Biedermeier",
+      "subtitleRu": "Империя Меттерниха, покупка вечности в портрете, скрытый бунт бытового жанра и натурный прорыв Вальдмюллера.",
+      "subtitleUa": "Імперія Меттерніха, купівля вічності в портреті, прихований бунт побутового жанру й натурний прорив Вальдмюллера.",
+      "subtitleDe": "Metternichs Wien zwischen Repräsentationsporträt, stillem Genrerebellentum, Biopolitik der Wärme und Waldmüllers Sonnenlicht.",
+      "subtitleEn": "Metternich’s Vienna between imperial portraiture, hidden domestic revolt, biopolitics of warmth, and Waldmüller’s plein-air light.",
+      "heroHookRu": "Пока в календарь 2027 года включены семь немецких городов, но программа Вены уже полностью собрана — с Бельведером, 3D-картой и листом ожидания.",
+      "heroHookUa": "У календарі 2027 року — сім німецьких міст, та програма Відня вже повністю готова: Бельведер, 3D-мапа й відкритий лист очікування.",
+      "heroHookDe": "Der Kalender 2027 umfasst sieben deutsche Städte – doch das komplette Wiener Dossier samt Belvedere, 3D-Karte und Warteliste steht bereits bereit.",
+      "heroHookEn": "Seven German cities form our 2027 calendar, while Vienna’s complete 5-day dossier, Upper Belvedere route, and 3D map are ready on Waitlist.",
+      "isLabStub": false,
+      "has3DMap": true,
+      "heroImage": "media/vienna/vie-19-waldmueller-prater-1849.jpg",
+      "dossierTabs": {
+        "storyRu": "История · IV акта",
+        "storyUa": "Історія · IV акти",
+        "storyDe": "Geschichte · IV Akte",
+        "storyEn": "Narrative · IV Acts",
+        "scheduleRu": "Программа 5 дней",
+        "scheduleUa": "Програма 5 днів",
+        "scheduleDe": "5-Tage-Programm",
+        "scheduleEn": "5-Day Schedule",
+        "archiveRu": "Архив (20)",
+        "archiveUa": "Архів (20)",
+        "archiveDe": "Archiv (20)",
+        "archiveEn": "Archive (20)"
+      },
+      "archiveFilters": {
+        "all": {
+          "ru": "Все экспонаты (20)",
+          "ua": "Усі експонати (20)",
+          "de": "Alle Exponate (20)",
+          "en": "All Plates (20)"
+        },
+        "portrait": {
+          "ru": "Драма портрета (8)",
+          "ua": "Драма портрета (8)",
+          "de": "Porträtdrama (8)",
+          "en": "Portrait Drama (8)"
+        },
+        "genre": {
+          "ru": "Бытовой бунт (8)",
+          "ua": "Побутовий бунт (8)",
+          "de": "Genrerevolte (8)",
+          "en": "Genre Revolt (8)"
+        },
+        "city": {
+          "ru": "Топография Вены (2)",
+          "ua": "Топографія Відня (2)",
+          "de": "Topografie Wien (2)",
+          "en": "Vienna Topography (2)"
+        },
+        "landscape": {
+          "ru": "Пленэр Вальдмюллера (2)",
+          "ua": "Пленер Вальдмюллера (2)",
+          "de": "Waldmüller · Freilicht (2)",
+          "en": "Waldmüller Plein-Air (2)"
+        }
+      },
+      "acts": [
+        {
+          "num": "ACT I · DAY 1",
+          "numRu": "АКТ I · ДЕНЬ 1",
+          "numUa": "АКТ I · ДЕНЬ 1",
+          "numDe": "AKT I · TAG 1",
+          "numEn": "ACT I · DAY 1",
+          "titleRu": "Драма австрийского портрета: покупка вечности",
+          "titleUa": "Драма австрійського портрета: купівля вічності",
+          "titleDe": "Das Porträtdrama: Der Kauf der Ewigkeit",
+          "titleEn": "Drama of the Austrian Portrait: Buying Eternity",
+          "tone": "warm",
+          "paragraphsRu": [
+            "В эпоху цензуры и полиции Меттерниха, когда публичная политика была заблокирована, именно заказной портрет становился инструментом конструирования бессмертия. Заказчик — от императорского двора до бюргера — буквально «покупал вечность».",
+            "Иоганн Петер Крафт возводил институциональный фасад монарха. Фридрих фон Амерлинг доводил элиту до салонного лоска — шёлк, драгоценности и фарфор кожи спорили на его холстах с усталым взглядом Франца I в коронационной мантии (1832).",
+            "Дочь мастера Мария Крафт переводила память в камерную достоверность домашнего стола, пока Фердинанд Георг Вальдмюллер не вынес мольберт под прямое солнце — доказав, что единственная подлинная вечность есть натурный свет, не прощающий лессировочных масок."
+          ],
+          "paragraphsUa": [
+            "В епоху цензури та поліції Меттерніха, коли публічну політику заблокували, замовний портрет перетворився на спосіб «купити вічність». Від імператорського дому до бюргерів — портрет закріплював статус у часі.",
+            "Йоганн Петер Крафт будував інституційний фасад влади. Фрідріх фон Амерлінг надавав еліті дорогоцінного салонного блиску, де бароковий пафос коронаційної мантії 1832 року сперечається зі втомленим людським поглядом Франца I.",
+            "Марія Крафт перенесла пам’ять до затишної достовірності родинного столу, а Фердинанд Георг Вальдмюллер вивів портрет під пряме сонце — розкривши шкіру, зморшки й психологічну правду характеру."
+          ],
+          "paragraphsDe": [
+            "In Metternichs Polizeistaat wurde das Porträt zur Währung der Unsterblichkeit: Vom Kaiserhof bis zum Bürgertum bedeutete der Auftrag den sprichwörtlichen ‚Kauf der Ewigkeit‘.",
+            "Johann Peter Krafft zimmerte dem Monarchen die staatliche Fassade, Friedrich von Amerling veredelte Samt, Juwelen und Porzellanhaut – doch im Krönungsornat von 1832 blickt der müde Kaiser unter der Pracht hervor.",
+            "Marie Krafft holte die Erinnerung an den privaten Schreibtisch, bevor Ferdinand Georg Waldmüller die Masken im direkten Sonnenlicht aufbrechen ließ."
+          ],
+          "paragraphsEn": [
+            "In Metternich’s Vienna, with public politics locked down, the commissioned portrait became a mechanism for ‘buying eternity’—securing dynasty or bourgeois status in visual memory.",
+            "Johann Peter Krafft erected an institutional state facade. Friedrich von Amerling polished silk, jewels, and porcelain flesh to salon perfection, even as Emperor Franz I’s tired eyes betray him inside his 1832 coronation robe.",
+            "Marie Krafft shifted memory to the quiet domestic desk—before Ferdinand Georg Waldmüller dragged his sitters out into raw, unforgiving sunlight."
+          ],
+          "museumPlateRu": "В музее: Верхний Бельведер и Хофбург · И. П. Крафт, Амерлинг (1832), Мария Крафт и Вальдмюллер.",
+          "museumPlateUa": "У музеї: Верхній Бельведер і Гофбург · Й. П. Крафт, Амерлінг (1832), Марія Крафт і Вальдмюллер.",
+          "museumPlateDe": "Vor Ort: Oberes Belvedere & Hofburg · Krafft, Amerling (1832), Marie Krafft & Waldmüller.",
+          "museumPlateEn": "On site: Upper Belvedere & Hofburg · J. P. Krafft, Amerling (1832), Marie Krafft & Waldmüller.",
+          "image": "media/vienna/vie-03-amerling-franz-1832.jpg",
+          "imageCaptionRu": "Фридрих фон Амерлинг. Император Франц I в коронационной мантии (1832) — салонный лоск против усталого взгляда",
+          "imageCaptionUa": "Фрідріх фон Амерлінг. Імператор Франц I у коронаційній мантії (1832)",
+          "imageCaptionDe": "Friedrich von Amerling: Kaiser Franz I. im Krönungsornat (1832)",
+          "imageCaptionEn": "Friedrich von Amerling: Emperor Franz I in Coronation Robes (1832)"
+        },
+        {
+          "num": "ACT II · DAY 2",
+          "numRu": "АКТ II · ДЕНЬ 2",
+          "numUa": "АКТ II · ДЕНЬ 2",
+          "numDe": "AKT II · TAG 2",
+          "numEn": "ACT II · DAY 2",
+          "titleRu": "Как бытовой жанр обессмертил простых людей",
+          "titleUa": "Як побутовий жанр увічнив простих людей",
+          "titleDe": "Wie das Genrebild die Namenlosen verewigte",
+          "titleEn": "How Genre Painting Immortalized Ordinary People",
+          "tone": "cold",
+          "paragraphsRu": [
+            "История второго дня начинается там, где парадная живопись отводит глаза: в тесных комнатах, казармах, за чужими столами — среди тех, кто в имперском расчёте считался лишь расходным слоем.",
+            "Петер Фенди разворачивает взгляд в сторону детского мира и тихой повседневности. Карл Шиндлер и Иоганн Фридрих Тремл совершают дегероизацию военной машины: вместо триумфа — рекрутирование, чистка сбруи в кладовой и тяжёлый взгляд солдата накануне казни.",
+            "У Йозефа Данхаузера эта пружина сжимается до скрытого бунта: «Оглашение завещания» (1839) и «Богатый обжора» (1836) вскрывают жёсткое столкновение между теми, кому принадлежит всё, и теми, кому отведена доля молчаливого терпения."
+          ],
+          "paragraphsUa": [
+            "Другий день починається там, де парадний живопис відводить погляд: у тісних кімнатах і казармах, серед людей, яких імперський порядок вважав лише витратним шаром.",
+            "Петер Фенді вдивляється в тихе домашнє буття. Карл Шиндлер і Йоганн Фрідріх Тремл знімають героїчний ореол із військової машини: замість тріумфу — рекрутство, комора та втомлений крок.",
+            "У полотнах Йозефа Данхаузера («Оголошення заповіту», 1839; «Багатий ненажера», 1836) ця пружина вибухає прихованим бунтом проти порядку, в якому одним належить усе, а іншим — мовчазне терпіння."
+          ],
+          "paragraphsDe": [
+            "Der zweite Tag beginnt dort, wo höfische Malerei wegschaut: in engen Stuben und Kasernen, bei den scheinbar Entbehrlichen der kaiserlichen Ordnung.",
+            "Peter Fendi wendet sich dem Alltag von Haus und Kindern zu; Carl Schindler und Johann Friedrich Treml entheroisierten das Militär – Rekrutierung, Kammerdienst und Erschöpfung statt Schlachtenruhm.",
+            "Bei Josef Danhauser (‚Die Testamentseröffnung‘, 1839; ‚Der reiche Prasser‘, 1836) entlädt sich diese Spannung als stiller sozialer Aufstand."
+          ],
+          "paragraphsEn": [
+            "Day Two starts where court painting averts its gaze: crowded rooms, barracks, and charity queues occupied by those the imperial order treated as expendable.",
+            "Peter Fendi turns toward quiet domestic life, while Carl Schindler and Johann Friedrich Treml strip warfare of all heroic gloss—showing conscription, tack-room drudgery, and a condemned soldier’s last evening.",
+            "In Josef Danhauser’s Reading of the Will (1839) and The Rich Glutton (1836), outward Biedermeier realism tightens into a concealed social revolt."
+          ],
+          "museumPlateRu": "В залах и графике: Верхний Бельведер и Альбертина · Шиндлер, Тремл и цикл бунта Данхаузера.",
+          "museumPlateUa": "У залах і графіці: Верхній Бельведер і Альбертіна · Шиндлер, Тремл та Данхаузер.",
+          "museumPlateDe": "In Belvedere & Albertina · Schindler, Treml und Danhausers sozialkritische Hauptwerke.",
+          "museumPlateEn": "Belvedere & Albertina · Schindler, Treml, and Danhauser’s concealed revolt.",
+          "image": "media/vienna/vie-14-danhauser-testament-1839.jpg",
+          "imageCaptionRu": "Йозеф Данхаузер. Оглашение завещания (1839) — скрытый бунт под маской венской бытовой сцены",
+          "imageCaptionUa": "Йозеф Данхаузер. Оголошення заповіту (1839)",
+          "imageCaptionDe": "Josef Danhauser: Die Testamentseröffnung (1839)",
+          "imageCaptionEn": "Josef Danhauser: The Reading of the Will (1839)"
+        },
+        {
+          "num": "ACT III · DAY 3",
+          "numRu": "АКТ III · ДЕНЬ 3",
+          "numUa": "АКТ III · ДЕНЬ 3",
+          "numDe": "AKT III · TAG 3",
+          "numEn": "ACT III · DAY 3",
+          "titleRu": "Цена памяти: биополитика тепла и ранние смерти",
+          "titleUa": "Ціна пам’яті: біополітика тепла й ранні смерті",
+          "titleDe": "Der Preis des Sehens: Wärme, Kälte und früher Tod",
+          "titleEn": "The Price of Memory: Biopolitics of Warmth & Early Deaths",
+          "tone": "cold",
+          "paragraphsRu": [
+            "Третий день вскрывает скрытую биополитику эпохи Меттерниха. Тепло, сухой воздух и ровный обогрев комнат не были бытовой мелочью — они напрямую распределяли вероятность дожить до старости.",
+            "Аристократия и её портретисты — Иоганн Петер Крафт (прожил 76 лет), Фридрих фон Амерлинг (84 года) — существовали внутри утеплённых покоев, стабильных гонораров и врачебного ухода.",
+            "Создатели бытового жанра, вплотную делившие сырые, неровно топившиеся каморки со своими моделями, словно переняли их смертность: Карл Шиндлер умер в 21 год, Йоганн Фридрих Тремл — в 36, Йозеф Данхаузер — в 40, Петер Фенди — в 46. Они подарили простым людям бессмертие ценой собственного дыхания."
+          ],
+          "paragraphsUa": [
+            "Третій день розкриває приховану біополітику епохи Меттерніха. Тепло, сухе повітря та стабільне опалення безпосередньо визначали тривалість життя у Відні.",
+            "Аристократія і її портретисти (Крафт — 76 років, Амерлінг — 84 роки) жили в теплих салонах і забезпечених майстернях.",
+            "Творці побутового жанру, які розділяли сирі й холодні кімнати зі своїми героями, пішли надто рано: Карл Шиндлер помер у 21 рік, Тремл — у 36, Данхаузер — у 40, Фенді — у 46."
+          ],
+          "paragraphsDe": [
+            "Tag 3 legt die stille Biopolitik von Wärme und Luft in Wien offen: Gleichmäßig beheizte Salons und Kuren sicherten den Porträtisten der Elite (Krafft 76, Amerling 84 Jahre) ein langes Leben.",
+            "Die Schöpfer des Genrebilds teilten hingegen feuchte, unruhige Stuben und Erschöpfung mit ihren Modellen: Carl Schindler starb mit 21, Treml mit 36, Danhauser mit 40, Fendi mit 46 Jahren.",
+            "Sie schenkten den Namenlosen Unsterblichkeit – und bezahlten mit ihrer eigenen Verwundbarkeit."
+          ],
+          "paragraphsEn": [
+            "Day Three uncovers the hidden biopolitics of warmth and dampness in Metternich’s Vienna. Evenly heated salons and medical care prolonged life for the aristocracy and their portraitists (Krafft lived to 76, Amerling to 84).",
+            "Genre painters, sharing cold, smoky rooms and relentless labor with their subjects, perished astonishingly young: Carl Schindler died at 21, Treml at 36, Danhauser at 40, Peter Fendi at 46.",
+            "They granted eternity to Vienna’s invisible poor at the cost of their own breath."
+          ],
+          "museumPlateRu": "Сравнение двух полюсов: тёплый блеск салонов и хрупкость мастерских 1830–1840-х.",
+          "museumPlateUa": "Порівняння двох полюсів: теплий блиск салонів і крихкість майстерень 1830–1840-х.",
+          "museumPlateDe": "Zwei Pole Wiens: beheizte Porträtsalons vs. kalte Genreateliers der 1830–1840er.",
+          "museumPlateEn": "Two Viennese poles: heated portrait salons vs. cold genre studios (1830s–1840s).",
+          "image": "media/vienna/vie-09-schindler-rekrutierung.jpg",
+          "imageCaptionRu": "Карл Шиндлер (1821–1842). Рекрутирование — художник, ушедший в 21 год, обессмертив тех, кем платили за войну",
+          "imageCaptionUa": "Карл Шиндлер (1821–1842). Рекрутування",
+          "imageCaptionDe": "Carl Schindler (1821–1842): Die Rekrutierung",
+          "imageCaptionEn": "Carl Schindler (1821–1842): The Conscription"
+        },
+        {
+          "num": "ACT IV · DAYS 4–5 AM",
+          "numRu": "АКТ IV · ДНИ 4–5 УТРО",
+          "numUa": "АКТ IV · ДНІ 4–5 РАНОК",
+          "numDe": "AKT IV · TAG 4–5 VM",
+          "titleRu": "Карта империи, гипнотический сон и прыжок в свет",
+          "titleUa": "Мапа імперії, гіпнотичний сон і стрибок у світло",
+          "titleDe": "Reichskarte, Hypnose und Ausbruch ins Freilicht",
+          "titleEn": "Imperial Map, Hypnotic Sleep & Leap into Sunlight",
+          "tone": "warm",
+          "paragraphsRu": [
+            "Четвёртый день сталкивает в пейзаже две оптики власти. Якоб Альт (панорамы с купола Петерскирхе 1830 и взгляд с воздушного шара 1847) и Рудольф фон Альт захватывают Вену и земли империи в чёткую, управляемую топографическую сеть.",
+            "Но именно в момент кажущейся замкнутости происходит прорыв Вальдмюллера в Пратере (1849) и Венском лесу (1861): солнечный свет разрывает неподвижный чертёж империи как прыжок в потустороннюю реальность.",
+            "На 5-й день утром (09:30–12:30) все линии стягиваются в финал: как гипнотический сон порядка усыпляет взгляд — и как бытовой бунт вместе со светом Вальдмюллера позволяет проснуться."
+          ],
+          "paragraphsUa": [
+            "Четвертий день зіштовхує у пейзажі дві оптики. Якоб Альт (панорами з Петерскірхе 1830) і Рудольф фон Альт беруть Відень та імперію у виміряну картографічну мережу.",
+            "У мить повної фіксації відбувається пленерний прорив Вальдмюллера у Пратері (1849) та Віденському лісі (1861) — сонце розриває замкнутий контур імперії.",
+            "На 5-й день вранці (09:30–12:30) завершальна сесія зводить усе до фіналу: як гіпнотичний сон влади присипляє погляд і як мистецтво повертає здатність прокинутися."
+          ],
+          "paragraphsDe": [
+            "Am vierten Tag prallen zwei Landschaftslogiken aufeinander: Jakob Alts 360°-Panoramen vom Peterskirchendach (1830) und Ballonfahrten (1847) sowie Rudolf von Alts Aquarelltopografie spannen das Reich in ein kontrolliertes Koordinatennetz.",
+            "Gerade dann bricht Waldmüllers Praterlandschaft (1849) und Vorfrühling im Wienerwald (1861) durch den Rahmen ins transzendente Sonnenlicht.",
+            "Am Vormittag des 5. Tages (09:30–12:30) schließt das Finale: wie der hypnotische Schlaf imperialer Ordnung durch Genrerevolte und Pleinair-Licht zerrissen wird."
+          ],
+          "paragraphsEn": [
+            "Day Four pits two visions of landscape against each other: Jakob Alt’s panoramic fixations from St. Peter’s dome (1830) and hot-air balloon views (1847), together with Rudolf von Alt’s sweeping topographies, bind the empire into a controlled visual grid.",
+            "At the instant closure seems total, Waldmüller’s Great Prater Landscape (1849) and Early Spring in the Vienna Woods (1861) shatter the frame with blazing open-air light.",
+            "On Day 5 morning (09:30–12:30), the closing seminar tightens the thesis: how imperial order lulls perception into a hypnotic sleep—and how genre revolt and Waldmüller’s sunlight wake the eye."
+          ],
+          "museumPlateRu": "Точка пробуждения: Петерскирхе → Пратер → утренний финал в зале 5-го дня.",
+          "museumPlateUa": "Точка пробудження: Петерскірхе → Пратер → ранковий фінал у залі 5-го дня.",
+          "museumPlateDe": "Vom Panoramablick der Peterskirche zum Licht des Praters & Abschlussvormittag.",
+          "museumPlateEn": "From Peterskirche’s panorama to Prater’s sunlight & Day 5 morning finale.",
+          "image": "media/vienna/vie-19-waldmueller-prater-1849.jpg",
+          "imageCaptionRu": "Фердинанд Георг Вальдмюллер. Большой Пратерский пейзаж (1849) — прорыв солнечного света за пределы имперской карты",
+          "imageCaptionUa": "Фердинанд Георг Вальдмюллер. Великий пратерський пейзаж (1849)",
+          "imageCaptionDe": "Ferdinand Georg Waldmüller: Große Praterlandschaft (1849)",
+          "imageCaptionEn": "Ferdinand Georg Waldmüller: Great Prater Landscape (1849)"
+        }
+      ],
+      "days": [
+        {
+          "dayNum": 1,
+          "weekdayRu": "ДЕНЬ 1 · ПОЛНЫЙ ДЕНЬ",
+          "weekdayUa": "ДЕНЬ 1 · ПОВНИЙ ДЕНЬ",
+          "weekdayDe": "TAG 1 · VOLLER TAG",
+          "weekdayEn": "DAY 1 · FULL DAY",
+          "titleRu": "Драма австрийского портрета: репрезентация элиты и покупка вечности",
+          "titleUa": "Драма австрійського портрета: репрезентація еліти та купівля вічності",
+          "titleDe": "Das Porträtdrama: Repräsentation der Elite & der Kauf der Ewigkeit",
+          "titleEn": "Drama of the Austrian Portrait: Elite Representation & Buying Eternity",
+          "leadRu": "Сбор группы (6–12 чел.) и проход от парадного щита Крафта и салона Амерлинга к натурному свету Вальдмюллера",
+          "leadUa": "Збір групи (6–12 осіб) та перехід від парадного щита Крафта й Амерлінга до сонячного світла Вальдмюллера",
+          "leadDe": "Ankommen der Gruppe (6–12 Pers.): von Krafft & Amerling bis zu Waldmüllers Freilicht",
+          "leadEn": "Group gathering (6–12 guests): from Krafft & Amerling’s glossy facade to Waldmüller’s sunlight",
+          "morningRu": "09:30–13:00 Сбор в арендованном конференц-зале (группа 6–12 чел.). АКТ I: Иоганн Петер Крафт — институциональный фасад и династическое право («Портрет Франца I»). АКТ II: Фридрих фон Амерлинг — шёлк, драгоценности и уставший взгляд в коронационной мантии 1832 г.",
+          "morningUa": "09:30–13:00 Зустріч у конференц-залі (група 6–12 осіб). АКТ I: Й. П. Крафт — державний фасад («Франц I»). АКТ II: Ф. фон Амерлінг — коштовний салонний блиск і втомлений погляд 1832 р.",
+          "morningDe": "09:30–13:00 Auftakt im Seminarraum (6–12 Pers.). AKT I: Johann Peter Kraffts Staatsfassade. AKT II: Friedrich von Amerlings kostbare Oberflächen und der müde Blick Franz’ I. (1832).",
+          "morningEn": "09:30–13:00 Seminar hall opening (6–12 guests). Act I: J. P. Krafft’s institutional facade of monarchy. Act II: Friedrich von Amerling’s jeweled salon surfaces vs. the emperor’s weary eyes (1832).",
+          "afternoonRu": "14:30–18:30 Верхний Бельведер и залы бидермайера. АКТ III: Мария Крафт — перенос памяти рода в тихий интерьер дома. АКТ IV (ПИК ДНЯ): натурный прорыв Фердинанда Георга Вальдмюллера — прямой солнечный свет против ретуши («Семья доктора Штрауссера» 1834).",
+          "afternoonUa": "14:30–18:30 Верхній Бельведер. АКТ III: Марія Крафт — приватна достовірність дому. АКТ IV (ПІК ДНЯ): бунт Вальдмюллера — пряме сонце проти штучного безсмертя («Родина Штрауссера», 1834).",
+          "afternoonDe": "14:30–18:30 Oberes Belvedere. AKT III: Marie Kraffts stille Hausmemoiren. AKT IV (HÖHEPUNKT): Waldmüllers Durchbruch ins ungeschönte Sonnenlicht (Familie Dr. Eltz / Straußer).",
+          "afternoonEn": "14:30–18:30 Upper Belvedere & Biedermeier rooms. Act III: Marie Krafft’s domestic memory. Act IV (CLIMAX): Waldmüller’s direct sunlight dismantling artificial retouching.",
+          "eveningRu": "19:30–21:00 Круглый стол в конференц-зале: «Портрет как покупка вечности: от венского бидермайера до цифровой эпохи».",
+          "eveningUa": "19:30–21:00 Круглий стіл у залі: «Портрет як купівля вічності: від бідермаєра до цифрової епохи».",
+          "eveningDe": "19:30–21:00 Abendgespräch: ‚Das Porträt als Kauf der Ewigkeit – vom Biedermeier ins digitale Zeitalter‘.",
+          "eveningEn": "19:30–21:00 Roundtable in our seminar room: ‘Portrait as the Purchase of Eternity: From Biedermeier to the Digital Age’."
+        },
+        {
+          "dayNum": 2,
+          "weekdayRu": "ДЕНЬ 2 · ПОЛНЫЙ ДЕНЬ",
+          "weekdayUa": "ДЕНЬ 2 · ПОВНИЙ ДЕНЬ",
+          "weekdayDe": "TAG 2 · VOLLER TAG",
+          "weekdayEn": "DAY 2 · FULL DAY",
+          "titleRu": "Как бытовой жанр обессмертил простых людей",
+          "titleUa": "Як побутовий жанр увічнив простих людей",
+          "titleDe": "Wie die Genremalerei das einfache Volk verewigte",
+          "titleEn": "How Genre Painting Immortalized Ordinary People",
+          "leadRu": "Дегероизация войны у Шиндлера и Тремла, тихий дом Фенди и скрытый социальный бунт Йозефа Данхаузера",
+          "leadUa": "Дегероїзація війни у Шиндлера й Тремла, тихий дім Фенді та прихований бунт Йозефа Данхаузера",
+          "leadDe": "Fendis Hauswelt, Schindlers Entmystifizierung des Militärs & Danhausers verborgene Revolte",
+          "leadEn": "Fendi’s quiet rooms, Schindler & Treml’s de-heroized soldiers, and Danhauser’s concealed revolt",
+          "morningRu": "09:30–13:00 Конференц-зал. АКТ I: Петер Фенди — камерная повседневность обычного дома и детей. АКТ II: Карл Шиндлер («Рекрутирование», «В посудной кладовой») и Иоганн Фридрих Тремл («Прощание рекрута») — снятие парадного ореола с военной машины.",
+          "morningUa": "09:30–13:00 Конференц-зал. АКТ I: Петер Фенді — тихий побут. АКТ II: Карл Шиндлер («Рекрутування», «У коморі») та Йоганн Фрідріх Тремл — дегероїзація військової системи.",
+          "morningDe": "09:30–13:00 Seminarraum. AKT I: Peter Fendis unspektakuläre Häuslichkeit. AKT II: Carl Schindler (‚Die Rekrutierung‘, ‚In der Geschirrkammer‘) & J. F. Treml gegen den militärischen Triumphmythos.",
+          "morningEn": "09:30–13:00 Seminar hall. Act I: Peter Fendi’s quiet domestic eye. Act II: Carl Schindler (Conscription, Tack Room) and J. F. Treml stripping official triumphalism from military service.",
+          "afternoonRu": "14:30–18:30 Залы Бельведера и Альбертины. АКТ III (ПИК ДНЯ): загадка и скрытый бунт Йозефа Данхаузера («Оглашение завещания», «Богатый обжора», «Монастырский суп»). Практикум: как бытовая сценка делает незаметных людей видимыми.",
+          "afternoonUa": "14:30–18:30 Зали Бельведера й Альбертіни. АКТ III (ПІК ДНЯ): прихований бунт Йозефа Данхаузера («Оголошення заповіту», «Багатий ненажера»). Практикум із візуального розбору.",
+          "afternoonDe": "14:30–18:30 Belvedere & Albertina. AKT III (HÖHEPUNKT): Josef Danhausers verborgene Auflehnung (‚Testamentseröffnung‘, ‚Der reiche Prasser‘) + Bildanalyse-Werkstatt.",
+          "afternoonEn": "14:30–18:30 Belvedere & Albertina galleries. Act III (CLIMAX): Josef Danhauser’s Reading of the Will and The Rich Glutton, followed by a visual practicum on making the invisible visible.",
+          "eveningRu": "19:30–21:00 Круглый стол: «Расходный слой и память культуры: как бытовой жанр обессмертил простых людей».",
+          "eveningUa": "19:30–21:00 Круглий стіл: «Витратний шар і пам’ять культури: як побутовий жанр увічнив простих людей».",
+          "eveningDe": "19:30–21:00 Abendgespräch: ‚Verzichtbare Leben und kulturelles Gedächtnis im Wiener Genrebild‘.",
+          "eveningEn": "19:30–21:00 Evening seminar: ‘Expendable Lives & Cultural Memory: How Genre Painting Kept the Unnamed’."
+        },
+        {
+          "dayNum": 3,
+          "weekdayRu": "ДЕНЬ 3 · ПОЛНЫЙ ДЕНЬ",
+          "weekdayUa": "ДЕНЬ 3 · ПОВНИЙ ДЕНЬ",
+          "weekdayDe": "TAG 3 · VOLLER TAG",
+          "weekdayEn": "DAY 3 · FULL DAY",
+          "titleRu": "Цена памяти: загадка ранних смертей создателей бытового жанра",
+          "titleUa": "Ціна пам’яті: загадка ранніх смертей творців побутового жанру",
+          "titleDe": "Der Preis der Erinnerung: Das Rätsel der frühen Tode der Genremaler",
+          "titleEn": "The Price of Memory: Why Vienna’s Genre Painters Died Young",
+          "leadRu": "Биополитика тепла и холода при Меттернихе: почему салонным портретистам доставался долгий век, а авторам бытового жанра — 21–46 лет",
+          "leadUa": "Біополітика тепла й холоду за Меттерніха: чому портретисти жили довго, а автори побутового жанру йшли у 21–46 років",
+          "leadDe": "Metternichs Biopolitik von Wärme und Kälte: Salon-Langlebigkeit vs. früher Tod der Genremaler",
+          "leadEn": "Biopolitics of heat & damp in Metternich’s Vienna: portraitist longevity vs. 21–46-year lifespans",
+          "morningRu": "09:30–13:00 Лекция в зале. АКТ I: Жизнь в тёплых утеплённых покоях (Крафт, Амерлинг) против холодных, сырых комнат с дымящими печами. АКТ II: Холод, лёгочное истощение и край системы у Шиндлера (1821–1842) и Тремла (1816–1852).",
+          "morningUa": "09:30–13:00 Лекція в залі. АКТ I: Тепло привілейованих салонів vs сирі й холодні кімнати. АКТ II: Край системи у Карла Шиндлера (1821–1842) та Йоганна Фрідріха Тремла (1816–1852).",
+          "morningDe": "09:30–13:00 Vormittagsstudium. AKT I: Gleichmäßige Salonwärme vs. feuchte Öfen. AKT II: Am Rand des Systems – Carl Schindler (1821–1842) & J. F. Treml (1816–1852).",
+          "morningEn": "09:30–13:00 Hall study. Act I: Heated salons vs. cold, damp rooms. Act II: Living on the system’s edge—Carl Schindler (d. 21) and J. F. Treml (d. 36).",
+          "afternoonRu": "14:30–18:30 Прогулка от Хофбурга к Музею истории искусств и академическим дворам. АКТ III (ПИК ДНЯ): бедность, расчёт и ранний уход Данхаузера (40 лет) и Фенди (46 лет) + практикум по контрасту биографий и живописи.",
+          "afternoonUa": "14:30–18:30 Маршрут Гофбург — Академія — KHM. АКТ III (ПІК ДНЯ): передчасна смерть Данхаузера (40) й Фенді (46) та візуальний практикум.",
+          "afternoonDe": "14:30–18:30 Hofburg, Akademie & KHM. AKT III (HÖHEPUNKT): Armut, Berechnung und früher Tod bei Danhauser (40) & Fendi (46); Werkstattvergleich.",
+          "afternoonEn": "14:30–18:30 Walk from Hofburg to the Academy & Kunsthistorisches Museum. Act III (CLIMAX): Danhauser (d. 40) & Fendi (d. 46)—paying with mortality for the permanence of the poor.",
+          "eveningRu": "19:30–21:00 Круглый стол: «Тепло привилегий и ранняя смерть: почему создатели бытового жанра уходили первыми».",
+          "eveningUa": "19:30–21:00 Круглий стіл: «Тепло привілеїв і рання смерть: чому творці побутового жанру йшли рано».",
+          "eveningDe": "19:30–21:00 Abendgespräch: ‚Wärme des Privilegs und früher Tod: Die Lebensrechnung der Genremalerei‘.",
+          "eveningEn": "19:30–21:00 Roundtable: ‘Warmth of Privilege & Early Mortality: Why Vienna’s Genre Creators Burned Out Young’."
+        },
+        {
+          "dayNum": 4,
+          "weekdayRu": "ДЕНЬ 4 · ПОЛНЫЙ ДЕНЬ",
+          "weekdayUa": "ДЕНЬ 4 · ПОВНИЙ ДЕНЬ",
+          "weekdayDe": "TAG 4 · VOLLER TAG",
+          "weekdayEn": "DAY 4 · FULL DAY",
+          "titleRu": "Пейзаж: тотальный захват реальности и прыжок в потустороннее",
+          "titleUa": "Пейзаж: тотальне захоплення реальності та стрибок у потойбічне",
+          "titleDe": "Landschaft: Totale Erfassung der Welt & Ausbruch ins Transzendente",
+          "titleEn": "Landscape: Total Capture of Reality & Leap Beyond Imperial Borders",
+          "leadRu": "Панорамная карта Вены Якоба Альта, имперская акварель Рудольфа фон Альта и пленэрный прорыв Вальдмюллера",
+          "leadUa": "Панорамна мапа Відня Якоба Альта, акварель Рудольфа фон Альта та пленерний прорив Вальдмюллера",
+          "leadDe": "Jakob Alts Stadtvermessung, Rudolf von Alts bewegliche Reichsoptik & Waldmüllers Sonnenbruch",
+          "leadEn": "Jakob Alt’s panoramic grid, Rudolf von Alt’s mobile optics, and Waldmüller’s Prater/Wienerwald sunlight",
+          "morningRu": "09:30–13:00 Конференц-зал и точка Петерскирхе — Штефансдом. АКТ I: Якоб Альт — 360°-фиксация Вены и границ мира с купола Петерскирхе (1830) и воздушного шара (1847). АКТ II: Рудольф фон Альт — лёгкая акварель, незаметно скрепляющая пространство всей империи.",
+          "morningUa": "09:30–13:00 Конференц-зал і Петерскірхе. АКТ I: Якоб Альт — тотальна фіксація Відня з бані Петерскірхе (1830) та аеростата (1847). АКТ II: Рудольф фон Альт — рухома оптика імперії.",
+          "morningDe": "09:30–13:00 Seminar & Peterskirche/Stephansdom. AKT I: Jakob Alts Totalkontrolle über Wien (1830/1847). AKT II: Rudolf von Alts leichtes Aquarell als Netz der Monarchie.",
+          "morningEn": "09:30–13:00 Seminar & St. Peter’s / Stephansdom. Act I: Jakob Alt’s panoramic fixations of Vienna (1830, 1847). Act II: Rudolf von Alt’s fluid watercolors binding the empire into a grid.",
+          "afternoonRu": "14:30–18:30 Прогулка через Штадтпарк к Пратеру и натурное чтение. АКТ III: Неожиданный возврат к пленэру Фердинанда Георга Вальдмюллера («Большой Пратерский пейзаж» 1849, «Ранней весной в Венском лесу» 1861) — свет как прыжок за любые границы.",
+          "afternoonUa": "14:30–18:30 Штадтпарк і Пратер. АКТ III: Повернення до пленеру Вальдмюллера («Великий пратерський пейзаж», «Ранньою весною у Віденському лісі») — світло як стрибок за межі мапи.",
+          "afternoonDe": "14:30–18:30 Stadtpark & Prater. AKT III: Waldmüllers Durchbruch ins Freilicht (‚Praterlandschaft‘ 1849, ‚Vorfrühling im Wienerwald‘ 1861) – Licht als Sprengung imperialer Konturen.",
+          "afternoonEn": "14:30–18:30 Walk through Stadtpark toward Prater. Act III: Waldmüller’s astonishing turn to open-air light (Great Prater Landscape 1849, Early Spring in the Vienna Woods 1861).",
+          "eveningRu": "19:30–21:00 Круглый стол: «Карта империи или выход за пределы: борьба за фиксацию мира в пейзаже».",
+          "eveningUa": "19:30–21:00 Круглий стіл: «Мапа імперії чи вихід за межі: боротьба за фіксацію світу у пейзажі».",
+          "eveningDe": "19:30–21:00 Rundgespräch: ‚Landkarte der Macht oder Ausbruch – Kampf um die Sichtbarkeit in der Landschaft‘.",
+          "eveningEn": "19:30–21:00 Evening forum: ‘Imperial Map vs. Transcendence: The Battle Over Landscape’."
+        },
+        {
+          "dayNum": 5,
+          "weekdayRu": "ДЕНЬ 5 · УТРЕННЯЯ ФИНАЛЬНАЯ СЕССИЯ",
+          "weekdayUa": "ДЕНЬ 5 · РАНКОВА ФІНАЛЬНА СЕСІЯ",
+          "weekdayDe": "TAG 5 · VORMITTAGS-FINALE",
+          "weekdayEn": "DAY 5 · MORNING CLOSING SESSION",
+          "titleRu": "Механика власти империи, гипнотический сон и пробуждение",
+          "titleUa": "Механіка влади імперії, гіпнотичний сон і пробудження",
+          "titleDe": "Mechanik imperialer Macht, hypnotischer Schlaf & Erwachen",
+          "titleEn": "Imperial Power Mechanics, Hypnotic Sleep & Awakening",
+          "leadRu": "Формат первой половины дня (09:30–12:30): сжатый синтез 4 дней о том, как порядок усыпляет взгляд — и чем его будит искусство",
+          "leadUa": "Формат першої половини дня (09:30–12:30): стислий синтез 4 днів про гіпноз порядку та пробудження через мистецтво",
+          "leadDe": "Halbtages-Finale (09:30–12:30): Verdichtung der 4 Tage über die Hypnose der Ordnung & das Erwachen",
+          "leadEn": "Half-day morning synthesis (09:30–12:30): how imperial order lulls perception—and how art breaks the trance",
+          "morningRu": "09:30–10:45 Закрытое собрание в зале. АКТ I: Гипнотический сон империи и жернова власти — как репрезентация, тепло привилегий и картографический покой усыпляют сознание.",
+          "morningUa": "09:30–10:45 Закриті збори у залі. АКТ I: Гіпнотичний сон імперії та жорна влади — як видимий спокій присипляє свідомість.",
+          "morningDe": "09:30–10:45 Geschlossene Runde im Saal. AKT I: Der hypnotische Halbschlaf durch Pracht, Wärme-Privileg und feste Grenzen – und die Mahlsteine darunter.",
+          "morningEn": "09:30–10:45 Closed morning session. Act I: Imperial hypnotic sleep and the millstones of power—how order numbs perception.",
+          "afternoonRu": "11:00–12:30 АКТ II: Разрыв гипноза и пробуждение — как скрытый бунт бытового жанра (Фенди, Шиндлер, Тремл, Данхаузер) и натурное солнце Вальдмюллера позволяют очнуться и увидеть мир без маски.",
+          "afternoonUa": "11:00–12:30 АКТ II: Розрив гіпнозу й пробудження — побутовий бунт і сонячні полотна Вальдмюллера відкривають реальність без маски.",
+          "afternoonDe": "11:00–12:30 AKT II: Riss in der Hypnose – das Erwachen durch die ungeschönte Genrewelt und Waldmüllers Sonnenlicht.",
+          "afternoonEn": "11:00–12:30 Act II: Breaking the hypnosis—awakening through Vienna’s genre rebels and Waldmüller’s unfiltered sunlight.",
+          "eveningRu": "12:30 Прощание, вручение памятного каталога-брошюры с архивом Вены и отъезд участников.",
+          "eveningUa": "12:30 Прощання, передача пам’ятного архівного каталогу Відня та від’їзд учасників.",
+          "eveningDe": "12:30 Verabschiedung, gedrucktes Wien-Dossier als Erinnerungsgabe und individuelle Abreise.",
+          "eveningEn": "12:30 Farewell, keepsake Vienna research booklet for participants, and individual departure."
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "vie-art-1",
+          "category": "portrait",
+          "dayRef": "День 1 · Акт I",
+          "year": "1820-е",
+          "src": "media/vienna/vie-01-krafft-franz-portrait.jpg",
+          "titleRu": "Портрет императора Франца I Австрийского",
+          "titleUa": "Портрет імператора Франца I Австрійського",
+          "titleDe": "Kaiser Franz I. von Österreich",
+          "titleEn": "Emperor Franz I of Austria",
+          "authorRu": "Иоганн Петер Крафт · Верхний Бельведер",
+          "authorUa": "Йоганн Петер Крафт · Верхній Бельведер",
+          "authorDe": "Johann Peter Krafft · Oberes Belvedere",
+          "authorEn": "Johann Peter Krafft · Upper Belvedere",
+          "noteRu": "Институциональный фасад власти: личная уязвимость полностью подчинена мундиру, орденам и династическому ряду.",
+          "noteUa": "Інституційний фасад влади: особиста вразливість підпорядкована мундиру й династії.",
+          "noteDe": "Die staatliche Fassade: Der Mensch tritt hinter Uniform, Orden und dynastische Kontinuität zurück.",
+          "noteEn": "Institutional state facade: personal vulnerability subordinated to uniform, medals, and dynastic permanence."
+        },
+        {
+          "id": "vie-art-2",
+          "category": "portrait",
+          "dayRef": "День 1 · Акт I",
+          "year": "1820–1837",
+          "src": "media/vienna/vie-02-krafft-audienz.jpg",
+          "titleRu": "Император Франц I даёт общую аудиенцию",
+          "titleUa": "Імператор Франц I надає загальну аудієнцію",
+          "titleDe": "Kaiser Franz I. erteilt allgemeine Audienz",
+          "titleEn": "Emperor Franz I Granting a General Audience",
+          "authorRu": "Иоганн Петер Крафт · Хофбург / Бельведер",
+          "authorUa": "Йоганн Петер Крафт · Гофбург / Бельведер",
+          "authorDe": "Johann Peter Krafft · Hofburg / Belvedere",
+          "authorEn": "Johann Peter Krafft · Hofburg / Belvedere",
+          "noteRu": "Ритуал управляемой близости: порядок империи выглядит отеческим и спокойным в каждом жесте приёма просителей.",
+          "noteUa": "Ритуал керованої близькості: спокійна видимість імперського порядку.",
+          "noteDe": "Das Ritual geordneter Nähe zwischen Thron und Untertanen im Herzen der Hofburg.",
+          "noteEn": "Ritual of controlled proximity: imperial rule staged as calm paternal audience inside Hofburg."
+        },
+        {
+          "id": "vie-art-3",
+          "category": "portrait",
+          "dayRef": "День 1 · Акт II",
+          "year": "1832",
+          "src": "media/vienna/vie-03-amerling-franz-1832.jpg",
+          "titleRu": "Император Франц I в коронационной мантии",
+          "titleUa": "Імператор Франц I у коронаційній мантії",
+          "titleDe": "Kaiser Franz I. im österreichischen Krönungsornat",
+          "titleEn": "Emperor Franz I in Austrian Coronation Robes",
+          "authorRu": "Фридрих фон Амерлинг · Верхний Бельведер / KHM",
+          "authorUa": "Фрідріх фон Амерлінг · Верхній Бельведер / KHM",
+          "authorDe": "Friedrich von Amerling · Belvedere / KHM",
+          "authorEn": "Friedrich von Amerling · Belvedere / KHM",
+          "noteRu": "Барочная тяжесть горностая и драгоценного блеска спорит здесь с глубоким, уставшим взглядом стареющего монарха.",
+          "noteUa": "Барокова вага мантії та коштовностей сперечається зі втомленим поглядом монарха.",
+          "noteDe": "Barockes Hermelin und Juwelenglanz im Widerstreit mit dem müden Blick des alten Monarchen.",
+          "noteEn": "Baroque robes and jeweled glitter straining against the exhausted eyes of an aging monarch."
+        },
+        {
+          "id": "vie-art-4",
+          "category": "portrait",
+          "dayRef": "День 1 · Акт II",
+          "year": "1832",
+          "src": "media/vienna/vie-04-amerling-eskeles.jpg",
+          "titleRu": "Портрет баронессы Цецилии фон Эскелес",
+          "titleUa": "Портрет баронеси Цецилії фон Ескелес",
+          "titleDe": "Bildnis der Freifrau Cecilie von Eskeles",
+          "titleEn": "Portrait of Baroness Cecilie von Eskeles",
+          "authorRu": "Фридрих фон Амерлинг · Верхний Бельведер",
+          "authorUa": "Фрідріх фон Амерлінг · Верхній Бельведер",
+          "authorDe": "Friedrich von Amerling · Oberes Belvedere",
+          "authorEn": "Friedrich von Amerling · Upper Belvedere",
+          "noteRu": "Салонная «покупка вечности»: материальный лоск шёлка и тёплой защиты покоя, где время словно замирает.",
+          "noteUa": "Салонна «купівля вічності»: блиск шовку та захищений спокій еліти.",
+          "noteDe": "Salonhafte Perfektion von Seide, Licht und geschütztem Reichtum der Wiener Finanzelite.",
+          "noteEn": "Salon eternity in satin: luminous drapery and sheltered privilege where mortality feels kept at bay."
+        },
+        {
+          "id": "vie-art-5",
+          "category": "portrait",
+          "dayRef": "День 1 · Акт III",
+          "year": "1830-е",
+          "src": "media/vienna/vie-05-krafft-marie-desk.jpg",
+          "titleRu": "Мария Крафт за письменным столом",
+          "titleUa": "Марія Крафт за письмовим столом",
+          "titleDe": "Marie Krafft am Schreibtisch",
+          "titleEn": "Marie Krafft at Her Desk",
+          "authorRu": "Иоганн Петер Крафт · Венский круг",
+          "authorUa": "Йоганн Петер Крафт · Віденське коло",
+          "authorDe": "Johann Peter Krafft · Wiener Kreis",
+          "authorEn": "Johann Peter Krafft · Vienna Circle",
+          "noteRu": "Уход репрезентации из дворца в частную комнату: вечность сохраняется для семьи, а не для империи.",
+          "noteUa": "Перехід репрезентації з палацу до приватної кімнати родини.",
+          "noteDe": "Rückzug der Repräsentation aus dem Staatssaal in die vertrauliche Privatsphäre des Hauses.",
+          "noteEn": "Representation retreats from state hall to private study—preserving family rather than empire."
+        },
+        {
+          "id": "vie-art-6",
+          "category": "portrait",
+          "dayRef": "День 1 · Акт III",
+          "year": "ок. 1835",
+          "src": "media/vienna/vie-06-marie-krafft-self.jpg",
+          "titleRu": "Автопортрет Марии Крафт",
+          "titleUa": "Автопортрет Марії Крафт",
+          "titleDe": "Selbstbildnis der Marie Krafft",
+          "titleEn": "Self-Portrait by Marie Krafft",
+          "authorRu": "Мария Крафт (1812–1885)",
+          "authorUa": "Марія Крафт (1812–1885)",
+          "authorDe": "Marie Krafft (1812–1885)",
+          "authorEn": "Marie Krafft (1812–1885)",
+          "noteRu": "Камерная достоверность без монументального лоска: тихая фиксация воротничка, взгляда и живого присутствия.",
+          "noteUa": "Камерна достовірність без салонного пафосу.",
+          "noteDe": "Stille Authentizität von Kragen, Blick und eigener Gegenwart ohne höfisches Pathos.",
+          "noteEn": "Intimate documentary honesty without monumentality: collar, gaze, and quiet self-possession."
+        },
+        {
+          "id": "vie-art-7",
+          "category": "portrait",
+          "dayRef": "День 1 · Акт IV",
+          "year": "1836",
+          "src": "media/vienna/vie-07-waldmueller-louise-mayer.jpg",
+          "titleRu": "Портрет Луизы Майер (в прямом натурном свете)",
+          "titleUa": "Портрет Луїзи Майєр (натурне світло)",
+          "titleDe": "Bildnis der Louise Mayer (1836)",
+          "titleEn": "Portrait of Louise Mayer (1836)",
+          "authorRu": "Фердинанд Георг Вальдмюллер · Верхний Бельведер",
+          "authorUa": "Фердинанд Георг Вальдмюллер · Верхній Бельведер",
+          "authorDe": "Ferdinand Georg Waldmüller · Belvedere",
+          "authorEn": "Ferdinand Georg Waldmüller · Upper Belvedere",
+          "noteRu": "Прямой оптический свет без салонного смягчения: Вальдмюллер доказывает, что только беспощадная натура даёт подлинную вечность.",
+          "noteUa": "Пряме оптичне світло без салонного пом’якшення.",
+          "noteDe": "Kompromisslose optische Klarheit statt geschönter Lasuren.",
+          "noteEn": "Unsparing optical clarity without salon flattery: nature itself becomes the test of permanence."
+        },
+        {
+          "id": "vie-art-8",
+          "category": "portrait",
+          "dayRef": "День 1 · Акт IV",
+          "year": "ок. 1835",
+          "src": "media/vienna/vie-08-waldmueller-juettner.jpg",
+          "titleRu": "Картограф профессор Йозеф Юттнер с супругой",
+          "titleUa": "Картограф професор Йозеф Юттнер із дружиною",
+          "titleDe": "Der Kartograph Professor Josef Jüttner und seine Gattin",
+          "titleEn": "Professor Josef Jüttner and His Wife",
+          "authorRu": "Фердинанд Георг Вальдмюллер",
+          "authorUa": "Фердинанд Георг Вальдмюллер",
+          "authorDe": "Ferdinand Georg Waldmüller",
+          "authorEn": "Ferdinand Georg Waldmüller",
+          "noteRu": "Учёный-картограф и его жена в жёстком натурном свете: символичная встреча точной оптики и семейного портрета.",
+          "noteUa": "Картограф у жорсткому натурному світлі — зустріч точної оптики та портрета.",
+          "noteDe": "Ein Kartograph im ungeschönten Tageslicht: Schnittpunkt von Vermessung und Charakterstudie.",
+          "noteEn": "A cartographer and his wife in crisp daylight—a fitting bridge between optical precision and portrait truth."
+        },
+        {
+          "id": "vie-art-9",
+          "category": "genre",
+          "dayRef": "День 2 · Акт II",
+          "year": "1838",
+          "src": "media/vienna/vie-09-schindler-rekrutierung.jpg",
+          "titleRu": "Рекрутирование (Die Rekrutierung)",
+          "titleUa": "Рекрутування (Die Rekrutierung)",
+          "titleDe": "Die Rekrutierung",
+          "titleEn": "The Conscription (Die Rekrutierung)",
+          "authorRu": "Карл Шиндлер (1821–1842)",
+          "authorUa": "Карл Шиндлер (1821–1842)",
+          "authorDe": "Carl Schindler (1821–1842)",
+          "authorEn": "Carl Schindler (1821–1842)",
+          "noteRu": "Дегероизация военной системы: вместо парадного триумфа — обыденный торг и обречённая усталость рядовых.",
+          "noteUa": "Дегероїзація військової системи замість тріумфу.",
+          "noteDe": "Entmystifizierung der Armee: Alltag und Druck der Aushebung statt Siegespathos.",
+          "noteEn": "De-heroization of military power: everyday resignation instead of imperial triumph."
+        },
+        {
+          "id": "vie-art-10",
+          "category": "genre",
+          "dayRef": "День 2 · Акт II",
+          "year": "1840",
+          "src": "media/vienna/vie-10-schindler-geschirrkammer.jpg",
+          "titleRu": "В посудной / шорной кладовой",
+          "titleUa": "У коморі зі спорядженням",
+          "titleDe": "In der Geschirrkammer",
+          "titleEn": "In the Harness Room",
+          "authorRu": "Карл Шиндлер · Верхний Бельведер",
+          "authorUa": "Карл Шиндлер · Верхній Бельведер",
+          "authorDe": "Carl Schindler · Oberes Belvedere",
+          "authorEn": "Carl Schindler · Upper Belvedere",
+          "noteRu": "Рутина службы в прохладной подсобке: солдат показан не героем, а уставшим работником чужой машины.",
+          "noteUa": "Рутина служби у холодній комірчині.",
+          "noteDe": "Der graue Dienstalltag eines Soldaten abseits jeder Schlachtenrhetorik.",
+          "noteEn": "Cold back-room labor of soldiering, stripped of battle mythology."
+        },
+        {
+          "id": "vie-art-11",
+          "category": "genre",
+          "dayRef": "День 3 · Акт II",
+          "year": "1841",
+          "src": "media/vienna/vie-11-schindler-letzte-abend.jpg",
+          "titleRu": "Последний вечер приговорённого к смерти солдата",
+          "titleUa": "Останній вечір засудженого до смерті солдата",
+          "titleDe": "Der letzte Abend eines zum Tode verurteilten Soldaten",
+          "titleEn": "The Last Evening of a Condemned Soldier",
+          "authorRu": "Карл Шиндлер (1821–1842)",
+          "authorUa": "Карл Шиндлер (1821–1842)",
+          "authorDe": "Carl Schindler (1821–1842)",
+          "authorEn": "Carl Schindler (1821–1842)",
+          "noteRu": "Холод каземата и близость конца. Автор, подаривший память этому солдату, сам не доживёт до 22 лет.",
+          "noteUa": "Холод каземату і близькість кінця — автор сам піде у 21 рік.",
+          "noteDe": "Kälte der Kasematte und Nähe des Endes – gemalt kurz vor Schindlers eigenem Tod mit 21.",
+          "noteEn": "Stone coldness before execution—painted by an artist who himself died at 21."
+        },
+        {
+          "id": "vie-art-12",
+          "category": "genre",
+          "dayRef": "День 2 · Акт II",
+          "year": "ок. 1850",
+          "src": "media/vienna/vie-12-treml-abschied-rekruten.jpg",
+          "titleRu": "Прощание рекрута",
+          "titleUa": "Прощання рекрута",
+          "titleDe": "Der Abschied des Rekruten",
+          "titleEn": "The Recruit’s Farewell",
+          "authorRu": "Иоганн Фридрих Тремл (1816–1852)",
+          "authorUa": "Йоганн Фрідріх Тремл (1816–1852)",
+          "authorDe": "Johann Friedrich Treml (1816–1852)",
+          "authorEn": "Johann Friedrich Treml (1816–1852)",
+          "noteRu": "Тихая уязвимость частного расставания без фанфар — человек перед отправкой в чужой расчёт.",
+          "noteUa": "Тиха вразливість приватного прощання без фанфар.",
+          "noteDe": "Stille Verwundbarkeit beim Abschied ohne Trommelwirbel.",
+          "noteEn": "Quiet vulnerability of parting before stepping into the machinery of service."
+        },
+        {
+          "id": "vie-art-13",
+          "category": "genre",
+          "dayRef": "День 3 · Акт II",
+          "year": "1850",
+          "src": "media/vienna/vie-13-treml-begegnung-bergen.jpg",
+          "titleRu": "Встреча в горах",
+          "titleUa": "Зустріч у горах",
+          "titleDe": "Begegnung in den Bergen (1850)",
+          "titleEn": "Encounter in the Mountains (1850)",
+          "authorRu": "Иоганн Фридрих Тремл · Верхний Бельведер",
+          "authorUa": "Йоганн Фрідріх Тремл · Верхній Бельведер",
+          "authorDe": "Johann Friedrich Treml · Oberes Belvedere",
+          "authorEn": "Johann Friedrich Treml · Upper Belvedere",
+          "noteRu": "Периферия империи: короткая встреча на горной дороге, где жест важнее официальной хроники.",
+          "noteUa": "Периферія імперії: коротка зустріч на гірській дорозі.",
+          "noteDe": "An der Peripherie des Reiches zählt die Geste der Menschen, nicht die Chronik.",
+          "noteEn": "At the empire’s edge, human gesture outweighs official chronicle."
+        },
+        {
+          "id": "vie-art-14",
+          "category": "genre",
+          "dayRef": "День 2 · Акт III",
+          "year": "1839",
+          "src": "media/vienna/vie-14-danhauser-testament-1839.jpg",
+          "titleRu": "Оглашение завещания",
+          "titleUa": "Оголошення заповіту",
+          "titleDe": "Die Testamentseröffnung (1839)",
+          "titleEn": "The Reading of the Will (1839)",
+          "authorRu": "Йозеф Данхаузер · Верхний Бельведер",
+          "authorUa": "Йозеф Данхаузер · Верхній Бельведер",
+          "authorDe": "Josef Danhauser · Oberes Belvedere",
+          "authorEn": "Josef Danhauser · Upper Belvedere",
+          "noteRu": "За внешней сценой нравов — жёсткий разлом между алчным расчётом и теми, кто остаётся ни с чем.",
+          "noteUa": "За побутовою сценкою — жорсткий розлом між розрахунком і знедоленням.",
+          "noteDe": "Hinter der bürgerlichen Genreszene klafft der kalte Riss zwischen Habgier und Enterbung.",
+          "noteEn": "Beneath apparent domestic comedy lies a harsh split between calculation and dispossession."
+        },
+        {
+          "id": "vie-art-15",
+          "category": "genre",
+          "dayRef": "День 2 · Акт III",
+          "year": "1836",
+          "src": "media/vienna/vie-15-danhauser-prasser-1836.jpg",
+          "titleRu": "Богатый обжора (Богач и Лазарь)",
+          "titleUa": "Багатий ненажера (Багач і Лазар)",
+          "titleDe": "Der reiche Prasser (1836)",
+          "titleEn": "The Rich Glutton (1836)",
+          "authorRu": "Йозеф Данхаузер · Верхний Бельведер",
+          "authorUa": "Йозеф Данхаузер · Верхній Бельведер",
+          "authorDe": "Josef Danhauser · Oberes Belvedere",
+          "authorEn": "Josef Danhauser · Upper Belvedere",
+          "noteRu": "Скрытый бунт: пир за счёт оставленных у порога в холоде — библейская маска для социальной критики Вены 1830-х.",
+          "noteUa": "Прихований бунт під біблійною маскою: бенкет поруч із голодом і холодом.",
+          "noteDe": "Verborgene Gesellschaftskritik: schwelgende Wärme neben Ausgrenzung vor der Schwelle.",
+          "noteEn": "Concealed revolt in biblical guise: gilded feasting alongside hunger at the threshold."
+        },
+        {
+          "id": "vie-art-16",
+          "category": "genre",
+          "dayRef": "День 3 · Акт III",
+          "year": "1838",
+          "src": "media/vienna/vie-16-danhauser-klostersuppe.jpg",
+          "titleRu": "Монастырский суп (Die Klostersuppe)",
+          "titleUa": "Монастирський суп (Die Klostersuppe)",
+          "titleDe": "Die Klostersuppe (1838)",
+          "titleEn": "The Monastery Soup (1838)",
+          "authorRu": "Йозеф Данхаузер (1805–1845) · Бельведер",
+          "authorUa": "Йозеф Данхаузер (1805–1845) · Бельведер",
+          "authorDe": "Josef Danhauser (1805–1845) · Belvedere",
+          "authorEn": "Josef Danhauser (1805–1845) · Belvedere",
+          "noteRu": "Цена выживания и благотворительности без прикрас. Данхаузер уйдёт в 40 лет, дав беднякам право на образ.",
+          "noteUa": "Ціна виживання без прикрас — сам автор піде у 40 років.",
+          "noteDe": "Alltag von Bedürftigkeit ohne falsche Rührung – gemalt von einem Meister, der mit 40 starb.",
+          "noteEn": "Charity and survival without sentimentality, painted by a master who died at 40."
+        },
+        {
+          "id": "vie-art-17",
+          "category": "city",
+          "dayRef": "День 4 · Акт I",
+          "year": "1830",
+          "src": "media/vienna/vie-17-alt-panorama-peterskirche-1830.jpg",
+          "titleRu": "Панорама Вены на восток с купола Петерскирхе",
+          "titleUa": "Панорама Відня на схід з бані Петерскірхе",
+          "titleDe": "Panorama von Wien von der Peterskirche gegen Osten (1830)",
+          "titleEn": "Panorama of Vienna East from St. Peter’s Dome (1830)",
+          "authorRu": "Якоб Альт · Альбертина / Городской архив",
+          "authorUa": "Якоб Альт · Альбертіна / Міський архів",
+          "authorDe": "Jakob Alt · Albertina / Wien Museum",
+          "authorEn": "Jakob Alt · Albertina / Wien Museum",
+          "noteRu": "Тотальный оптический захват города: каждая крыша и шпиль вписаны в устойчивые координаты имперского порядка.",
+          "noteUa": "Тотальне оптичне захоплення міста з бані Петерскірхе.",
+          "noteDe": "Totalvermessung Wiens von oben: Jedes Dach steht fest in den Koordinaten der Ordnung.",
+          "noteEn": "Total visual capture of Vienna: every roof locked inside an ordered panoramic grid."
+        },
+        {
+          "id": "vie-art-18",
+          "category": "city",
+          "dayRef": "День 4 · Акт I–II",
+          "year": "1847",
+          "src": "media/vienna/vie-18-alt-ballonfahrt-wien-1847.jpg",
+          "titleRu": "Полёт на воздушном шаре над Веной",
+          "titleUa": "Політ на повітряній кулі над Віднем",
+          "titleDe": "Ballonfahrt über Wien (1847)",
+          "titleEn": "Hot-Air Balloon View over Vienna (1847)",
+          "authorRu": "Якоб Альт · Вена 1847",
+          "authorUa": "Якоб Альт · Відень 1847",
+          "authorDe": "Jakob Alt · Wien 1847",
+          "authorEn": "Jakob Alt · Vienna 1847",
+          "noteRu": "Накануне революции 1848 года взгляд с аэростата ещё удерживает Вену как единый, замкнутый сверху чертёж.",
+          "noteUa": "Напередодні 1848 року погляд з аеростата ще тримає Відень як єдине креслення.",
+          "noteDe": "Kurz vor 1848 hält der Ballonblick die gesamte Residenzstadt als ein einziges Netz zusammen.",
+          "noteEn": "On the eve of 1848, an aerial balloon view still holds Vienna inside one seamless cartographic perimeter."
+        },
+        {
+          "id": "vie-art-19",
+          "category": "landscape",
+          "dayRef": "День 4 · Акт III",
+          "year": "1849",
+          "src": "media/vienna/vie-19-waldmueller-prater-1849.jpg",
+          "titleRu": "Большой Пратерский пейзаж",
+          "titleUa": "Великий пратерський пейзаж",
+          "titleDe": "Große Praterlandschaft (1849)",
+          "titleEn": "Great Prater Landscape (1849)",
+          "authorRu": "Фердинанд Георг Вальдмюллер · Верхний Бельведер",
+          "authorUa": "Фердинанд Георг Вальдмюллер · Верхній Бельведер",
+          "authorDe": "Ferdinand Georg Waldmüller · Oberes Belvedere",
+          "authorEn": "Ferdinand Georg Waldmüller · Upper Belvedere",
+          "noteRu": "Прорыв сквозь рамки топографии: свет и живая природа Пратера уже не поддаются имперскому контролю.",
+          "noteUa": "Прорив крізь рамки топографії: світло і природа Пратера вириваються з-під контролю.",
+          "noteDe": "Ausbruch aus der Vermessung: Praterlicht und Luft sprengen die erstarrte Ordnung.",
+          "noteEn": "Breakthrough beyond imperial mapping: Prater light and foliage refuse to be flattened into gridlines."
+        },
+        {
+          "id": "vie-art-20",
+          "category": "landscape",
+          "dayRef": "День 4–5 · Акт II–III",
+          "year": "1861",
+          "src": "media/vienna/vie-20-waldmueller-wienerwald-1861.jpg",
+          "titleRu": "Ранней весной в Венском лесу (Собиратели фиалок)",
+          "titleUa": "Ранньою весною у Віденському лісі (Збирачі фіалок)",
+          "titleDe": "Vorfrühling im Wienerwald (Veilchenpflücker, 1861)",
+          "titleEn": "Early Spring in the Vienna Woods (1861)",
+          "authorRu": "Фердинанд Георг Вальдмюллер · Верхний Бельведер",
+          "authorUa": "Фердинанд Георг Вальдмюллер · Верхній Бельведер",
+          "authorDe": "Ferdinand Georg Waldmüller · Oberes Belvedere",
+          "authorEn": "Ferdinand Georg Waldmüller · Upper Belvedere",
+          "noteRu": "Финальный прыжок в трансцендентный свет: бедные дети и слепящее солнце в лесу разрывают гипнотический сон империи.",
+          "noteUa": "Фінальний стрибок у світло: діти й сліпуче сонце розривають гіпнотичний сон імперії.",
+          "noteDe": "Schlusspunkt des Erwachens: Armutskinder im gleißenden Waldlicht zersprengen den Schlaf des Reiches.",
+          "noteEn": "Final awakening: poor children in dazzling woodland sunlight shatter the empire’s hypnotic dream."
+        }
+      ],
+      "cityMap": {
+        "landmarks": [
+          {
+            "id": "vie-1",
+            "num": "01",
+            "lngLat": [
+              16.3809,
+              48.1915
+            ],
+            "zoom": 15.6,
+            "pitch": 54,
+            "bearing": -16,
+            "modelType": "cathedral",
+            "address": "Prinz-Eugen-Straße 27 · 1030 Wien",
+            "dayRu": "Дни 1, 2, 4 · Верхний Бельведер",
+            "dayUa": "Дні 1, 2, 4 · Верхній Бельведер",
+            "dayDe": "Tage 1, 2, 4 · Oberes Belvedere",
+            "dayEn": "Days 1, 2, 4 · Upper Belvedere",
+            "nameRu": "Верхний Бельведер (Oberes Belvedere)",
+            "nameUa": "Верхній Бельведер (Oberes Belvedere)",
+            "nameDe": "Oberes Belvedere · Biedermeier-Kern",
+            "nameEn": "Upper Belvedere · Biedermeier Core",
+            "conceptRu": "Главный музейный центр маршрута: здесь рядом висят портреты Крафта и Амерлинга, бунт Данхаузера и натурный прорыв Вальдмюллера.",
+            "conceptUa": "Головний музейний центр маршруту: поруч висять Крафт, Амерлінг, Данхаузер і Вальдмюллер.",
+            "conceptDe": "Zentrale Station der Reise: Krafft, Amerling, Danhauser und Waldmüller im unmittelbaren Vergleich.",
+            "conceptEn": "Curatorial heart of the expedition where Krafft, Amerling, Danhauser, and Waldmüller hang side by side.",
+            "historyRu": "Бывший летний дворец принца Евгения Савойского стал домом имперской и австрийской галереи. Именно в этих залах виден контраст между блеском элиты и социальной драмой.",
+            "historyUa": "Колишній літній палац Євгенія Савойського, де зберігається головне зібрання віденського бідермаєра.",
+            "historyDe": "Einst Sommerresidenz Prinz Eugens, heute Heimat der bedeutendsten Biedermeier-Sammlung Wiens.",
+            "historyEn": "Prince Eugene’s Baroque palace houses Vienna’s unmatched Biedermeier core, framing the clash between court luster and genre truth.",
+            "practiceRu": "В дни 1, 2 и 4 группа (6–12 чел.) входит организованной экскурсией в залы бидермайера, выстраивая живую дискуссию у подлинников.",
+            "practiceUa": "У дні 1, 2 та 4 група (6–12 осіб) працює безпосередньо перед оригіналами в залах бідермаєра.",
+            "practiceDe": "An den Tagen 1, 2 und 4 steht die 6–12-köpfige Gruppe direkt vor den Originalen des Biedermeier.",
+            "practiceEn": "Across Days 1, 2, and 4, our group of 6–12 conducts close visual readings in front of the Biedermeier originals.",
+            "artifactsRu": "Амерлинг «Франц I» (1832), Вальдмюллер «Луиза Майер», Данхаузер «Оглашение завещания» (1839), Вальдмюллер «Пратер» (1849).",
+            "artifactsUa": "Амерлінг «Франц I» (1832), Вальдмюллер «Луїза Майєр», Данхаузер «Заповіт» (1839), Вальдмюллер «Пратер» (1849).",
+            "artifactsDe": "Amerling ‚Franz I.‘ (1832), Waldmüller ‚Louise Mayer‘, Danhauser ‚Testamentseröffnung‘ (1839), Waldmüller ‚Prater‘ (1849).",
+            "artifactsEn": "Amerling Franz I (1832), Waldmüller Louise Mayer, Danhauser Reading of the Will (1839), Great Prater Landscape (1849).",
+            "img": "media/vienna/vie-19-waldmueller-prater-1849.jpg"
+          },
+          {
+            "id": "vie-2",
+            "num": "02",
+            "lngLat": [
+              16.3652,
+              48.2065
+            ],
+            "zoom": 15.8,
+            "pitch": 52,
+            "bearing": -18,
+            "modelType": "palace",
+            "address": "Michaelerkuppel / Schweizerhof · 1010 Wien",
+            "dayRu": "Дни 1, 3, 5 · Механика власти",
+            "dayUa": "Дні 1, 3, 5 · Механіка влади",
+            "dayDe": "Tage 1, 3, 5 · Machtmechanik",
+            "dayEn": "Days 1, 3, 5 · Power Mechanics",
+            "nameRu": "Хофбург · Залы аудиенций (Hofburg)",
+            "nameUa": "Гофбург · Зали аудієнцій",
+            "nameDe": "Hofburg · Audienzsäle",
+            "nameEn": "Hofburg · Imperial Audience Halls",
+            "conceptRu": "Дворец, из которого управлялся гипнотический порядок Меттерниха: мундиры, аудиенции и ровный жар императорских печей.",
+            "conceptUa": "Палац, звідки керувався гіпнотичний порядок Меттерніха.",
+            "conceptDe": "Der politische Kern der Monarchie: Audienzrituale, Etikette und wohlbeheizte Sicherheitszonen.",
+            "conceptEn": "Seat of Metternich’s order: staged audiences, court etiquette, and the heated security of the palace.",
+            "historyRu": "В эпоху 1815–1848 гг. в покоях Хофбурга разыгрывался спектакль патриархального согласия, который Крафт перенёс на стены резиденции.",
+            "historyUa": "У 1815–1848 рр. саме тут розігрували виставу спокійного патріархального порядку.",
+            "historyDe": "Zwischen 1815 und 1848 Inszenierungsort einer scheinbar unerschütterlichen väterlichen Ordnung.",
+            "historyEn": "Between 1815 and 1848, the Hofburg staged paternalistic serenity while censorship locked public politics.",
+            "practiceRu": "На месте разбираем контраст парадной мифологии Крафта и скрытого биополитического расчёта империи.",
+            "practiceUa": "На місці розбираємо контраст парадної міфології Крафта та біополітики тепла.",
+            "practiceDe": "Vor Ort kontrastieren wir Kraffts Audienzbild mit der Biopolitik von Wärme und Privileg.",
+            "practiceEn": "On site we contrast Krafft’s audience ritual with the empire’s biopolitics of warmth and longevity.",
+            "artifactsRu": "И. П. Крафт «Император Франц I даёт аудиенцию», Амерлинг «Франц I».",
+            "artifactsUa": "Й. П. Крафт «Імператор Франц I надає аудієнцію».",
+            "artifactsDe": "Krafft ‚Kaiser Franz I. erteilt Audienz‘.",
+            "artifactsEn": "J. P. Krafft General Audience, imperial facade.",
+            "img": "media/vienna/vie-02-krafft-audienz.jpg"
+          },
+          {
+            "id": "vie-3",
+            "num": "03",
+            "lngLat": [
+              16.3683,
+              48.2047
+            ],
+            "zoom": 15.8,
+            "pitch": 52,
+            "bearing": -12,
+            "modelType": "hall",
+            "address": "Albertinaplatz 1 / Schillerplatz · 1010 Wien",
+            "dayRu": "День 2 · Альбертина и Академия",
+            "dayUa": "День 2 · Альбертіна й Академія",
+            "dayDe": "Tag 2 · Albertina & Akademie",
+            "dayEn": "Day 2 · Albertina & Academy",
+            "nameRu": "Альбертина и Академия художеств",
+            "nameUa": "Альбертіна й Академія мистецтв",
+            "nameDe": "Albertina & Akademie der bildenden Künste",
+            "nameEn": "Albertina & Academy of Fine Arts",
+            "conceptRu": "Узел акварели, графики и академического конфликта Вальдмюллера, где Фенди, Шиндлер и Данхаузер превращали рисунки быта в острый документ.",
+            "conceptUa": "Вузол графіки й академічного конфлікту Вальдмюллера.",
+            "conceptDe": "Drehscheibe zwischen Grafik, Fendis Aquarellen, Danhausers Genrebruch und Waldmüllers Akademiestreit.",
+            "conceptEn": "Crossroads of graphic observation, Fendi & Schindler watercolors, and Waldmüller’s fierce battle with academic dogma.",
+            "historyRu": "Именно конфликт Вальдмюллера с Венской академией из-за отказа от тёмной лакировки в пользу прямого солнца стал главным эстетическим скандалом эпохи.",
+            "historyUa": "Конфлікт Вальдмюллера з Академією через натурне світло став головним естетичним зламом епохи.",
+            "historyDe": "Waldmüllers Kampf mit der Akademie gegen die dunkle Atelierlasur erschütterte das Wiener Kunstsystem.",
+            "historyEn": "Waldmüller’s clashes with the Academy over dark studio glazes vs. direct sunlight marked the century’s sharpest aesthetic rupture.",
+            "practiceRu": "Обсуждаем графическую кухню Фенди, Тремла и Шиндлера — почему маленькая акварель точнее большого холста вскрывала уязвимость.",
+            "practiceUa": "Аналізуємо графічну кухню Фенді, Тремла і Шиндлера.",
+            "practiceDe": "Analyse der Zeichen- und Aquarellkunst von Fendi, Treml und Schindler.",
+            "practiceEn": "Examining how intimate watercolors by Fendi, Schindler, and Treml captured vulnerability missed by grand history painting.",
+            "artifactsRu": "Карл Шиндлер «Рекрутирование», Тремл «Прощание рекрута», Данхаузер «Богатый обжора».",
+            "artifactsUa": "Шиндлер «Рекрутування», Тремл «Прощання рекрута», Данхаузер «Багатий ненажера».",
+            "artifactsDe": "Schindler ‚Rekrutierung‘, Treml ‚Abschied‘, Danhauser ‚Der reiche Prasser‘.",
+            "artifactsEn": "Schindler The Conscription, Treml Recruit’s Farewell, Danhauser Rich Glutton.",
+            "img": "media/vienna/vie-14-danhauser-testament-1839.jpg"
+          },
+          {
+            "id": "vie-4",
+            "num": "04",
+            "lngLat": [
+              16.3618,
+              48.2038
+            ],
+            "zoom": 15.6,
+            "pitch": 52,
+            "bearing": -15,
+            "modelType": "palace",
+            "address": "Maria-Theresien-Platz · 1010 Wien",
+            "dayRu": "Дни 1 и 3 · Музей истории искусств",
+            "dayUa": "Дні 1 і 3 · Музей історії мистецтв",
+            "dayDe": "Tage 1 & 3 · Kunsthistorisches Museum",
+            "dayEn": "Days 1 & 3 · Kunsthistorisches Museum",
+            "nameRu": "Музей истории искусств (KHM) · Залы памяти",
+            "nameUa": "Музей історії мистецтв (KHM)",
+            "nameDe": "Kunsthistorisches Museum · Schatzhaus",
+            "nameEn": "Kunsthistorisches Museum · Imperial Vault",
+            "conceptRu": "Габсбургский пантеон вечности: здесь особенно ясно виден контраст между имперским бессмертием и короткими жизнями живописцев быта.",
+            "conceptUa": "Габсбурзький пантеон вічності й контраст із коротким віком жанристів.",
+            "conceptDe": "Der habsburgische Gedächtnistempel als Folie für die kurze Lebensspanne der Genremeister.",
+            "conceptEn": "Habsburg monument to permanence against which the short, cold lives of Vienna’s genre painters stand out.",
+            "historyRu": "Коллекции Габсбургов показывают, как вечность конструировалась в масштабе династии и золота.",
+            "historyUa": "Колекції Габсбургів демонструють, як вічність будувалася в масштабі династії.",
+            "historyDe": "Die Sammlungen zeigen die jahrhundertealte Architektur dynastischer Unsterblichkeit.",
+            "historyEn": "The Habsburg collections reveal centuries of constructing dynastic eternity—framing our Day 3 inquiry.",
+            "practiceRu": "Сравниваем биографические линии: Амерлинг (84) и Крафт (76) против Фенди (46), Данхаузера (40), Тремла (36) и Шиндлера (21).",
+            "practiceUa": "Порівнюємо тривалість життя: Амерлінг (84) і Крафт (76) vs Фенді (46), Данхаузер (40), Тремл (36), Шиндлер (21).",
+            "practiceDe": "Wir legen die Lebensdaten nebeneinander: Amerling (84), Krafft (76) gegen Fendi (46), Danhauser (40), Treml (36), Schindler (21).",
+            "practiceEn": "Comparing biographical timelines side by side: Krafft (76) & Amerling (84) vs. Fendi (46), Danhauser (40), Treml (36), and Schindler (21).",
+            "artifactsRu": "Амерлинг «Император Франц I», «Цецилия фон Эскелес», Мария Крафт «Автопортрет».",
+            "artifactsUa": "Амерлінг «Імператор Франц I», «Цецилія фон Ескелес».",
+            "artifactsDe": "Amerling ‚Franz I.‘, ‚Cecilie von Eskeles‘, Marie Krafft.",
+            "artifactsEn": "Amerling Franz I & Baroness von Eskeles; Marie Krafft Self-Portrait.",
+            "img": "media/vienna/vie-04-amerling-eskeles.jpg"
+          },
+          {
+            "id": "vie-5",
+            "num": "05",
+            "lngLat": [
+              16.3702,
+              48.2093
+            ],
+            "zoom": 15.8,
+            "pitch": 54,
+            "bearing": -10,
+            "modelType": "tower",
+            "address": "Petersplatz / Stephansplatz · 1010 Wien",
+            "dayRu": "День 4 · Оптика Якоба Альта",
+            "dayUa": "День 4 · Оптика Якоба Альта",
+            "dayDe": "Tag 4 · Peterskirche & St. Stephan",
+            "dayEn": "Day 4 · Peterskirche & Stephansdom",
+            "nameRu": "Петерскирхе и собор Св. Стефана",
+            "nameUa": "Петерскірхе і собор Св. Стефана",
+            "nameDe": "Peterskirche & Stephansdom · Alt-Panorama",
+            "nameEn": "Peterskirche & St. Stephen’s · Alt’s Panorama",
+            "conceptRu": "Именно с купола Петерскирхе в 1830 г. Якоб Альт развернул круговую 360°-панораму Вены — попытку тотального картографического контроля над городом.",
+            "conceptUa": "З бані Петерскірхе у 1830 р. Якоб Альт розгорнув кругову панораму Відня.",
+            "conceptDe": "Von der Kuppel der Peterskirche entrollte Jakob Alt 1830 sein 360°-Panorama – Raumkontrolle per Pinsel.",
+            "conceptEn": "From St. Peter’s dome in 1830, Jakob Alt painted his 360° panorama—pinning every Vienna street into visual order.",
+            "historyRu": "Круговые панорамы и виды собора Св. Стефана Якоба и Рудольфа фон Альтов превратили всю Австрийскую империю в спокойную, охваченную глазом карту.",
+            "historyUa": "Кругові панорами Якоба і Рудольфа фон Альтів перетворили імперію на осяжну мапу.",
+            "historyDe": "Die Panoramen von Jakob und Rudolf von Alt verwandelten das Reich in eine geordnete Sichtfläche.",
+            "historyEn": "Jakob and Rudolf von Alt’s panoramas turned both Vienna and the monarchy into an all-encompassing cartographic surface.",
+            "practiceRu": "Стоя на оси между Петерскирхе и Штефансдомом, разбираем иллюзию всевидящего взгляда и подготовку пейзажного разлома.",
+            "practiceUa": "На осі між Петерскірхе і Штефансдомом розбираємо ілюзію тотального контролю.",
+            "practiceDe": "Auf der Achse Peterskirche–Stephansdom analysieren wir die Illusion totaler Raumsicht.",
+            "practiceEn": "Standing between St. Peter’s and St. Stephen’s, we dissect the illusion of omniscient spatial control.",
+            "artifactsRu": "Якоб Альт «Панорама с Петерскирхе» (1830), «Полёт на шаре над Веной» (1847).",
+            "artifactsUa": "Якоб Альт «Панорама з Петерскірхе» (1830), «Політ на кулі» (1847).",
+            "artifactsDe": "Jakob Alt ‚Panorama von der Peterskirche‘ (1830), ‚Ballonfahrt über Wien‘ (1847).",
+            "artifactsEn": "Jakob Alt Peterskirche Panorama (1830), Balloon Flight over Vienna (1847).",
+            "img": "media/vienna/vie-17-alt-panorama-peterskirche-1830.jpg"
+          },
+          {
+            "id": "vie-6",
+            "num": "06",
+            "lngLat": [
+              16.3945,
+              48.211
+            ],
+            "zoom": 14.8,
+            "pitch": 50,
+            "bearing": -14,
+            "modelType": "warehouse",
+            "address": "Stadtpark & Prater · 1030 / 1020 Wien",
+            "dayRu": "Дни 4–5 · Прыжок в свет",
+            "dayUa": "Дні 4–5 · Стрибок у світло",
+            "dayDe": "Tage 4–5 · Prater & Erwachen",
+            "dayEn": "Days 4–5 · Prater & Awakening",
+            "nameRu": "Пратер и Штадтпарк · Свет Вальдмюллера",
+            "nameUa": "Пратер і Штадтпарк · Світло Вальдмюллера",
+            "nameDe": "Prater & Stadtpark · Waldmüllers Licht",
+            "nameEn": "Prater & Stadtpark · Waldmüller’s Sunlight",
+            "conceptRu": "Там, где карта империи кончается: в Пратере и Венском лесу натурное солнце Вальдмюллера разрывает гипнотический сон порядка.",
+            "conceptUa": "Там, де закінчується мапа імперії: сонце Вальдмюллера розриває гіпнотичний сон.",
+            "conceptDe": "Wo die Reichskarte endet: Waldmüllers Freilicht im Prater und Wienerwald sprengt den Schlaf der Ordnung.",
+            "conceptEn": "Where the imperial map ends: Waldmüller’s sunlight in Prater and the Vienna Woods breaks the hypnotic spell.",
+            "historyRu": "От ранних вязов Пратера (1831) к «Большому Пратерскому пейзажу» (1849) и «Собирателям фиалок» (1861) природа у Вальдмюллера перерастает топографию в трансцендентный свет.",
+            "historyUa": "Від пратерських в’язів до «Великого пратерського пейзажу» й «Збирачів фіалок» (1861).",
+            "historyDe": "Von den frühen Praterulmen (1831) bis zu den ‚Veilchenpflückern‘ (1861) wächst Licht über die Topografie hinaus.",
+            "historyEn": "From 1831 Prater elms to the 1849 Prater canvas and 1861 Violet Pickers, nature becomes transcendent rupture.",
+            "practiceRu": "Закрытие Дня 4 и подготовка финала Дня 5 утра: как свет и живое внимание выводят зрителя из имперского полусна.",
+            "practiceUa": "Фінальна дискусія Дня 4 та підготовка ранкового завершення Дня 5.",
+            "practiceDe": "Ausklang des 4. Tages und Brücke zum Vormittagsfinale am 5. Tag.",
+            "practiceEn": "Closing walk of Day 4 leading directly into Day 5’s morning synthesis on awakening.",
+            "artifactsRu": "Вальдмюллер «Большой Пратерский пейзаж» (1849), «Ранней весной в Венском лесу» (1861).",
+            "artifactsUa": "Вальдмюллер «Великий пратерський пейзаж» (1849), «Ранньою весною у Віденському лісі» (1861).",
+            "artifactsDe": "Waldmüller ‚Große Praterlandschaft‘ (1849), ‚Vorfrühling im Wienerwald‘ (1861).",
+            "artifactsEn": "Waldmüller Great Prater Landscape (1849), Early Spring in the Vienna Woods (1861).",
+            "img": "media/vienna/vie-20-waldmueller-wienerwald-1861.jpg"
+          }
+        ]
+      },
+      "seo": {
+        "en": {
+          "title": "Vienna Philosophical Expedition (Waitlist) — Hypnosis & Order of Viennese Biedermeier | Dr. Sergii Grygoryshyn",
+          "description": "Special 5-day Vienna Biedermeier dossier (Waitlist, no 2027 dates): Upper Belvedere, Krafft, Amerling, Schindler, Treml, Danhauser, Jakob Alt, and Waldmüller. Interactive 3D map and trial lecture."
+        },
+        "de": {
+          "title": "Wien-Expedition (Warteliste) — Hypnose und Ordnung des Wiener Biedermeier | Dr. Sergii Grygoryshyn",
+          "description": "5-Tage-Dossier Wien (Warteliste ohne 2027-Termin): Oberes Belvedere, Krafft, Amerling, Schindler, Treml, Danhauser, Jakob Alt und Waldmüller mit 3D-Karte."
+        },
+        "ru": {
+          "title": "Вена (лист ожидания) — Гипноз и порядок: тайны венского бидермайера | к.ф.н. Сергей Григоришин",
+          "description": "Полная 5-дневная программа по Вене (лист ожидания, без дат в 2027): Верхний Бельведер, Крафт, Амерлинг, Шиндлер, Тремл, Данхаузер, Якоб Альт и Вальдмюллер. 3D-карта и архив."
+        },
+        "ua": {
+          "title": "Відень (лист очікування) — Гіпноз і порядок: таємниці віденського бідермаєра | к.ф.н. Сергій Григоришин",
+          "description": "Повна 5-денна програма Відня (лист очікування, без дат у 2027): Верхній Бельведер, Крафт, Амерлінг, Шиндлер, Тремл, Данхаузер, Якоб Альт і Вальдмюллер. 3D-мапа й архів."
+        }
+      }
     }
   ],
   "faceComparison": {
@@ -7099,14 +8009,15 @@ window.EXPEDITIONS_DATA = {
   },
   "siteConfig": {
     "baseUrl": "https://dagrosimo.github.io/retreat",
-    "assetVersion": "24",
+    "assetVersion": "25",
     "formEndpoint": "",
     "hideClientBotToken": true,
     "analytics": {
       "umamiWebsiteId": "",
       "umamiSrc": "https://cloud.umami.is/script.js",
       "cloudflareToken": ""
-    }
+    },
+    "groupSize": "6–12"
   },
   "tracks": [
     {
@@ -8037,6 +8948,198 @@ window.EXPEDITIONS_DATA = {
           "thesisDe": "Der Raum lässt die Zeit herein: das unruhige Meer und ein kurzer Sonnenstrahl bannen ein echtes Naturmoment.",
           "thesisRu": "Пространство перестаёт быть схемой и впускает время: море ещё не стихло, а свет заката пробивает тяжёлые тучи.",
           "thesisUa": "Простір перестає бути схемою і впускає живий час: море кипить, а світло прорізає хмари."
+        }
+      }
+    ]
+  },
+  "viennaInteractive": {
+    "eyebrowEn": "INTERACTIVE TRIAL · HYPNOTIC SLEEP & AWAKENING",
+    "eyebrowDe": "INTERAKTIVE PROBE · HYPNOSE & ERWACHEN",
+    "eyebrowRu": "ПРОБНАЯ ЛЕКЦИЯ · ГИПНОТИЧЕСКИЙ СОН И ПРОБУЖДЕНИЕ",
+    "eyebrowUa": "ПРОБНА ЛЕКЦІЯ · ГІПНОТИЧНИЙ СОН І ПРОБУДЖЕННЯ",
+    "titleEn": "Four shifts of Viennese Biedermeier: from imperial glaze to waking light",
+    "titleDe": "Vier Verschiebungen des Wiener Biedermeier: vom Kaiserglanz zum Licht",
+    "titleRu": "Четыре сдвига венского бидермайера: от гипнотического порядка к пробуждению",
+    "titleUa": "Чотири зсуви віденського бідермаєра: від гіпнотичного порядку до пробудження",
+    "leadEn": "Compare four structural tensions straight from the 5-day Vienna syllabus—and jump straight to the matching 3D district.",
+    "leadDe": "Vergleichen Sie vier zentrale Spannungen des Wiener Programms – mit direktem Sprung in die 3D-Stadtkarte.",
+    "leadRu": "Сопоставьте четыре ключевых напряжения из пятидневного маршрута по Вене и перейдите прямо к нужному узлу на 3D-карте.",
+    "leadUa": "Зіставте чотири головні напруги з 5-денної програми Відня й перейдіть одразу до відповідного вузла на 3D-мапі.",
+    "shifts": [
+      {
+        "id": "v1",
+        "num": "01",
+        "year": "1832 ↔ 1836",
+        "landmarkId": "vie-1",
+        "tabEn": "01 · Facade vs. Sun",
+        "tabDe": "01 · Fassade vs. Licht",
+        "tabRu": "01 · Лоск vs. Солнце",
+        "tabUa": "01 · Блиск vs. Сонце",
+        "headlineEn": "Shift 01 · Amerling’s Jeweled Eternity vs. Waldmüller’s Unforgiving Daylight (1832 ↔ 1836)",
+        "headlineDe": "Schub 01 · Amerlings kostbare Fassade gegen Waldmüllers ungeschöntes Tageslicht (1832 ↔ 1836)",
+        "headlineRu": "Сдвиг 01 · Драгоценный лоск Амерлинга против разоблачающего солнца Вальдмюллера (1832 ↔ 1836)",
+        "headlineUa": "Зсув 01 · Коштовний блиск Амерлінга проти нещадного сонця Вальдмюллера (1832 ↔ 1836)",
+        "left": {
+          "tagEn": "AESTHETIC ETERNITY · 1832",
+          "tagDe": "SALONFASSADE · 1832",
+          "tagRu": "ПОКУПКА ВЕЧНОСТИ · 1832",
+          "tagUa": "КУПІВЛЯ ВІЧНОСТІ · 1832",
+          "titleEn": "Amerling: Emperor Franz I in Coronation Robes",
+          "titleDe": "Amerling: Franz I. im Krönungsornat",
+          "titleRu": "Амерлинг: Франц I в коронационной мантии",
+          "titleUa": "Амерлінг: Франц I у коронаційній мантії",
+          "thesisEn": "Velvet, silk, and jewels elevate power into timeless gloss—only the weary human gaze betrays the weight inside.",
+          "thesisDe": "Samt, Seide und Juwelen erheben die Macht zur Zeitlosigkeit – nur der müde Blick verrät das Alter.",
+          "thesisRu": "Шёлк, горностай и сияние камней делают власть вечной — лишь уставший взгляд старика спорит с барочной мантией.",
+          "thesisUa": "Оксамит і коштовності роблять владу вічною — лише втомлений погляд сперечається з парадним блиском.",
+          "image": "media/vienna/vie-03-amerling-franz-1832.jpg"
+        },
+        "right": {
+          "tagEn": "OPTICAL REVOLT · 1836",
+          "tagDe": "NATURDURCHBRUCH · 1836",
+          "tagRu": "НАТУРНЫЙ ПРОРЫВ · 1836",
+          "tagUa": "НАТУРНИЙ ПРОРИВ · 1836",
+          "titleEn": "Waldmüller: Portrait of Louise Mayer",
+          "titleDe": "Waldmüller: Bildnis Louise Mayer",
+          "titleRu": "Вальдмюллер: Портрет Луизы Майер",
+          "titleUa": "Вальдмюллер: Портрет Луїзи Майєр",
+          "thesisEn": "Waldmüller tears off flattering studio glazes: real sunlight proves nature itself—not retouch—is the only true eternity.",
+          "thesisDe": "Waldmüller reißt jede Atelier-Retusche weg: Nur das direkte Sonnenlicht erträgt die Wahrheit des Charakters.",
+          "thesisRu": "Вальдмюллер отменяет салонную ретушь: только прямой свет натуры просвечивает фальшивые маски статуса.",
+          "thesisUa": "Вальдмюллер скасовує салонний ретуш: лише пряме світло натури оголює живу правду.",
+          "image": "media/vienna/vie-07-waldmueller-louise-mayer.jpg"
+        }
+      },
+      {
+        "id": "v2",
+        "num": "02",
+        "year": "1832 ↔ 1839",
+        "landmarkId": "vie-3",
+        "tabEn": "02 · Warmth vs. Revolt",
+        "tabDe": "02 · Wärme vs. Revolte",
+        "tabRu": "02 · Тепло vs. Бунт",
+        "tabUa": "02 · Тепло vs. Бунт",
+        "headlineEn": "Shift 02 · Warm Aristocratic Salons vs. Danhauser’s Concealed Social Revolt (1832 ↔ 1839)",
+        "headlineDe": "Schub 02 · Geheizte Salons vs. Danhausers verborgene soziale Revolte (1832 ↔ 1839)",
+        "headlineRu": "Сдвиг 02 · Тёплые салоны элиты против скрытого бунта бытового жанра (1832 ↔ 1839)",
+        "headlineUa": "Зсув 02 · Теплі салони еліти проти прихованого бунту побутового жанру (1832 ↔ 1839)",
+        "left": {
+          "tagEn": "SHELTERED SALON · LIFE SPAN 84",
+          "tagDe": "BEHEIZTER SALON · AMERLING (84 J.)",
+          "tagRu": "ТЁПЛЫЙ САЛОН · АМЕРЛИНГ (84 ГОДА)",
+          "tagUa": "ТЕПЛИЙ САЛОН · АМЕРЛІНГ (84 РОКИ)",
+          "titleEn": "Amerling: Baroness Cecilie von Eskeles",
+          "titleDe": "Amerling: Freifrau Cecilie von Eskeles",
+          "titleRu": "Амерлинг: Баронесса Цецилия фон Эскелес",
+          "titleUa": "Амерлінг: Баронеса Цецилія фон Ескелес",
+          "thesisEn": "Even heat, rich nutrition, and stable commissions kept portraitists of the elite alive into their 70s and 80s.",
+          "thesisDe": "Gleichmäßige Zimmerwärme und sichere Honorare verlängerten das Leben der Salonmaler bis ins hohe Alter.",
+          "thesisRu": "Утеплённые покои, врачи и устойчивые заказы работали как биополитика продления жизни (Крафт 76, Амерлинг 84).",
+          "thesisUa": "Теплі покої та стабільні замовлення працювали як біополітика довголіття (Крафт 76, Амерлінг 84).",
+          "image": "media/vienna/vie-04-amerling-eskeles.jpg"
+        },
+        "right": {
+          "tagEn": "GENRE REVOLT · DANHAUSER (DIED 40)",
+          "tagDe": "GENREREBELLION · DANHAUSER (40 J.)",
+          "tagRu": "СКРЫТЫЙ БУНТ · ДАНХАУЗЕР (УМЕР В 40)",
+          "tagUa": "ПРИХОВАНИЙ БУНТ · ДАНХАУЗЕР (ПОМЕР У 40)",
+          "titleEn": "Danhauser: The Reading of the Will (1839)",
+          "titleDe": "Danhauser: Die Testamentseröffnung (1839)",
+          "titleRu": "Данхаузер: Оглашение завещания (1839)",
+          "titleUa": "Данхаузер: Оголошення заповіту (1839)",
+          "thesisEn": "Sharing damp, cold rooms with their models, genre masters gave the poor eternity—and died between ages 21 and 46.",
+          "thesisDe": "In feuchten, kalten Stuben schenkten die Genremaler den Armen Unsterblichkeit – und starben zwischen 21 und 46.",
+          "thesisRu": "Разделяя холод и нужду своих героев, создатели бытового жанра подарили им память ценой раннего ухода.",
+          "thesisUa": "Поділяючи холод і злидні своїх героїв, митці подарували їм пам’ять ціною раннього відходу.",
+          "image": "media/vienna/vie-14-danhauser-testament-1839.jpg"
+        }
+      },
+      {
+        "id": "v3",
+        "num": "03",
+        "year": "1820s ↔ 1838",
+        "landmarkId": "vie-2",
+        "tabEn": "03 · Empire vs. Soldier",
+        "tabDe": "03 · Thron vs. Rekrut",
+        "tabRu": "03 · Миф vs. Солдат",
+        "tabUa": "03 · Міф vs. Солдат",
+        "headlineEn": "Shift 03 · Paternal Imperial Ritual vs. De-Heroized Military Reality (1820s ↔ 1838)",
+        "headlineDe": "Schub 03 · Väterliches Thronritual vs. Entzauberung des Militärs (1820er ↔ 1838)",
+        "headlineRu": "Сдвиг 03 · Ритуал имперской аудиенции против дегероизации войны у Шиндлера",
+        "headlineUa": "Зсув 03 · Ритуал імперської аудієнції проти дегероїзації війни у Шиндлера",
+        "left": {
+          "tagEn": "HOFBURG ORDER · KRAFFT",
+          "tagDe": "HOFBURG-ORDNUNG · KRAFFT",
+          "tagRu": "ЩИТ ИМПЕРИИ · КРАФТ",
+          "tagUa": "ЩИТ ІМПЕРІЇ · КРАФТ",
+          "titleEn": "Krafft: Emperor Franz I Granting Audience",
+          "titleDe": "Krafft: Franz I. erteilt Audienz",
+          "titleRu": "Крафт: Франц I даёт аудиенцию",
+          "titleUa": "Крафт: Франц I надає аудієнцію",
+          "thesisEn": "Official art lulls the viewer into feeling the empire is calm, paternal, and seamlessly protective.",
+          "thesisDe": "Die Staatskunst lullt den Blick ein: Die Monarchie erscheint als ruhende, väterliche Ordnung.",
+          "thesisRu": "Парадный порядок убаюкивает взгляд: империя выглядит как неподвижная, отечески заботливая система.",
+          "thesisUa": "Парадний порядок присипляє погляд ілюзією незворушного спокою.",
+          "image": "media/vienna/vie-02-krafft-audienz.jpg"
+        },
+        "right": {
+          "tagEn": "DE-HEROIZED · SCHINDLER (1821–1842)",
+          "tagDe": "ENTHELDUNG · SCHINDLER (1821–1842)",
+          "tagRu": "ДЕГЕРОИЗАЦИЯ · ШИНДЛЕР (УМЕР В 21)",
+          "tagUa": "ДЕГЕРОЇЗАЦІЯ · ШИНДЛЕР (ПОМЕР У 21)",
+          "titleEn": "Schindler: The Conscription (1838)",
+          "titleDe": "Schindler: Die Rekrutierung (1838)",
+          "titleRu": "Шиндлер: Рекрутирование (1838)",
+          "titleUa": "Шиндлер: Рекрутування (1838)",
+          "thesisEn": "Schindler strips away glory to expose ordinary men treated as expendable counters—before dying himself at 21.",
+          "thesisDe": "Schindler legt die Mechanik bloß: Aus Helden werden verbrauchte Alltagsmenschen.",
+          "thesisRu": "Шиндлер снимает военный ореол, показывая рядовых как расходный слой — прежде чем сгореть самому в 21 год.",
+          "thesisUa": "Шиндлер знімає військовий ореол, відкриваючи долю пересічних людей.",
+          "image": "media/vienna/vie-09-schindler-rekrutierung.jpg"
+        }
+      },
+      {
+        "id": "v4",
+        "num": "04",
+        "year": "1830 ↔ 1861",
+        "landmarkId": "vie-6",
+        "tabEn": "04 · Grid vs. Awakening",
+        "tabDe": "04 · Netz vs. Erwachen",
+        "tabRu": "04 · Карта vs. Свет",
+        "tabUa": "04 · Мапа vs. Світло",
+        "headlineEn": "Shift 04 · Total Cartographic Capture vs. Waldmüller’s Leap into Awakening (1830 ↔ 1861)",
+        "headlineDe": "Schub 04 · Totale Stadtvermessung vs. Waldmüllers Sprung ins Erwachen (1830 ↔ 1861)",
+        "headlineRu": "Сдвиг 04 · Тотальная карта Якоба Альта против пробуждения в свете Вальдмюллера (1830 ↔ 1861)",
+        "headlineUa": "Зсув 04 · Тотальна мапа Якоба Альта проти пробудження у світлі Вальдмюллера (1830 ↔ 1861)",
+        "left": {
+          "tagEn": "CARTOGRAPHIC SLEEP · 1830",
+          "tagDe": "KARTOGRAFISCHE KONTROLLE · 1830",
+          "tagRu": "ТОТАЛЬНАЯ ФИКСАЦИЯ · 1830",
+          "tagUa": "ТОТАЛЬНА ФІКСАЦІЯ · 1830",
+          "titleEn": "Jakob Alt: Panorama from St. Peter’s Dome",
+          "titleDe": "Jakob Alt: Panorama von der Peterskirche",
+          "titleRu": "Якоб Альт: Панорама с купола Петерскирхе",
+          "titleUa": "Якоб Альт: Панорама з Петерскірхе",
+          "thesisEn": "Every rooftop receives exact coordinates: space is pacified inside an immutable imperial border.",
+          "thesisDe": "Jedes Dach erhält seine Koordinate – der Raum wird in einem unverrückbaren Netz beruhigt.",
+          "thesisRu": "Каждая крыша вписана в строгие координаты — пространство Вены сделано неподвижным и подконтрольным взгляду.",
+          "thesisUa": "Кожен дах вписано в чіткі координати — простір утримано під контролем погляду.",
+          "image": "media/vienna/vie-17-alt-panorama-peterskirche-1830.jpg"
+        },
+        "right": {
+          "tagEn": "TRANSCENDENT BREAK · 1861",
+          "tagDe": "DURCHBRUCH · WALDMÜLLER 1861",
+          "tagRu": "ПРЫЖОК В ПРОБУЖДЕНИЕ · 1861",
+          "tagUa": "СТРИБОК У ПРОБУДЖЕННЯ · 1861",
+          "titleEn": "Waldmüller: Early Spring in the Vienna Woods",
+          "titleDe": "Waldmüller: Vorfrühling im Wienerwald",
+          "titleRu": "Вальдмюллер: Ранней весной в Венском лесу",
+          "titleUa": "Вальдмюллер: Ранньою весною у Віденському лісі",
+          "thesisEn": "Sunlight breaks through the hypnotic perimeter: reality refuses containment and wakes the eye from empire’s sleep.",
+          "thesisDe": "Das Freilicht zerreißt die Hypnose der Ordnung – Wirklichkeit bricht über jede Grenze hinaus.",
+          "thesisRu": "Натурный свет прорывает замкнутую карту империи: так заканчивается гипнотический сон порядка.",
+          "thesisUa": "Натурне світло прориває замкнуту мапу імперії та будить погляд.",
+          "image": "media/vienna/vie-20-waldmueller-wienerwald-1861.jpg"
         }
       }
     ]
