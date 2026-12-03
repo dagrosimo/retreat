@@ -3896,9 +3896,12 @@ section[id],
   gap: 14px;
 }
 
-.routes-grid--active,
+.routes-grid--active {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
 .routes-grid--upcoming {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .routes-grid--active.is-single {
@@ -4074,6 +4077,23 @@ section[id],
   background: var(--ink);
   color: var(--bg-paper);
   outline: none;
+}
+
+.dus-diptych-foot {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dus-diptych-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 /* 3-Way Track Lens Switcher Bar */

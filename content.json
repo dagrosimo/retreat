@@ -42,13 +42,13 @@
       "hero": {
         "eyebrow": "КАТАЛОГ ЭКСПЕДИЦИЙ · ВЫПУСК №01 · 2027",
         "storyHook": "«В 1840 году они позировали в мастерской, уверенные, что их мир вечен. Через два года город сгорел — а выживших запечатлела уже не кисть, а серебряная пластина дагеротипа».",
-        "title": "Камерные философские экспедиции по Германии",
+        "title": "Уютные философские экспедиции по Германии",
         "subtitle": "Неделимые 4–5-дневные интеллектуальные погружения по личному графику к.ф.н. Сергея Григоришина. Лекции в арендованном конференц-зале в центре города и организованные визиты в музеи (группа 4–10 человек).",
         "ctaPrimary": "Карта земель и городов 2027",
         "ctaSecondary": "Открыть маршрут №1: Штутгарт (28–31 янв)",
         "badgeTitle": "ИЗБРАННЫЙ АРХИВ · ГАМБУРГ (№02)",
         "badgeDates": "25–28 ФЕВРАЛЯ 2027",
-        "badgeStatus": "Предзапись открыта · №01 Штутгарт (янв), №02 Гамбург (фев), №04 Берлин (апр), №05 Франкфурт (май) · 4–10 чел.",
+        "badgeStatus": "Предзапись открыта · №01 Штутгарт (янв), №02 Гамбург (фев), №04 Берлин (апр), №05 Франкфурт (май), №08 Дюссельдорф (авг) · 4–10 чел.",
         "triptych": [
           "Кисть · Уют",
           "Огонь · Слом",
@@ -72,7 +72,7 @@
           {
             "num": "03",
             "head": "Группа 4–10 чел. и письма в музеи",
-            "body": "Формат расширяется до полноценной камерной группы от 4 до 10 участников с официальным направлением писем и аккредитацией экскурсии в музеях."
+            "body": "Формат расширяется до полноценной уютной группы от 4 до 10 участников с официальным направлением писем и аккредитацией экскурсии в музеях."
           },
           {
             "num": "04",
@@ -80,12 +80,12 @@
             "body": "Сейчас открыт сбор предварительных заявок. Оплата на сайте не взимается: стоимость программы, расписание зала и рекомендацию отеля мы направляем после набора минимальной четвёрки."
           }
         ],
-        "smallFormatNote": "Гарантия встречи даже для 1–2 участников: если в городе вместо группы 4–10 человек соберутся 1–2 гостя, поездка Сергея по личному графику не отменяется — мы предложим камерную 3-часовую музейную встречу и беседу за кофе."
+        "smallFormatNote": "Гарантия встречи даже для 1–2 участников: если в городе вместо группы 4–10 человек соберутся 1–2 гостя, поездка Сергея по личному графику не отменяется — мы предложим уютную 3-часовую музейную встречу и беседу за кофе."
       },
       "hub": {
         "eyebrow": "КАРТОГРАФИЯ МАРШРУТОВ · 2027",
         "title": "Атлас маршрутов 2027 и 3D-превью городов",
-        "lead": "Спокойно сравнивайте все 8 городов на карте и в расписании справа. Для Штутгарта, Гамбурга, Берлина и Франкфурта можно сразу открыть объёмное 3D-превью центра или перейти на полную страницу программы.",
+        "lead": "Спокойно сравнивайте все 8 городов на карте и в расписании справа. Для Штутгарта, Гамбурга, Берлина, Франкфурта и Дюссельдорфа можно сразу открыть объёмное 3D-превью центра или перейти на полную страницу программы.",
         "filters": {
           "all": "Все города (7)",
           "active": "Открыт набор",
@@ -174,7 +174,7 @@
         "legend": [
           "Идёт предзапись (январь)",
           "Формирование группы",
-          "3D-обзор: Штутгарт · Гамбург · Берлин · Франкфурт"
+          "3D-обзор: Штутгарт · Гамбург · Берлин · Франкфурт · Дюссельдорф"
         ],
         "landmarkHint": "Нажмите на любую цифровую точку на карте города, чтобы прочесть её роль в экспедиции.",
         "reserveBtn": "Записаться предварительно"
@@ -259,10 +259,10 @@
         "cards": [
           {
             "id": "full",
-            "tag": "ОТКРЫТА ПРЕДЗАПИСЬ · 4–5 ДНЕЙ",
-            "name": "Активные города: Штутгарт (янв) · Гамбург (фев) · Берлин (апр) · Франкфурт (май)",
+            "tag": "ОТКРЫТА ПРЕДЗАПИСЬ · 3–5 ДНЕЙ",
+            "name": "Активные города: Штутгарт (янв) · Гамбург (фев) · Берлин (апр) · Франкфурт (май) · Дюссельдорф (авг)",
             "priceMain": "Предзапись",
-            "priceNote": "Группа 4–10 чел. · 4 дня (Чт–Вс) или 5 дней (Пт–Вт) · стоимость при наборе группы",
+            "priceNote": "Группа 4–10 чел. · 3, 4 или 5 дней · стоимость подтверждается при наборе группы",
             "features": [
               "Арендованный конференц-зал в центре города для утренних и вечерних сессий",
               "Авторские лекции, разбор первоисточников и рабочая тетрадь маршрута",
@@ -286,7 +286,7 @@
             "cta": "Выбрать город в форме ниже"
           }
         ],
-        "includedNote": "Оплата на сайте сейчас не взимается. Когда соберётся минимальная группа от 4 человек, организатор (Сергей Григоришин) свяжется с вами, подтвердит стоимость 4–5-дневной программы (лекции, аренда зала, музейные маршруты) и поделится рекомендацией отеля для самостоятельного бронирования.",
+        "includedNote": "Никакой оплаты на сайте нет. Когда собирается минимальная группа от 4 человек, организатор (Сергей Григоришин) связывается с вами, подтверждает стоимость 3–5-дневной программы (лекции, аренда зала, музейные маршруты) и присылает рекомендацию отеля для самостоятельного бронирования.",
         "ticketTitle": "Предварительная заявка-билет (Fahrkarte)",
         "ticketSubtitle": "Заполните билет ниже — мы лично свяжемся с вами в Telegram (@Grygoryshyn) или по E-mail для подтверждения места.",
         "badgeText": "ПРЕДЗАПИСЬ · ОПЛАТА НЕ ТРЕБУЕТСЯ",
@@ -311,7 +311,7 @@
         "ticketLabels": {
           "route": "НАПРАВЛЕНИЕ",
           "format": "ФОРМАТ",
-          "formatValue": "4–5 дней · зал и музеи",
+          "formatValue": "3–5 дней · зал и музеи",
           "status": "СТАТУС ЗАЯВКИ",
           "statusValue": "ПРЕДВАРИТЕЛЬНАЯ ЗАПИСЬ",
           "group": "РАЗМЕР ГРУППЫ",
@@ -338,7 +338,7 @@
           },
           {
             "q": "Нужно ли специальное философское образование?",
-            "a": "Нет. Весь материал построен как живой рассказ-расследование. Попробуйте интерактивы прямо на страницах Штутгарта (1738 ↺ 1855), Гамбурга (1840 ↔ 1843), Берлина (1831 ↔ 1900) и Франкфурта (1848 · «Пляска смерти») — именно в таком ключе, только глубже и у оригинальных полотен в музее, проходит вся программа."
+            "a": "Нет. Весь материал построен как живой рассказ-расследование. Попробуйте интерактивы прямо на страницах Штутгарта (1738 ↺ 1855), Гамбурга (1840 ↔ 1843), Берлина (1831 ↔ 1900), Франкфурта (1848 · «Пляска смерти») и Дюссельдорфа («Пустое пространство» · 4 сдвига) — именно в таком ключе, только глубже и у оригинальных полотен в музее, проходит вся программа."
           }
         ]
       },
@@ -349,7 +349,7 @@
       },
       "v3": {
         "seoTitle": "Авторские философские и культурные экскурсии по Германии (2027) — Сергей Григоришин",
-        "seoDescription": "Камерные 4–5-дневные философские, литературные и искусствоведческие экспедиции по Германии и Вене (Штутгарт, Гамбург, Дрезден, Берлин, Франкфурт, Мюнхен, Вена). Арендованный конференц-зал, музеи, 4–10 человек.",
+        "seoDescription": "Уютные 3–5-дневные философские, литературные и искусствоведческие экспедиции по Германии и Вене (Штутгарт, Гамбург, Дрезден, Берлин, Франкфурт, Мюнхен, Вена, Дюссельдорф). Арендованный конференц-зал, музеи, 4–10 человек.",
         "homeHeroEyebrow": "АТЛАС ЭКСПЕДИЦИЙ ПО ГЕРМАНИИ · 2027",
         "homeHeroLead": "Две самостоятельные серии — «Писатели и философы» и «Художники и фотографы». Выберите город, чтобы перейти на его страницу с 3D-маршрутом, интерактивом и программой — или сразу запишитесь.",
         "homeCtaPrimary": "Выбрать маршрут 2027",
@@ -394,13 +394,13 @@
       "hero": {
         "eyebrow": "КАТАЛОГ ЕКСПЕДИЦІЙ · ВИПУСК №01 · 2027",
         "storyHook": "«У 1840 році вони позували в майстерні, впевнені, що їхній світ вічний. За два роки місто згоріло — а вцілілих зафіксував уже не пензель, а срібна пластина дагеротипа».",
-        "title": "Камерні філософські експедиції Німеччиною",
+        "title": "Затишні філософські експедиції Німеччиною",
         "subtitle": "Неподільні 4–5-денні інтелектуальні занурення за особистим графіком к.ф.н. Сергія Григоришина. Лекції в орендованому конференц-залі в центрі міста та організовані візити до музеїв (група 4–10 осіб).",
         "ctaPrimary": "Карта земель і міст 2027",
         "ctaSecondary": "Відкрити маршрут №1: Штутгарт (28–31 січ)",
         "badgeTitle": "ВИБРАНИЙ АРХІВ · ГАМБУРГ (№02)",
         "badgeDates": "25–28 ЛЮТОГО 2027",
-        "badgeStatus": "Передзапис відкрито · №01 Штутгарт (січ), №02 Гамбург (лют), №04 Берлін (кві), №05 Франкфурт (тра) · 4–10 осіб",
+        "badgeStatus": "Передзапис відкрито · №01 Штутгарт (січ), №02 Гамбург (лют), №04 Берлін (кві), №05 Франкфурт (тра), №08 Дюссельдорф (сер) · 4–10 осіб",
         "triptych": [
           "Пензель · Затишок",
           "Вогонь · Злам",
@@ -424,7 +424,7 @@
           {
             "num": "03",
             "head": "Група 4–10 осіб і листи до музеїв",
-            "body": "Формат розширюється до повноцінної камерної групи від 4 до 10 учасників із офіційним зверненням та акредитацією екскурсії в музеях."
+            "body": "Формат розширюється до повноцінної затишної групи від 4 до 10 учасників із офіційним зверненням та акредитацією екскурсії в музеях."
           },
           {
             "num": "04",
@@ -432,12 +432,12 @@
             "body": "Зараз відкрито збір попередніх заявок. Оплата на сайті не стягується: вартість програми, розклад залу та рекомендацію готелю ми надсилаємо після формування мінімальної четвірки."
           }
         ],
-        "smallFormatNote": "Гарантія зустрічі навіть для 1–2 учасників: якщо в місті замість групи 4–10 осіб зберуться 1–2 гості, поїздка Сергія за графіком не скасовується — ми запропонуємо камерну 3-годинну музейну зустріч та бесіду за кавою."
+        "smallFormatNote": "Гарантія зустрічі навіть для 1–2 учасників: якщо в місті замість групи 4–10 осіб зберуться 1–2 гості, поїздка Сергія за графіком не скасовується — ми запропонуємо затишну 3-годинну музейну зустріч та бесіду за кавою."
       },
       "hub": {
         "eyebrow": "КАРТОГРАФІЯ МАРШРУТІВ · 2027",
         "title": "Атлас маршрутів 2027 і 3D-прев’ю міст",
-        "lead": "Спокійно порівнюйте всі 8 міст на карті та у розкладі праворуч. Для Штутгарта, Гамбурга, Берліна та Франкфурта можна одразу відкрити 3D-перегляд центру або перейти на повну сторінку програми.",
+        "lead": "Спокійно порівнюйте всі 8 міст на карті та у розкладі праворуч. Для Штутгарта, Гамбурга, Берліна, Франкфурта та Дюссельдорфа можна одразу відкрити 3D-перегляд центру або перейти на повну сторінку програми.",
         "filters": {
           "all": "Усі міста (7)",
           "active": "Відкрито набір",
@@ -526,7 +526,7 @@
         "legend": [
           "Триває передзапис (січень)",
           "Формування групи",
-          "3D-огляд: Штутгарт · Гамбург · Берлін · Франкфурт"
+          "3D-огляд: Штутгарт · Гамбург · Берлін · Франкфурт · Дюссельдорф"
         ],
         "landmarkHint": "Натисніть на будь-яку цифрову точку на карті міста, щоб прочитати її роль в експедиції.",
         "reserveBtn": "Записатися попередньо"
@@ -611,10 +611,10 @@
         "cards": [
           {
             "id": "full",
-            "tag": "ВІДКРИТО ПЕРЕДЗАПИС · 4–5 ДНІВ",
-            "name": "Активні маршрути: Штутгарт (січ) · Гамбург (лют) · Берлін (кві) · Франкфурт (тра)",
+            "tag": "ВІДКРИТИЙ ПЕРЕДЗАПИС · 3–5 ДНІВ",
+            "name": "Активні маршрути: Штутгарт (січ) · Гамбург (лют) · Берлін (кві) · Франкфурт (тра) · Дюссельдорф (сер)",
             "priceMain": "Передзапис",
-            "priceNote": "Група 4–10 осіб · 4 дні (Чт–Нд) або 5 днів (Пт–Вт) · вартість при наборі групи",
+            "priceNote": "Група 4–10 осіб · 3, 4 або 5 днів · вартість підтверджується при формуванні групи",
             "features": [
               "Орендований конференц-зал у центрі міста для ранкових і вечірніх сесій",
               "Авторські лекції, розбір першоджерел та робочий зошит маршруту",
@@ -638,7 +638,7 @@
             "cta": "Обрати місто у формі нижче"
           }
         ],
-        "includedNote": "Оплата на сайті зараз не стягується. Коли збереться мінімальна група від 4 осіб, організатор (Сергій Григоришин) зв’яжеться з вами, підтвердить вартість 4–5-денної програми (лекції, оренда залу, музейні маршрути) та надішле рекомендацію готелю для самостійного бронювання.",
+        "includedNote": "Оплата на сайті зараз не стягується. Коли збереться мінімальна група від 4 осіб, організатор (Сергій Григоришин) зв’яжеться з вами, підтвердить вартість 3–5-денної програми (лекції, оренда залу, музейні маршрути) та надішле рекомендацію готелю для самостійного бронювання.",
         "ticketTitle": "Попередня заявка-квиток (Fahrkarte)",
         "ticketSubtitle": "Заповніть квиток нижче — ми особисто зв’яжемося з вами в Telegram (@Grygoryshyn) або через E-mail.",
         "badgeText": "ПЕРЕДЗАПИС · ОПЛАТА НЕ ПОТРІБНА",
@@ -663,7 +663,7 @@
         "ticketLabels": {
           "route": "НАПРЯМОК",
           "format": "ФОРМАТ",
-          "formatValue": "4–5 днів · зал і музеї",
+          "formatValue": "3–5 днів · зал і музеї",
           "status": "СТАТУС ЗАЯВКИ",
           "statusValue": "ПОПЕРЕДНІЙ ЗАПИС",
           "group": "РОЗМІР ГРУПИ",
@@ -690,7 +690,7 @@
           },
           {
             "q": "Чи потрібна спеціальна філософська освіта?",
-            "a": "Ні. Увесь матеріал побудовано як живу оповідь-розслідування. Спробуйте інтерактиви на сторінках Штутгарта (1738 ↺ 1855), Гамбурга (1840 ↔ 1843), Берліна (1831 ↔ 1900) та Франкфурта (1848 · «Танець смерті») — саме у такому ключі проходить уся програма."
+            "a": "Ні. Увесь матеріал побудовано як живу оповідь-розслідування. Спробуйте інтерактиви на сторінках Штутгарта (1738 ↺ 1855), Гамбурга (1840 ↔ 1843), Берліна (1831 ↔ 1900), Франкфурта (1848 · «Танець смерті») та Дюссельдорфа («Порожній простір» · 4 зсуви) — саме у такому ключі проходить уся програма."
           }
         ]
       },
@@ -701,7 +701,7 @@
       },
       "v3": {
         "seoTitle": "Авторські філософські та культурні екскурсії Німеччиною (2027) — Сергій Григоришин",
-        "seoDescription": "Камерні 4–5-денні філософські, літературні та мистецтвознавчі експедиції Німеччиною й Віднем (Штутгарт, Гамбург, Дрезден, Берлін, Франкфурт, Мюнхен, Відень). Орендований конференц-зал, музеї, 4–10 осіб.",
+        "seoDescription": "Затишні 3–5-денні філософські, літературні та мистецтвознавчі експедиції Німеччиною й Віднем (Штутгарт, Гамбург, Дрезден, Берлін, Франкфурт, Мюнхен, Відень, Дюссельдорф). Орендований конференц-зал, музеї, 4–10 осіб.",
         "homeHeroEyebrow": "АТЛАС ЕКСПЕДИЦІЙ НІМЕЧЧИНОЮ · 2027",
         "homeHeroLead": "Дві самостійні серії — «Письменники та філософи» і «Художники та фотографи». Оберіть місто на карті, щоб перейти на його сторінку з 3D-маршрутом та інтерактивом — або запишіться одразу.",
         "homeCtaPrimary": "Обрати маршрут 2027",
@@ -746,13 +746,13 @@
       "hero": {
         "eyebrow": "EXPEDITIONSKATALOG · AUSGABE №01 · 2027",
         "storyHook": "„1840 posierten sie im Atelier, überzeugt von der Ewigkeit ihrer bürgerlichen Welt. Zwei Jahre später brannte die Stadt nieder — und die Überlebenden hielt kein Pinsel mehr fest, sondern die Silberplatte des Daguerreotyps.“",
-        "title": "Kuratierte Philosophie-Expeditionen in Deutschland",
+        "title": "Gemütliche philosophische Expeditionen in Deutschland",
         "subtitle": "Ein unteilbares 4- bis 5-Tage-Studium nach dem persönlichen Forschungsplan von Dr. Sergii Grygoryshyn. Vorträge im zentral angemieteten Konferenzraum und offiziell angemeldete Museumsbesuche (4–10 Gäste).",
         "ctaPrimary": "Länderkarte & Termine 2027",
         "ctaSecondary": "Route №1: Stuttgart (28.–31. Jan)",
         "badgeTitle": "AUSGEWÄHLTES ARCHIV · HAMBURG (№02)",
         "badgeDates": "25.–28. FEBRUAR 2027",
-        "badgeStatus": "Voranmeldung offen · Nr. 01 Stuttgart, Nr. 02 Hamburg, Nr. 04 Berlin, Nr. 05 Frankfurt · 4–10 Pers.",
+        "badgeStatus": "Voranmeldung offen · Nr. 01 Stuttgart, Nr. 02 Hamburg, Nr. 04 Berlin, Nr. 05 Frankfurt, Nr. 08 Düsseldorf · 4–10 Pers.",
         "triptych": [
           "Pinsel · Idylle",
           "Feuer · Bruch",
@@ -789,7 +789,7 @@
       "hub": {
         "eyebrow": "ROUTEN-KARTOGRAPHIE · 2027",
         "title": "Routen-Atlas 2027 & 3D-Stadtansichten",
-        "lead": "Vergleichen Sie alle 8 Reiseziele in Ruhe auf der Karte und rechts auf der Abfahrtstafel. Für Stuttgart, Hamburg, Berlin und Frankfurt können Sie direkt eine 3D-Vorschau öffnen oder das vollständige Stadtprogramm aufrufen.",
+        "lead": "Vergleichen Sie alle 8 Reiseziele in Ruhe auf der Karte und rechts auf der Abfahrtstafel. Für Stuttgart, Hamburg, Berlin, Frankfurt und Düsseldorf können Sie direkt eine 3D-Vorschau öffnen oder das vollständige Stadtprogramm aufrufen.",
         "filters": {
           "all": "Alle Städte (7)",
           "active": "Voranmeldung offen",
@@ -878,7 +878,7 @@
         "legend": [
           "Voranmeldung (Januar)",
           "Gruppenbildung",
-          "3D-Vorschau: Stuttgart · Hamburg · Berlin · Frankfurt"
+          "3D-Vorschau: Stuttgart · Hamburg · Berlin · Frankfurt · Düsseldorf"
         ],
         "landmarkHint": "Wählen Sie einen nummerierten Ort auf dem Stadtplan, um seine Rolle im Gedankengang der Expedition zu sehen.",
         "reserveBtn": "Unverbindlich vormerken"
@@ -963,10 +963,10 @@
         "cards": [
           {
             "id": "full",
-            "tag": "VORANMELDUNG OFFEN · 4–5 TAGE",
-            "name": "Aktive Termine: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (Mai)",
+            "tag": "VORANMELDUNG OFFEN · 3–5 TAGE",
+            "name": "Aktive Termine: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (Mai) · Düsseldorf (Aug)",
             "priceMain": "Voranmeldung",
-            "priceNote": "4–10 Gäste · 4 Tage (Do–So) bzw. 5 Tage (Fr–Di) · Preisbestätigung bei Gruppenbildung",
+            "priceNote": "4–10 Gäste · 3, 4 oder 5 Tage · Honorarbestätigung bei Gruppenbildung",
             "features": [
               "Eigener zentraler Konferenzraum für Morgen- und Abendvorträge",
               "Kuratiertes Seminarprogramm, Quellendiskussion & Arbeitsheft",
@@ -990,7 +990,7 @@
             "cta": "Stadt im Formular wählen"
           }
         ],
-        "includedNote": "Es findet keine Online-Zahlung auf dieser Website statt. Sobald mindestens 4 Teilnehmende feststehen, nennt Ihnen Sergii Grygoryshyn den Programmpreis für die 4–5 Tage (Vorträge, Konferenzraum & Museumsbesuche) sowie unsere Hotel-Empfehlung für die eigenständige Zimmerbuchung.",
+        "includedNote": "Auf dieser Website erfolgt keine Zahlung. Sobald sich ab 4 Personen eine Gruppe bildet, meldet sich Dr. Sergii Grygoryshyn persönlich mit der genauen Programmgebühr (3–5 Tage inkl. Seminarraum und Museumsführungen) und der unverbindlichen Hotelempfehlung.",
         "ticketTitle": "Voranmelde-Ticket (Fahrkarte)",
         "ticketSubtitle": "Tragen Sie Ihre Wünsche unten ein — die Rückmeldung erfolgt persönlich per E-Mail oder Telegram (@Grygoryshyn).",
         "badgeText": "VORANMELDUNG · KEINE ZAHLUNG",
@@ -1015,7 +1015,7 @@
         "ticketLabels": {
           "route": "ZIELORT",
           "format": "FORMAT",
-          "formatValue": "4–5 Tage · Seminar & Museen",
+          "formatValue": "3–5 Tage · Seminarraum & Museen",
           "status": "STATUS",
           "statusValue": "UNVERBINDLICHE VORANMELDUNG",
           "group": "GRUPPENGRÖSSE",
@@ -1042,7 +1042,7 @@
           },
           {
             "q": "Braucht man philosophische Vorkenntnisse?",
-            "a": "Nein. Alles wird als anschauliche Bild- und Ideengeschichte vermittelt. Auf den Stadtseiten von Stuttgart (1738 ↺ 1855), Hamburg (1840 ↔ 1843), Berlin (1831 ↔ 1900) und Frankfurt (1848 · Totentanz) finden Sie interaktive Kostproben genau dieser Arbeitsweise."
+            "a": "Nein. Alles wird als anschauliche Bild- und Ideengeschichte vermittelt. Auf den Stadtseiten von Stuttgart (1738 ↺ 1855), Hamburg (1840 ↔ 1843), Berlin (1831 ↔ 1900), Frankfurt (1848 · Totentanz) und Düsseldorf (4 Realitätsschübe) finden Sie interaktive Kostproben genau dieser Arbeitsweise."
           }
         ]
       },
@@ -1053,7 +1053,7 @@
       },
       "v3": {
         "seoTitle": "Philosophische & kulturelle Expeditionen in Deutschland (2027) — Dr. Sergii Grygoryshyn",
-        "seoDescription": "Kuratierte 4–5-tägige Philosophie-, Literatur- und Kunstexpeditionen in Deutschland & Wien (Stuttgart, Hamburg, Dresden, Berlin, Frankfurt, München, Wien). Eigener Konferenzraum, Museen, 4–10 Gäste.",
+        "seoDescription": "Gemütliche 3–5-tägige philosophische, literarische und kunsthistorische Expeditionen in Deutschland & Wien (Stuttgart, Hamburg, Dresden, Berlin, Frankfurt, München, Wien, Düsseldorf). Eigener Konferenzraum, Museen, 4–10 Gäste.",
         "homeHeroEyebrow": "EXPEDITIONS-ATLAS DEUTSCHLAND · 2027",
         "homeHeroLead": "Zwei eigenständige Reihen — Dichter & Denker sowie Maler & Fotografen. Öffnen Sie jede Stadt für ihre eigene 3D-Karte, interaktive Kostprobe und das 4–5-Tage-Dossier — oder merken Sie sich direkt vor.",
         "homeCtaPrimary": "Route 2027 wählen",
@@ -1104,7 +1104,7 @@
         "ctaSecondary": "Explore Route №1: Stuttgart (Jan 28–31)",
         "badgeTitle": "FEATURED ARCHIVE · HAMBURG (№02)",
         "badgeDates": "FEBRUARY 25–28, 2027",
-        "badgeStatus": "Pre-registration open · #01 Stuttgart, #02 Hamburg, #04 Berlin, #05 Frankfurt · 4–10 guests",
+        "badgeStatus": "Pre-registration open · #01 Stuttgart, #02 Hamburg, #04 Berlin, #05 Frankfurt, #08 Düsseldorf · 4–10 guests",
         "triptych": [
           "Brush · Comfort",
           "Fire · Rupture",
@@ -1141,7 +1141,7 @@
       "hub": {
         "eyebrow": "ROUTE CARTOGRAPHY · 2027",
         "title": "2027 Atlas of Routes & Live 3D Previews",
-        "lead": "Browse all 8 destinations calmly on the Germany & Austria atlas or select any departure on the right. For active 3D chapters (Stuttgart, Hamburg, Berlin, Frankfurt), open an instant 3D street-level preview or step inside the city’s full editorial page.",
+        "lead": "Browse all 8 destinations calmly on the Germany & Austria atlas or select any departure on the right. For active 3D chapters (Stuttgart, Hamburg, Berlin, Frankfurt, and Düsseldorf), open an instant 3D street-level preview or step inside the city’s full editorial page.",
         "filters": {
           "all": "All Cities (7)",
           "active": "Pre-Reg Open",
@@ -1230,7 +1230,7 @@
         "legend": [
           "Pre-Reg Open (Jan)",
           "Forming Group",
-          "3D Preview: Stuttgart · Hamburg · Berlin · Frankfurt"
+          "3D Preview: Stuttgart · Hamburg · Berlin · Frankfurt · Düsseldorf"
         ],
         "landmarkHint": "Click any numbered marker on the zoomed city map to inspect its conceptual role in the retreat.",
         "reserveBtn": "Pre-Register Interest"
@@ -1315,10 +1315,10 @@
         "cards": [
           {
             "id": "full",
-            "tag": "OPEN PRE-REGISTRATION · 4–5 DAYS",
-            "name": "Active Departures: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (May)",
+            "tag": "OPEN PRE-REGISTRATION · 3–5 DAYS",
+            "name": "Active Departures: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (May) · Düsseldorf (Aug)",
             "priceMain": "Pre-Register",
-            "priceNote": "4–10 guests · 4 days (Thu–Sun) or 5 days (Fri–Tue) · fee confirmed once group forms",
+            "priceNote": "4–10 guests · 3, 4, or 5 days · fee confirmed once group forms",
             "features": [
               "Private central conference room rented for morning and evening sessions",
               "Author lectures, primary-source discussions & printed route workbook",
@@ -1342,7 +1342,7 @@
             "cta": "Select City Below"
           }
         ],
-        "includedNote": "No payment is charged on this website. Once a group of 4+ forms, Sergii Grygoryshyn reaches out with the confirmed fee for the 4–5-day program (lectures, rented conference hall, and museum visits) and shares our recommended seminar hotel for independent booking.",
+        "includedNote": "No payment is charged on this website. Once a group of 4+ forms, Sergii Grygoryshyn reaches out with the confirmed fee for the 3–5-day program (lectures, rented conference hall, and museum visits) and shares our recommended seminar hotel for independent booking.",
         "ticketTitle": "Pre-Registration Ticket (Fahrkarte)",
         "ticketSubtitle": "Fill out your ticket below — we confirm availability personally via Telegram (@Grygoryshyn) or E-mail.",
         "badgeText": "PRE-REG · NO PAYMENT NOW",
@@ -1367,7 +1367,7 @@
         "ticketLabels": {
           "route": "DESTINATION",
           "format": "FORMAT",
-          "formatValue": "4–5 Days · Hall & Museums",
+          "formatValue": "3–5 Days · Hall & Museums",
           "status": "STATUS",
           "statusValue": "PRE-REGISTRATION ONLY",
           "group": "GROUP SIZE",
@@ -1394,7 +1394,7 @@
           },
           {
             "q": "Do I need a background in philosophy or art history?",
-            "a": "Not at all. Everything is taught as a detective story connecting art, primary sources, and philosophy. Explore the interactive visual studies inside the Stuttgart (1738 ↺ 1855), Hamburg (1840 ↔ 1843), Berlin (1831 ↔ 1900), and Frankfurt (1848 · Totentanz) route pages for a live taste of how Sergii works."
+            "a": "Not at all. Everything is taught as a detective story connecting art, primary sources, and philosophy. Explore the interactive visual studies inside Stuttgart (1738 ↺ 1855), Hamburg (1840 ↔ 1843), Berlin (1831 ↔ 1900), Frankfurt (1848 · Totentanz), and Düsseldorf (Empty Space · 4 Shifts) for a live taste of how Sergii works."
           }
         ]
       },
@@ -1405,7 +1405,7 @@
       },
       "v3": {
         "seoTitle": "Philosophical & Cultural Expeditions in Germany (2027) — Sergii Grygoryshyn, PhD",
-        "seoDescription": "Intimate 4–5-day philosophical, literary, and art-historical expeditions across Germany & Vienna (Stuttgart, Hamburg, Dresden, Berlin, Frankfurt, Munich, Vienna). Private conference hall, museum studies, 4–10 guests.",
+        "seoDescription": "Intimate 3–5-day philosophical, literary, and art-historical expeditions across Germany & Vienna (Stuttgart, Hamburg, Dresden, Berlin, Frankfurt, Munich, Vienna, Düsseldorf). Private conference hall, museum studies, 4–10 guests.",
         "homeHeroEyebrow": "GERMANY EXPEDITION ATLAS · 2027",
         "homeHeroLead": "Two independent curatorial lines — Writers & Philosophers and Artists & Photographers. Enter any city’s dedicated page for its 3D map, interactive visual lecture, and 4–5-day dossier, or pre-register right away.",
         "homeCtaPrimary": "Choose Your 2027 Route",
@@ -5798,106 +5798,950 @@
       "coords": "51°13′N · 06°46′E",
       "svgPos": 8,
       "monthId": "aug27",
-      "datesRu": "27–31 августа 2027 (Пт–Вт · 5 дней)",
-      "datesUa": "27–31 серпня 2027 (Пт–Вт · 5 днів)",
-      "datesDe": "27.–31. August 2027 (Fr–Di · 5 Tage)",
-      "datesEn": "Aug 27–31, 2027 (Fri–Tue · 5 Days)",
+      "durationDays": 3,
+      "durationEn": "3 Days / 2 Nights",
+      "durationDe": "3 Tage / 2 Nächte",
+      "durationRu": "3 дня / 2 ночи",
+      "durationUa": "3 дні / 2 ночі",
+      "datesRu": "27–29 августа 2027 (Пт–Вс · 3 дня)",
+      "datesUa": "27–29 серпня 2027 (Пт–Нд · 3 дні)",
+      "datesDe": "27.–29. August 2027 (Fr–So · 3 Tage)",
+      "datesEn": "Aug 27–29, 2027 (Fri–Sun · 3 Days)",
       "accentColor": "#3C5A4B",
-      "status": "waitlist",
-      "statusLabelRu": "ПРЕДЗАПИСЬ · ПТ–ВТ · 5 ДНЕЙ",
-      "statusLabelUa": "ПЕРЕДЗАПИС · ПТ–ВТ · 5 ДНІВ",
-      "statusLabelDe": "WARTELISTE · FR–DI · 5 TAGE",
-      "statusLabelEn": "WAITLIST · FRI–TUE · 5 DAYS",
-      "titleRu": "Дюссельдорфская школа живописи: академия, Рейн и бунт формы",
-      "titleUa": "Дюссельдорфська школа живопису: академія, Рейн і бунт форми",
-      "titleDe": "Die Düsseldorfer Malerschule: Akademie, Rhein und Aufbruch der Form",
-      "titleEn": "The Düsseldorf School of Painting: Academy, Rhine & Revolt of Form",
-      "subtitleRu": "От реформы Вильгельма фон Шадова в Дюссельдорфской академии — к драматическому пейзажу Лессинга и Ахенбаха, социальной графике Ретеля и собраниям Кунстпаласта.",
-      "subtitleUa": "Від реформи Вільгельма фон Шадова в Дюссельдорфській академії — до драматичного пейзажу Лессінга й Ахенбаха, соціальної графіки Ретеля та колекцій Кунстпаласту.",
-      "subtitleDe": "Von Wilhelm von Schadows Akademiereform über die dramatische Landschaftskunst Lessings und Achenbachs bis zu Rethels sozialer Grafik und den Sammlungen des Kunstpalastes.",
-      "subtitleEn": "From Wilhelm von Schadow’s Academy reform to the dramatic landscapes of Lessing and Achenbach, Rethel’s political woodcuts, and the Museum Kunstpalast galleries.",
-      "isLabStub": true,
-      "has3DMap": false,
-      "labStageRu": "Концепция 5-дневного маршрута сформирована; музейный архив Кунстпаласта и Дюссельдорфской академии готовится к публикации.",
-      "labStageUa": "Концепцію 5-денного маршруту сформовано; музейний архів Кунстпаласту та Дюссельдорфської академії готується до публікації.",
-      "labStageDe": "5-Tage-Konzept steht; das Bildarchiv aus Kunstpalast und Kunstakademie wird kuratiert.",
-      "labStageEn": "5-day framework drafted; Museum Kunstpalast & Kunstakademie visual plates pending curation.",
-      "cityMap": {
-        "waterLabel": "Rhein",
-        "riverLabel": "Rhein · Altstadt & Ehrenhof",
-        "landmarks": []
+      "status": "active",
+      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 4–10",
+      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 4–10",
+      "statusLabelDe": "VORANMELDUNG OFFEN · 4–10 PERS.",
+      "statusLabelEn": "PRE-REG OPEN · 4–10 GUESTS",
+      "titleRu": "Внутренний Дюссельдорф: как наполнить реальностью пустое пространство",
+      "titleUa": "Внутрішній Дюссельдорф: як наповнити реальністю порожній простір",
+      "titleDe": "Inneres Düsseldorf: Wie man einen leeren Raum mit Wirklichkeit füllt",
+      "titleEn": "Inner Düsseldorf: How to Fill an Empty Space with Reality",
+      "subtitleRu": "У Дюссельдорфа XIX века не было древнеримских руин и готовой исторической декорации. Школа заполнила пустоту изнутри — через «Галерею дружбы» Бозера, социальный надлом Хазенклевера и Хюбнера, исторический скандал Лессинга и стихию света братьев Ахенбах.",
+      "subtitleUa": "Дюссельдорф XIX століття не мав давньоримських руїн чи готової декорації. Школа заповнила порожнечу зсередини — через «Галерею дружби» Бозера, соціальний злам Хазенклевера й Хюбнера, історичний скандал Лессінга та стихію світла братів Ахенбах.",
+      "subtitleDe": "Das Düsseldorf des 19. Jahrhunderts besaß keine römischen Ruinen und keine vorgefertigte Kulisse. Die Malerschule füllte diese Leere von innen heraus: durch Bosers Freundschaftsgalerie, die soziale Schärfe von Hasenclever und Hübner, Lessings Geschichtskonflikte und die Naturgewalt der Brüder Achenbach.",
+      "subtitleEn": "Nineteenth-century Düsseldorf lacked Roman ruins or monumental stone backdrops. Its painting school filled that void from within—through Boser’s solidarity portraits, Hasenclever and Hübner’s social realism, Lessing’s historical dissent, and the Achenbach brothers’ elemental light.",
+      "heroHookRu": "«Когда в городе нет античных руин и готовых каменных декораций, реальность приходится собирать изнутри — через круг друзей, запретный социальный нерв, разлом совести в истории и живое дыхание стихии». ",
+      "heroHookUa": "«Коли в місті немає античних руїн і готових кам’яних декорацій, реальність доводиться збирати зсередини — через коло друзів, заборонений соціальний нерв, розлам совісті в історії та живий подих стихії».",
+      "heroHookDe": "„Wo antike Ruinen fehlen, muss die Malerei Wirklichkeit von innen heraus stiften: durch Gemeinschaftsbilder, den verbotenen sozialen Nerv, den Bruch im Historienbild und den freien Atem der Naturzeit.“",
+      "heroHookEn": "“Where a city has no ancient Roman ruins to lean on, painting must forge reality from within—through fellowship, forbidden social drama, historical conscience, and elemental nature.”",
+      "isLabStub": false,
+      "has3DMap": true,
+      "heroImage": "media/dusseldorf/dus-05-boser-bilderschau.jpg",
+      "dossierTabs": {
+        "storyRu": "История и драматургия Дюссельдорфа",
+        "storyUa": "Історія та драматургія Дюссельдорфа",
+        "storyDe": "Ideendramaturgie Düsseldorf",
+        "storyEn": "Editorial Narrative",
+        "scheduleRu": "Программа · 3 дня (Зал и Музеи)",
+        "scheduleUa": "Програма · 3 дні (Зал і Музеї)",
+        "storyShortRu": "История",
+        "scheduleDe": "Programm · 3 Tage (Saal & Museen)",
+        "scheduleEn": "3-Day Schedule (Hall & Museums)",
+        "archiveRu": "Живопись (20 полотен)",
+        "archiveUa": "Живопис (20 полотен)",
+        "archiveDe": "Gemälde-Archiv (20 Werke)",
+        "archiveEn": "Visual Archive (20 Plates)"
       },
-      "labClues": [
+      "archiveFilters": {
+        "all": {
+          "ru": "Все полотна (20)",
+          "ua": "Усі полотна (20)",
+          "de": "Alle Werke (20)",
+          "en": "All Plates (20)"
+        },
+        "community": {
+          "ru": "Шадов и Бозер (6)",
+          "ua": "Шадов і Бозер (6)",
+          "de": "Schadow & Boser (6)",
+          "en": "Schadow & Boser (6)"
+        },
+        "genre": {
+          "ru": "Хазенклевер и Хюбнер (4)",
+          "ua": "Хазенклевер і Хюбнер (4)",
+          "de": "Hasenclever & Hübner (4)",
+          "en": "Hasenclever & Hübner (4)"
+        },
+        "history": {
+          "ru": "Лессинг и Ретель (6)",
+          "ua": "Лессінг і Ретель (6)",
+          "de": "Lessing & Rethel (6)",
+          "en": "Lessing & Rethel (6)"
+        },
+        "landscape": {
+          "ru": "Ширмер и Ахенбахи (4)",
+          "ua": "Ширмер і Ахенбахи (4)",
+          "de": "Schirmer & Achenbach (4)",
+          "en": "Schirmer & Achenbach (4)"
+        }
+      },
+      "acts": [
         {
-          "code": "ДЕНЬ 1 · АКАДЕМИЯ",
-          "codeEn": "DAY 1 · ACADEMY",
-          "codeDe": "TAG 1 · AKADEMIE",
-          "codeRu": "ДЕНЬ 1 · АКАДЕМИЯ",
-          "codeUa": "ДЕНЬ 1 · АКАДЕМІЯ",
-          "titleRu": "Вильгельм фон Шадов и рождение Дюссельдорфской школы",
-          "titleUa": "Вільгельм фон Шадов і народження Дюссельдорфської школи",
-          "titleDe": "Wilhelm von Schadow und die Geburt der Düsseldorfer Schule",
-          "titleEn": "Wilhelm von Schadow & the Birth of the Düsseldorf School",
-          "descRu": "Как римский назареец превратил провинциальную академию на Рейне в главный художественный центр Европы XIX века.",
-          "descUa": "Як римський назареєць перетворив академію на Рейні на головний художній центр Європи XIX століття.",
-          "descDe": "Wie ein römischer Nazarener die Rhein-Akademie zum einflussreichsten Kunstzentrum des 19. Jahrhunderts machte.",
-          "descEn": "How a Roman Nazarene transformed a Rhineland academy into nineteenth-century Europe’s most influential painting laboratory."
+          "num": "АКТ 01 · ПРОЛОГ И ДЕНЬ 1",
+          "numEn": "ACT 01 · PROLOGUE & DAY 1",
+          "numDe": "AKT 01 · PROLOG & TAG 1",
+          "numRu": "АКТ 01 · ПРОЛОГ И ДЕНЬ 1",
+          "numUa": "АКТ 01 · ПРОЛОГ І ДЕНЬ 1",
+          "tone": "light",
+          "titleEn": "The Empty Space & Boser’s “Friendship Galleries”",
+          "titleDe": "Der leere Raum und Bosers „Freundschaftsgalerien“",
+          "titleRu": "Пустое пространство и «Галереи дружбы» Бозера",
+          "titleUa": "Порожній простір і «Галереї дружби» Бозера",
+          "paragraphsRu": [
+            "Наш маршрут начинается с малозначительной на первый взгляд детали: у Дюссельдорфа не было античных руин или тяжёлой имперской архитектуры, на которую художник мог бы опереться. Чтобы заполнить эту пустоту живым содержанием, ученики обошли академический канон через собственное наблюдение и талант.",
+            "Отправная точка — групповой портрет круга Вильгельма фон Шадова и Торвальдсена: торжественная репрезентация статуса школы. Но Фридрих Бозер (за неимением групповых фотографий 1830–1840-х годов) превращает статусный канон в живую хронику сообщества в 4 шага: первая «Галерея дружбы» из 57 портретов (Museum Kunstpalast), камерная вторая серия из 26 портретов (Stadtmuseum), «Осмотр картин в галерейном зале» (1844) и совместный с Лессингом «Лесной выезд художников»."
+          ],
+          "paragraphsUa": [
+            "Наш маршрут починається з на перший погляд дрібниці: Дюссельдорф не мав античних руїн або важкої імперської архітектури, на яку міг би спертися митець. Щоб наповнити цю порожнечу живим змістом, учні обійшли академічний канон через власне спостереження і талант.",
+            "Відправна точка — груповий портрет кола Вільгельма фон Шадова й Торвальдсена: парадна репрезентація статусу. Але Фрідріх Бозер за чотири послідовні кроки перетворює ієрархію на живу горизонтальну мережу: перша «Галерея дружби» з 57 портретів (Kunstpalast), ряд із 26 портретів (Stadtmuseum), «Огляд картин» (1844) і спільний із Лессінгом «Лісовий виїзд»."
+          ],
+          "paragraphsDe": [
+            "Unsere Route setzt bei einem scheinbar nebensächlichen Befund an: Düsseldorf besaß keine antiken Ruinen oder monumentale historische Kulissen. Um diesen „leeren Raum“ mit lebendiger Wirklichkeit zu füllen, überholten die Schüler den akademischen Kanon durch scharfe Beobachtung und eigenes Formgefühl.",
+            "Ausgangspunkt ist das Gruppenporträt um Wilhelm von Schadow und Bertel Thorvaldsen. Friedrich Boser verwandelt diese statuarische Repräsentation in vier Stufen in ein Dokument gelebter Gemeinschaft: die erste „Freundschaftsgalerie“ aus 57 Bildnissen (Museum Kunstpalast), die intime zweite Reihe aus 26 Porträts (Stadtmuseum), die „Bilderschau im Galerieraum“ (1844) sowie gemeinsam mit Lessing der Ausflug der Künstler in den Grafenberger Wald."
+          ],
+          "paragraphsEn": [
+            "Our route begins with a deceptively quiet observation: nineteenth-century Düsseldorf had no classical Roman ruins or heavy imperial architecture for artists to lean on. To fill that void with living reality, Academy students bypassed rigid doctrine through personal solidarity and direct observation.",
+            "Starting from the circle portrait of Wilhelm von Schadow and Bertel Thorvaldsen, we trace Friedrich Boser’s four-step transformation from hierarchy to living community: the 57-portrait Friendship Gallery at Museum Kunstpalast, the smaller 26-portrait sequence at Stadtmuseum, Gallery Inspection (1844), and the outdoor Artists’ Outing co-painted with Lessing."
+          ],
+          "museumPlateEn": "Archive: Kunstakademie · Museum Kunstpalast (57 Portraits) · Stadtmuseum Düsseldorf",
+          "museumPlateDe": "Archiv: Kunstakademie · Museum Kunstpalast (57 Bildnisse) · Stadtmuseum Düsseldorf",
+          "museumPlateRu": "Архив: Кунстакадемия · Museum Kunstpalast (57 портретов) · Stadtmuseum Düsseldorf",
+          "museumPlateUa": "Архів: Кунстакадемія · Museum Kunstpalast (57 портретів) · Stadtmuseum Düsseldorf",
+          "image": "media/dusseldorf/dus-05-boser-bilderschau.jpg",
+          "imageCaptionEn": "Friedrich Boser — Picture Viewing at the Düsseldorf Academy Gallery (1844)",
+          "imageCaptionDe": "Friedrich Boser — Die Bilderschau der Düsseldorfer Künstler (1844)",
+          "imageCaptionRu": "Фридрих Бозер — Осмотр картин в галерейном зале Дюссельдорфа (1844)",
+          "imageCaptionUa": "Фрідріх Бозер — Огляд картин у галерейній залі Дюссельдорфа (1844)"
         },
         {
-          "code": "ДНИ 2–3 · ПЕЙЗАЖ И ИСТОРИЯ",
-          "codeEn": "DAYS 2–3 · LANDSCAPE",
-          "codeDe": "TAGE 2–3 · LANDSCHAFT",
-          "codeRu": "ДНИ 2–3 · ПЕЙЗАЖ И ИСТОРИЯ",
-          "codeUa": "ДНІ 2–3 · ПЕЙЗАЖ І ІСТОРІЯ",
-          "titleRu": "Карл Фридрих Лессинг и Андреас Ахенбах: буря на Рейне",
-          "titleUa": "Карл Фрідріх Лессінг та Андреас Ахенбах: буря на Рейні",
-          "titleDe": "Carl Friedrich Lessing & Andreas Achenbach: Sturm am Rhein",
-          "titleEn": "Carl Friedrich Lessing & Andreas Achenbach: Storm on the Rhine",
-          "descRu": "Историческая драма и реалистическая стихия: как пейзаж стал языком политического и экзистенциального напряжения.",
-          "descUa": "Історична драма та реалістична стихія: як пейзаж став мовою політичної й екзистенційної напруги.",
-          "descDe": "Historische Dramatik und entfesselte Natur: Wie die Landschaftsmalerei zur Sprache politischer Spannung wurde.",
-          "descEn": "Historical drama and elemental realism: how landscape painting became the visual language of political tension."
+          "num": "АКТ 02 · ДЕНЬ 1 (ФИНАЛ)",
+          "numEn": "ACT 02 · DAY 1 (FINALE)",
+          "numDe": "AKT 02 · TAG 1 (FINALE)",
+          "numRu": "АКТ 02 · ДЕНЬ 1 (ФИНАЛ)",
+          "numUa": "АКТ 02 · ДЕНЬ 1 (ФІНАЛ)",
+          "tone": "ash",
+          "titleEn": "Forbidden Everyday Drama: Hasenclever & Hübner",
+          "titleDe": "Verbotene Dramaturgie des Alltags: Hasenclever & Hübner",
+          "titleRu": "Запретная драматургия повседневности: Хазенклевер и Хюбнер",
+          "titleUa": "Заборонена драматургія повсякдення: Хазенклевер і Хюбнер",
+          "paragraphsRu": [
+            "Освоив собственное цеховое братство, художники обратились к жизни за стенами академии. Иоганн Петер Хазенклевер и Карл Вильгельм Хюбнер вскрывают запретную для официального канона драматургию — не бытовые картинки ради покоя, а сатиру и социальный нерв накануне революции.",
+            "У Хазенклевера («Проба вина», сатирическая Jobsiade, быт мастерских и «Рабочий комитет перед магистратом», 1848) ирония служит оружием против мещанского абсурда и ханжества. Карл Вильгельм Хюбнер в «Силезских ткачах» (1844) идёт ещё дальше: впервые в германской живописи он без академической сглаженности выводит на холст классовый раскол, нищету и молчаливый протест."
+          ],
+          "paragraphsUa": [
+            "Опанувавши власне цехове середовище, художники звернулися до життя поза стінами академії. Йоганн Петер Хазенклевер і Карл Вільгельм Хюбнер розкривають заборонену для канону драматургію — сатиру та соціальний нерв напередодні 1848 року.",
+            "У Хазенклевера («Проба вина», серія Jobsiade та «Робітничий комітет перед магістратом», 1848) іронія викриває міщанський абсурд. А Карл Вільгельм Хюбнер у «Силезьких ткачах» (1844) руйнує табу на «некрасиву» реальність, виводячи на полотно класовий розкол і бідність."
+          ],
+          "paragraphsDe": [
+            "Kaum hatte die Malerschule ihr eigenes Miteinander erfasst, richtete sich ihr Blick nach draußen. Johann Peter Hasenclever und Carl Wilhelm Hübner brechen eine für die offizielle Akademie undenkbare Dramaturgie auf — weg vom harmlosen Biedermeier, hin zu bissiger Satire und sozialer Anklage.",
+            "Hasenclever entlarvt in seiner „Weinprobe“, der „Jobsiade“ und dem Drama „Arbeiter vor dem Magistrat“ (1848) bürgerliche Heuchelei. Carl Wilhelm Hübner geht mit den „Schlesischen Webers“ (1844) noch einen Schritt weiter: Er durchbricht jedes Glättungsgebot und stellt Ausbeutung und Klassenbruch ungeschönt ins Licht."
+          ],
+          "paragraphsEn": [
+            "Once Düsseldorf artists mapped their own studio fellowship, their gaze turned beyond the Academy walls. Johann Peter Hasenclever and Carl Wilhelm Hübner forged a forbidden genre dramaturgy—not polite domesticity, but biting satire and raw social nerve before 1848.",
+            "Hasenclever uses humor in Wine Tasting, the Jobsiade cycle, and Workers Before the Magistrate (1848) to expose civic hypocrisy. Hübner goes further in The Silesian Weavers (1844), breaking academic taboos to confront viewers directly with industrial poverty and silent protest."
+          ],
+          "museumPlateEn": "Diptych Analysis: Hübner’s Weavers (1844) · Hasenclever’s Magistrate & Wine Cellar",
+          "museumPlateDe": "Diptychon-Analyse: Hübners Weber (1844) · Hasenclevers Magistrat & Weinkeller",
+          "museumPlateRu": "Разбор: «Силезские ткачи» Хюбнера (1844) · «Магистрат» и сатира Хазенклевера",
+          "museumPlateUa": "Розбір: «Силезькі ткачі» Хюбнера (1844) · «Магістрат» і сатира Хазенклевера",
+          "image": "media/dusseldorf/dus-10-huebner-weavers.jpg",
+          "imageCaptionEn": "Carl Wilhelm Hübner — The Silesian Weavers (1844)",
+          "imageCaptionDe": "Carl Wilhelm Hübner — Die schlesischen Weber (1844)",
+          "imageCaptionRu": "Карл Вильгельм Хюбнер — Силезские ткачи (1844)",
+          "imageCaptionUa": "Карл Вільгельм Хюбнер — Силезькі ткачі (1844)"
         },
         {
-          "code": "ДНИ 4–5 · КУНСТПАЛАСТ",
-          "codeEn": "DAYS 4–5 · KUNSTPALAST",
-          "codeDe": "TAGE 4–5 · KUNSTPALAST",
-          "codeRu": "ДНИ 4–5 · КУНСТПАЛАСТ",
-          "codeUa": "ДНІ 4–5 · КУНСТПАЛАСТ",
-          "titleRu": "От залов Кунстпаласта к модернистскому разлому",
-          "titleUa": "Від залів Кунстпаласту до модерністського зламу",
-          "titleDe": "Vom Kunstpalast zum Aufbruch der Moderne",
-          "titleEn": "From Museum Kunstpalast to the Modernist Rupture",
-          "descRu": "Разбор подлинников в Ehrenhof и разговор о том, как дюссельдорфская традиция переплавилась в фотографию и искусство XX века.",
-          "descUa": "Розбір оригіналів в Ehrenhof і розмова про те, як дюссельдорфська традиція переплавилася у фотографію й мистецтво XX століття.",
-          "descDe": "Werkbetrachtung im Ehrenhof: Wie die Düsseldorfer Tradition in Fotografie und Kunst des 20. Jahrhunderts weiterwirkte.",
-          "descEn": "Original works at the Ehrenhof and how Düsseldorf’s visual discipline evolved into twentieth-century photography and modernism."
+          "num": "АКТ 03 · ДЕНЬ 2",
+          "numEn": "ACT 03 · DAY 2",
+          "numDe": "AKT 03 · TAG 2",
+          "numRu": "АКТ 03 · ДЕНЬ 2",
+          "numUa": "АКТ 03 · ДЕНЬ 2",
+          "tone": "iron",
+          "titleEn": "Scandal in Historical Painting: Lessing & Rethel",
+          "titleDe": "Skandal im Historienbild: Lessing & Rethel",
+          "titleRu": "Конфликт внутри истории: скандальный Лессинг и тяжесть Ретеля",
+          "titleUa": "Конфлікт усередині історії: скандальний Лессінг і тягар Ретеля",
+          "paragraphsRu": [
+            "Второй день переносит тот же принцип в большую историческую живопись. Ранние назарейцы предлагали прошлое как очищенный духовный образец, но ровная правильность оказывалась бессильной удержать шероховатую реальность.",
+            "На этом фоне Карл Фридрих Лессинг производит скандал: он превращает историю в зеркало политического и религиозного раскола. В «Яне Гусе на Констанцском соборе» и сюжетах о Мартине Лютере (включая «Диспут между Лютером и Экком» и сожжение папской буллы) одинокая совесть спорит с властью. Рядом — суровая, почти скульптурная монументальность цикла фресок Альфреда Ретеля о Карле Великом в Аахене, где прошлое обретает физический вес и внутреннее напряжение."
+          ],
+          "paragraphsUa": [
+            "Другий день переносить той самий принцип у великий історичний живопис. На тлі очищеного духовного ідеалу ранніх назарейців минуле в роботах учнів перестає бути застиглою декорацією.",
+            "Карл Фрідріх Лессінг перетворює історію на дзеркало політичного й релігійного розламу напередодні 1848 року: у полотні «Ян Гус на Констанцькому соборі» та темах Мартіна Лютера («Диспут Лютера й Екка», спалення булли) самотня совість протистоїть владі. Поруч — сувора монументальність фресок Альфреда Ретеля про Карла Великого в Аахені."
+          ],
+          "paragraphsDe": [
+            "Der zweite Tag überträgt das Prinzip auf das große Historienbild. Während frühe Nazarener Geschichte als gereinigtes Ideal gaben, zeigt sich das Vergangene nun durch Widerstand, Gewissensbruch und harte Formarbeit.",
+            "Carl Friedrich Lessings Historien wirken im Vorfeld von 1848 politisch brisant: In „Jan Hus in Konstanz“ und den Luther-Motiven („Disputation zu Leipzig“ mit Eck, Verbrennung der Bannbulle) steht das einsame Gewissen gegen kirchliche Autorität. Daneben tritt Alfred Rethels steinerne Strenge im Aachener Karls-Zyklus."
+          ],
+          "paragraphsEn": [
+            "Day Two carries this inquiry into history painting. While early Nazarenes treated the past as a serene, purified moral backdrop, history in Düsseldorf emerges only through conscience, friction, and heavy resistance of form.",
+            "Carl Friedrich Lessing’s paintings triggered political scandal prior to 1848: in Jan Hus at the Council of Constance and his Martin Luther canvases (Debate with Eck and Burning the Papal Bull), solitary conscience confronts institutional power. Alongside him stands Alfred Rethel’s austere Aachen frescoes on Charlemagne, lending history sheer sculptural weight."
+          ],
+          "museumPlateEn": "History Studies: Lessing (Jan Hus & Luther) · Rethel (Charlemagne Fresco Cycle)",
+          "museumPlateDe": "Historienstudien: Lessing (Jan Hus & Luther) · Rethel (Aachener Karlsfresken)",
+          "museumPlateRu": "Разбор истории: «Ян Гус» и «Лютер» Лессинга · цикл о Карле Великом Ретеля",
+          "museumPlateUa": "Розбір історії: «Ян Гус» і «Лютер» Лессінга · фрески Ретеля в Аахені",
+          "image": "media/dusseldorf/dus-12-lessing-jan-hus.jpg",
+          "imageCaptionEn": "Carl Friedrich Lessing — Jan Hus at the Council of Constance (1842)",
+          "imageCaptionDe": "Carl Friedrich Lessing — Johann Hus auf dem Konzil zu Konstanz (1842)",
+          "imageCaptionRu": "Карл Фридрих Лессинг — Ян Гус на Констанцском соборе (1842)",
+          "imageCaptionUa": "Карл Фрідріх Лессінг — Ян Гус на Констанцькому соборі (1842)"
+        },
+        {
+          "num": "АКТ 04 · ДЕНЬ 3 И ЭПИЛОГ",
+          "numEn": "ACT 04 · DAY 3 & EPILOGUE",
+          "numDe": "AKT 04 · TAG 3 & EPILOG",
+          "numRu": "АКТ 04 · ДЕНЬ 3 И ЭПИЛОГ",
+          "numUa": "АКТ 04 · ДЕНЬ 3 І ЕПІЛОГ",
+          "tone": "storm",
+          "titleEn": "Empty Space in Landscape: Schirmer vs. Achenbach Brothers",
+          "titleDe": "Raum & Naturgewalt: Schirmer vs. Gebrüder Achenbach",
+          "titleRu": "Пространство и стихия: Ширмер против братьев Ахенбах",
+          "titleUa": "Простір і стихія: Ширмер проти братів Ахенбах",
+          "paragraphsRu": [
+            "Третий день сводит маршрут воедино через пейзаж, где отсутствие античных памятников становится главным условием творчества. Здесь сталкиваются две логики: умозрительная композиционная схема «Веттерхорна» (1838) Иоганна Вильгельма Ширмера и драматически собранный «Эйфель» (1834) Лессинга — против живого дыхания времени.",
+            "В полотнах Андреаса Ахенбаха («Закат после шторма у берегов Сицилии», 1853) и его брата Освальда («Вид на Неаполитанский залив с Везувием») статичная конструкция уступает место движению воды, воздуха и света. В итоге «пустое пространство» Дюссельдорфа оказывается наполнено не руинами, а реальностью, которую художники собрали силой собственного взгляда."
+          ],
+          "paragraphsUa": [
+            "Третій день замикає шлях у пейзажі, де брак античних пам’яток перетворюється на творчий метод. Статичній композиційній схемі («Веттергорн» Ширмера, 1838) і напруженому «Ейфелю» Лессінга протистоїть живий плин часу у братів Ахенбах.",
+            "На полотнах Андреаса Ахенбаха («Захід сонця після шторму біля берегів Сицилії», 1853) та Освальда («Неаполітанська затока з Везувієм») простір тримається на русі води, повітря і світла — так «порожній простір» стає повноцінною реальністю форми."
+          ],
+          "paragraphsDe": [
+            "Der dritte Tag bündelt die Route in der Landschaftsmalerei, in der die fehlende Antike zur künstlerischen Bedingung wird. Auf Johann Wilhelm Schirmers streng gebautes „Wetterhorn“ (1838) und Lessings dramatische „Eifellandschaft“ (1834) antwortet der Durchbruch der Brüder Achenbach.",
+            "Bei Andreas Achenbach („Sonnenuntergang nach dem Sturm an der Küste Siziliens“, 1853) und Oswald Achenbach („Golf von Neapel mit Vesuv“) öffnet sich der Raum für Wasser, Luft und vergängliches Licht — der „leere Raum“ Düsseldorfs wird zur selbsterarbeiteten Wirklichkeit."
+          ],
+          "paragraphsEn": [
+            "Day Three brings the expedition full circle in landscape painting, where Düsseldorf’s lack of ancient ruins becomes its decisive creative spark. We stage the clash between compositional architecture—Johann Wilhelm Schirmer’s Wetterhorn (1838) and Lessing’s tense Eifel Landscape (1834)—and elemental time.",
+            "In Andreas Achenbach’s Sunset After a Storm off Sicily (1853) and Oswald’s Bay of Naples with Vesuvius, space ceases to be an academic diagram and breathes through surging water, air, and light. Thus the void fills—not with stones, but with reality forged by the artists’ own eyes."
+          ],
+          "museumPlateEn": "Dialogue: Schirmer (Wetterhorn) & Lessing (Eifel) ↔ Andreas & Oswald Achenbach",
+          "museumPlateDe": "Dialog: Schirmer & Lessing ↔ Andreas & Oswald Achenbach",
+          "museumPlateRu": "Спор о пространстве: Ширмер и Лессинг ↔ Андреас и Освальд Ахенбах",
+          "museumPlateUa": "Діалог про простір: Ширмер і Лессінг ↔ Андреас та Освальд Ахенбах",
+          "image": "media/dusseldorf/dus-19-andreas-achenbach-sicily.jpg",
+          "imageCaptionEn": "Andreas Achenbach — Sunset After a Storm off Sicily (1853)",
+          "imageCaptionDe": "Andreas Achenbach — Sonnenuntergang nach einem Sturm an der Küste Siziliens (1853)",
+          "imageCaptionRu": "Андреас Ахенбах — Закат после шторма у берегов Сицилии (1853)",
+          "imageCaptionUa": "Андреас Ахенбах — Захід сонця після шторму біля берегів Сицилії (1853)"
         }
       ],
-      "heroImage": "media/frankfurt/fr-16-rethel-totentanz-1.jpg",
+      "days": [
+        {
+          "dayNum": 1,
+          "weekdayRu": "Пятница · 27 августа · День 1",
+          "weekdayUa": "П’ятниця · 27 серпня · День 1",
+          "weekdayDe": "Freitag · 27. August · Tag 1",
+          "weekdayEn": "Friday · Aug 27 · Day 1",
+          "titleRu": "День 1. От авторитета Шадова к Бозеру, Хазенклеверу и Хюбнеру",
+          "titleUa": "День 1. Від авторитету Шадова до Бозера, Хазенклевера й Хюбнера",
+          "titleDe": "Tag 1. Von Schadows Autorität zu Boser, Hasenclever und Hübner",
+          "titleEn": "Day 1. From Schadow’s Authority to Boser, Hasenclever & Hübner",
+          "leadRu": "Пустое пространство без римских руин → «Галереи дружбы» Фридриха Бозера (57 и 26 портретов) → Запретная драматургия Хазенклевера и «Силезские ткачи» Хюбнера",
+          "leadUa": "Порожній простір без руїн → «Галереї дружби» Бозера → Заборонена драматургія Хазенклевера й «Силезькі ткачі» Хюбнера",
+          "leadDe": "Leerer Raum ohne antike Ruinen → Bosers Freundschaftsgalerien (57 & 26 Bildnisse) → Hasenclevers Satire und Hübners Weber",
+          "leadEn": "Empty space without Roman ruins → Friedrich Boser’s Friendship Galleries (57 & 26) → Hasenclever’s satire & Hübner’s Weavers",
+          "morningRu": "Вводная лекция: парадокс города без античных руин и групповой портрет Шадова и Торвальдсена как официальная норма цеха.",
+          "morningUa": "Вступна лекція: парадокс міста без античних руїн і груповий портрет Шадова й Торвальдсена як офіційна норма цеху.",
+          "morningDe": "Auftaktvortrag: Eine Stadt ohne antike Kulisse und Schadows Selbstrepräsentation als Ausgangsnorm der Schule.",
+          "morningEn": "Opening Lecture: Paradox of a city without ruins and Schadow & Thorvaldsen’s circle portrait as institutional baseline.",
+          "afternoonRu": "Museum Kunstpalast и Stadtmuseum: 4 шага Бозера (57 портретов, 26 портретов, «Осмотр картин» 1844 и «Лесной выезд» с Лессингом).",
+          "afternoonUa": "Museum Kunstpalast і Stadtmuseum: 4 кроки Бозера (57 портретів, 26 портретів, «Огляд картин» та «Лісовий виїзд»).",
+          "afternoonDe": "Kunstpalast & Stadtmuseum: Bosers vier Schritte von den Freundschaftsgalerien (57 & 26) über die „Bilderschau“ bis in den Grafenberger Wald.",
+          "afternoonEn": "Museum Kunstpalast & Stadtmuseum: tracing Boser’s four steps from portrait galleries to Gallery Inspection and the forest outing.",
+          "eveningRu": "Запретная драматургия повседневности: сатира Хазенклевера (Jobsiade, «Проба вина», «Рабочие перед магистратом») и «Силезские ткачи» Хюбнера (1844).",
+          "eveningUa": "Заборонена драматургія повсякдення: сатира Хазенклевера та «Силезькі ткачі» Хюбнера (1844).",
+          "eveningDe": "Abendseminar: Hasenclevers entlarvende Satire (Weinprobe, Magistrat 1848) und Carl Wilhelm Hübners Tabubruch mit den „Schlesischen Webers“ (1844).",
+          "eveningEn": "Evening Seminar: Hasenclever’s civic satire alongside Carl Wilhelm Hübner’s taboo-breaking Silesian Weavers (1844)."
+        },
+        {
+          "dayNum": 2,
+          "weekdayRu": "Суббота · 28 августа · День 2",
+          "weekdayUa": "Субота · 28 серпня · День 2",
+          "weekdayDe": "Samstag · 28. August · Tag 2",
+          "weekdayEn": "Saturday · Aug 28 · Day 2",
+          "titleRu": "День 2. Конфликт внутри исторического жанра: Лессинг и Ретель",
+          "titleUa": "День 2. Конфлікт усередині історичного жанру: Лессінг і Ретель",
+          "titleDe": "Tag 2. Konflikt im Historienbild: Lessing & Alfred Rethel",
+          "titleEn": "Day 2. Conflict Inside History Painting: Lessing & Rethel",
+          "leadRu": "Очищенный идеал ранних назарейцев → Скандал «Яна Гуса» и Лютера у Карла Лессинга → Суровый вес фресок Карла Великого у Ретеля",
+          "leadUa": "Очищений ідеал ранніх назарейців → Скандал «Яна Гуса» й Лютера у Лессінга → Сувора вага фресок Ретеля",
+          "leadDe": "Nazarenisches Ideal → Politischer Sprengstoff in Lessings „Jan Hus“ & „Luther“ → Rethels Aachener Karlszyklus",
+          "leadEn": "Early Nazarene ideal → Scandalous conscience in Lessing’s Jan Hus & Luther → Rethel’s austere Aachen cycle",
+          "morningRu": "Утренний разбор: почему тихая гармония назарейцев оставалась застывшим образцом и не могла удержать шершавую реальность кануна 1848 года.",
+          "morningUa": "Ранковий розбір: чому тиха гармонія назарейців залишалася застиглим зразком і не втримала реальність перед 1848 роком.",
+          "morningDe": "Morgenkolloquium: Warum das glatte nazarenische Ideal an den Widersprüchen der Zeit zerbrach.",
+          "morningEn": "Morning Colloquium: Why serene Nazarene harmony remained abstract while tension deepened before 1848.",
+          "afternoonRu": "«Ян Гус на Констанцском соборе» и сюжеты о Мартине Лютере («Диспут между Лютером и Экком», сожжение буллы): одинокая совесть перед властью.",
+          "afternoonUa": "«Ян Гус на Констанцькому соборі» та мотиви Мартіна Лютера («Диспут Лютера й Екка»): самотня совість перед судом влади.",
+          "afternoonDe": "Museumsgang & Bildanalyse: Lessings „Jan Hus in Konstanz“ (1842) und „Luther und Eck“ — Geschichte als offener Gewissensstreit.",
+          "afternoonEn": "Gallery & Print Study: Lessing’s Jan Hus at Constance and Luther’s Dispute with Eck as public ideological rupture.",
+          "eveningRu": "Тяжёлая монументальность Альфреда Ретеля (фрески о Карле Великом в ратуше Аахена): материализация времени через скульптурный расчёт формы.",
+          "eveningUa": "Важка монументальність Альфреда Ретеля (фрески про Карла Великого в Аахені): матеріалізація часу через суворість форми.",
+          "eveningDe": "Abendvortrag: Alfred Rethels Freskenzyklus aus dem Leben Karls des Großen in Aachen — Schwere, Strenge und innere Reibung.",
+          "eveningEn": "Evening Lecture: Alfred Rethel’s Aachen Charlemagne frescoes—lending history heavy sculptural density and inner strain."
+        },
+        {
+          "dayNum": 3,
+          "weekdayRu": "Воскресенье · 29 августа · День 3",
+          "weekdayUa": "Неділя · 29 серпня · День 3",
+          "weekdayDe": "Sonntag · 29. August · Tag 3",
+          "weekdayEn": "Sunday · Aug 29 · Day 3",
+          "titleRu": "День 3. Работа с пространством в пейзаже и эпилог маршрута",
+          "titleUa": "День 3. Робота з простором у пейзажі та епілог маршруту",
+          "titleDe": "Tag 3. Raum & Naturzeit in der Landschaftsmalerei · Epilog",
+          "titleEn": "Day 3. Space & Elemental Time in Landscape · Route Epilogue",
+          "leadRu": "«Веттерхорн» Ширмера (1838) и «Эйфель» Лессинга (1834) ↔ «Закат после шторма у Сицилии» Андреаса и южный свет Освальда Ахенбах",
+          "leadUa": "«Веттергорн» Ширмера та «Ейфель» Лессінга ↔ «Захід після шторму» Андреаса та Неаполь Освальда Ахенбах",
+          "leadDe": "Schirmers „Wetterhorn“ & Lessings „Eifel“ ↔ Andreas Achenbachs „Sizilien“ (1853) & Oswalds Neapel",
+          "leadEn": "Schirmer’s Wetterhorn & Lessing’s Eifel ↔ Andreas Achenbach’s Storm off Sicily (1853) & Oswald’s Naples",
+          "morningRu": "Хофгартен и утренний разбор: академический расчёт «Веттерхорна» (1838) Ширмера против сурового напряжения «Эйфеля» (1834) Лессинга.",
+          "morningUa": "Хофгартен і ранковий розбір: композиційна схема «Веттергорна» Ширмера проти драматизму «Ейфеля» Лессінга.",
+          "morningDe": "Hofgarten & Lektüre: Schirmers berechnetes „Wetterhorn“ im Vergleich zur historischen Schwere in Lessings Eifellandschaft.",
+          "morningEn": "Hofgarten Walk & Lecture: Schirmer’s calculated Wetterhorn geometry vs. Lessing’s tense Eifel landscape.",
+          "afternoonRu": "Museum Kunstpalast: «Закат после шторма у берегов Сицилии» (1853) Андреаса Ахенбаха и «Вид на Неаполитанский залив» Освальда — стихия впускает живое время.",
+          "afternoonUa": "Museum Kunstpalast: «Захід після шторму» Андреаса Ахенбаха та Неаполь Освальда — простір упускає живий час і світло.",
+          "afternoonDe": "Museum Kunstpalast: Andreas Achenbachs „Sonnenuntergang nach dem Sturm“ (1853) und Oswalds Golf von Neapel als Zeitdurchbruch.",
+          "afternoonEn": "Museum Kunstpalast: Andreas Achenbach’s receding storm off Sicily (1853) and Oswald’s luminous Bay of Naples.",
+          "eveningRu": "Финальный круглый стол и эпилог: как Хюбнер и Хазенклевер, Лессинг и Ретель, а также братья Ахенбах заполнили пустое пространство реальностью.",
+          "eveningUa": "Фінальний круглий стіл і епілог: як Хюбнер і Хазенклевер, Лессінг і Ретель та брати Ахенбах наповнили порожній простір реальністю.",
+          "eveningDe": "Abschlussgespräch & Abreise: Wie Hübner & Hasenclever, Lessing & Rethel und die Brüder Achenbach den leeren Raum mit Wirklichkeit füllten.",
+          "eveningEn": "Closing Roundtable & Epilogue: Synthesizing how Hübner, Hasenclever, Lessing, Rethel, and the Achenbachs filled the void with living reality."
+        }
+      ],
+      "artifacts": [
+        {
+          "id": "dus-art-1",
+          "category": "community",
+          "dayRef": "Day 1",
+          "year": "c. 1816",
+          "src": "media/dusseldorf/dus-01-schadow-thorvaldsen.jpg",
+          "titleRu": "Автопортрет с братом Рудольфом и Бертелем Торвальдсеном",
+          "titleUa": "Автопортрет із братом Рудольфом і Бертелем Торвальдсеном",
+          "titleDe": "Selbstbildnis mit Bruder Rudolf und Bertel Thorvaldsen",
+          "titleEn": "Self-Portrait with His Brother Rudolf and Bertel Thorvaldsen",
+          "authorRu": "Вильгельм фон Шадов",
+          "authorUa": "Вільгельм фон Шадов",
+          "authorDe": "Wilhelm von Schadow",
+          "authorEn": "Wilhelm von Schadow",
+          "noteRu": "Точка отсчёта маршрута: официальный статус, авторитет мастера и норма цеха в идеальном пространстве.",
+          "noteUa": "Точка відліку маршруту: офіційний статус, авторитет майстра і норма цеху.",
+          "noteDe": "Ausgangspunkt der Route: akademischer Status, Meisterautorität und Zunftnorm.",
+          "noteEn": "Departure point: official master status and formal guild representation."
+        },
+        {
+          "id": "dus-art-2",
+          "category": "community",
+          "dayRef": "Day 1",
+          "year": "1840s",
+          "src": "media/dusseldorf/dus-02-schadow-portrait.jpg",
+          "titleRu": "Портрет директора академии Вильгельма фон Шадова",
+          "titleUa": "Портрет директора академії Вільгельма фон Шадова",
+          "titleDe": "Bildnis Wilhelm von Schadows",
+          "titleEn": "Portrait of Academy Director Wilhelm von Schadow",
+          "authorRu": "Эдуард Бендеман",
+          "authorUa": "Едуард Бендеман",
+          "authorDe": "Eduard Bendemann",
+          "authorEn": "Eduard Bendemann",
+          "noteRu": "Академическая рамка, заданная учителями, которую обойдёт врождённый талант учеников.",
+          "noteUa": "Академічна рамка вчителів, яку переросте живий талант учнів.",
+          "noteDe": "Die von Schadow gesetzte Rahmenordnung, über die seine Schüler hinauswachsen.",
+          "noteEn": "The academic frame established by teachers that students’ innate eye would outgrow."
+        },
+        {
+          "id": "dus-art-3",
+          "category": "community",
+          "dayRef": "Day 1",
+          "year": "1835–1845",
+          "src": "media/dusseldorf/dus-03-boser-friendship-57.jpg",
+          "titleRu": "Первая «Галерея дружбы» (57 портретов, кат. № 13)",
+          "titleUa": "Перша «Галерея дружби» (57 портретів, кат. № 13)",
+          "titleDe": "Erste „Freundschaftsgalerie“ (57 Einzelbildnisse, Kat. Nr. 13)",
+          "titleEn": "First “Friendship Gallery” (57 Portraits, Cat. No. 13)",
+          "authorRu": "Фридрих Бозер",
+          "authorUa": "Фрідріх Бозер",
+          "authorDe": "Friedrich Boser",
+          "authorEn": "Friedrich Boser",
+          "noteRu": "Живая замена отсутствующей групповой фотографии: авторитет распадается на горизонтальную сеть связей.",
+          "noteUa": "Жива заміна групової фотографії: авторитет переходить у горизонтальну мережу друзів.",
+          "noteDe": "Statt Gruppenfotografie: ein horizontales Netz aus 57 Künstlern mit eigenhändigen Signaturen.",
+          "noteEn": "Painted before group photography: formal hierarchy dissolves into 57 signed peers."
+        },
+        {
+          "id": "dus-art-4",
+          "category": "community",
+          "dayRef": "Day 1",
+          "year": "c. 1840",
+          "src": "media/dusseldorf/dus-04-boser-selfportrait.jpg",
+          "titleRu": "Автопортрет перед мольбертом (лист 32 из «Галереи дружбы»)",
+          "titleUa": "Автопортрет перед мольбертом (аркуш 32 із «Галереї дружби»)",
+          "titleDe": "Selbstbildnis vor der Staffelei (Blatt 32 von 57)",
+          "titleEn": "Self-Portrait at the Easel (Sheet 32 of 57)",
+          "authorRu": "Фридрих Бозер",
+          "authorUa": "Фрідріх Бозер",
+          "authorDe": "Friedrich Boser",
+          "authorEn": "Friedrich Boser",
+          "noteRu": "Сам хронист внутри собранного им цехового архива (Museum Kunstpalast).",
+          "noteUa": "Сам хроніст усередині зібраного ним цехового архіву (Museum Kunstpalast).",
+          "noteDe": "Der Chronist inmitten seines eigenen Gemeinschaftsarchivs im Kunstpalast.",
+          "noteEn": "The chronicler placed inside his own guild portrait archive at Museum Kunstpalast."
+        },
+        {
+          "id": "dus-art-5",
+          "category": "community",
+          "dayRef": "Day 1",
+          "year": "1844",
+          "src": "media/dusseldorf/dus-05-boser-bilderschau.jpg",
+          "titleRu": "Осмотр картин в галерейном зале (кат. № 18)",
+          "titleUa": "Огляд картин у галерейній залі (кат. № 18)",
+          "titleDe": "Die Bilderschau der Düsseldorfer Künstler in der Kunstakademie (Kat. Nr. 18)",
+          "titleEn": "Picture Viewing in the Düsseldorf Academy Gallery (Cat. No. 18)",
+          "authorRu": "Фридрих Бозер",
+          "authorUa": "Фрідріх Бозер",
+          "authorDe": "Friedrich Boser",
+          "authorEn": "Friedrich Boser",
+          "noteRu": "Искусство внутри выставочного зала — в момент публичной оценки современниками (Бозер, Хазенклевер, Ширмер).",
+          "noteUa": "Мистецтво всередині виставкової зали — у момент публічної оцінки сучасників.",
+          "noteDe": "Kunst erstmals im Ausstellungsraum selbst — im Augenblick öffentlicher Debatte.",
+          "noteEn": "Painting turned onto exhibition space itself: colleagues debating work in real time."
+        },
+        {
+          "id": "dus-art-6",
+          "category": "community",
+          "dayRef": "Day 1",
+          "year": "1842–1844",
+          "src": "media/dusseldorf/dus-06-boser-lessing-forest.jpg",
+          "titleRu": "Лесной выезд и охота дюссельдорфских художников (кат. № 21)",
+          "titleUa": "Лісовий виїзд та полювання дюссельдорфських митців (кат. № 21)",
+          "titleDe": "Das Vogelschießen der Düsseldorfer Künstler im Grafenberger Wald (Kat. Nr. 21)",
+          "titleEn": "Outdoor Outing of Düsseldorf Artists in Grafenberger Wald (Cat. No. 21)",
+          "authorRu": "Фридрих Бозер и Карл Фридрих Лессинг",
+          "authorUa": "Фрідріх Бозер і Карл Фрідріх Лессінг",
+          "authorDe": "Friedrich Boser & Carl Friedrich Lessing",
+          "authorEn": "Friedrich Boser & Carl Friedrich Lessing",
+          "noteRu": "Четвёртый шаг Бозера: выход из замкнутого выставочного зала в открытый лесной ландшафт общения.",
+          "noteUa": "Четвертий крок Бозера: вихід із замкнутої зали у відкритий лісовий простір спілкування.",
+          "noteDe": "Boser & Lessings Auszug aus dem Galerieraum in die freie Naturgemeinschaft.",
+          "noteEn": "The fourth step: painters stepping out of the closed hall into an open forest fellowship."
+        },
+        {
+          "id": "dus-art-7",
+          "category": "genre",
+          "dayRef": "Day 1",
+          "year": "1843",
+          "src": "media/dusseldorf/dus-07-hasenclever-weinprobe.jpg",
+          "titleRu": "Дегустация вина (в погребе)",
+          "titleUa": "Дегустація вина (у погребі)",
+          "titleDe": "Die Weinprobe",
+          "titleEn": "The Wine Tasting",
+          "authorRu": "Иоганн Петер Хазенклевер",
+          "authorUa": "Йоганн Петер Хазенклевер",
+          "authorDe": "Johann Peter Hasenclever",
+          "authorEn": "Johann Peter Hasenclever",
+          "noteRu": "Психологическая ирония под маской бытового сюжета: за фасадом благолепия — живой гротеск.",
+          "noteUa": "Психологічна іронія під маскою побутового сюжету: за фасадом благоліпності — живий гротеск.",
+          "noteDe": "Psychologische Satire unter dem Deckmantel rheinischer Genregemütlichkeit.",
+          "noteEn": "Sharp psychological comedy beneath polite genre surfaces."
+        },
+        {
+          "id": "dus-art-8",
+          "category": "genre",
+          "dayRef": "Day 1",
+          "year": "1840s",
+          "src": "media/dusseldorf/dus-08-hasenclever-jobsiade.jpg",
+          "titleRu": "Иероним Джобс на экзамене (серия «Jobsiade»)",
+          "titleUa": "Ієронім Джобс на іспиті (серія «Jobsiade»)",
+          "titleDe": "Hieronymus Jobs im Examen (aus der „Jobsiade“)",
+          "titleEn": "Hieronymus Jobs Under Examination (from the “Jobsiade”)",
+          "authorRu": "Иоганн Петер Хазенклевер",
+          "authorUa": "Йоганн Петер Хазенклевер",
+          "authorDe": "Johann Peter Hasenclever",
+          "authorEn": "Johann Peter Hasenclever",
+          "noteRu": "Высмеивание схоластики, институционального ханжества и абсурда мещанского порядка.",
+          "noteUa": "Висміювання схоластики, інституційного лицемірства та абсурду міщанського ладу.",
+          "noteDe": "Spott über Schulmeisterei und erstarrte bürgerliche Gelehrsamkeit.",
+          "noteEn": "Satire of empty scholastic pedantry and civic hypocrisy."
+        },
+        {
+          "id": "dus-art-9",
+          "category": "genre",
+          "dayRef": "Day 1",
+          "year": "1848",
+          "src": "media/dusseldorf/dus-09-hasenclever-workers.jpg",
+          "titleRu": "Рабочий комитет перед магистратом (первая редакция)",
+          "titleUa": "Робітничий комітет перед магістратом (перша редакція)",
+          "titleDe": "Arbeiter vor dem Magistrat (erste Fassung)",
+          "titleEn": "Workers Before the Magistrate (First Version)",
+          "authorRu": "Иоганн Петер Хазенклевер",
+          "authorUa": "Йоганн Петер Хазенклевер",
+          "authorDe": "Johann Peter Hasenclever",
+          "authorEn": "Johann Peter Hasenclever",
+          "noteRu": "Переход от бытового юмора к прямому политическому надлому революции 1848 года.",
+          "noteUa": "Перехід від побутового гумору до прямого політичного зламу революції 1848 року.",
+          "noteDe": "Der Kipppunkt von der Satire zur revolutionären Konfrontation von 1848.",
+          "noteEn": "The shift from studio humor to direct revolutionary confrontation in 1848."
+        },
+        {
+          "id": "dus-art-10",
+          "category": "genre",
+          "dayRef": "Day 1",
+          "year": "1844",
+          "src": "media/dusseldorf/dus-10-huebner-weavers.jpg",
+          "titleRu": "Силезские ткачи (Die schlesischen Weber)",
+          "titleUa": "Силезькі ткачі (Die schlesischen Weber)",
+          "titleDe": "Die schlesischen Weber",
+          "titleEn": "The Silesian Weavers",
+          "authorRu": "Карл Вильгельм Хюбнер",
+          "authorUa": "Карл Вільгельм Хюбнер",
+          "authorDe": "Carl Wilhelm Hübner",
+          "authorEn": "Carl Wilhelm Hübner",
+          "noteRu": "Хюбнер ломает табу на «некрасивую» правду: нищета, классовый раскол и немой протест без сглаженности.",
+          "noteUa": "Хюбнер ламає табу на «некрасиву» правду: бідність, класовий розкол і мовчазний протест.",
+          "noteDe": "Hübner bricht das Tabu der ungeschönten Wirklichkeit: Armut, Klassenbruch und stummer Protest.",
+          "noteEn": "Hübner breaks academic polish to confront viewers with industrial poverty and silent revolt."
+        },
+        {
+          "id": "dus-art-11",
+          "category": "history",
+          "dayRef": "Day 2",
+          "year": "1816",
+          "src": "media/dusseldorf/dus-11-schadow-nazarene.jpg",
+          "titleRu": "Окровавленная одежда Иосифа перед Иаковом (назарейский канон)",
+          "titleUa": "Закривавлений одяг Йосипа перед Яковом (назарейський канон)",
+          "titleDe": "Der blutige Rock Josefs vor Jakob (Nazarenischer Kanon)",
+          "titleEn": "Joseph’s Bloodied Coat Presented to Jacob (Nazarene Ideal)",
+          "authorRu": "Вильгельм фон Шадов",
+          "authorUa": "Вільгельм фон Шадов",
+          "authorDe": "Wilhelm von Schadow",
+          "authorEn": "Wilhelm von Schadow",
+          "noteRu": "Очищенный духовный образец раннего назарейства, с которым вступают в конфликт полотна Лессинга.",
+          "noteUa": "Очищений духовний взірець раннього назарейства, з яким вступає в конфлікт Лессінг.",
+          "noteDe": "Gereinigtes religiöses Ideal, an dem sich Lessings politischer Realismus reibt.",
+          "noteEn": "The purified spiritual baseline against which Lessing’s tumultuous history paintings clash."
+        },
+        {
+          "id": "dus-art-12",
+          "category": "history",
+          "dayRef": "Day 2",
+          "year": "1842",
+          "src": "media/dusseldorf/dus-12-lessing-jan-hus.jpg",
+          "titleRu": "Ян Гус на Констанцском соборе",
+          "titleUa": "Ян Гус на Констанцькому соборі",
+          "titleDe": "Johann Hus auf dem Konzil zu Konstanz",
+          "titleEn": "Jan Hus at the Council of Constance",
+          "authorRu": "Карл Фридрих Лессинг",
+          "authorUa": "Карл Фрідріх Лессінг",
+          "authorDe": "Carl Friedrich Lessing",
+          "authorEn": "Carl Friedrich Lessing",
+          "noteRu": "Скандальная для монархического порядка сцена: одинокая совесть перед судом власти и церкви.",
+          "noteUa": "Скандальна для монархічного ладу сцена: самотня совість перед судом влади й церкви.",
+          "noteDe": "Politisch brisant: das einsame Gewissen im offenen Widerspruch zur kirchlichen Macht.",
+          "noteEn": "Politically explosive prior to 1848: solitary conscience refusing institutional submission."
+        },
+        {
+          "id": "dus-art-13",
+          "category": "history",
+          "dayRef": "Day 2",
+          "year": "1836",
+          "src": "media/dusseldorf/dus-13-lessing-hussiten.jpg",
+          "titleRu": "Проповедь гуситов (Hussitenpredigt)",
+          "titleUa": "Проповідь гуситів (Hussitenpredigt)",
+          "titleDe": "Die Hussitenpredigt",
+          "titleEn": "The Hussite Sermon",
+          "authorRu": "Карл Фридрих Лессинг",
+          "authorUa": "Карл Фрідріх Лессінг",
+          "authorDe": "Carl Friedrich Lessing",
+          "authorEn": "Carl Friedrich Lessing",
+          "noteRu": "История как пространство мировоззренческого напряжения и предчувствия раскола.",
+          "noteUa": "Історія як простір світоглядної напруги й передчуття розколу.",
+          "noteDe": "Geschichte als Schauplatz weltanschaulicher Entzweiung und bevorstehender Umwälzung.",
+          "noteEn": "History staged as ideological friction on the eve of religious and civic upheaval."
+        },
+        {
+          "id": "dus-art-14",
+          "category": "history",
+          "dayRef": "Day 2",
+          "year": "1853",
+          "src": "media/dusseldorf/dus-14-lessing-luther-bull.jpg",
+          "titleRu": "Мартин Лютер сжигает папскую буллу (и тема диспута с Экком)",
+          "titleUa": "Мартін Лютер спалює папську буллу (і тема диспуту з Екком)",
+          "titleDe": "Martin Luther verbrennt die päpstliche Bannbulle",
+          "titleEn": "Martin Luther Burning the Papal Bull",
+          "authorRu": "Карл Фридрих Лессинг",
+          "authorUa": "Карл Фрідріх Лессінг",
+          "authorDe": "Carl Friedrich Lessing",
+          "authorEn": "Carl Friedrich Lessing",
+          "noteRu": "Перевод исторического жеста из книжного предания в область личного разрыва с авторитетом власти.",
+          "noteUa": "Переведення історичного жесту з книжкового переказу в площину особистого розриву з авторитетом.",
+          "noteDe": "Vom frommen Buchzitat zum offenen persönlichen Bruch mit der Macht.",
+          "noteEn": "Translating legend into personal, irreversible confrontation with authority."
+        },
+        {
+          "id": "dus-art-15",
+          "category": "history",
+          "dayRef": "Day 2",
+          "year": "1847–1851",
+          "src": "media/dusseldorf/dus-15-rethel-aachen-fresco.jpg",
+          "titleRu": "Цикл фресок о Карле Великом в ратуше Аахена",
+          "titleUa": "Цикл фресок про Карла Великого в ратуші Аахена",
+          "titleDe": "Freskenzyklus aus dem Leben Karls des Großen (Aachener Rathaus)",
+          "titleEn": "Charlemagne Fresco Cycle in Aachen City Hall",
+          "authorRu": "Альфред Ретель",
+          "authorUa": "Альфред Ретель",
+          "authorDe": "Alfred Rethel",
+          "authorEn": "Alfred Rethel",
+          "noteRu": "Суровая, почти скульптурная форма: историческое время обретает физическую плотность и вес.",
+          "noteUa": "Сувора, майже скульптурна форма: історичний час набуває фізичної ваги й щільності.",
+          "noteDe": "Spröde, fast skulpturale Strenge verleiht historischer Zeit körperliche Dichte.",
+          "noteEn": "Austere sculptural rigor lending historical time unmistakable physical weight."
+        },
+        {
+          "id": "dus-art-16",
+          "category": "history",
+          "dayRef": "Day 2",
+          "year": "1849–1850",
+          "src": "media/dusseldorf/dus-16-rethel-cordoba.jpg",
+          "titleRu": "Битва при Кордове (картон / эскиз к Аахенскому циклу)",
+          "titleUa": "Битва при Кордові (ескіз до Аахенського циклу)",
+          "titleDe": "Die Schlacht bei Córdoba (Aachener Zyklus)",
+          "titleEn": "The Battle of Córdoba (Aachen Cycle)",
+          "authorRu": "Альфред Ретель",
+          "authorUa": "Альфред Ретель",
+          "authorDe": "Alfred Rethel",
+          "authorEn": "Alfred Rethel",
+          "noteRu": "Внутреннее напряжение между высокой монументальной задачей и холодным расчётом.",
+          "noteUa": "Внутрішня напруга між високим монументальним задумом і холодним розрахунком.",
+          "noteDe": "Die Reibung zwischen monumentaler Idee und harter kompositorischer Berechnung.",
+          "noteEn": "The friction between monumental ambition and stark linear geometry."
+        },
+        {
+          "id": "dus-art-17",
+          "category": "landscape",
+          "dayRef": "Day 3",
+          "year": "1838",
+          "src": "media/dusseldorf/dus-17-schirmer-wetterhorn.jpg",
+          "titleRu": "Веттерхорн (Der Wetterhorn)",
+          "titleUa": "Веттергорн (Der Wetterhorn)",
+          "titleDe": "Das Wetterhorn",
+          "titleEn": "The Wetterhorn",
+          "authorRu": "Иоганн Вильгельм Ширмер",
+          "authorUa": "Йоганн Вільгельм Ширмер",
+          "authorDe": "Johann Wilhelm Schirmer",
+          "authorEn": "Johann Wilhelm Schirmer",
+          "noteRu": "Умозрительно выверенная академическая схема: порядок планов и света без прорыва в живое время.",
+          "noteUa": "Умоглядно вивірена академічна схема: порядок планів без прориву у плинний час.",
+          "noteDe": "Durchkonstruierte akademische Harmonie — noch ohne den Einbruch lebendiger Zeit.",
+          "noteEn": "A calculated compositional blueprint of alpine order before weather and time rupture the frame."
+        },
+        {
+          "id": "dus-art-18",
+          "category": "landscape",
+          "dayRef": "Day 3",
+          "year": "1834",
+          "src": "media/dusseldorf/dus-18-lessing-eifel.jpg",
+          "titleRu": "Пейзаж в горах Эйфель (Eifellandschaft)",
+          "titleUa": "Пейзаж у горах Ейфель (Eifellandschaft)",
+          "titleDe": "Eifellandschaft",
+          "titleEn": "Eifel Landscape",
+          "authorRu": "Карл Фридрих Лессинг",
+          "authorUa": "Карл Фрідріх Лессінг",
+          "authorDe": "Carl Friedrich Lessing",
+          "authorEn": "Carl Friedrich Lessing",
+          "noteRu": "Суровый рельеф вбирает историческую память и драматический подтекст, оставаясь в русле традиции.",
+          "noteUa": "Суворий рельєф вбирає історичну пам’ять і напругу, залишаючись у межах традиції.",
+          "noteDe": "Geschichtserinnerung und Konflikt in rauer Vulkanlandschaft — noch im traditionellen Bau.",
+          "noteEn": "Harsh terrain infused with historical tension while remaining anchored in traditional structure."
+        },
+        {
+          "id": "dus-art-19",
+          "category": "landscape",
+          "dayRef": "Day 3",
+          "year": "1853",
+          "src": "media/dusseldorf/dus-19-andreas-achenbach-sicily.jpg",
+          "titleRu": "Закат после шторма у берегов Сицилии",
+          "titleUa": "Захід сонця після шторму біля берегів Сицилії",
+          "titleDe": "Sonnenuntergang nach einem Sturm an der Küste Siziliens",
+          "titleEn": "Sunset After a Storm off the Coast of Sicily",
+          "authorRu": "Андреас Ахенбах",
+          "authorUa": "Андреас Ахенбах",
+          "authorDe": "Andreas Achenbach",
+          "authorEn": "Andreas Achenbach",
+          "noteRu": "Главный пейзажный прорыв школы: стихия, вода и вспышка света фиксируют мгновение живого времени.",
+          "noteUa": "Головний пейзажний прорив школи: стихія, вода й спалах світла фіксують мить живого часу.",
+          "noteDe": "Der Durchbruch der Schule: Übergangslicht zwischen weichendem Sturm und bewegter See.",
+          "noteEn": "Düsseldorf’s landscape breakthrough: receding gale, turbulent sea, and light seizing fleeting time."
+        },
+        {
+          "id": "dus-art-20",
+          "category": "landscape",
+          "dayRef": "Day 3",
+          "year": "1880s",
+          "src": "media/dusseldorf/dus-20-oswald-achenbach-naples.jpg",
+          "titleRu": "Вид на Неаполитанский залив с Везувием на фоне",
+          "titleUa": "Вид на Неаполітанську затоку з Везувієм на тлі",
+          "titleDe": "Blick auf den Golf von Neapel mit dem Vesuv",
+          "titleEn": "View of the Bay of Naples with Mount Vesuvius",
+          "authorRu": "Освальд Ахенбах",
+          "authorUa": "Освальд Ахенбах",
+          "authorDe": "Oswald Achenbach",
+          "authorEn": "Oswald Achenbach",
+          "noteRu": "Воздушная глубина и южный свет связывают вулкан и повседневную сцену в единый поток жизни.",
+          "noteUa": "Повітряна глибина й південне світло поєднують вулкан і живу сцену в єдиний плин часу.",
+          "noteDe": "Südliches Licht und atmosphärische Tiefe verbinden Vulkan und Alltag zu bewegter Gegenwart.",
+          "noteEn": "Atmospheric depth and glowing southern light fuse distant volcano and street life into one flow."
+        }
+      ],
+      "cityMap": {
+        "waterLabel": "Rhein",
+        "riverLabel": "Rhein · Kunstakademie & Ehrenhof",
+        "landmarks": [
+          {
+            "id": "dus-1",
+            "num": "01",
+            "lngLat": [
+              6.7717,
+              51.2309
+            ],
+            "zoom": 15.8,
+            "pitch": 52,
+            "bearing": -16,
+            "modelType": "academy",
+            "address": "Eiskellerstraße 1, 40213 Düsseldorf",
+            "dayRu": "УТРО ДНЯ 1 · КУНСТАКАДЕМИЯ",
+            "dayUa": "РАНОК ДНЯ 1 · КУНСТАКАДЕМІЯ",
+            "dayDe": "TAG 1 VORMITTAG · KUNSTAKADEMIE",
+            "dayEn": "DAY 1 AM · KUNSTAKADEMIE",
+            "nameRu": "Кунстакадемия Дюссельдорфа (Eiskellerstraße 1)",
+            "nameUa": "Дюссельдорфська академія мистецтв",
+            "nameDe": "Kunstakademie Düsseldorf",
+            "nameEn": "Kunstakademie Düsseldorf",
+            "conceptRu": "Стартовая точка: авторитет Вильгельма фон Шадова, первые выставочные споры («Осмотр картин», 1844) и выход учеников за пределы академических схем.",
+            "conceptUa": "Стартова точка: авторитет Шадова, перші виставкові суперечки («Огляд картин», 1844) і вихід учнів за межі схем.",
+            "conceptDe": "Ausgangspunkt: Schadows Autorität, Bosers „Bilderschau“ und der Aufbruch der Schüler über die Schulnorm hinaus.",
+            "conceptEn": "Starting point: Schadow’s studio authority, Boser’s Picture Viewing, and pupils breaking past academic rules.",
+            "historyRu": "Главный корпус академии у набережной Рейна задал форму цеховой дисциплины, от которой отталкивались Лессинг, Хюбнер, Бозер и братья Ахенбах.",
+            "historyUa": "Головний корпус академії біля Рейну задав норму цехової дисципліни, від якої відштовхнулося нове покоління.",
+            "historyDe": "Die Königliche Kunstakademie am Rheinufer bildete den institutionellen Pol der berühmten Düsseldorfer Malerschule.",
+            "historyEn": "The Royal Art Academy near the Rhine anchored the institutional discipline that its boldest pupils would soon surpass.",
+            "practiceRu": "Утро Дня 1: разбор того, как «пустое пространство» без римских руин заставило школу строить реальность изнутри.",
+            "practiceUa": "Ранок Дня 1: розбір того, як «порожній простір» змусив школу будувати реальність зсередини.",
+            "practiceDe": "Tag 1 Vormittag: Warum das Fehlen antiker Vorbilder die Maler zur inneren Beobachtung zwang.",
+            "practiceEn": "Day 1 AM walk unpacking how a city devoid of classical ruins forced painters toward inward social reality.",
+            "artifactsRu": "Портрет Шадова и Торвальдсена · Осмотр картин Бозера (1844)",
+            "artifactsUa": "Портрет Шадова й Торвальдсена · Огляд картин Бозера (1844)",
+            "artifactsDe": "Schadow & Thorvaldsen · Bosers „Bilderschau“ (1844)",
+            "artifactsEn": "Schadow & Thorvaldsen Circle · Boser’s Gallery Inspection (1844)",
+            "img": "media/dusseldorf/dus-05-boser-bilderschau.jpg"
+          },
+          {
+            "id": "dus-2",
+            "num": "02",
+            "lngLat": [
+              6.7731,
+              51.2342
+            ],
+            "zoom": 15.8,
+            "pitch": 52,
+            "bearing": -14,
+            "modelType": "museum",
+            "address": "Ehrenhof 4–5, 40479 Düsseldorf",
+            "dayRu": "ДНИ 1 И 3 · EHRENHOF · КУНСТПАЛАСТ",
+            "dayUa": "ДНІ 1 І 3 · EHRENHOF · КУНСТПАЛАСТ",
+            "dayDe": "TAGE 1 & 3 · MUSEUM KUNSTPALAST",
+            "dayEn": "DAYS 1 & 3 · MUSEUM KUNSTPALAST",
+            "nameRu": "Museum Kunstpalast («Галерея друзей» и братья Ахенбах)",
+            "nameUa": "Museum Kunstpalast («Галерея дружби» і брати Ахенбах)",
+            "nameDe": "Museum Kunstpalast (Freundschaftsgalerie & Achenbach)",
+            "nameEn": "Museum Kunstpalast (Friendship Gallery & Achenbach)",
+            "conceptRu": "Здесь хранятся 57 портретов первой «Галереи дружбы» Бозера (1835–1845), исторические полотна Лессинга и бушующие морские пейзажи братьев Ахенбах.",
+            "conceptUa": "Тут зберігаються 57 портретів першої «Галереї дружби» Бозера, історія Лессінга та шторми братів Ахенбах.",
+            "conceptDe": "Heimat von Bosers 57 Porträts, Lessings Geschichtsdramen und den Seestürmen von Andreas Achenbach.",
+            "conceptEn": "Home to Boser’s 57 Friendship portraits, Lessing’s historical canvases, and Andreas Achenbach’s storm-swept seas.",
+            "historyRu": "Главное собрание Дюссельдорфской школы живописи (каталог Беттины Баумгертель, 2011), объединяющее архив сообщества Бозера и ключевые пейзажи XIX века.",
+            "historyUa": "Головна колекція Дюссельдорфської школи (каталог Беттіни Баумгертель, 2011).",
+            "historyDe": "Zentrale Sammlung der Düsseldorfer Malerschule mit Bosers 57 Bildnissen und den Hauptwerken des 19. Jahrhunderts.",
+            "historyEn": "Cornerstone collection of the Düsseldorf School spanning Boser’s 57 portraits through Achenbach seascapes.",
+            "practiceRu": "Музейная сессия: от цеховых лиц Бозера к переосмыслению истории (Лессинг) и прорыву живого времени в пейзаже (Ахенбах).",
+            "practiceUa": "Музейна сесія: від облич Бозера до історії Лессінга та прориву часу в пейзажі Ахенбаха.",
+            "practiceDe": "Museumsstudie: Von Bosers Netzwerk über Lessings Historie bis zu Achenbachs entfesseltem Wetter.",
+            "practiceEn": "Museum seminar linking Boser’s 57-portrait gallery to Lessing’s history canvases and Achenbach’s storms.",
+            "artifactsRu": "Первая «Галерея дружбы» (57 портретов) · «Закат после шторма» Андреаса Ахенбаха",
+            "artifactsUa": "Перша «Галерея дружби» (57 портретів) · «Захід після шторму» А. Ахенбаха",
+            "artifactsDe": "Freundschaftsgalerie (57 Bildnisse) · Andreas Achenbach (Sizilien 1853)",
+            "artifactsEn": "First Friendship Gallery (57) · Andreas Achenbach Storm off Sicily",
+            "img": "media/dusseldorf/dus-19-andreas-achenbach-sicily.jpg"
+          },
+          {
+            "id": "dus-3",
+            "num": "03",
+            "lngLat": [
+              6.7706,
+              51.2279
+            ],
+            "zoom": 15.8,
+            "pitch": 50,
+            "bearing": -20,
+            "modelType": "river",
+            "address": "Burgplatz · Rheinuferpromenade, 40213 Düsseldorf",
+            "dayRu": "ДЕНЬ 1 · РЕЙНСКАЯ НАБЕРЕЖНАЯ",
+            "dayUa": "ДЕНЬ 1 · НАБЕРЕЖНА РЕЙНУ",
+            "dayDe": "TAG 1 · BURGPLATZ & RHEINUFER",
+            "dayEn": "DAY 1 · BURGPLATZ & RHINE",
+            "nameRu": "Бургплац и набережная Рейна (старый замок академии)",
+            "nameUa": "Бургплац і набережна Рейну",
+            "nameDe": "Burgplatz & Rheinufer (Alte Akademie)",
+            "nameEn": "Burgplatz & Rhine Embankment (Old Academy)",
+            "conceptRu": "Место старой академии у Замковой башни — и «нулевой пейзаж» города, у которого не было античных руин, но была живая река и небо.",
+            "conceptUa": "Місце старої академії біля вежі й берег міста, що не мав античних руїн, але мав живу ріку.",
+            "conceptDe": "Ort der früheren Akademie im alten Schloss — eine Stadt ohne antike Steine, aber am lebendigen Strom.",
+            "conceptEn": "Site of the early Academy at the Castle Tower—a city devoid of Roman stone, anchored instead by the living river.",
+            "historyRu": "До пожара старого дворца мастерские находились прямо здесь на Бургплац, на пороге Рейна.",
+            "historyUa": "До пожежі старого замку перші майстерні академії містилися саме тут, на Бургплац.",
+            "historyDe": "Bis zum Schlossbrand von 1872 arbeiteten Schadows Schüler direkt hier am Burgplatz über dem Rhein.",
+            "historyEn": "Until the 1872 castle fire, Schadow’s academy occupied this very square overlooking the Rhine.",
+            "practiceRu": "Сравнение двух начал: статичного статуса старых залов и открытого движения рейнского пространства.",
+            "practiceUa": "Порівняння двох полюсів: статичного статусу залів і відкритого простору ріки.",
+            "practiceDe": "Ortslektüre am Strom: zwischen dem geschlossenen Status der Säle und dem offenen Licht des Flusses.",
+            "practiceEn": "Site reading comparing enclosed studio authority with the open light and sky of the Rhine.",
+            "artifactsRu": "Круг Шадова и Торвальдсена · Ранние рейнские этюды",
+            "artifactsUa": "Коло Шадова й Торвальдсена · Ранні рейнські етюди",
+            "artifactsDe": "Kreis um Schadow & Thorvaldsen · Frühe Rheinstudien",
+            "artifactsEn": "Schadow & Thorvaldsen Circle · Early Rhine Studies",
+            "img": "media/dusseldorf/dus-01-schadow-thorvaldsen.jpg"
+          },
+          {
+            "id": "dus-4",
+            "num": "04",
+            "lngLat": [
+              6.7689,
+              51.2219
+            ],
+            "zoom": 15.8,
+            "pitch": 50,
+            "bearing": -12,
+            "modelType": "museum",
+            "address": "Berger Allee 2, 40213 Düsseldorf",
+            "dayRu": "ДЕНЬ 1 · STADTMUSEUM",
+            "dayUa": "ДЕНЬ 1 · STADTMUSEUM",
+            "dayDe": "TAG 1 · STADTMUSEUM DÜSSELDORF",
+            "dayEn": "DAY 1 · STADTMUSEUM DÜSSELDORF",
+            "nameRu": "Stadtmuseum Düsseldorf (вторая «Галерея дружбы», 1844)",
+            "nameUa": "Stadtmuseum Düsseldorf (друга «Галерея дружби», 1844)",
+            "nameDe": "Stadtmuseum Düsseldorf (26-teilige Galerie, 1844)",
+            "nameEn": "Stadtmuseum Düsseldorf (26-Portrait Series, 1844)",
+            "conceptRu": "Вторая серия Бозера из 26 портретов (Генри Риттер, Эдуард Штайнбрюк) — переход от парадной иерархии к узкому кругу единомышленников.",
+            "conceptUa": "Друга серія Бозера з 26 портретів (Ріттер, Штайнбрюк) — перехід від ієрархії до кола однодумців.",
+            "conceptDe": "Bosers zweite Serie aus 26 Bildnissen — vom Schulrang zum engen Freundeskreis.",
+            "conceptEn": "Boser’s intimate 26-portrait circle shifting focus from rank to genuine studio fellowship.",
+            "historyRu": "В городском музее прослеживается, как отсутствие групповых фотографий породило портретную солидарность школы и хронику Карлсштадта.",
+            "historyUa": "У міському музеї простежується перехід від парадного портрета до живої хроніки спільноти.",
+            "historyDe": "Im Stadtmuseum zeigt sich der Wandel vom offiziellen Schulrang zum intimen Künstlerkreis der Carlstadt.",
+            "historyEn": "Documents how 1840s studio solidarity functioned as both visual diary and urban social network.",
+            "practiceRu": "Разбор 4 шагов Бозера и городских залов Карлсштадта между частной дружбой и публичной сценой.",
+            "practiceUa": "Розбір 4 кроків Бозера між приватною дружбою та публічною сценою.",
+            "practiceDe": "Analyse der 26-teiligen Galerie im Übergang von der Werkstatt zur bürgerlichen Öffentlichkeit.",
+            "practiceEn": "Examining Boser’s 26-portrait sequence as the bridge between private studio rooms and civic public life.",
+            "artifactsRu": "Вторая «Галерея дружбы» (1844, 26 портретов) · Автопортрет Бозера",
+            "artifactsUa": "Друга «Галерея дружби» (1844, 26 портретів) · Автопортрет Бозера",
+            "artifactsDe": "Zweite Freundschaftsgalerie (26 Bildnisse) · Bosers Selbstbildnis",
+            "artifactsEn": "Second Friendship Gallery (26 Portraits) · Boser Self-Portrait",
+            "img": "media/dusseldorf/dus-03-boser-friendship-57.jpg"
+          },
+          {
+            "id": "dus-5",
+            "num": "05",
+            "lngLat": [
+              6.7848,
+              51.2294
+            ],
+            "zoom": 15.8,
+            "pitch": 52,
+            "bearing": -14,
+            "modelType": "hall",
+            "address": "Jacobistraße 6a, 40211 Düsseldorf",
+            "dayRu": "ВЕЧЕР ДНЯ 1 · MALKASTEN",
+            "dayUa": "ВЕЧІР ДНЯ 1 · MALKASTEN",
+            "dayDe": "TAG 1 ABEND · MALKASTEN",
+            "dayEn": "DAY 1 EVENING · MALKASTEN",
+            "nameRu": "Союз художников «Malkasten» (1848 · Дом Якоби)",
+            "nameUa": "Спілка художників «Malkasten» (1848)",
+            "nameDe": "Künstlerverein Malkasten (gegr. 1848)",
+            "nameEn": "Künstlerverein Malkasten (Founded 1848)",
+            "conceptRu": "Штаб независимого союза, возникшего в 1848 году рядом с именами Хазенклевера, Хюбнера, Лессинга и братьев Ахенбах — вне официальной опёки короны.",
+            "conceptUa": "Штаб незалежної спілки 1848 року, де зустрічалися Хазенклевер, Хюбнер, Лессінг та брати Ахенбах.",
+            "conceptDe": "Zentrum des 1848 gegründeten freien Künstlervereins im Kreis um Hasenclever, Hübner und Achenbach.",
+            "conceptEn": "Independent artists’ society founded in 1848 around Hasenclever, Hübner, Lessing, and the Achenbachs.",
+            "historyRu": "Основан в революционном 1848 году как независимое объединение художников, вышедшее за рамки королевской академии.",
+            "historyUa": "Заснований у революційному 1848 році як незалежне об’єднання митців поза межами академії.",
+            "historyDe": "Im Revolutionsjahr 1848 als selbstständiger Gegenpol zur akademischen Bevormundung gegründet.",
+            "historyEn": "Founded during the 1848 revolution as an autonomous artists’ fellowship outside royal patronage.",
+            "practiceRu": "Вечерняя сессия: разбор «Силезских ткачей» Хюбнера (1844) и «Рабочего комитета перед магистратом» Хазенклевера (1848).",
+            "practiceUa": "Вечірня сесія: розбір «Силезьких ткачів» Хюбнера (1844) та «Робітників перед магістратом» Хазенклевера.",
+            "practiceDe": "Abendgespräch: Hübners „Schlesische Weber“ und Hasenclevers politische Genrekunst von 1848.",
+            "practiceEn": "Evening talk unpacking Hübner’s Weavers (1844) and Hasenclever’s Magistrate confrontation (1848).",
+            "artifactsRu": "«Силезские ткачи» Хюбнера (1844) · «Рабочие перед магистратом» Хазенклевера (1848)",
+            "artifactsUa": "«Силезькі ткачі» Хюбнера · «Робітники перед магістратом» Хазенклевера",
+            "artifactsDe": "Hübners „Weber“ (1844) · Hasenclevers „Arbeiter vor dem Magistrat“",
+            "artifactsEn": "Hübner’s Silesian Weavers (1844) · Hasenclever’s Workers Before the Magistrate",
+            "img": "media/dusseldorf/dus-10-huebner-weavers.jpg"
+          },
+          {
+            "id": "dus-6",
+            "num": "06",
+            "lngLat": [
+              6.7764,
+              51.2302
+            ],
+            "zoom": 15.6,
+            "pitch": 50,
+            "bearing": -14,
+            "modelType": "park",
+            "address": "Hofgarten · Ratinger Tor, 40213 Düsseldorf",
+            "dayRu": "ДЕНЬ 3 · HOFGARTEN",
+            "dayUa": "ДЕНЬ 3 · HOFGARTEN",
+            "dayDe": "TAG 3 · HOFGARTEN & EPILOG",
+            "dayEn": "DAY 3 · HOFGARTEN & EPILOGUE",
+            "nameRu": "Хофгартен и Ratinger Tor (спор о пейзаже и воздухе)",
+            "nameUa": "Хофгартен і Ratinger Tor (суперечка про пейзаж і повітря)",
+            "nameDe": "Hofgarten & Ratinger Tor",
+            "nameEn": "Hofgarten & Ratinger Tor",
+            "conceptRu": "Прогулка сквозь старый парк и финал трёхдневного маршрута: противопоставление расчёта Ширмера живому воздуху и стихии братьев Ахенбах.",
+            "conceptUa": "Прогулянка парком і фінал триденного маршруту: розрахунок Ширмера проти живого повітря й стихії братів Ахенбах.",
+            "conceptDe": "Durch den historischen Hofgarten zum Abschluss: Schirmers Regelmaß gegen die bewegte Natur der Achenbach-Brüder.",
+            "conceptEn": "Concluding walk through the historic park framing Schirmer’s geometry against the Achenbach brothers’ living elements.",
+            "historyRu": "Первый публичный парк Германии связывает старую академию на Рейне с садом Malkasten и стал символом выхода художников на открытый воздух.",
+            "historyUa": "Перший публічний парк Німеччини поєднує академію з садом Malkasten на відкритому повітрі.",
+            "historyDe": "Deutschlands ältester Volksgarten verbindet die alte Akademie am Rhein mit dem Malkasten-Garten.",
+            "historyEn": "Germany’s oldest public park links the Academy bank directly with the Malkasten grounds.",
+            "practiceRu": "Утро и финал Дня 3: как пейзаж без руин впускает живое течение света, воздуха и времени.",
+            "practiceUa": "Ранок і фінал Дня 3: як пейзаж без руїн впускає живий рух світла, повітря й часу.",
+            "practiceDe": "Abschlussspaziergang: Von Schirmers „Wetterhorn“ zum bewegten Licht von Andreas & Oswald Achenbach.",
+            "practiceEn": "Day 3 walk synthesizing how landscape painting bypassed architectural props to capture living time.",
+            "artifactsRu": "«Веттерхорн» Ширмера (1838) · «Эйфель» Лессинга (1834) · Неаполь Освальда Ахенбаха",
+            "artifactsUa": "«Веттергорн» Ширмера · «Ейфель» Лессінга · Неаполь Освальда Ахенбаха",
+            "artifactsDe": "Schirmers „Wetterhorn“ · Lessings „Eifel“ · Oswalds Golf von Neapel",
+            "artifactsEn": "Schirmer’s Wetterhorn · Lessing’s Eifel · Oswald Achenbach’s Naples",
+            "img": "media/dusseldorf/dus-17-schirmer-wetterhorn.jpg"
+          }
+        ]
+      },
       "seo": {
         "en": {
-          "title": "Düsseldorf Philosophical Expedition (Aug 2027) — The Düsseldorf School of Painting",
-          "description": "Upcoming 5-day philosophical art expedition to Düsseldorf with Sergii Grygoryshyn, PhD: Schadow, Lessing, Achenbach, Rethel & Museum Kunstpalast."
+          "title": "Düsseldorf Expedition (Aug 27–29, 2027) — How to Fill an Empty Space with Reality",
+          "description": "Intimate 3-day philosophical art expedition in Düsseldorf with Sergii Grygoryshyn, PhD: Schadow, Boser, Hasenclever, Hübner, Lessing, Rethel, Schirmer & the Achenbach brothers."
         },
         "de": {
-          "title": "Düsseldorf-Expedition (August 2027) — Die Düsseldorfer Malerschule",
-          "description": "Geplante 5-tägige Philosophie- und Kunstexpedition nach Düsseldorf mit Dr. Sergii Grygoryshyn: Schadow, Lessing, Achenbach, Rethel und Kunstpalast."
+          "title": "Düsseldorf-Expedition (27.–29. August 2027) — Inneres Düsseldorf",
+          "description": "Gemütliche 3-tägige Philosophie- und Kunstexpedition in Düsseldorf mit Dr. Sergii Grygoryshyn: Schadow, Boser, Hasenclever, Hübner, Lessing, Rethel, Schirmer und Gebrüder Achenbach."
         },
         "ru": {
-          "title": "Дюссельдорфская экспедиция (август 2027) — Дюссельдорфская школа живописи",
-          "description": "Планируемый 5-дневный маршрут по Дюссельдорфу с к.ф.н. Сергеем Григоришиным: Шадов, Лессинг, Ахенбах, Ретель и Кунстпаласт."
+          "title": "Дюссельдорфская экспедиция (27–29 августа 2027) — Внутренний Дюссельдорф",
+          "description": "Уютная 3-дневная философско-художественная экспедиция в Дюссельдорфе с к.ф.н. Сергеем Григоришиным: Шадов, Бозер, Хазенклевер, Хюбнер, Лессинг, Ретель, Ширмер и братья Ахенбах."
         },
         "ua": {
-          "title": "Дюссельдорфська експедиція (серпень 2027) — Дюссельдорфська школа живопису",
-          "description": "Планований 5-денний маршрут у Дюссельдорфі з к.ф.н. Сергієм Григоришиним: Шадов, Лессінг, Ахенбах, Ретель і Кунстпаласт."
+          "title": "Дюссельдорфська експедиція (27–29 серпня 2027) — Внутрішній Дюссельдорф",
+          "description": "Затишна 3-денна філософсько-мистецька експедиція в Дюссельдорфі з к.ф.н. Сергієм Григоришиним: Шадов, Бозер, Хазенклевер, Хюбнер, Лессінг, Ретель, Ширмер і брати Ахенбах."
         }
-      },
-      "durationDays": 5,
-      "durationEn": "5 Days / 4 Nights",
-      "durationDe": "5 Tage / 4 Nächte",
-      "durationRu": "5 дней / 4 ночи",
-      "durationUa": "5 днів / 4 ночі"
+      }
     }
   ],
   "faceComparison": {
@@ -6251,7 +7095,7 @@
   },
   "siteConfig": {
     "baseUrl": "https://dagrosimo.github.io/retreat",
-    "assetVersion": "23",
+    "assetVersion": "24",
     "formEndpoint": "",
     "hideClientBotToken": true,
     "analytics": {
@@ -6997,6 +7841,198 @@
           "thesisUa": "Той самий майстер схоплює жорстоку правду доби: посеред повалених масок звучить холодна скрипка історії.",
           "thesisDe": "Derselbe Meister zerbricht jede Tröstung: Auf Masken und gefallenen Gestalten spielt der Tod als unerbittlicher Chronist.",
           "thesisEn": "The very same hand tears away all comfort: standing over fallen carnival masks, Death plays history’s cold tune."
+        }
+      }
+    ]
+  },
+  "dusseldorfInteractive": {
+    "eyebrowEn": "SIGNATURE TRIAL LECTURE · DÜSSELDORF (1816–1853)",
+    "eyebrowDe": "PROBEVORLESUNG · DÜSSELDORF (1816–1853)",
+    "eyebrowRu": "ПРОБНАЯ ЛЕКЦИЯ · ДЮССЕЛЬДОРФ (1816–1853)",
+    "eyebrowUa": "ПРОБНА ЛЕКЦІЯ · ДЮССЕЛЬДОРФ (1816–1853)",
+    "titleEn": "How to Fill an Empty Space: Four Shifts Beyond the Academy Canon",
+    "titleDe": "Wie man den leeren Raum füllt: Vier Ausbrüche aus dem Kanon",
+    "titleRu": "Пустое пространство и 4 сдвига реальности: как ученики обошли канон",
+    "titleUa": "Порожній простір і 4 зсуви реальності: як учні обійшли канон",
+    "leadEn": "Without ancient Roman ruins to copy, Düsseldorf painters had to invent reality from within. Toggle each of the four shifts below to compare official academic authority against the pupils’ unorthodox breakthrough.",
+    "leadDe": "Ohne antike Ruinen musste die Düsseldorfer Schule Wirklichkeit aus sich selbst gewinnen. Wechseln Sie zwischen den vier Schüben, um akademische Regel und künstlerischen Durchbruch zu vergleichen.",
+    "leadRu": "Не имея античных руин, дюссельдорфская школа наполнила пустоту реальностью изнутри. Переключайте четыре сдвига — от статуса Шадова и сатиры Хазенклевера/Хюбнера до скандальной истории Лессинга и стихии Ахенбаха.",
+    "leadUa": "Не маючи античних руїн, дюссельдорфська школа наповнила порожнечу реальністю зсередини. Перемикайте чотири зсуви — від статусу Шадова та сатири Хазенклевера/Хюбнера до історії Лессінга й стихії Ахенбаха.",
+    "shifts": [
+      {
+        "id": "s1",
+        "num": "01",
+        "year": "1816 ↔ 1844",
+        "landmarkId": "dus-1",
+        "tabEn": "01 · Hierarchy → Solidarity",
+        "tabDe": "01 · Status → Gemeinschaft",
+        "tabRu": "01 · Статус → Сеть дружбы",
+        "tabUa": "01 · Статус → Мережа дружби",
+        "headlineEn": "Shift 01 · From Master’s Status to Friedrich Boser’s Living Community (1816 ↔ 1844)",
+        "headlineDe": "Schub 01 · Von der Meister-Repräsentation zu Bosers „Bilderschau“ (1816 ↔ 1844)",
+        "headlineRu": "Сдвиг 01 · От статусного авторитета Шадова — к живому сообществу Бозера (1816 ↔ 1844)",
+        "headlineUa": "Зсув 01 · Від статусу Шадова — до живої спільноти Бозера (1816 ↔ 1844)",
+        "left": {
+          "image": "media/dusseldorf/dus-01-schadow-thorvaldsen.jpg",
+          "tagEn": "ACADEMIC STATUS · 1816",
+          "tagDe": "AKADEMIE-AUTORITÄT · 1816",
+          "tagRu": "ОФИЦИАЛЬНАЯ НОРМА · 1816",
+          "tagUa": "ОФІЦІЙНА НОРМА · 1816",
+          "titleEn": "Schadow with Rudolf Schadow & Bertel Thorvaldsen",
+          "titleDe": "Schadow mit Bruder Rudolf & Bertel Thorvaldsen",
+          "titleRu": "Шадов с братом Рудольфом и Бертелем Торвальдсеном",
+          "titleUa": "Шадов із братом Рудольфом і Бертелем Торвальдсеном",
+          "thesisEn": "Status, hierarchy, and Roman neoclassical authority: the master’s guild norm set inside an abstract ideal space.",
+          "thesisDe": "Status, Werkstolz und römische Autorität: Die offizielle Selbstdarstellung im zeitlosen Idealraum.",
+          "thesisRu": "Парадная репрезентация статуса, авторитета и роли мастера, существующая в абстрактном пространстве идеала.",
+          "thesisUa": "Парадна репрезентація статусу й авторитету майстра в абстрактному просторі ідеалу."
+        },
+        "right": {
+          "image": "media/dusseldorf/dus-05-boser-bilderschau.jpg",
+          "tagEn": "PUPILS’ COMMUNITY · 1844",
+          "tagDe": "GELEBTE GEMEINSCHAFT · 1844",
+          "tagRu": "ЖИВОЕ СООБЩЕСТВО · 1844",
+          "tagUa": "ЖИВА СПІЛЬНОТА · 1844",
+          "titleEn": "Boser — Picture Viewing at the Academy (1844)",
+          "titleDe": "Friedrich Boser — Bilderschau in der Kunstakademie (1844)",
+          "titleRu": "Фридрих Бозер — Осмотр картин в галерейном зале (1844)",
+          "titleUa": "Фрідріх Бозер — Огляд картин у галерейній залі (1844)",
+          "thesisEn": "Hierarchy dissolves into peers debating paintings inside a living room—between Boser’s 57 portraits and the open forest.",
+          "thesisDe": "Der Rang zerfällt in ein horizontales Geflecht: Künstler beurteilen Werke im Ausstellungsraum auf Augenhöhe.",
+          "thesisRu": "Статус распадается на горизонтальную сеть друзей и спор у мольберта в закрытой галерее накануне выхода в лес.",
+          "thesisUa": "Статус розпадається на горизонтальну мережу колег і живу суперечку у виставковій залі."
+        }
+      },
+      {
+        "id": "s2",
+        "num": "02",
+        "year": "1843 ↔ 1844",
+        "landmarkId": "dus-5",
+        "tabEn": "02 · Satire → Social Fracture",
+        "tabDe": "02 · Satire → Klassenbruch",
+        "tabRu": "02 · Ирония → «Ткачи» Хюбнера",
+        "tabUa": "02 · Іронія → «Ткачі» Хюбнера",
+        "headlineEn": "Shift 02 · Forbidden Everyday Nerve: Hasenclever’s Satire ↔ Hübner’s Weavers (1843 ↔ 1844)",
+        "headlineDe": "Schub 02 · Verbotene Alltagswirklichkeit: Hasenclever ↔ Hübners Weber (1843 ↔ 1844)",
+        "headlineRu": "Сдвиг 02 · Запретная драматургия быта: ирония Хазенклевера ↔ правда Хюбнера (1843 ↔ 1844)",
+        "headlineUa": "Зсув 02 · Заборонена драматургія побуту: Хазенклевер ↔ Хюбнер (1843 ↔ 1844)",
+        "left": {
+          "image": "media/dusseldorf/dus-07-hasenclever-weinprobe.jpg",
+          "tagEn": "EXPOSING HYPOCRISY · 1843",
+          "tagDe": "IRONISCHE ENTLARVUNG · 1843",
+          "tagRu": "САТИРА КАК ЗАЩИТА · 1843",
+          "tagUa": "САТИРА ЯК ЗБРОЯ · 1843",
+          "titleEn": "Hasenclever — The Wine Tasting (Die Weinprobe)",
+          "titleDe": "Johann Peter Hasenclever — Die Weinprobe",
+          "titleRu": "Иоганн Петер Хазенклевер — Дегустация вина (1843)",
+          "titleUa": "Йоганн Петер Хазенклевер — Дегустація вина (1843)",
+          "thesisEn": "Hasenclever turns petty civic respectability inside out with biting humor—preparing the stage for his 1848 Magistrates confrontation.",
+          "thesisDe": "Hasenclever kehrt das bürgerliche Wohlleben satirisch um — und bereitet so den Weg zum offenen Konflikt von 1848.",
+          "thesisRu": "Бытовой юмор у Хазенклевера разоблачает абсурд мещанского порядка и ханжество за фасадом академического благолепия.",
+          "thesisUa": "Побутовий гумор у Хазенклевера викриває абсурд міщанського порядку й лицемірство."
+        },
+        "right": {
+          "image": "media/dusseldorf/dus-10-huebner-weavers.jpg",
+          "tagEn": "TABOO BROKEN · 1844",
+          "tagDe": "TABUBRUCH · 1844",
+          "tagRu": "СОЦИАЛЬНЫЙ РАЗЛОМ · 1844",
+          "tagUa": "СОЦІАЛЬНИЙ РОЗЛАМ · 1844",
+          "titleEn": "Carl Wilhelm Hübner — The Silesian Weavers (1844)",
+          "titleDe": "Carl Wilhelm Hübner — Die schlesischen Weber (1844)",
+          "titleRu": "Карл Вильгельм Хюбнер — Силезские ткачи (1844)",
+          "titleUa": "Карл Вільгельм Хюбнер — Силезькі ткачі (1844)",
+          "thesisEn": "Hübner strips away all polish: poverty, exploitation, and silent class protest erupt directly inside nineteenth-century genre painting.",
+          "thesisDe": "Hübner verzichtet auf jede Glättung und zwingt das Publikum vor Elend, Ausbeutung und Klassenspaltung.",
+          "thesisRu": "Хюбнер выводит запретную драматургию наружу: классовый раскол и нищета поданы без единой капли академической сглаженности.",
+          "thesisUa": "Хюбнер виводить на полотно класовий розкол і бідність без жодної академічної гладкості."
+        }
+      },
+      {
+        "id": "s3",
+        "num": "03",
+        "year": "1816 ↔ 1842",
+        "landmarkId": "dus-2",
+        "tabEn": "03 · Ideal → Scandal",
+        "tabDe": "03 · Ideal → Skandal",
+        "tabRu": "03 · Идеал → Гус Лессинга",
+        "tabUa": "03 · Ідеал → Гус Лессінга",
+        "headlineEn": "Shift 03 · Purified Pious Past ↔ Lessing’s Political Dissent (1816 ↔ 1842)",
+        "headlineDe": "Schub 03 · Nazarenisches Ideal ↔ Lessings „Jan Hus“ (1816 ↔ 1842)",
+        "headlineRu": "Сдвиг 03 · Тихий назарейский идеал ↔ скандальная история Карла Лессинга (1816 ↔ 1842)",
+        "headlineUa": "Зсув 03 · Назарейський ідеал ↔ скандальна історія Лессінга (1816 ↔ 1842)",
+        "left": {
+          "image": "media/dusseldorf/dus-11-schadow-nazarene.jpg",
+          "tagEn": "NAZARENE HARMONY · 1816",
+          "tagDe": "NAZARENISCHES IDEAL · 1816",
+          "tagRu": "ОЧИЩЕННОЕ ПРОШЛОЕ · 1816",
+          "tagUa": "ОЧИЩЕНЕ МИНУЛЕ · 1816",
+          "titleEn": "Schadow — Bloody Coat Presented to Jacob",
+          "titleDe": "Schadow — Der blutige Rock Josefs vor Jakob",
+          "titleRu": "Шадов — Окровавленная одежда Иосифа перед Иаковом",
+          "titleUa": "Шадов — Закривавлений одяг Йосипа перед Яковом",
+          "thesisEn": "Early Nazarene painting smooths history into serene spiritual decor—noble, balanced, and detached from living friction.",
+          "thesisDe": "Die frühe Nazarener-Linie sucht stille Harmonie — aber verliert dabei die raue Reibung der Wirklichkeit.",
+          "thesisRu": "Для ранних назарейцев прошлое существует как ровный, очищенный духовный образец без шероховатой реальности.",
+          "thesisUa": "Для ранніх назарейців минуле — застиглий духовний взірець, очищений від шорсткості життя."
+        },
+        "right": {
+          "image": "media/dusseldorf/dus-12-lessing-jan-hus.jpg",
+          "tagEn": "DISSENT ON STAGE · 1842",
+          "tagDe": "GESCHICHTSKONFLIKT · 1842",
+          "tagRu": "РАЗЛОМ СОВЕСТИ · 1842",
+          "tagUa": "РОЗЛАМ СОВІСТІ · 1842",
+          "titleEn": "Carl Friedrich Lessing — Jan Hus at Constance (1842)",
+          "titleDe": "Carl Friedrich Lessing — Jan Hus auf dem Konzil (1842)",
+          "titleRu": "Карл Фридрих Лессинг — Ян Гус на Констанцском соборе (1842)",
+          "titleUa": "Карл Фрідріх Лессінг — Ян Гус на Констанцькому соборі (1842)",
+          "thesisEn": "Politically explosive before 1848: not pious martyrdom, but a lone conscience refusing reconciliation with crown and church.",
+          "thesisDe": "Kein frommer Märtyrertod, sondern angespannte Mimik und politisch gefährlicher Widerspruch vor 1848.",
+          "thesisRu": "Вместо покорного мученичества — открытое противостояние одинокой совести власти. История становится зеркалом раскола перед 1848 годом.",
+          "thesisUa": "Замість покірного мучеництва — відкрите протистояння самотньої совісті інститутам влади."
+        }
+      },
+      {
+        "id": "s4",
+        "num": "04",
+        "year": "1838 ↔ 1853",
+        "landmarkId": "dus-6",
+        "tabEn": "04 · Diagram → Storm Time",
+        "tabDe": "04 · Bauplan → Naturzeit",
+        "tabRu": "04 · Схема → Буря Ахенбаха",
+        "tabUa": "04 · Схема → Буря Ахенбаха",
+        "headlineEn": "Shift 04 · Constructed Alpine Order ↔ Andreas Achenbach’s Living Storm (1838 ↔ 1853)",
+        "headlineDe": "Schub 04 · Gebaute Landschaft ↔ Einbruch der Zeit bei Achenbach (1838 ↔ 1853)",
+        "headlineRu": "Сдвиг 04 · Умозрительная схема Ширмера ↔ стихия и время у Андреаса Ахенбаха (1838 ↔ 1853)",
+        "headlineUa": "Зсув 04 · Схема Ширмера ↔ стихія й час у Андреаса Ахенбаха (1838 ↔ 1853)",
+        "left": {
+          "image": "media/dusseldorf/dus-17-schirmer-wetterhorn.jpg",
+          "tagEn": "COMPOSED ORDER · 1838",
+          "tagDe": "AKADEMISCHE SCHULE · 1838",
+          "tagRu": "УМОЗРИТЕЛЬНАЯ СХЕМА · 1838",
+          "tagUa": "УМОГЛЯДНА СХЕМА · 1838",
+          "titleEn": "Johann Wilhelm Schirmer — The Wetterhorn (1838)",
+          "titleDe": "Johann Wilhelm Schirmer — Das Wetterhorn (1838)",
+          "titleRu": "Иоганн Вильгельм Ширмер — Веттерхорн (1838)",
+          "titleUa": "Йоганн Вільгельм Ширмер — Веттергорн (1838)",
+          "thesisEn": "Peak, planes, and lighting obey an academic diagram: noble compositional architecture that keeps time still.",
+          "thesisDe": "Gipfel, Pläne und Licht folgen einer strengen Bauidee — gediegen, aber noch außerhalb der bewegten Zeit.",
+          "thesisRu": "Горная вершина и свет подчинены продуманной академической схеме и отвлечённой гармонии внутри заданного порядка.",
+          "thesisUa": "Гірська вершина й світло підпорядковані вивіреній схемі та абстрактній гармонії."
+        },
+        "right": {
+          "image": "media/dusseldorf/dus-19-andreas-achenbach-sicily.jpg",
+          "tagEn": "ELEMENTAL TIME · 1853",
+          "tagDe": "LEBENDIGE ZEIT · 1853",
+          "tagRu": "ЖИВОЕ ВРЕМЯ · 1853",
+          "tagUa": "ЖИВИЙ ЧАС · 1853",
+          "titleEn": "Andreas Achenbach — Sunset After a Storm off Sicily",
+          "titleDe": "Andreas Achenbach — Nach dem Sturm an Siziliens Küste",
+          "titleRu": "Андреас Ахенбах — Закат после шторма у берегов Сицилии",
+          "titleUa": "Андреас Ахенбах — Захід після шторму біля берегів Сицилії",
+          "thesisEn": "Space lets real time flood in: a passing squall, restless surf, and sunset light seizing a concrete living instant.",
+          "thesisDe": "Der Raum lässt die Zeit herein: das unruhige Meer und ein kurzer Sonnenstrahl bannen ein echtes Naturmoment.",
+          "thesisRu": "Пространство перестаёт быть схемой и впускает время: море ещё не стихло, а свет заката пробивает тяжёлые тучи.",
+          "thesisUa": "Простір перестає бути схемою і впускає живий час: море кипить, а світло прорізає хмари."
         }
       }
     ]

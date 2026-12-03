@@ -122,6 +122,13 @@
     bearing: -14
   };
 
+  const DUSSELDORF_VIEW = {
+    center: [6.7755, 51.2286],
+    zoom: 14.3,
+    pitch: 52,
+    bearing: -14
+  };
+
   const GERMANY_BOUNDS = [
     [2.8, 45.2],
     [20.2, 56.2]
@@ -149,6 +156,12 @@
   const FRANKFURT_BOUNDS = [
     [8.652, 50.094],
     [8.712, 50.124]
+  ];
+
+  // Tight invisible walls covering Düsseldorf Kunstakademie, Ehrenhof/Kunstpalast, Altstadt, Stadtmuseum & Malkasten
+  const DUSSELDORF_BOUNDS = [
+    [6.748, 51.212],
+    [6.804, 51.244]
   ];
 
   const CITY_3D_PRESETS = {
@@ -183,6 +196,14 @@
       bounds: FRANKFURT_BOUNDS,
       accent: '#6E2B35',
       zoneLayers: ['frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label']
+    },
+    dusseldorf: {
+      view: DUSSELDORF_VIEW,
+      homeZoom: 13.85,
+      mobileZoom: 13.4,
+      bounds: DUSSELDORF_BOUNDS,
+      accent: '#3C5A4B',
+      zoneLayers: ['dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label']
     }
   };
 
@@ -382,6 +403,42 @@
       ua: 'Кайзердом · Конференц-зал',
       de: 'Kaiserdom · Konferenzraum',
       en: 'Kaiserdom · Seminar Hall'
+    },
+    'dus-1': {
+      ru: 'Кунстакадемия · Шадов',
+      ua: 'Кунстакадемія · Шадов',
+      de: 'Kunstakademie · Schadow',
+      en: 'Kunstakademie · Schadow'
+    },
+    'dus-2': {
+      ru: 'Кунстпаласт · Галерея 57',
+      ua: 'Кунстпаласт · Галерея 57',
+      de: 'Kunstpalast · Freundschaft',
+      en: 'Kunstpalast · Friendship'
+    },
+    'dus-3': {
+      ru: 'Бургплац · Рейн',
+      ua: 'Бургплац · Рейн',
+      de: 'Burgplatz · Rheinufer',
+      en: 'Burgplatz · Rhine Pier'
+    },
+    'dus-4': {
+      ru: 'Штадтмузеум · Галерея 26',
+      ua: 'Штадтмузеум · Галерея 26',
+      de: 'Stadtmuseum · Galerie 26',
+      en: 'Stadtmuseum · Gallery 26'
+    },
+    'dus-5': {
+      ru: 'Малькастен (1848)',
+      ua: 'Малькастен (1848)',
+      de: 'Malkasten · 1848',
+      en: 'Malkasten · 1848'
+    },
+    'dus-6': {
+      ru: 'Хофгартен · Пейзаж',
+      ua: 'Хофгартен · Пейзаж',
+      de: 'Hofgarten · Landschaft',
+      en: 'Hofgarten · Landscape'
     }
   };
 
@@ -476,6 +533,29 @@
             [8.6852, 50.1048],
             [8.6720, 50.1018],
             [8.6718, 50.1128]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Historical Düsseldorf School Zone: Ehrenhof, Kunstakademie, Altstadt, Stadtmuseum & Malkasten (1819–1860)
+  const DUSSELDORF_ACADEMY_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'KUNSTAKADEMIE · ALTSTADT · MALKASTEN' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [6.7684, 51.2356],
+            [6.7768, 51.2358],
+            [6.7868, 51.2310],
+            [6.7864, 51.2266],
+            [6.7745, 51.2206],
+            [6.7678, 51.2212],
+            [6.7684, 51.2356]
           ]]
         }
       }
@@ -1304,6 +1384,7 @@
       const wantStuttgart = !locked || locked === 'stuttgart';
       const wantBerlin = !locked || locked === 'berlin';
       const wantFrankfurt = !locked || locked === 'frankfurt';
+      const wantDusseldorf = !locked || locked === 'dusseldorf';
 
       if (wantHamburg) {
         map.addSource('great-fire-1842', { type: 'geojson', data: GREAT_FIRE_1842_GEOJSON });
@@ -1413,6 +1494,33 @@
         });
       }
 
+      if (wantDusseldorf) {
+        map.addSource('dusseldorf-academy-zone', { type: 'geojson', data: DUSSELDORF_ACADEMY_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'dusseldorf-zone-fill',
+          type: 'fill',
+          source: 'dusseldorf-academy-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#3C5A4B', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'dusseldorf-zone-outline',
+          type: 'line',
+          source: 'dusseldorf-academy-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#3C5A4B', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'dusseldorf-zone-label',
+          type: 'symbol',
+          source: 'dusseldorf-academy-zone',
+          minzoom: 13.0,
+          maxzoom: 15.8,
+          layout: { 'text-field': 'KUNSTAKADEMIE · ALTSTADT · MALKASTEN', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#2B4236', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
       // 5. EXPEDITION WALKING ROUTES (scoped cleanly to active/requested cities)
       const allCities = this.getCitiesData();
       const getLm = (cid) => {
@@ -1423,6 +1531,7 @@
       const stLandmarks = wantStuttgart ? getLm('stuttgart') : [];
       const blnLandmarks = wantBerlin ? getLm('berlin') : [];
       const frLandmarks = wantFrankfurt ? getLm('frankfurt') : [];
+      const dusLandmarks = wantDusseldorf ? getLm('dusseldorf') : [];
 
       if (wantHamburg) {
         const hhCoreCoords = hhLandmarks.filter((l) => l.id !== 'hm-7' && Array.isArray(l.lngLat)).map((l) => l.lngLat);
@@ -1508,12 +1617,29 @@
         }, beforeBuildings);
       }
 
+      if (wantDusseldorf) {
+        const dusCoreCoords = dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        map.addSource('dusseldorf-route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: dusCoreCoords } }
+        });
+        map.addLayer({
+          id: 'dusseldorf-route-core',
+          type: 'line',
+          source: 'dusseldorf-route',
+          minzoom: 11.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#3C5A4B', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+      }
+
       // 6. GROUND HALO ANCHORS UNDER LANDMARKS
       const allGeoLandmarks = [
         ...stLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#7A2E3A' })),
         ...hhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#C23B1A' })),
         ...blnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2C4A52' })),
-        ...frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' }))
+        ...frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
+        ...dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3C5A4B' }))
       ];
 
       map.addSource('landmark-halos', {
@@ -1842,7 +1968,8 @@
         'great-fire-fill', 'great-fire-outline', 'great-fire-label',
         'stuttgart-zone-fill', 'stuttgart-zone-outline', 'stuttgart-zone-label',
         'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label',
-        'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label'
+        'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label',
+        'dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label'
       ];
       layers.forEach((layerId) => {
         if (this.map.getLayer(layerId)) {

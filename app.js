@@ -48,6 +48,8 @@
     frankfurtAutoPlay: false,
     frankfurtTimer: null,
     frankfurtDiptychId: 'poles',
+    // Düsseldorf 4 Reality Shifts
+    dusseldorfShiftId: 's1',
     // City Hero mobile reel
     reelIndex: 0,
     reelTimer: null,
@@ -299,6 +301,8 @@
         ? { ru: 'Ось Шинкеля', ua: 'Вісь Шинкеля', de: 'Schinkel-Achse', en: 'Schinkel Axis' }
         : cid === 'frankfurt'
         ? { ru: 'Ось 1848 · Штедель', ua: 'Вісь 1848 · Штедель', de: 'Altstadt & Städel 1848', en: '1848 & Städel Axis' }
+        : cid === 'dusseldorf'
+        ? { ru: 'Академия и Альтштадт', ua: 'Академія й Альтштадт', de: 'Akademie & Altstadt', en: 'Academy & Altstadt' }
         : { ru: 'Пожар 1842', ua: 'Пожежа 1842', de: 'Brand 1842', en: '1842 Fire' };
     const fireBtn = document.getElementById('btn-toggle-fire');
     if (fireBtn) fireBtn.textContent = zoneLabels[state.lang];
@@ -334,6 +338,13 @@
               ua: ['Точки Франкфурта (01–07)', 'Вісь 1848: Старе місто і Штедель', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen Frankfurt (01–07)', 'Altstadt, Rothschild-Ufer & Städel 1848', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Frankfurt Stops (01–07)', 'Altstadt, Rothschild Shore & Städel 1848', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'dusseldorf'
+          ? {
+              ru: ['Точки Дюссельдорфа (01–06)', 'Кунстакадемия · Альтштадт · Малькастен', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Дюссельдорфа (01–06)', 'Кунстакадемія · Альтштадт · Малькастен', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Düsseldorf (01–06)', 'Kunstakademie · Altstadt · Malkasten', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Düsseldorf Stops (01–06)', 'Kunstakademie · Altstadt · Malkasten', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : {
               ru: ['Точки Гамбурга (01–07)', 'Зона пожара 1842 и маршрут', 'ПКМ / Ctrl + мышь — вращение 3D'],
@@ -864,7 +875,9 @@
       }[state.lang];
 
       const schedNotice =
-        city.durationDays === 5 ? tr.scheduleNotice.replace(/\b4(?=-|\s)/g, '5') : tr.scheduleNotice;
+        city.durationDays && city.durationDays !== 4
+          ? tr.scheduleNotice.replace(/\b4(?=-|\s)/g, String(city.durationDays))
+          : tr.scheduleNotice;
 
       bodyHtml = `
         <div class="schedule-panel">
@@ -872,6 +885,7 @@
           <div class="days-grid">
             ${city.days
               .map((day, idx) => {
+                const isFinalDay3 = day.dayNum === 3 && city.days.length === 3;
                 const isFinalDay4 = day.dayNum === 4 && city.days.length === 4;
                 const slotLabels =
                   day.dayNum === 1
@@ -888,7 +902,7 @@
                         de: ['MORGEN · GESCHLOSSENE RUNDE', 'AKT · MOMENT DES ERKENNENS', 'ABSCHLUSS · ERINNERUNG & ABREISE'],
                         en: ['MORNING · CLOSED ROOM', 'ACT · MOMENT OF RECOGNITION', 'CLOSING · KEEPSAKE & DEPARTURE']
                       }[state.lang]
-                    : day.dayNum === 5
+                    : day.dayNum === 5 || isFinalDay3
                     ? {
                         ru: ['УТРО · НАТУРНОЕ ЧТЕНИЕ', 'ДЕНЬ · ФИНАЛЬНАЯ СЕССИЯ В ЗАЛЕ', 'ВЕЧЕР · ЭПИЛОГ И ОТЪЕЗД'],
                         ua: ['РАНОК · НАТУРНЕ ЧИТАННЯ', 'ДЕНЬ · ФІНАЛЬНА СЕСІЯ В ЗАЛІ', 'ВЕЧІР · ЕПІЛОГ І ВІД’ЇЗД'],
@@ -991,6 +1005,8 @@
         ? ['1813', '1831', '1834', '1846']
         : mode === 'frankfurt'
         ? ['1815', '1859', '1836', '1848']
+        : mode === 'dusseldorf'
+        ? ['1844', '1844', '1842', '1853']
         : ['1840', '1842', '1843'];
     const caps =
       mode === 'stuttgart'
@@ -1013,6 +1029,13 @@
             de: ['Main · Tore', 'Rothschilds · Würde', 'Städel · Germania', '1848 · Totentanz'],
             ru: ['Майн и ворота', 'Ротшильды · Оппенгейм', 'Назарейцы · Фейт', '1848 · Пляска Ретеля'],
             ua: ['Майн і брами', 'Ротшильди · Оппенгейм', 'Назарейці · Фейт', '1848 · Танець Ретеля']
+          }[state.lang]
+        : mode === 'dusseldorf'
+        ? {
+            en: ['Boser · Gallery', 'Hübner · Weavers', 'Lessing · Jan Hus', 'Achenbach · Storm'],
+            de: ['Boser · Bilderschau', 'Hübner · Weber', 'Lessing · Jan Hus', 'Achenbach · Sturm'],
+            ru: ['Бозер · Осмотр картин', 'Хюбнер · «Ткачи»', 'Лессинг · «Ян Гус»', 'Ахенбах · Шторм'],
+            ua: ['Бозер · Огляд картин', 'Хюбнер · «Ткачі»', 'Лессінг · «Ян Гус»', 'Ахенбах · Шторм']
           }[state.lang]
         : DATA.i18n[state.lang].hero.triptych;
 
@@ -1342,6 +1365,55 @@
       if (title) title.textContent = loc(item, 'title');
       if (thesis) thesis.textContent = loc(item, 'thesis');
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     Düsseldorf Signature Interactive: Four Reality Shifts (Empty Space)
+     ------------------------------------------------------------------------ */
+  function renderDusseldorfShift(shiftId) {
+    const di = DATA.dusseldorfInteractive;
+    if (!di || !di.shifts || !document.getElementById('dusseldorf-trial')) return;
+    const shift = di.shifts.find((s) => s.id === shiftId) || di.shifts[0];
+    state.dusseldorfShiftId = shift.id;
+
+    document.querySelectorAll('[data-dus-shift]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-dus-shift') === shift.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('dus-shift-headline');
+    if (headlineEl) headlineEl.textContent = loc(shift, 'headline');
+
+    const mapBtn = document.getElementById('dus-jump-map');
+    if (mapBtn) mapBtn.setAttribute('data-dus-landmark', shift.landmarkId);
+
+    [
+      ['left', shift.left],
+      ['right', shift.right]
+    ].forEach(([side, item]) => {
+      const img = document.getElementById(`dus-${side}-img`);
+      const media = img?.closest('.fr-diptych-card__media');
+      const tag = document.getElementById(`dus-${side}-tag`);
+      const title = document.getElementById(`dus-${side}-title`);
+      const thesis = document.getElementById(`dus-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
+  }
+
+  function stepDusseldorfShift(delta) {
+    const di = DATA.dusseldorfInteractive;
+    if (!di || !di.shifts || !di.shifts.length) return;
+    const idx = di.shifts.findIndex((s) => s.id === state.dusseldorfShiftId);
+    const nextIdx = (idx + delta + di.shifts.length) % di.shifts.length;
+    renderDusseldorfShift(di.shifts[nextIdx].id);
   }
 
   /* ------------------------------------------------------------------------
@@ -2198,6 +2270,31 @@
         return;
       }
 
+      const dusShiftBtn = e.target.closest('[data-dus-shift]');
+      if (dusShiftBtn) {
+        renderDusseldorfShift(dusShiftBtn.getAttribute('data-dus-shift'));
+        return;
+      }
+
+      if (e.target.closest('#dus-prev')) {
+        stepDusseldorfShift(-1);
+        return;
+      }
+
+      if (e.target.closest('#dus-next')) {
+        stepDusseldorfShift(1);
+        return;
+      }
+
+      const dusMapBtn = e.target.closest('[data-dus-landmark]');
+      if (dusMapBtn) {
+        const lmId = dusMapBtn.getAttribute('data-dus-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
       const lbById = e.target.closest('[data-lightbox-id]');
       if (lbById) {
         openLightboxById(lbById.getAttribute('data-lightbox-id'));
@@ -2348,6 +2445,9 @@
       if (document.getElementById('frankfurt-trial')) {
         renderFrankfurtPlate('tp1');
         renderFrankfurtDiptych('poles');
+      }
+      if (document.getElementById('dusseldorf-trial')) {
+        renderDusseldorfShift('s1');
       }
       renderCompareModule();
       updateAutoPlayButtonLabel();
