@@ -58,3 +58,9 @@
 - Theme: Hypnosis and Order: Secrets of Viennese Biedermeier / Гипноз и порядок: тайны венского бидермайера
 - Summary: Portraiture as purchasing eternity, hidden revolt inside genre painting, the biopolitics of early artist deaths, and Waldmüller’s rupture from imperial hypnosis.
 - URLs: [EN](https://dagrosimo.github.io/retreat/en/vienna/) · [DE](https://dagrosimo.github.io/retreat/de/vienna/) · [RU](https://dagrosimo.github.io/retreat/ru/vienna/) · [UK](https://dagrosimo.github.io/retreat/uk/vienna/)
+
+### №08 Düsseldorf (Дюссельдорф / Düsseldorf) — Aug 27–31, 2027 (Fri–Tue · 5 Days)
+- Track: Artists & Photographers
+- Theme: The Düsseldorf School of Painting: Academy, Rhine & Revolt of Form / Дюссельдорфская школа живописи: академия, Рейн и бунт формы
+- Summary: From Wilhelm von Schadow’s Academy reform to the dramatic landscapes of Lessing and Achenbach, Rethel’s political woodcuts, and the Museum Kunstpalast galleries.
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/dusseldorf/) · [DE](https://dagrosimo.github.io/retreat/de/dusseldorf/) · [RU](https://dagrosimo.github.io/retreat/ru/dusseldorf/) · [UK](https://dagrosimo.github.io/retreat/uk/dusseldorf/)

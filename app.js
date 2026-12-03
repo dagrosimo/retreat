@@ -131,7 +131,8 @@
       berlin: { en: 'Apr', de: 'Apr', ru: 'Апр', ua: 'Кві' },
       frankfurt: { en: 'May', de: 'Mai', ru: 'Май', ua: 'Тра' },
       munich: { en: 'Jun', de: 'Jun', ru: 'Июн', ua: 'Чер' },
-      vienna: { en: 'Jul', de: 'Jul', ru: 'Июл', ua: 'Лип' }
+      vienna: { en: 'Jul', de: 'Jul', ru: 'Июл', ua: 'Лип' },
+      dusseldorf: { en: 'Aug', de: 'Aug', ru: 'Авг', ua: 'Сер' }
     };
     return (months[cityId] && months[cityId][state.lang]) || '';
   }

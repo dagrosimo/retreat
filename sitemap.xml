@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dagrosimo.github.io/retreat/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/en/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/"/>
@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/en/stuttgart/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/stuttgart/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/stuttgart/"/>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/en/hamburg/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/hamburg/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/hamburg/"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/en/dresden/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/dresden/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/dresden/"/>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/en/berlin/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/berlin/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/berlin/"/>
@@ -56,7 +56,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/en/frankfurt/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/frankfurt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/frankfurt/"/>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/en/munich/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/munich/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/munich/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/en/vienna/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/vienna/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/vienna/"/>
@@ -82,8 +82,17 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://dagrosimo.github.io/retreat/uk/vienna/"/>
   </url>
   <url>
+    <loc>https://dagrosimo.github.io/retreat/en/dusseldorf/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagrosimo.github.io/retreat/ru/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://dagrosimo.github.io/retreat/uk/dusseldorf/"/>
+  </url>
+  <url>
     <loc>https://dagrosimo.github.io/retreat/de/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/"/>
@@ -92,7 +101,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/de/stuttgart/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/stuttgart/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/stuttgart/"/>
@@ -101,7 +110,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/de/hamburg/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/hamburg/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/hamburg/"/>
@@ -110,7 +119,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/de/dresden/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/dresden/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/dresden/"/>
@@ -119,7 +128,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/de/berlin/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/berlin/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/berlin/"/>
@@ -128,7 +137,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/de/frankfurt/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/frankfurt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/frankfurt/"/>
@@ -137,7 +146,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/de/munich/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/munich/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/munich/"/>
@@ -146,7 +155,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/de/vienna/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/vienna/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/vienna/"/>
@@ -154,8 +163,17 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://dagrosimo.github.io/retreat/uk/vienna/"/>
   </url>
   <url>
+    <loc>https://dagrosimo.github.io/retreat/de/dusseldorf/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagrosimo.github.io/retreat/ru/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://dagrosimo.github.io/retreat/uk/dusseldorf/"/>
+  </url>
+  <url>
     <loc>https://dagrosimo.github.io/retreat/ru/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/"/>
@@ -164,7 +182,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/ru/stuttgart/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/stuttgart/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/stuttgart/"/>
@@ -173,7 +191,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/ru/hamburg/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/hamburg/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/hamburg/"/>
@@ -182,7 +200,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/ru/dresden/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/dresden/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/dresden/"/>
@@ -191,7 +209,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/ru/berlin/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/berlin/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/berlin/"/>
@@ -200,7 +218,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/ru/frankfurt/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/frankfurt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/frankfurt/"/>
@@ -209,7 +227,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/ru/munich/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/munich/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/munich/"/>
@@ -218,7 +236,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/ru/vienna/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/vienna/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/vienna/"/>
@@ -226,8 +244,17 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://dagrosimo.github.io/retreat/uk/vienna/"/>
   </url>
   <url>
+    <loc>https://dagrosimo.github.io/retreat/ru/dusseldorf/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagrosimo.github.io/retreat/ru/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://dagrosimo.github.io/retreat/uk/dusseldorf/"/>
+  </url>
+  <url>
     <loc>https://dagrosimo.github.io/retreat/uk/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/"/>
@@ -236,7 +263,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/uk/stuttgart/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/stuttgart/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/stuttgart/"/>
@@ -245,7 +272,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/uk/hamburg/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/hamburg/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/hamburg/"/>
@@ -254,7 +281,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/uk/dresden/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/dresden/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/dresden/"/>
@@ -263,7 +290,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/uk/berlin/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/berlin/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/berlin/"/>
@@ -272,7 +299,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/uk/frankfurt/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/frankfurt/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/frankfurt/"/>
@@ -281,7 +308,7 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/uk/munich/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/munich/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/munich/"/>
@@ -290,11 +317,20 @@
   </url>
   <url>
     <loc>https://dagrosimo.github.io/retreat/uk/vienna/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/vienna/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/vienna/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://dagrosimo.github.io/retreat/ru/vienna/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://dagrosimo.github.io/retreat/uk/vienna/"/>
+  </url>
+  <url>
+    <loc>https://dagrosimo.github.io/retreat/uk/dusseldorf/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dagrosimo.github.io/retreat/en/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://dagrosimo.github.io/retreat/de/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dagrosimo.github.io/retreat/ru/dusseldorf/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://dagrosimo.github.io/retreat/uk/dusseldorf/"/>
   </url>
 </urlset>

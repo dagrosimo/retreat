@@ -193,7 +193,8 @@
     berlin: [13.405, 52.52],
     frankfurt: [8.6821, 50.1109],
     munich: [11.582, 48.1351],
-    vienna: [16.3738, 48.2082]
+    vienna: [16.3738, 48.2082],
+    dusseldorf: [6.7735, 51.2277]
   };
 
   const CITY_TO_STATE = {
@@ -203,7 +204,8 @@
     berlin: 'berlin',
     frankfurt: 'hessen',
     munich: 'bayern',
-    vienna: 'austria'
+    vienna: 'austria',
+    dusseldorf: 'nrw'
   };
 
   const SHORT_LANDMARK_NAMES = {
@@ -1052,10 +1054,11 @@
             const isSN = normName === 'sachsen' || normName.includes('saxony');
             const isHE = normName.includes('hessen') || normName.includes('hesse');
             const isBY = normName.includes('bayern') || normName.includes('bavaria');
+            const isNRW = normName.includes('nordrhein') || normName.includes('westfalen') || normName.includes('westphalia');
             f.properties._isHamburg = isHH;
             f.properties._isBaden = isBW;
             f.properties._isBerlin = isBLN;
-            f.properties._cityId = isBW ? 'stuttgart' : isHH ? 'hamburg' : isSN ? 'dresden' : isBLN ? 'berlin' : isHE ? 'frankfurt' : isBY ? 'munich' : '';
+            f.properties._cityId = isBW ? 'stuttgart' : isHH ? 'hamburg' : isSN ? 'dresden' : isBLN ? 'berlin' : isHE ? 'frankfurt' : isBY ? 'munich' : isNRW ? 'dusseldorf' : '';
             f.properties._baseColor = isBW ? '#D9C2C6' : isHH ? '#C23B1A' : isBLN ? '#C5D1D4' : palette[idx % palette.length];
             if (isBW) this.stateFeatureIds.baden = f.id;
             else if (isHH) this.stateFeatureIds.hamburg = f.id;
@@ -1063,6 +1066,7 @@
             else if (isBLN) this.stateFeatureIds.berlin = f.id;
             else if (isHE) this.stateFeatureIds.hessen = f.id;
             else if (isBY) this.stateFeatureIds.bayern = f.id;
+            else if (isNRW) this.stateFeatureIds.nrw = f.id;
           });
 
           map.addSource('bundeslaender', { type: 'geojson', data: geo });

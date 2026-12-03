@@ -89,7 +89,7 @@ window.EXPEDITIONS_DATA = {
       "hub": {
         "eyebrow": "КАРТОГРАФИЯ МАРШРУТОВ · 2027",
         "title": "Атлас маршрутов 2027 и 3D-превью городов",
-        "lead": "Спокойно сравнивайте все 7 городов на карте и в расписании справа. Для Штутгарта, Гамбурга, Берлина и Франкфурта можно сразу открыть объёмное 3D-превью центра или перейти на полную страницу программы.",
+        "lead": "Спокойно сравнивайте все 8 городов на карте и в расписании справа. Для Штутгарта, Гамбурга, Берлина и Франкфурта можно сразу открыть объёмное 3D-превью центра или перейти на полную страницу программы.",
         "filters": {
           "all": "Все города (7)",
           "active": "Открыт набор",
@@ -367,19 +367,20 @@ window.EXPEDITIONS_DATA = {
         "cityInteractiveEyebrow": "ПРОБНАЯ ЛЕКЦИЯ · ШТУТГАРТ (1738–1855)",
         "cityInteractiveTitle": "Петля времени Штутгарта: как восемь сюжетов зажигают друг друга",
         "cityInteractiveLead": "Почувствуйте драматургию семинара Сергея: нажмите на любую точку цепи (или запустите авто-обход), чтобы проследить, как дело Зюсса, тюрьма Шубарта, побег Шиллера, спор скульпторов и диалектика Гегеля отзываются друг в друге — пока Мёрике не вернёт нас в осень 1787 года.",
-        "heroIndexLabel": "ОГЛАВЛЕНИЕ СЕЗОНА 2027 · 7 ГОРОДОВ",
+        "heroIndexLabel": "ОГЛАВЛЕНИЕ СЕЗОНА 2027 · 8 ГОРОДОВ",
         "heroIndexFootCta": "Смотреть каталог с картинами ↓",
         "heroIndexReady": "3D · Открыт",
         "heroIndexSoon": "Анонс",
         "routesEyebrow": "КАТАЛОГ МАРШРУТОВ · СЕЗОН 2027",
-        "routesTitle": "Семь городов, семь музейных досье",
+        "routesTitle": "Восемь городов, восемь музейных досье",
         "routesLead": "Откройте любой город напрямую: внутри 3D-маршрут по точкам, интерактивная пробная лекция, программа по дням и визуальный архив.",
         "routesActiveHeading": "Открытые программы и 3D-маршруты",
         "routesUpcomingHeading": "Скоро откроются · Лист ожидания 2027",
         "routesBadge3D": "3D-маршрут",
         "routesPreviewCta": "Открыть анонс →",
         "routesStubCoverNote": "Досье готовится · Лист ожидания",
-        "routesToMapLink": "Смотреть все 7 городов на интерактивной карте ↓"
+        "routesToMapLink": "Смотреть все 8 городов на интерактивной карте ↓",
+        "heroAllRoutesLink": "Все 8 маршрутов ↓"
       }
     },
     "ua": {
@@ -440,7 +441,7 @@ window.EXPEDITIONS_DATA = {
       "hub": {
         "eyebrow": "КАРТОГРАФІЯ МАРШРУТІВ · 2027",
         "title": "Атлас маршрутів 2027 і 3D-прев’ю міст",
-        "lead": "Спокійно порівнюйте всі 7 міст на карті та у розкладі праворуч. Для Штутгарта, Гамбурга, Берліна та Франкфурта можна одразу відкрити 3D-перегляд центру або перейти на повну сторінку програми.",
+        "lead": "Спокійно порівнюйте всі 8 міст на карті та у розкладі праворуч. Для Штутгарта, Гамбурга, Берліна та Франкфурта можна одразу відкрити 3D-перегляд центру або перейти на повну сторінку програми.",
         "filters": {
           "all": "Усі міста (7)",
           "active": "Відкрито набір",
@@ -718,19 +719,20 @@ window.EXPEDITIONS_DATA = {
         "cityInteractiveEyebrow": "ПРОБНА ЛЕКЦІЯ · ШТУТГАРТ (1738–1855)",
         "cityInteractiveTitle": "Петля часу Штутгарта: як вісім сюжетів запалюють один одного",
         "cityInteractiveLead": "Відчуйте драматургію семінару Сергія: натисніть на будь-яку точку ланцюга, щоб побачити, як справа Зюсса, тюрма Шубарта, втеча Шиллера, спір скульпторів і діалектика Гегеля відгукуються один в одному.",
-        "heroIndexLabel": "ЗМІСТ СЕЗОНУ 2027 · 7 МІСТ",
+        "heroIndexLabel": "ЗМІСТ СЕЗОНУ 2027 · 8 МІСТ",
         "heroIndexFootCta": "Дивитись каталог із картинами ↓",
         "heroIndexReady": "3D · Відкрито",
         "heroIndexSoon": "Анонс",
         "routesEyebrow": "КАТАЛОГ МАРШРУТІВ · СЕЗОН 2027",
-        "routesTitle": "Сім міст, сім музейних досьє",
+        "routesTitle": "Вісім міст, вісім музейних досьє",
         "routesLead": "Відкрийте будь-яке місто напряму: всередині 3D-маршрут за точками, інтерактивна пробна лекція, програма по днях та візуальний архів.",
         "routesActiveHeading": "Відкриті програми та 3D-маршрути",
         "routesUpcomingHeading": "Незабаром відкриються · Лист очікування 2027",
         "routesBadge3D": "3D-маршрут",
         "routesPreviewCta": "Відкрити анонс →",
         "routesStubCoverNote": "Досьє готується · Лист очікування",
-        "routesToMapLink": "Дивитись усі 7 міст на інтерактивній карті ↓"
+        "routesToMapLink": "Дивитись усі 8 міст на інтерактивній карті ↓",
+        "heroAllRoutesLink": "Усі 8 маршрутів ↓"
       }
     },
     "de": {
@@ -791,7 +793,7 @@ window.EXPEDITIONS_DATA = {
       "hub": {
         "eyebrow": "ROUTEN-KARTOGRAPHIE · 2027",
         "title": "Routen-Atlas 2027 & 3D-Stadtansichten",
-        "lead": "Vergleichen Sie alle 7 Reiseziele in Ruhe auf der Karte und rechts auf der Abfahrtstafel. Für Stuttgart, Hamburg, Berlin und Frankfurt können Sie direkt eine 3D-Vorschau öffnen oder das vollständige Stadtprogramm aufrufen.",
+        "lead": "Vergleichen Sie alle 8 Reiseziele in Ruhe auf der Karte und rechts auf der Abfahrtstafel. Für Stuttgart, Hamburg, Berlin und Frankfurt können Sie direkt eine 3D-Vorschau öffnen oder das vollständige Stadtprogramm aufrufen.",
         "filters": {
           "all": "Alle Städte (7)",
           "active": "Voranmeldung offen",
@@ -1069,19 +1071,20 @@ window.EXPEDITIONS_DATA = {
         "cityInteractiveEyebrow": "INTERAKTIVE KOSTPROBE · STUTTGART",
         "cityInteractiveTitle": "Die Stuttgarter Zeitschleife: Wie 1738 bis 1855 nachhallt",
         "cityInteractiveLead": "Erleben Sie Sergiis Seminar-Methode: Klicken Sie auf eine Station (oder starten Sie den Rundgang), um zu sehen, wie Willkür, Poesie, Denkmalstreit und Hegels Dialektik einander entzünden — bis Eduard Mörike den Kreis im Herbst 1787 schließt.",
-        "heroIndexLabel": "SAISON-INDEX 2027 · 7 STÄDTE",
+        "heroIndexLabel": "SAISON-INDEX 2027 · 8 STÄDTE",
         "heroIndexFootCta": "Zum visuellen Katalog mit Werken ↓",
         "heroIndexReady": "3D · Offen",
         "heroIndexSoon": "Vorschau",
         "routesEyebrow": "ROUTENKATALOG · SAISON 2027",
-        "routesTitle": "Sieben Städte, sieben Museumsdossiers",
+        "routesTitle": "Acht Städte, acht Museumsdossiers",
         "routesLead": "Öffnen Sie eine Stadt direkt für ihre 3D-Gehroute, interaktive Probevorlesung, den Tagesplan und das Bildarchiv.",
         "routesActiveHeading": "Offene Programme & 3D-Routen",
         "routesUpcomingHeading": "Kommende Ankündigungen 2027 · Warteliste",
         "routesBadge3D": "3D-Route",
         "routesPreviewCta": "Ankündigung öffnen →",
         "routesStubCoverNote": "Dossier in Vorbereitung · Warteliste offen",
-        "routesToMapLink": "Alle 7 Städte auf der interaktiven Karte erkunden ↓"
+        "routesToMapLink": "Alle 8 Städte auf der interaktiven Karte erkunden ↓",
+        "heroAllRoutesLink": "Alle 8 Routen ↓"
       }
     },
     "en": {
@@ -1142,7 +1145,7 @@ window.EXPEDITIONS_DATA = {
       "hub": {
         "eyebrow": "ROUTE CARTOGRAPHY · 2027",
         "title": "2027 Atlas of Routes & Live 3D Previews",
-        "lead": "Browse all 7 destinations calmly on the Germany & Austria atlas or select any departure on the right. For active 3D chapters (Stuttgart, Hamburg, Berlin, Frankfurt), open an instant 3D street-level preview or step inside the city’s full editorial page.",
+        "lead": "Browse all 8 destinations calmly on the Germany & Austria atlas or select any departure on the right. For active 3D chapters (Stuttgart, Hamburg, Berlin, Frankfurt), open an instant 3D street-level preview or step inside the city’s full editorial page.",
         "filters": {
           "all": "All Cities (7)",
           "active": "Pre-Reg Open",
@@ -1420,19 +1423,20 @@ window.EXPEDITIONS_DATA = {
         "cityInteractiveEyebrow": "INTERACTIVE LECTURE TRIAL · STUTTGART",
         "cityInteractiveTitle": "The Stuttgart Time-Loop: How 1738 Echoes Through 1855",
         "cityInteractiveLead": "Try Sergii’s literary-philosophical seminar in action: click any turning point below (or press Auto-Walk) to trace how tyranny, poetry, sculpture, and Hegel’s dialectic ignite one another—before Eduard Mörike closes the circle back to autumn 1787.",
-        "heroIndexLabel": "2027 SEASON INDEX · 7 CITIES",
+        "heroIndexLabel": "2027 SEASON INDEX · 8 CITIES",
         "heroIndexFootCta": "View visual catalogue with paintings ↓",
         "heroIndexReady": "3D · Open",
         "heroIndexSoon": "Preview",
         "routesEyebrow": "EXHIBITION CATALOGUE · SEASON 2027",
-        "routesTitle": "Seven cities, seven museum dossiers",
+        "routesTitle": "Eight cities, eight museum dossiers",
         "routesLead": "Open any city directly for its 3D walking route, interactive trial lecture, day-by-day syllabus, and visual archive.",
         "routesActiveHeading": "Open programs & 3D routes",
         "routesUpcomingHeading": "Upcoming 2027 announcements · Early waitlist",
         "routesBadge3D": "3D Route",
         "routesPreviewCta": "Open announcement →",
         "routesStubCoverNote": "Dossier in preparation · Waitlist open",
-        "routesToMapLink": "Explore all 7 cities on the interactive map ↓"
+        "routesToMapLink": "Explore all 8 cities on the interactive map ↓",
+        "heroAllRoutesLink": "All 8 routes ↓"
       }
     }
   },
@@ -5782,6 +5786,122 @@ window.EXPEDITIONS_DATA = {
       "durationDe": "5 Tage / 4 Nächte",
       "durationRu": "5 дней / 4 ночи",
       "durationUa": "5 днів / 4 ночі"
+    },
+    {
+      "id": "dusseldorf",
+      "issueNo": "08",
+      "trackId": "artists",
+      "nameRu": "Дюссельдорф",
+      "nameUa": "Дюссельдорф",
+      "nameDe": "Düsseldorf",
+      "nameEn": "Düsseldorf",
+      "regionRu": "Северный Рейн-Вестфалия",
+      "regionUa": "Північний Рейн-Вестфалія",
+      "regionDe": "Nordrhein-Westfalen",
+      "regionEn": "North Rhine-Westphalia",
+      "coords": "51°13′N · 06°46′E",
+      "svgPos": 8,
+      "monthId": "aug27",
+      "datesRu": "27–31 августа 2027 (Пт–Вт · 5 дней)",
+      "datesUa": "27–31 серпня 2027 (Пт–Вт · 5 днів)",
+      "datesDe": "27.–31. August 2027 (Fr–Di · 5 Tage)",
+      "datesEn": "Aug 27–31, 2027 (Fri–Tue · 5 Days)",
+      "accentColor": "#3C5A4B",
+      "status": "waitlist",
+      "statusLabelRu": "ПРЕДЗАПИСЬ · ПТ–ВТ · 5 ДНЕЙ",
+      "statusLabelUa": "ПЕРЕДЗАПИС · ПТ–ВТ · 5 ДНІВ",
+      "statusLabelDe": "WARTELISTE · FR–DI · 5 TAGE",
+      "statusLabelEn": "WAITLIST · FRI–TUE · 5 DAYS",
+      "titleRu": "Дюссельдорфская школа живописи: академия, Рейн и бунт формы",
+      "titleUa": "Дюссельдорфська школа живопису: академія, Рейн і бунт форми",
+      "titleDe": "Die Düsseldorfer Malerschule: Akademie, Rhein und Aufbruch der Form",
+      "titleEn": "The Düsseldorf School of Painting: Academy, Rhine & Revolt of Form",
+      "subtitleRu": "От реформы Вильгельма фон Шадова в Дюссельдорфской академии — к драматическому пейзажу Лессинга и Ахенбаха, социальной графике Ретеля и собраниям Кунстпаласта.",
+      "subtitleUa": "Від реформи Вільгельма фон Шадова в Дюссельдорфській академії — до драматичного пейзажу Лессінга й Ахенбаха, соціальної графіки Ретеля та колекцій Кунстпаласту.",
+      "subtitleDe": "Von Wilhelm von Schadows Akademiereform über die dramatische Landschaftskunst Lessings und Achenbachs bis zu Rethels sozialer Grafik und den Sammlungen des Kunstpalastes.",
+      "subtitleEn": "From Wilhelm von Schadow’s Academy reform to the dramatic landscapes of Lessing and Achenbach, Rethel’s political woodcuts, and the Museum Kunstpalast galleries.",
+      "isLabStub": true,
+      "has3DMap": false,
+      "labStageRu": "Концепция 5-дневного маршрута сформирована; музейный архив Кунстпаласта и Дюссельдорфской академии готовится к публикации.",
+      "labStageUa": "Концепцію 5-денного маршруту сформовано; музейний архів Кунстпаласту та Дюссельдорфської академії готується до публікації.",
+      "labStageDe": "5-Tage-Konzept steht; das Bildarchiv aus Kunstpalast und Kunstakademie wird kuratiert.",
+      "labStageEn": "5-day framework drafted; Museum Kunstpalast & Kunstakademie visual plates pending curation.",
+      "cityMap": {
+        "waterLabel": "Rhein",
+        "riverLabel": "Rhein · Altstadt & Ehrenhof",
+        "landmarks": []
+      },
+      "labClues": [
+        {
+          "code": "ДЕНЬ 1 · АКАДЕМИЯ",
+          "codeEn": "DAY 1 · ACADEMY",
+          "codeDe": "TAG 1 · AKADEMIE",
+          "codeRu": "ДЕНЬ 1 · АКАДЕМИЯ",
+          "codeUa": "ДЕНЬ 1 · АКАДЕМІЯ",
+          "titleRu": "Вильгельм фон Шадов и рождение Дюссельдорфской школы",
+          "titleUa": "Вільгельм фон Шадов і народження Дюссельдорфської школи",
+          "titleDe": "Wilhelm von Schadow und die Geburt der Düsseldorfer Schule",
+          "titleEn": "Wilhelm von Schadow & the Birth of the Düsseldorf School",
+          "descRu": "Как римский назареец превратил провинциальную академию на Рейне в главный художественный центр Европы XIX века.",
+          "descUa": "Як римський назареєць перетворив академію на Рейні на головний художній центр Європи XIX століття.",
+          "descDe": "Wie ein römischer Nazarener die Rhein-Akademie zum einflussreichsten Kunstzentrum des 19. Jahrhunderts machte.",
+          "descEn": "How a Roman Nazarene transformed a Rhineland academy into nineteenth-century Europe’s most influential painting laboratory."
+        },
+        {
+          "code": "ДНИ 2–3 · ПЕЙЗАЖ И ИСТОРИЯ",
+          "codeEn": "DAYS 2–3 · LANDSCAPE",
+          "codeDe": "TAGE 2–3 · LANDSCHAFT",
+          "codeRu": "ДНИ 2–3 · ПЕЙЗАЖ И ИСТОРИЯ",
+          "codeUa": "ДНІ 2–3 · ПЕЙЗАЖ І ІСТОРІЯ",
+          "titleRu": "Карл Фридрих Лессинг и Андреас Ахенбах: буря на Рейне",
+          "titleUa": "Карл Фрідріх Лессінг та Андреас Ахенбах: буря на Рейні",
+          "titleDe": "Carl Friedrich Lessing & Andreas Achenbach: Sturm am Rhein",
+          "titleEn": "Carl Friedrich Lessing & Andreas Achenbach: Storm on the Rhine",
+          "descRu": "Историческая драма и реалистическая стихия: как пейзаж стал языком политического и экзистенциального напряжения.",
+          "descUa": "Історична драма та реалістична стихія: як пейзаж став мовою політичної й екзистенційної напруги.",
+          "descDe": "Historische Dramatik und entfesselte Natur: Wie die Landschaftsmalerei zur Sprache politischer Spannung wurde.",
+          "descEn": "Historical drama and elemental realism: how landscape painting became the visual language of political tension."
+        },
+        {
+          "code": "ДНИ 4–5 · КУНСТПАЛАСТ",
+          "codeEn": "DAYS 4–5 · KUNSTPALAST",
+          "codeDe": "TAGE 4–5 · KUNSTPALAST",
+          "codeRu": "ДНИ 4–5 · КУНСТПАЛАСТ",
+          "codeUa": "ДНІ 4–5 · КУНСТПАЛАСТ",
+          "titleRu": "От залов Кунстпаласта к модернистскому разлому",
+          "titleUa": "Від залів Кунстпаласту до модерністського зламу",
+          "titleDe": "Vom Kunstpalast zum Aufbruch der Moderne",
+          "titleEn": "From Museum Kunstpalast to the Modernist Rupture",
+          "descRu": "Разбор подлинников в Ehrenhof и разговор о том, как дюссельдорфская традиция переплавилась в фотографию и искусство XX века.",
+          "descUa": "Розбір оригіналів в Ehrenhof і розмова про те, як дюссельдорфська традиція переплавилася у фотографію й мистецтво XX століття.",
+          "descDe": "Werkbetrachtung im Ehrenhof: Wie die Düsseldorfer Tradition in Fotografie und Kunst des 20. Jahrhunderts weiterwirkte.",
+          "descEn": "Original works at the Ehrenhof and how Düsseldorf’s visual discipline evolved into twentieth-century photography and modernism."
+        }
+      ],
+      "heroImage": "media/frankfurt/fr-16-rethel-totentanz-1.jpg",
+      "seo": {
+        "en": {
+          "title": "Düsseldorf Philosophical Expedition (Aug 2027) — The Düsseldorf School of Painting",
+          "description": "Upcoming 5-day philosophical art expedition to Düsseldorf with Sergii Grygoryshyn, PhD: Schadow, Lessing, Achenbach, Rethel & Museum Kunstpalast."
+        },
+        "de": {
+          "title": "Düsseldorf-Expedition (August 2027) — Die Düsseldorfer Malerschule",
+          "description": "Geplante 5-tägige Philosophie- und Kunstexpedition nach Düsseldorf mit Dr. Sergii Grygoryshyn: Schadow, Lessing, Achenbach, Rethel und Kunstpalast."
+        },
+        "ru": {
+          "title": "Дюссельдорфская экспедиция (август 2027) — Дюссельдорфская школа живописи",
+          "description": "Планируемый 5-дневный маршрут по Дюссельдорфу с к.ф.н. Сергеем Григоришиным: Шадов, Лессинг, Ахенбах, Ретель и Кунстпаласт."
+        },
+        "ua": {
+          "title": "Дюссельдорфська експедиція (серпень 2027) — Дюссельдорфська школа живопису",
+          "description": "Планований 5-денний маршрут у Дюссельдорфі з к.ф.н. Сергієм Григоришиним: Шадов, Лессінг, Ахенбах, Ретель і Кунстпаласт."
+        }
+      },
+      "durationDays": 5,
+      "durationEn": "5 Days / 4 Nights",
+      "durationDe": "5 Tage / 4 Nächte",
+      "durationRu": "5 дней / 4 ночи",
+      "durationUa": "5 днів / 4 ночі"
     }
   ],
   "faceComparison": {
@@ -6135,7 +6255,7 @@ window.EXPEDITIONS_DATA = {
   },
   "siteConfig": {
     "baseUrl": "https://dagrosimo.github.io/retreat",
-    "assetVersion": "21",
+    "assetVersion": "23",
     "formEndpoint": "",
     "hideClientBotToken": true,
     "analytics": {
@@ -6183,10 +6303,10 @@ window.EXPEDITIONS_DATA = {
       "manifestoDe": "Wie sich das europäische Sehen wandelte — von der romantischen Lichtmystik über das Biedermeier zur Daguerreotypie und Moderne.",
       "manifestoRu": "Как менялось зрение эпохи: от световой мистики романтизма и мастерских бидермайера к первым дагеротипам на серебре и слому модерна.",
       "manifestoUa": "Як змінювався зір епохи: від світлової містики романтизму й бідермаєра до перших дагеротипів і модерну.",
-      "futureNoteEn": "Next stops in this series: Düsseldorf (№06 Germany) & Vienna (Austria).",
-      "futureNoteDe": "Nächste Stationen dieser Reihe: Düsseldorf & Wien.",
-      "futureNoteRu": "Следующие главы серии в работе: Дюссельдорф и Вена.",
-      "futureNoteUa": "Наступні глави серії в роботі: Дюссельдорф і Відень."
+      "futureNoteEn": "Full 2027 arc: Hamburg, Dresden, Berlin, Frankfurt, Munich, Vienna & Düsseldorf.",
+      "futureNoteDe": "Gesamtbogen 2027: Hamburg, Dresden, Berlin, Frankfurt, München, Wien & Düsseldorf.",
+      "futureNoteRu": "Полная дуга 2027: Гамбург, Дрезден, Берлин, Франкфурт, Мюнхен, Вена и Дюссельдорф.",
+      "futureNoteUa": "Повна дуга 2027: Гамбург, Дрезден, Берлін, Франкфурт, Мюнхен, Відень і Дюссельдорф."
     }
   ],
   "stuttgartInteractive": {
