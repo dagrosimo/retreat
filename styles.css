@@ -4937,12 +4937,12 @@ main {
 
 .veil-layout {
   display: grid;
-  grid-template-columns: 1.24fr 0.76fr;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
   gap: 22px;
   padding: 20px;
   border: 1px solid var(--line-strong);
   background: var(--bg-card);
-  align-items: stretch;
+  align-items: start;
 }
 
 .veil-layout[hidden],
@@ -4967,12 +4967,19 @@ section[id],
 
 .veil-stage {
   position: relative;
+  width: 100%;
+  min-width: 0;
+  align-self: start;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: #141311;
   border: 1px solid var(--line-strong);
   user-select: none;
   touch-action: pan-y;
+}
+
+.veil-stage.is-wide {
+  aspect-ratio: 2 / 1;
 }
 
 .veil-img {
@@ -5010,6 +5017,10 @@ section[id],
 
 .veil-img--right.is-filter-matte {
   filter: saturate(0.84) contrast(1.04);
+}
+
+.veil-img--right.is-filter-none {
+  filter: none;
 }
 
 .veil-badge {
@@ -5306,6 +5317,10 @@ section[id],
 }
 
 @media (max-width: 640px) {
+  .veil-stage.is-wide {
+    aspect-ratio: 16 / 9;
+  }
+
   .veil-layout {
     padding: 12px;
     gap: 14px;

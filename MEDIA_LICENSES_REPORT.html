@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Реестр источников и лицензий всех изображений сайта (110 файлов)</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #ffffff;
+      --ink: #1a1917;
+      --muted: #5c5850;
+      --border: #dfd9cc;
+      --accent: #8b2e21;
+      --pd-bg: #e7f4ea;
+      --pd-fg: #1b5e20;
+      --cc0-bg: #e3f2fd;
+      --cc0-fg: #0d47a1;
+      --own-bg: #f3e5f5;
+      --own-fg: #4a148c;
+      --cc-bg: #fff3e0;
+      --cc-fg: #e65100;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 20px 60px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 36px 40px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.05);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 14px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn-print {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: var(--accent); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #faf8f4;
+    }
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .stat-num.ok { color: var(--pd-fg); }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legal-box {
+      background: #faf7f0;
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 6px 6px 0;
+      padding: 14px 18px;
+      margin-bottom: 26px;
+      font-size: 13px;
+    }
+    .legal-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+    .legal-box li { margin-bottom: 5px; }
+    .city-section {
+      margin-top: 28px;
+      page-break-inside: auto;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      page-break-after: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 12.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      vertical-align: top;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    th {
+      background: #f2eee6;
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #3d3a34;
+    }
+    tr { page-break-inside: avoid; }
+    tbody tr:nth-child(even) { background: #fcfbf8; }
+    .col-num { width: 36px; text-align: center; color: var(--muted); }
+    .col-file { width: 22%; }
+    .col-work { width: 32%; }
+    .col-lic { width: 13%; }
+    .col-src { width: 29%; }
+    code {
+      font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+      font-size: 11.5px;
+      background: #f3f0e9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .row-sub { margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .badge-pd { background: var(--pd-bg); color: var(--pd-fg); }
+    .badge-cc0 { background: var(--cc0-bg); color: var(--cc0-fg); }
+    .badge-own { background: var(--own-bg); color: var(--own-fg); }
+    .badge-ccbysa { background: var(--cc-bg); color: var(--cc-fg); }
+    .st-tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: #fff;
+    }
+    .st-sub { border-color: #d9c2a3; color: #7a4c16; background: #fdf7ee; }
+    .st-user { border-color: #c2d6c4; color: #24592a; background: #f4faf5; }
+    a {
+      color: #164e87;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    a:hover { color: var(--accent); }
+    .muted { color: var(--muted); }
+    footer {
+      margin-top: 30px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; font-size: 10.5px; }
+      .wrap { box-shadow: none; border: none; padding: 0; max-width: none; }
+      .actions { display: none !important; }
+      .stat-card, .legal-box, th, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table { font-size: 10px; }
+      th, td { padding: 4.5px 6px; }
+      code { font-size: 9.5px; }
+      h2 { margin-top: 14px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Реестр источников и лицензий всех изображений сайта</h1>
+        <p class="subtitle">Полное подтверждение прав на все <strong>110</strong> файлов из каталога <code>media/</code> · Проверка через Wikimedia Commons API (09.12.2026)</p>
+      </div>
+      <div class="actions">
+        <button class="btn-print" onclick="window.print()">Печать / Сохранить в PDF</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num">110</div>
+        <div class="stat-label">Всего файлов в <code>media/</code></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num ok">101</div>
+        <div class="stat-label">Public domain / PDM-owner</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num ok">5</div>
+        <div class="stat-label">CC0 (Rijksmuseum / NGA / Commons)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Личные фото автора / заказчика</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num ok">0</div>
+        <div class="stat-label">Файлов с обязательной атрибуцией (CC BY)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num ok">0</div>
+        <div class="stat-label">Неподтверждённых файлов</div>
+      </div>
+    </div>
+
+    <div class="legal-box">
+      <strong>Правовой статус для Германии / ЕС (UrhG):</strong>
+      <ul>
+        <li><strong>Public domain / PDM-owner / CC0 (106 файлов):</strong> авторы всех исторических произведений умерли более 70 лет назад (§ 64 UrhG) либо музеи-хранители (включая Städel Museum, Belvedere, KHM, Alte Nationalgalerie, Rijksmuseum, NGA) официально передали сканы в общественное достояние (CC0 / Public Domain Mark). Разрешено свободное коммерческое и некоммерческое использование без обязательного указания автора.</li>
+        <li><strong>Личные фотографии (4 файла):</strong> современный вид Унтер-ден-Линден (<code>bln-veil-linden-today.jpg</code>) и 3 фото Сергея Григоришина (<code>sergii-*</code>) принадлежат автору проекта и заказчику.</li>
+        <li><strong>Ноль файлов под <code>CC BY</code> / <code>CC BY-SA</code>:</strong> даже 2 оставшихся ранее 2D-фото фрески Филиппа Фейта (<code>fr-09</code>, <code>fr-11</code>) заменены на официальные музейные сканы Städel Museum со статусом <code>PDM-owner</code>.</li>
+        <li><strong>Локальное хранение:</strong> все 110 файлов хранятся локально в <code>media/</code>; сайт не делает ни одного внешнего запроса к сторонним серверам и не загружает сторонних скриптов или шрифтов.</li>
+      </ul>
+    </div>
+
+    
+    <section class="city-section" data-section="1">
+      <h2>Штутгарт (<code>stuttgart</code>) — 15 файлов</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-file">Файл на сайте</th>
+            <th class="col-work">Работа и статус</th>
+            <th class="col-lic">Лицензия</th>
+            <th class="col-src">Подтверждённый источник (кликабельно)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-num">01</td><td class="col-file"><code>media/stuttgart/st-01-oppenheimer-triptych.jpg</code></td><td class="col-work">Лист-панорама казни Йозефа Зюсса Оппенгеймера в Штутгарте (1738) (Архивная гравюра XVIII в. · Вюртемберг)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Hinrichtung_Joseph_S%C3%BCss_1.jpg" target="_blank" rel="noopener">File:Hinrichtung Joseph Süss 1.jpg</a></td></tr><tr><td class="col-num">02</td><td class="col-file"><code>media/stuttgart/st-02-oppenheimer-trial.jpg</code></td><td class="col-work">Заключение и допрос Зюсса Оппенгеймера перед трибуналом (Элиас Бек · Гравюра на меди, 1738)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Joseph_S%C3%BC%C3%9F_Oppenheimer_Baeck_I.jpg" target="_blank" rel="noopener">File:Joseph Süß Oppenheimer Baeck I.jpg</a></td></tr><tr><td class="col-num">03</td><td class="col-file"><code>media/stuttgart/st-03-oppenheimer-market.jpg</code></td><td class="col-work">Проезд Зюсса Оппенгеймера через Рыночную площадь 4 февраля 1738 г. (Архивная литография · Городской архив Штутгарта)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Bach_1896,_026_Des_Juden_Joseph_S%C3%BC%C3%9F_Oppenheimer_Fahrt_%C3%BCber_den_Marktplatz_vor_seiner_Hinrichtung,_4._Februar_1738.jpg" target="_blank" rel="noopener">File:Bach 1896, 026 Des Juden Joseph Süß Oppenheimer Fahrt über den Marktplatz vor seiner Hinrichtung, 4. Februar 1738.jpg</a></td></tr><tr><td class="col-num">04</td><td class="col-file"><code>media/stuttgart/st-04-schubart-hohenasperg.jpg</code></td><td class="col-work">Визит молодого Фридриха Шиллера к узнику Шубарту на Гоэнасперге (Вильгельм фон Брайтшверт · Гравюра XIX в.)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:W_v_Breitschwert_-_Besuch_Schillers_bei_Schubart_auf_dem_Hohenasperg_im_Jahre_1781.jpg" target="_blank" rel="noopener">File:W v Breitschwert - Besuch Schillers bei Schubart auf dem Hohenasperg im Jahre 1781.jpg</a></td></tr><tr><td class="col-num">05</td><td class="col-file"><code>media/stuttgart/st-05-schubart-portrait.jpg</code></td><td class="col-work">Кристиан Фридрих Даниэль Шубарт: поэт, композитор, журналист (Август Фридрих Эленхайнц · Исторический портрет)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-cc0">CC0</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Portret_van_Christian_Friedrich_Daniel_Schubart,_RP-P-1912-1395.jpg" target="_blank" rel="noopener">File:Portret van Christian Friedrich Daniel Schubart, RP-P-1912-1395.jpg</a></td></tr><tr><td class="col-num">06</td><td class="col-file"><code>media/stuttgart/st-06-schiller-graff.jpg</code></td><td class="col-work">Портрет Фридриха Шиллера кисти Антона Граффа (Антон Графф · Масло на холсте)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Anton_Graff_-_Friedrich_Schiller.jpg" target="_blank" rel="noopener">File:Anton Graff - Friedrich Schiller.jpg</a></td></tr><tr><td class="col-num">07</td><td class="col-file"><code>media/stuttgart/st-07-schiller-flight.jpg</code></td><td class="col-work">Ночной побег Шиллера и Андреаса Штрайхера из Штутгарта (1782) (Йозеф Карл Штилер / Историческая сценография, Веймар)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Stieler_Flucht_Schiller_Streicher%40Schillerhaus_Weimar.jpg" target="_blank" rel="noopener">File:Stieler Flucht Schiller Streicher@Schillerhaus Weimar.jpg</a></td></tr><tr><td class="col-num">08</td><td class="col-file"><code>media/stuttgart/st-08-hauff-portrait.jpg</code></td><td class="col-work">Вильгельм Гауф в 24 года — за год до смерти и публикации «Еврея Зюсса» (Йозеф Магнус Берингер · 1826)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Behringer_-_Wilhelm_Hauff_1826.jpg" target="_blank" rel="noopener">File:Behringer - Wilhelm Hauff 1826.jpg</a></td></tr><tr><td class="col-num">09</td><td class="col-file"><code>media/stuttgart/st-09-thorvaldsen-monument.jpg</code></td><td class="col-work">Памятник Шиллеру (Бертель Торвальдсен, 1839) на Шиллерплац — архивный снимок XIX в. (Литография XIX в. по проекту Бертеля Торвальдсена)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-cc0">CC0</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Schillerdenkmal_te_Stuttgart_Stuttgart._Schiller_Denkmal_(titel_op_object" target="_blank" rel="noopener">File:Schillerdenkmal te Stuttgart Stuttgart. Schiller Denkmal (titel op object), RP-F-F06181.jpg</a></td></tr><tr><td class="col-num">10</td><td class="col-file"><code>media/stuttgart/st-10-dannecker-bust.jpg</code></td><td class="col-work">Камерный мраморный бюст Шиллера работы Иоганна Генриха Данеккера (Иоганн Генрих Данеккер · Мрамор)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-cc0">CC0</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Dennecker-Friedrich_Schiller_DSC9105.jpg" target="_blank" rel="noopener">File:Dennecker-Friedrich Schiller DSC9105.jpg</a></td></tr><tr><td class="col-num">11</td><td class="col-file"><code>media/stuttgart/st-11-dannecker-portrait.jpg</code></td><td class="col-work">Портрет скульптора Иоганна Генриха Данеккера (Готтлиб Шик · Staatsgalerie Stuttgart)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Gottlieb_Schick_-_Portrait_of_Johann_Heinrich_Dannecker.jpg" target="_blank" rel="noopener">File:Gottlieb Schick - Portrait of Johann Heinrich Dannecker.jpg</a></td></tr><tr><td class="col-num">12</td><td class="col-file"><code>media/stuttgart/st-12-herwegh-portrait.jpg</code></td><td class="col-work">Георг Гервег — голос политической поэзии 1848 года (Исторический портрет XIX в.)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Herwegh.jpg" target="_blank" rel="noopener">File:Herwegh.jpg</a></td></tr><tr><td class="col-num">13</td><td class="col-file"><code>media/stuttgart/st-13-herwegh-poems.jpg</code></td><td class="col-work">«Стихи живого» (Gedichte eines Lebendigen, 1841) — первое издание (Георг Гервег · Печатный артефакт эпохи Vormärz)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Herwegh_georg.jpg" target="_blank" rel="noopener">File:Herwegh georg.jpg</a></td></tr><tr><td class="col-num">14</td><td class="col-file"><code>media/stuttgart/st-14-moerike-portrait.jpg</code></td><td class="col-work">Эдуард Мёрике — штутгартский поэт поздней «петли времени» (Архивный портрет · Вюртемберг)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Eduard_Moerike.jpg" target="_blank" rel="noopener">File:Eduard Moerike.jpg</a></td></tr><tr><td class="col-num">15</td><td class="col-file"><code>media/stuttgart/st-15-moerike-monument.jpg</code></td><td class="col-work">Дом Эдуарда Мёрике на Бюксенштрассе, 50 в Штутгарте (рисунок эпохи) (Архивный рисунок XIX в. · Штутгарт)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Eduard_M%C3%B6rike,_Zeichnung_des_Hauses_B%C3%BCchsenstr._50_in_Stuttgart.jpg" target="_blank" rel="noopener">File:Eduard Mörike, Zeichnung des Hauses Büchsenstr. 50 in Stuttgart.jpg</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <section class="city-section" data-section="2">
+      <h2>Гамбург (<code>hamburg</code>) — 15 файлов</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-file">Файл на сайте</th>
+            <th class="col-work">Работа и статус</th>
+            <th class="col-lic">Лицензия</th>
+            <th class="col-src">Подтверждённый источник (кликабельно)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-num">01</td><td class="col-file"><code>media/hamburg/photo_10_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Великий пожар Гамбурга: вид со стороны Альстера и моста (Петер Зур (литография, 1842))<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Pincerno_-_Suhr_-_Der_Gro%C3%9Fe_Brand_1842.jpg" target="_blank" rel="noopener">File:Pincerno - Suhr - Der Große Brand 1842.jpg</a></td></tr><tr><td class="col-num">02</td><td class="col-file"><code>media/hamburg/photo_11_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Горящий шпиль церкви Св. Петра (St. Petri) (Литография мая 1842 г.)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:PPN851738478_Der_Brand_der_St._Petri-Kirche_am_7._Mai_1842_(1842" target="_blank" rel="noopener">File:PPN851738478 Der Brand der St. Petri-Kirche am 7. Mai 1842 (1842).jpg</a></td></tr><tr><td class="col-num">03</td><td class="col-file"><code>media/hamburg/photo_12_2026-11-18_13-34-16.jpg</code></td><td class="col-work">View of the Conflagration of the City of Hamburgh (Английская книжная гравюра (1842))<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Hamburgerbrand1842.jpg" target="_blank" rel="noopener">File:Hamburgerbrand1842.jpg</a></td></tr><tr><td class="col-num">04</td><td class="col-file"><code>media/hamburg/photo_13_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Старая гамбургская Биржа (до Большого пожара) (Архивная гравюра)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:PPN85171711X_Die_B%C3%B6rse_in_Hamburg_(1809" target="_blank" rel="noopener">File:PPN85171711X Die Börse in Hamburg (1809).tif</a></td></tr><tr><td class="col-num">05</td><td class="col-file"><code>media/hamburg/photo_14_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Пожар башни церкви Св. Николая (St. Nikolai) (Графическая хроника 1842 г.)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Martens,_Ditlev_-_The_Great_Fire_of_Hamburg_on_May_5,_1842_-_Museum_f%C3%BCr_Hamburgische_Geschichte.jpg" target="_blank" rel="noopener">File:Martens, Ditlev - The Great Fire of Hamburg on May 5, 1842 - Museum für Hamburgische Geschichte.jpg</a></td></tr><tr><td class="col-num">06</td><td class="col-file"><code>media/hamburg/photo_15_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Гамбургское общество художников (второй дубль, 19 мастеров) (Карл Фердинанд Штельцнер · Дагеротип, 6 мая 1843 г.)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:K%C3%BCnstlerverein.jpg" target="_blank" rel="noopener">File:Künstlerverein.jpg</a></td></tr><tr><td class="col-num">07</td><td class="col-file"><code>media/hamburg/photo_1_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Историческая панорама Гамбурга со стороны Эльбы и Альстера (Гравюра на стали XIX века)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:PPN743674189_Hamburg_(1861" target="_blank" rel="noopener">File:PPN743674189 Hamburg (1861).jpg</a></td></tr><tr><td class="col-num">08</td><td class="col-file"><code>media/hamburg/photo_2_2026-11-18_13-34-16.jpg</code></td><td class="col-work">План разрушенного центра Гамбурга (5–8 мая 1842 г.) (Кристоф и Петер Зур (1842))<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Hamburg.1842_brand_schleiden_300dpi.jpg" target="_blank" rel="noopener">File:Hamburg.1842 brand schleiden 300dpi.jpg</a></td></tr><tr><td class="col-num">09</td><td class="col-file"><code>media/hamburg/photo_3_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Горящий Гамбург со стороны Нового Юнгфернштига (Сур) (Раскрашенный эстамп (1842))<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Suhr_Brennendes_Hamburg_vom_neuen_Jungfernstieg.jpg" target="_blank" rel="noopener">File:Suhr Brennendes Hamburg vom neuen Jungfernstieg.jpg</a></td></tr><tr><td class="col-num">10</td><td class="col-file"><code>media/hamburg/photo_4_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Эймбекский дом в огне (Большой пожар 1842 г., Сур) (Архивный оттиск (1842))<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Eimbecksches_Haus_Hamburg_Brand_Suhr.jpg" target="_blank" rel="noopener">File:Eimbecksches Haus Hamburg Brand Suhr.jpg</a></td></tr><tr><td class="col-num">11</td><td class="col-file"><code>media/hamburg/photo_5_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Пожар церкви Св. Николая 5 мая 1842 г. (Цветная литография 1842 г.)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:PPN851737595_Der_Brand_der_St._Nicolai-Kirche_am_5._Mai_1842_(1842" target="_blank" rel="noopener">File:PPN851737595 Der Brand der St. Nicolai-Kirche am 5. Mai 1842 (1842).tif</a></td></tr><tr><td class="col-num">12</td><td class="col-file"><code>media/hamburg/photo_6_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Члены Гамбургского общества художников (Die Mitglieder des Hamburgischen Künstlervereins) (Гюнтер Генслер · Hamburger Kunsthalle)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Gensler,_G%C3%BCnther_-_Die_Mitglieder_des_Hamburger_K%C3%BCnstlervereins_-_Hamburger_Kunsthalle.jpg" target="_blank" rel="noopener">File:Gensler, Günther - Die Mitglieder des Hamburger Künstlervereins - Hamburger Kunsthalle.jpg</a></td></tr><tr><td class="col-num">13</td><td class="col-file"><code>media/hamburg/photo_7_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Гамбургское общество художников в саду (13 мастеров, 1-я годовщина пожара) (Карл Фердинанд Штельцнер · Дагеротип, 6 мая 1843 г.)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Stelzer_Hamburger_Kunstlerverein.jpg" target="_blank" rel="noopener">File:Stelzer Hamburger Kunstlerverein.jpg</a></td></tr><tr><td class="col-num">14</td><td class="col-file"><code>media/hamburg/photo_8_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Руины Гамбурга со стороны Бинненальстера (один из первых фоторепортажей мира) (Герман Биов · Дагеротип, май 1842 г.)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Jungfernstieg_und_Binnenalster_1842.jpg" target="_blank" rel="noopener">File:Jungfernstieg und Binnenalster 1842.jpg</a></td></tr><tr><td class="col-num">15</td><td class="col-file"><code>media/hamburg/photo_9_2026-11-18_13-34-16.jpg</code></td><td class="col-work">Пожар у Старого крана (Beim Alten Kran) и эвакуация по каналам (Раскрашенная литография 1842 г.)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Pincerno_-_Der_Brand_1842_-_B%C3%B6rse_und_Rathaus.jpg" target="_blank" rel="noopener">File:Pincerno - Der Brand 1842 - Börse und Rathaus.jpg</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <section class="city-section" data-section="3">
+      <h2>Берлин (<code>berlin</code>) — 16 файлов</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-file">Файл на сайте</th>
+            <th class="col-work">Работа и статус</th>
+            <th class="col-lic">Лицензия</th>
+            <th class="col-src">Подтверждённый источник (кликабельно)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-num">01</td><td class="col-file"><code>media/berlin/bln-01-schinkel-dom.jpg</code></td><td class="col-work">«Готический собор на берегу реки» (Карл Фридрих Шинкель · Alte Nationalgalerie)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:1813_Schinkel_Gotischer_Dom_am_Wasser_anagoria.JPG" target="_blank" rel="noopener">File:1813 Schinkel Gotischer Dom am Wasser anagoria.JPG</a></td></tr><tr><td class="col-num">02</td><td class="col-file"><code>media/berlin/bln-02-schinkel-greece.jpg</code></td><td class="col-work">«Взгляд на расцвет Греции» (идеал нового Акрополя) (Август Вильгельм Юлиус Альборн по Карлу Фридриху Шинкелю)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:August_Wilhelm_Julius_Ahlborn_-_Blick_in_Griechenlands_Bl%C3%BCte_-_Google_Art_Project.jpg" target="_blank" rel="noopener">File:August Wilhelm Julius Ahlborn - Blick in Griechenlands Blüte - Google Art Project.jpg</a></td></tr><tr><td class="col-num">03</td><td class="col-file"><code>media/berlin/bln-03-schinkel-morgen.jpg</code></td><td class="col-work">«Утро» (строгая архитектоника света и природы) (Карл Фридрих Шинкель)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alte_Nationalgalerie-Schinkel-Der_Morgen_DSC8206.jpg" target="_blank" rel="noopener">File:Alte Nationalgalerie-Schinkel-Der Morgen DSC8206.jpg</a></td></tr><tr><td class="col-num">04</td><td class="col-file"><code>media/berlin/bln-04-hummel-chess.jpg</code></td><td class="col-work">«Шахматисты во дворце Фосса в Берлине» (Иоганн Эрдман Хуммель · Alte Nationalgalerie)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Erdmann_Hummel_Schachpartie.jpg" target="_blank" rel="noopener">File:Johann Erdmann Hummel Schachpartie.jpg</a></td></tr><tr><td class="col-num">05</td><td class="col-file"><code>media/berlin/bln-05-hummel-mirrors.jpg</code></td><td class="col-work">«Комната с зеркалами и перспективой» (исчезнувший цикл) (Иоганн Эрдман Хуммель · Графическое наследие)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Zimmerbild_78.jpg" target="_blank" rel="noopener">File:Zimmerbild 78.jpg</a></td></tr><tr><td class="col-num">06</td><td class="col-file"><code>media/berlin/bln-06-hummel-grinding.jpg</code></td><td class="col-work">Акт 1 триптиха: «Шлифовка Гранитной чаши» (Иоганн Эрдман Хуммель · Alte Nationalgalerie)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Erdmann_Hummel_Das_Schleifen_der_Granitschale_1831.png" target="_blank" rel="noopener">File:Johann Erdmann Hummel Das Schleifen der Granitschale 1831.png</a></td></tr><tr><td class="col-num">07</td><td class="col-file"><code>media/berlin/bln-07-hummel-polishing.jpg</code></td><td class="col-work">Акт 2 триптиха: «Полировка Гранитной чаши» (Иоганн Эрдман Хуммель · Alte Nationalgalerie)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Erdmann_Hummel,_Polieren_der_Granitschale_f%C3%BCr_den_Berliner_Lustgarten,_1831,32.jpg" target="_blank" rel="noopener">File:Johann Erdmann Hummel, Polieren der Granitschale für den Berliner Lustgarten, 1831,32.jpg</a></td></tr><tr><td class="col-num">08</td><td class="col-file"><code>media/berlin/bln-08-hummel-bowl.jpg</code></td><td class="col-work">Акт 3 триптиха: «Водружение Гранитной чаши в Люстгартене» (Иоганн Эрдман Хуммель · Alte Nationalgalerie)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:1831Hummel_Granitschale_im_Lustgarten_anagoria.JPG" target="_blank" rel="noopener">File:1831Hummel Granitschale im Lustgarten anagoria.JPG</a></td></tr><tr><td class="col-num">09</td><td class="col-file"><code>media/berlin/bln-09-krueger-parade.jpg</code></td><td class="col-work">«Парад на Опернплац в Берлине» (Франц Крюгер · Alte Nationalgalerie)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Franz_Kr%C3%BCger_Parade_auf_dem_Opernplatz_Berlin.jpg" target="_blank" rel="noopener">File:Franz Krüger Parade auf dem Opernplatz Berlin.jpg</a></td></tr><tr><td class="col-num">10</td><td class="col-file"><code>media/berlin/bln-10-gaertner-panorama.jpg</code></td><td class="col-work">Панорама Берлина с крыши Фридрихсвердерской церкви (вид на восток) (Эдуард Гертнер · Stiftung Preußische Schlösser und Gärten)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Eduard_G%C3%A4rtner_002.jpg" target="_blank" rel="noopener">File:Eduard Gärtner 002.jpg</a></td></tr><tr><td class="col-num">11</td><td class="col-file"><code>media/berlin/bln-11-gaertner-linden.jpg</code></td><td class="col-work">«Унтер-ден-Линден» (1852) — точность ведуты на грани эпох (Эдуард Гертнер)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Eduard_Gaertner_Unter_den_Linden_1852.jpg" target="_blank" rel="noopener">File:Eduard Gaertner Unter den Linden 1852.jpg</a></td></tr><tr><td class="col-num">12</td><td class="col-file"><code>media/berlin/bln-12-gaertner-barricade.jpg</code></td><td class="col-work">«Баррикада на Брайте-штрассе в марте 1848 года» (Эдуард Гертнер · Мартовская революция в Берлине)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Barrikade_in_der_Breiten_Stra%C3%9Fe.jpg" target="_blank" rel="noopener">File:Barrikade in der Breiten Straße.jpg</a></td></tr><tr><td class="col-num">13</td><td class="col-file"><code>media/berlin/bln-13-lustgarten-photo.jpg</code></td><td class="col-work">Старый музей и Люстгартен в эпоху фотографической инвентаризации (Архивный фотодокумент · Музейный остров)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Berlin_altes_Museum_und_Lustgarten_um_1900.jpg" target="_blank" rel="noopener">File:Berlin altes Museum und Lustgarten um 1900.jpg</a></td></tr><tr><td class="col-num">14</td><td class="col-file"><code>media/berlin/bln-14-lustgarten-1913.jpg</code></td><td class="col-work">Люстгартен и Гранитная чаша после десакрализации (1913) (Архивная фотография · Берлин 1913)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Lustgarten,_1913.jpg" target="_blank" rel="noopener">File:Lustgarten, 1913.jpg</a></td></tr><tr><td class="col-num">15</td><td class="col-file"><code>media/berlin/bln-veil-linden-1852.jpg</code></td><td class="col-work">Эдуард Гертнер — Унтер-ден-Линден (1852, кроп 1200×600 для шторки)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Eduard_Gaertner_Unter_den_Linden_1852.jpg" target="_blank" rel="noopener">File:Eduard Gaertner Unter den Linden 1852.jpg</a></td></tr><tr><td class="col-num">16</td><td class="col-file"><code>media/berlin/bln-veil-linden-today.jpg</code></td><td class="col-work">Современный вид Унтер-ден-Линден, Берлин (личный снимок заказчика)<div class="row-sub"><span class="st-tag st-own">Личный архив</span></div></td><td class="col-lic"><span class="badge badge-own">Собственные права</span></td><td class="col-src"><span class="muted">Личный архив</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <section class="city-section" data-section="4">
+      <h2>Франкфурт (<code>frankfurt</code>) — 21 файлов</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-file">Файл на сайте</th>
+            <th class="col-work">Работа и статус</th>
+            <th class="col-lic">Лицензия</th>
+            <th class="col-src">Подтверждённый источник (кликабельно)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-num">01</td><td class="col-file"><code>media/frankfurt/fr-01-morgenstern-gate.jpg</code></td><td class="col-work">«Вид на Ашаффенбургские ворота во Франкфурте» (Иоганн Фридрих Моргенштерн)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Frankfurt_am_Main_Affentor_1830.jpg" target="_blank" rel="noopener">File:Frankfurt am Main Affentor 1830.jpg</a></td></tr><tr><td class="col-num">02</td><td class="col-file"><code>media/frankfurt/fr-02-morgenstern-mill.jpg</code></td><td class="col-work">«Старая водяная мельница в окрестностях Франкфурта» (Франкфуртская пейзажная школа (круг Моргенштернов))<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">PDM-owner</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Water_mill_(SM_4483z" target="_blank" rel="noopener">File:Water mill (SM 4483z).png</a></td></tr><tr><td class="col-num">03</td><td class="col-file"><code>media/frankfurt/fr-03-morgenstern-ruins.jpg</code></td><td class="col-work">«Классические своды и руины при свете луны» (Круг Моргенштернов)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Friedrich_Morgenstern_Phantastische_Architektur_1808.jpg" target="_blank" rel="noopener">File:Johann Friedrich Morgenstern Phantastische Architektur 1808.jpg</a></td></tr><tr><td class="col-num">04</td><td class="col-file"><code>media/frankfurt/fr-04-oppenheim-moses-1818.jpg</code></td><td class="col-work">«Моисей со скрижалями Закона» (Мориц Даниэль Оппенгейм)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Moses_with_the_Tablets_of_the_Law_by_Moritz_Daniel_Oppenheim,_1818.jpg" target="_blank" rel="noopener">File:Moses with the Tablets of the Law by Moritz Daniel Oppenheim, 1818.jpg</a></td></tr><tr><td class="col-num">05</td><td class="col-file"><code>media/frankfurt/fr-05-rothschild-house-judengasse.jpg</code></td><td class="col-work">Дом Ротшильдов на франкфуртской Юденгассе (Alt-Frankfurt) (Исторический архив Старого Франкфурта · Еврейская улица)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Haus_der_Rothschilds_in_der_Frankfurter_Judengasse.jpg" target="_blank" rel="noopener">File:Haus der Rothschilds in der Frankfurter Judengasse.jpg</a></td></tr><tr><td class="col-num">06</td><td class="col-file"><code>media/frankfurt/fr-06-oppenheim-rothschild-entrust.jpg</code></td><td class="col-work">«Курфюрст Вильгельм I вверяет своё состояние Майеру Амшелю Ротшильду» (Мориц Даниэль Оппенгейм)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Moritz_Daniel_Oppenheim_(1800-1882" target="_blank" rel="noopener">File:Moritz Daniel Oppenheim (1800-1882) - The Elector of Hesse Entrusting Mayer Amschel Rothschild (1743–1812), with His Treasure - 1535170 - National Trust.jpg</a></td></tr><tr><td class="col-num">07</td><td class="col-file"><code>media/frankfurt/fr-08-oppenheim-shavuot.jpg</code></td><td class="col-work">«Шавуот (Праздник недель)» (Мориц Даниэль Оппенгейм)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Moritz_Daniel_Oppenheim_-_Shavuot_(Pentecost" target="_blank" rel="noopener">File:Moritz Daniel Oppenheim - Shavuot (Pentecost) (Das Wochen- oder Pfingst-Fest) - Google Art Project.jpg</a></td></tr><tr><td class="col-num">08</td><td class="col-file"><code>media/frankfurt/fr-09-veit-triptych.jpg</code></td><td class="col-work">«Введение искусств в Германию через христианство» (триптих Штеделя) (Филипп Фейт · Städel Museum, Франкфурт)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">PDM-owner</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:The_Arts_Being_Introduced_to_Germany_by_Christianity_(SM_1114" target="_blank" rel="noopener">File:The Arts Being Introduced to Germany by Christianity (SM 1114).png</a></td></tr><tr><td class="col-num">09</td><td class="col-file"><code>media/frankfurt/fr-10-veit-germania-study.jpg</code></td><td class="col-work">Акварельный эскиз к «Германии» (Филипп Фейт)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Bilderrevolution0450.JPG" target="_blank" rel="noopener">File:Bilderrevolution0450.JPG</a></td></tr><tr><td class="col-num">10</td><td class="col-file"><code>media/frankfurt/fr-11-veit-germania.jpg</code></td><td class="col-work">«Германия» (правая створка триптиха в Штеделе) (Филипп Фейт · Städel Museum)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">PDM-owner</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Germania_(SM_1116" target="_blank" rel="noopener">File:Germania (SM 1116).png</a></td></tr><tr><td class="col-num">11</td><td class="col-file"><code>media/frankfurt/fr-12-catel-nazarenes-rome.jpg</code></td><td class="col-work">«Кронпринц Людвиг с немецкими художниками в римской таверне» (Франц Людвиг Катель · 1824)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Franz_Ludwig_Catel_-_Crown_Prince_Ludwig_in_the_Spanish_Wine_Tavern_in_Rome_-_WGA4567.jpg" target="_blank" rel="noopener">File:Franz Ludwig Catel - Crown Prince Ludwig in the Spanish Wine Tavern in Rome - WGA4567.jpg</a></td></tr><tr><td class="col-num">12</td><td class="col-file"><code>media/frankfurt/fr-13-veit-paradise.jpg</code></td><td class="col-work">«Рай» — плафон зала Данте на вилле Казино Массимо в Риме (Филипп Фейт)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Philipp_Veit_003.jpg" target="_blank" rel="noopener">File:Philipp Veit 003.jpg</a></td></tr><tr><td class="col-num">13</td><td class="col-file"><code>media/frankfurt/fr-14-rethel-death-friend.jpg</code></td><td class="col-work">«Смерть как друг» (Der Tod als Freund) (Альфред Ретель · Ксилография, 1851)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_Der_Tod_als_Freund.jpg" target="_blank" rel="noopener">File:Alfred Rethel Der Tod als Freund.jpg</a></td></tr><tr><td class="col-num">14</td><td class="col-file"><code>media/frankfurt/fr-15-rethel-death-strangler.jpg</code></td><td class="col-work">«Смерть как душитель» (Der Tod als Erwürger) (Альфред Ретель · 1851)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_Der_Tod_als_W%C3%BCrger.jpg" target="_blank" rel="noopener">File:Alfred Rethel Der Tod als Würger.jpg</a></td></tr><tr><td class="col-num">15</td><td class="col-file"><code>media/frankfurt/fr-16-rethel-totentanz-1.jpg</code></td><td class="col-work">«И всё-таки пляска смерти» — Лист I: Пробуждение Смерти (Альфред Ретель · Ксилография 1848/49)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_Totentanz_Blatt_1.jpg" target="_blank" rel="noopener">File:Alfred Rethel Totentanz Blatt 1.jpg</a></td></tr><tr><td class="col-num">16</td><td class="col-file"><code>media/frankfurt/fr-17-rethel-totentanz-2.jpg</code></td><td class="col-work">«И всё-таки пляска смерти» — Лист II: Всадник на пороге города (Альфред Ретель · 1848/49)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-cc0">CC0</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel,_Auch_ein_Todtentanz_II,_1849,_NGA_52480.jpg" target="_blank" rel="noopener">File:Alfred Rethel, Auch ein Todtentanz II, 1849, NGA 52480.jpg</a></td></tr><tr><td class="col-num">17</td><td class="col-file"><code>media/frankfurt/fr-18-rethel-totentanz-3.jpg</code></td><td class="col-work">«И всё-таки пляска смерти» — Лист III: Смерть на площади Свободы (Альфред Ретель · 1848/49)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_Totentanz_Blatt_3.jpg" target="_blank" rel="noopener">File:Alfred Rethel Totentanz Blatt 3.jpg</a></td></tr><tr><td class="col-num">18</td><td class="col-file"><code>media/frankfurt/fr-19-rethel-totentanz-4.jpg</code></td><td class="col-work">«И всё-таки пляска смерти» — Лист IV: Меч Народного правосудия (Альфред Ретель · 1848/49)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_Totentanz_Blatt_4.jpg" target="_blank" rel="noopener">File:Alfred Rethel Totentanz Blatt 4.jpg</a></td></tr><tr><td class="col-num">19</td><td class="col-file"><code>media/frankfurt/fr-20-rethel-totentanz-5.jpg</code></td><td class="col-work">«И всё-таки пляска смерти» — Лист V: Выстрелы на баррикаде (Альфред Ретель · 1848/49)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_Totentanz_Blatt_5.jpg" target="_blank" rel="noopener">File:Alfred Rethel Totentanz Blatt 5.jpg</a></td></tr><tr><td class="col-num">20</td><td class="col-file"><code>media/frankfurt/fr-21-rethel-totentanz-6.jpg</code></td><td class="col-work">«И всё-таки пляска смерти» — Лист VI: Победитель на руинах (Альфред Ретель · 1848/49)<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_Totentanz_Blatt_6.jpg" target="_blank" rel="noopener">File:Alfred Rethel Totentanz Blatt 6.jpg</a></td></tr><tr><td class="col-num">21</td><td class="col-file"><code>media/frankfurt/fr-22-rethel-rome-1844.jpg</code></td><td class="col-work">Альфред Ретель (с веером) в кругу немецких художников в Риме (Ранняя архивная фотография · Рим 1844–1845 (Public Domain))<div class="row-sub"><span class="st-tag st-user">Из «фото замена»</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_(mit_F%C3%A4cher" target="_blank" rel="noopener">File:Alfred Rethel (mit Fächer) im Kreise deutscher Künstler, Rom 1844-1845.jpg</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <section class="city-section" data-section="5">
+      <h2>Дюссельдорф (<code>dusseldorf</code>) — 20 файлов</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-file">Файл на сайте</th>
+            <th class="col-work">Работа и статус</th>
+            <th class="col-lic">Лицензия</th>
+            <th class="col-src">Подтверждённый источник (кликабельно)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-num">01</td><td class="col-file"><code>media/dusseldorf/dus-01-schadow-thorvaldsen.jpg</code></td><td class="col-work">Автопортрет с братом Рудольфом и Бертелем Торвальдсеном (Вильгельм фон Шадов)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:FriedrichWilhelmSchadowBr%C3%BCderSchadowBildhauerThorwaldsen.JPG" target="_blank" rel="noopener">File:FriedrichWilhelmSchadowBrüderSchadowBildhauerThorwaldsen.JPG</a></td></tr><tr><td class="col-num">02</td><td class="col-file"><code>media/dusseldorf/dus-02-schadow-portrait.jpg</code></td><td class="col-work">Портрет директора академии Вильгельма фон Шадова (Эдуард Бендеман)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Eduard_Bendemann_-_Bildnis_Wilhelm_von_Schadow.jpg" target="_blank" rel="noopener">File:Eduard Bendemann - Bildnis Wilhelm von Schadow.jpg</a></td></tr><tr><td class="col-num">03</td><td class="col-file"><code>media/dusseldorf/dus-03-boser-friendship-57.jpg</code></td><td class="col-work">«Маленькие цветочницы» (бытовая общность Дюссельдорфа) (Фридрих Бозер)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Friedrich_Boser_Die_kleinen_Blumenverk%C3%A4uferinnen.jpg" target="_blank" rel="noopener">File:Friedrich Boser Die kleinen Blumenverkäuferinnen.jpg</a></td></tr><tr><td class="col-num">04</td><td class="col-file"><code>media/dusseldorf/dus-04-boser-selfportrait.jpg</code></td><td class="col-work">Автопортрет перед мольбертом (лист 32 из «Галереи дружбы») (Фридрих Бозер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Freundschaftsgalerie_Einzelbildnis_32_(von_57" target="_blank" rel="noopener">File:Freundschaftsgalerie Einzelbildnis 32 (von 57) Friedrich Boser, Selbstbildnis vor Staffelei, um 1840.jpg</a></td></tr><tr><td class="col-num">05</td><td class="col-file"><code>media/dusseldorf/dus-05-boser-bilderschau.jpg</code></td><td class="col-work">Осмотр картин в галерейном зале (кат. № 18) (Фридрих Бозер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Friedrich_Boser_-_Die_Bilderschau_der_D%C3%BCsseldorfer_K%C3%BCnstler_in_der_Kunstakademie.jpg" target="_blank" rel="noopener">File:Friedrich Boser - Die Bilderschau der Düsseldorfer Künstler in der Kunstakademie.jpg</a></td></tr><tr><td class="col-num">06</td><td class="col-file"><code>media/dusseldorf/dus-06-boser-lessing-forest.jpg</code></td><td class="col-work">Лесной выезд и охота дюссельдорфских художников (кат. № 21) (Фридрих Бозер и Карл Фридрих Лессинг)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Das_Vogelschie%C3%9Fen_der_D%C3%BCsseldorfer_K%C3%BCnstler_im_Grafenberger_Wald.jpg" target="_blank" rel="noopener">File:Das Vogelschießen der Düsseldorfer Künstler im Grafenberger Wald.jpg</a></td></tr><tr><td class="col-num">07</td><td class="col-file"><code>media/dusseldorf/dus-07-hasenclever-weinprobe.jpg</code></td><td class="col-work">Дегустация вина (в погребе) (Иоганн Петер Хазенклевер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Peter_Hasenclever_-_Die_Weinprobe.jpg" target="_blank" rel="noopener">File:Johann Peter Hasenclever - Die Weinprobe.jpg</a></td></tr><tr><td class="col-num">08</td><td class="col-file"><code>media/dusseldorf/dus-08-hasenclever-jobsiade.jpg</code></td><td class="col-work">Иероним Джобс на экзамене (серия «Jobsiade») (Иоганн Петер Хазенклевер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Peter_Hasenclever_-_Hieronymus_Jobs_at_His_Exam_-_WGA11206.jpg" target="_blank" rel="noopener">File:Johann Peter Hasenclever - Hieronymus Jobs at His Exam - WGA11206.jpg</a></td></tr><tr><td class="col-num">09</td><td class="col-file"><code>media/dusseldorf/dus-09-hasenclever-workers.jpg</code></td><td class="col-work">Рабочий комитет перед магистратом (первая редакция) (Иоганн Петер Хазенклевер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Peter_Hasenclever_-_Arbeiter_vor_dem_Magistrat,_erste_Fassung.jpg" target="_blank" rel="noopener">File:Johann Peter Hasenclever - Arbeiter vor dem Magistrat, erste Fassung.jpg</a></td></tr><tr><td class="col-num">10</td><td class="col-file"><code>media/dusseldorf/dus-10-huebner-weavers.jpg</code></td><td class="col-work">Силезские ткачи (Die schlesischen Weber) (Карл Вильгельм Хюбнер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Carl_Wilhelm_H%C3%BCbner_-_The_Silesian_Weavers_-_Google_Art_Project.jpg" target="_blank" rel="noopener">File:Carl Wilhelm Hübner - The Silesian Weavers - Google Art Project.jpg</a></td></tr><tr><td class="col-num">11</td><td class="col-file"><code>media/dusseldorf/dus-11-schadow-nazarene.jpg</code></td><td class="col-work">«Иосиф в темнице» (фреска для Каса Бартольди в Риме — назарейский канон) (Вильгельм фон Шадов)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alte_Nationalgalerie-Casa_Bartholdy-Schadow-Joseph_im_Gef%C3%A4ngnis_DSC8262.jpg" target="_blank" rel="noopener">File:Alte Nationalgalerie-Casa Bartholdy-Schadow-Joseph im Gefängnis DSC8262.jpg</a></td></tr><tr><td class="col-num">12</td><td class="col-file"><code>media/dusseldorf/dus-12-lessing-jan-hus.jpg</code></td><td class="col-work">Ян Гус на Констанцском соборе (Карл Фридрих Лессинг)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">PDM-owner</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Lessing_-_Jan_Hus_at_Constance_(SM_901" target="_blank" rel="noopener">File:Carl Friedrich Lessing - Jan Hus at Constance (SM 901).png</a></td></tr><tr><td class="col-num">13</td><td class="col-file"><code>media/dusseldorf/dus-13-lessing-hussiten.jpg</code></td><td class="col-work">Проповедь гуситов (Hussitenpredigt) (Карл Фридрих Лессинг)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Lessing_-_Die_Hussitenpredigt,_1836.jpg" target="_blank" rel="noopener">File:Carl Friedrich Lessing - Die Hussitenpredigt, 1836.jpg</a></td></tr><tr><td class="col-num">14</td><td class="col-file"><code>media/dusseldorf/dus-14-lessing-luther-bull.jpg</code></td><td class="col-work">Мартин Лютер сжигает папскую буллу (и тема диспута с Экком) (Карл Фридрих Лессинг)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Luther_verbrennt_die_Bannbulle,_Inventarnummer_F-642,1.jpg" target="_blank" rel="noopener">File:Luther verbrennt die Bannbulle, Inventarnummer F-642,1.jpg</a></td></tr><tr><td class="col-num">15</td><td class="col-file"><code>media/dusseldorf/dus-15-rethel-aachen-fresco.jpg</code></td><td class="col-work">Цикл фресок о Карле Великом в ратуше Аахена (Альфред Ретель)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Karl-der-grosse-errichtung-der-kaiserpfalz-in-aachen_1-800x650.jpg" target="_blank" rel="noopener">File:Karl-der-grosse-errichtung-der-kaiserpfalz-in-aachen 1-800x650.jpg</a></td></tr><tr><td class="col-num">16</td><td class="col-file"><code>media/dusseldorf/dus-16-rethel-cordoba.jpg</code></td><td class="col-work">Битва при Кордове (картон / эскиз к Аахенскому циклу) (Альфред Ретель)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Alfred_Rethel_-_The_Battle_of_Cordoba_-_Google_Art_Project.jpg" target="_blank" rel="noopener">File:Alfred Rethel - The Battle of Cordoba - Google Art Project.jpg</a></td></tr><tr><td class="col-num">17</td><td class="col-file"><code>media/dusseldorf/dus-17-schirmer-wetterhorn.jpg</code></td><td class="col-work">Веттерхорн (Der Wetterhorn) (Иоганн Вильгельм Ширмер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Wilhelm_Schirmer_-_The_Wetterhorn_-_Google_Art_Project.jpg" target="_blank" rel="noopener">File:Johann Wilhelm Schirmer - The Wetterhorn - Google Art Project.jpg</a></td></tr><tr><td class="col-num">18</td><td class="col-file"><code>media/dusseldorf/dus-18-lessing-eifel.jpg</code></td><td class="col-work">Пейзаж в горах Эйфель (Eifellandschaft) (Карл Фридрих Лессинг)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Lessing_-_Eifellandschaft_-_1376_-_Staatliche_Kunsthalle_Karlsruhe.jpg" target="_blank" rel="noopener">File:Carl Friedrich Lessing - Eifellandschaft - 1376 - Staatliche Kunsthalle Karlsruhe.jpg</a></td></tr><tr><td class="col-num">19</td><td class="col-file"><code>media/dusseldorf/dus-19-andreas-achenbach-sicily.jpg</code></td><td class="col-work">Закат после шторма у берегов Сицилии (Андреас Ахенбах)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Andreas_Achenbach_-_Sonnenuntergang_nach_einem_Sturm_an_der_K%C3%BCste_von_Sizilien.jpg" target="_blank" rel="noopener">File:Andreas Achenbach - Sonnenuntergang nach einem Sturm an der Küste von Sizilien.jpg</a></td></tr><tr><td class="col-num">20</td><td class="col-file"><code>media/dusseldorf/dus-20-oswald-achenbach-naples.jpg</code></td><td class="col-work">Вид на Неаполитанский залив с Везувием на фоне (Освальд Ахенбах)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Oswald_Achenbach_Abendstimmung_am_Golf_von_Neapel.jpg" target="_blank" rel="noopener">File:Oswald Achenbach Abendstimmung am Golf von Neapel.jpg</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <section class="city-section" data-section="6">
+      <h2>Вена (<code>vienna</code>) — 20 файлов</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-file">Файл на сайте</th>
+            <th class="col-work">Работа и статус</th>
+            <th class="col-lic">Лицензия</th>
+            <th class="col-src">Подтверждённый источник (кликабельно)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-num">01</td><td class="col-file"><code>media/vienna/vie-01-krafft-franz-portrait.jpg</code></td><td class="col-work">Портрет императора Франца I Австрийского (Иоганн Петер Крафт · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Peter_Krafft_-_Kaiser_Franz_I._von_%C3%96sterreich_-_6652_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">File:Johann Peter Krafft - Kaiser Franz I. von Österreich - 6652 - Österreichische Galerie Belvedere.jpg</a></td></tr><tr><td class="col-num">02</td><td class="col-file"><code>media/vienna/vie-02-krafft-audienz.jpg</code></td><td class="col-work">Император Франц I даёт общую аудиенцию (Иоганн Петер Крафт · Хофбург / Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Peter_Krafft_-_Kaiser_Franz_I._erteilt_allgemeine_Audienz_-_5997_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">File:Johann Peter Krafft - Kaiser Franz I. erteilt allgemeine Audienz - 5997 - Österreichische Galerie Belvedere.jpg</a></td></tr><tr><td class="col-num">03</td><td class="col-file"><code>media/vienna/vie-03-amerling-franz-1832.jpg</code></td><td class="col-work">Император Франц I в коронационной мантии (Фридрих фон Амерлинг · Верхний Бельведер / KHM)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Francis_II,_Holy_Roman_Emperor_by_Friedrich_von_Amerling_003FXD.jpg" target="_blank" rel="noopener">File:Francis II, Holy Roman Emperor by Friedrich von Amerling 003FXD.jpg</a></td></tr><tr><td class="col-num">04</td><td class="col-file"><code>media/vienna/vie-04-amerling-eskeles.jpg</code></td><td class="col-work">Портрет баронессы Цецилии фон Эскелес (Фридрих фон Амерлинг · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:1832_Amerling_Bildnis_Freifrau_Cecilie_von_Eskeles_anagoria.JPG" target="_blank" rel="noopener">File:1832 Amerling Bildnis Freifrau Cecilie von Eskeles anagoria.JPG</a></td></tr><tr><td class="col-num">05</td><td class="col-file"><code>media/vienna/vie-05-krafft-marie-desk.jpg</code></td><td class="col-work">Мария Крафт за письменным столом (Иоганн Петер Крафт · Венский круг)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Peter_Krafft_-_Marie_Krafft_am_Schreibtisch_-_4224_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">File:Johann Peter Krafft - Marie Krafft am Schreibtisch - 4224 - Österreichische Galerie Belvedere.jpg</a></td></tr><tr><td class="col-num">06</td><td class="col-file"><code>media/vienna/vie-06-marie-krafft-self.jpg</code></td><td class="col-work">Автопортрет Марии Крафт (Мария Крафт (1812–1885))<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Self-portrait_Marie_Krafft.jpg" target="_blank" rel="noopener">File:Self-portrait Marie Krafft.jpg</a></td></tr><tr><td class="col-num">07</td><td class="col-file"><code>media/vienna/vie-07-waldmueller-louise-mayer.jpg</code></td><td class="col-work">Портрет Луизы Майер (в прямом натурном свете) (Фердинанд Георг Вальдмюллер · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:1836_Waldmueller_Bildnis_Louise_Mayer_anagoria.JPG" target="_blank" rel="noopener">File:1836 Waldmueller Bildnis Louise Mayer anagoria.JPG</a></td></tr><tr><td class="col-num">08</td><td class="col-file"><code>media/vienna/vie-08-waldmueller-juettner.jpg</code></td><td class="col-work">Картограф профессор Йозеф Юттнер с супругой (Фердинанд Георг Вальдмюллер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-cc0">CC0</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Ferdinand_Georg_Waldm%C3%BCller,_The_Cartographer_Professor_Josef_J%C3%BCttner_and_His_Wife,_1824,_NGA_137524.jpg" target="_blank" rel="noopener">File:Ferdinand Georg Waldmüller, The Cartographer Professor Josef Jüttner and His Wife, 1824, NGA 137524.jpg</a></td></tr><tr><td class="col-num">09</td><td class="col-file"><code>media/vienna/vie-09-schindler-rekrutierung.jpg</code></td><td class="col-work">Рекрутирование (Die Rekrutierung) (Карл Шиндлер (1821–1842))<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Carl_Schindler_-_Die_Rekrutierung_-_2103_-_Kunsthistorisches_Museum.jpg" target="_blank" rel="noopener">File:Carl Schindler - Die Rekrutierung - 2103 - Kunsthistorisches Museum.jpg</a></td></tr><tr><td class="col-num">10</td><td class="col-file"><code>media/vienna/vie-10-schindler-geschirrkammer.jpg</code></td><td class="col-work">В посудной / шорной кладовой (Карл Шиндлер · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Carl_Schindler_-_In_der_Geschirrkammer_-_2058_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">File:Carl Schindler - In der Geschirrkammer - 2058 - Österreichische Galerie Belvedere.jpg</a></td></tr><tr><td class="col-num">11</td><td class="col-file"><code>media/vienna/vie-11-schindler-letzte-abend.jpg</code></td><td class="col-work">«Свадебный выезд» (Die Hochzeitsfahrt) — Карл Шиндлер (Карл Шиндлер (1821–1842))<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Carl_Schindler_-_Die_Hochzeitsfahrt_-_2117_-_Kunsthistorisches_Museum.jpg" target="_blank" rel="noopener">File:Carl Schindler - Die Hochzeitsfahrt - 2117 - Kunsthistorisches Museum.jpg</a></td></tr><tr><td class="col-num">12</td><td class="col-file"><code>media/vienna/vie-12-treml-abschied-rekruten.jpg</code></td><td class="col-work">«На кладбище (Невеста у могилы)» — Иоганн Фридрих Тремл (Иоганн Фридрих Тремл (1816–1852))<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Friedrich_Treml_-_Am_Friedhof_(%22Die_Braut_am_Grabe%22" target="_blank" rel="noopener">File:Johann Friedrich Treml - Am Friedhof (&quot;Die Braut am Grabe&quot;) - 3623 - Kunsthistorisches Museum.jpg</a></td></tr><tr><td class="col-num">13</td><td class="col-file"><code>media/vienna/vie-13-treml-begegnung-bergen.jpg</code></td><td class="col-work">Встреча в горах (Иоганн Фридрих Тремл · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Johann_Friedrich_Treml_-_Begegnung_in_den_Bergen_-_1850.jpeg" target="_blank" rel="noopener">File:Johann Friedrich Treml - Begegnung in den Bergen - 1850.jpeg</a></td></tr><tr><td class="col-num">14</td><td class="col-file"><code>media/vienna/vie-14-danhauser-testament-1839.jpg</code></td><td class="col-work">Оглашение завещания (Йозеф Данхаузер · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Josef_Danhauser_-_Die_Testamentser%C3%B6ffnung_-_2086_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">File:Josef Danhauser - Die Testamentseröffnung - 2086 - Österreichische Galerie Belvedere.jpg</a></td></tr><tr><td class="col-num">15</td><td class="col-file"><code>media/vienna/vie-15-danhauser-prasser-1836.jpg</code></td><td class="col-work">Богатый обжора (Богач и Лазарь) (Йозеф Данхаузер · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Josef_Danhauser_-_Der_reiche_Prasser_-_2087_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">File:Josef Danhauser - Der reiche Prasser - 2087 - Österreichische Galerie Belvedere.jpg</a></td></tr><tr><td class="col-num">16</td><td class="col-file"><code>media/vienna/vie-16-danhauser-klostersuppe.jpg</code></td><td class="col-work">Монастырский суп (Die Klostersuppe) (Йозеф Данхаузер (1805–1845) · Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Josef_Danhauser_-_Die_Klostersuppe_-_2088_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">File:Josef Danhauser - Die Klostersuppe - 2088 - Österreichische Galerie Belvedere.jpg</a></td></tr><tr><td class="col-num">17</td><td class="col-file"><code>media/vienna/vie-17-alt-panorama-peterskirche-1830.jpg</code></td><td class="col-work">Вид на Вену от Шпиннерин ам Кройц (панорамная фиксация города) (Якоб Альт · Альбертина / Городской архив)<div class="row-sub"><span class="st-tag st-sub">PD-замена по теме</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Jakob_Alt_-_Blick_auf_Wien_von_der_Spinnerin_am_Kreuz.jpeg" target="_blank" rel="noopener">File:Jakob Alt - Blick auf Wien von der Spinnerin am Kreuz.jpeg</a></td></tr><tr><td class="col-num">18</td><td class="col-file"><code>media/vienna/vie-18-alt-ballonfahrt-wien-1847.jpg</code></td><td class="col-work">Полёт на воздушном шаре над Веной (Якоб Альт · Вена 1847)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Jakob_Alt_001.jpg" target="_blank" rel="noopener">File:Jakob Alt 001.jpg</a></td></tr><tr><td class="col-num">19</td><td class="col-file"><code>media/vienna/vie-19-waldmueller-prater-1849.jpg</code></td><td class="col-work">Большой Пратерский пейзаж (Фердинанд Георг Вальдмюллер · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Walldm%C3%BCller_Gro%C3%9Fe_Praterlandschaft.jpeg" target="_blank" rel="noopener">File:Walldmüller Große Praterlandschaft.jpeg</a></td></tr><tr><td class="col-num">20</td><td class="col-file"><code>media/vienna/vie-20-waldmueller-wienerwald-1861.jpg</code></td><td class="col-work">Ранней весной в Венском лесу (Собиратели фиалок) (Фердинанд Георг Вальдмюллер · Верхний Бельведер)<div class="row-sub"><span class="st-tag st-exact">Точный оригинал</span></div></td><td class="col-lic"><span class="badge badge-pd">Public domain</span></td><td class="col-src"><a href="https://commons.wikimedia.org/wiki/File:Ferdinand_Georg_Waldm%C3%BCller_-_Vorfr%C3%BChling_im_Wienerwald_-_1501_-_%C3%96sterreichische_Galerie_Belvedere.jpg" target="_blank" rel="noopener">File:Ferdinand Georg Waldmüller - Vorfrühling im Wienerwald - 1501 - Österreichische Galerie Belvedere.jpg</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+    <section class="city-section" data-section="7">
+      <h2>Личные фото автора (<code>sergii</code>) — 3 файлов</h2>
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-file">Файл на сайте</th>
+            <th class="col-work">Работа и статус</th>
+            <th class="col-lic">Лицензия</th>
+            <th class="col-src">Подтверждённый источник (кликабельно)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="col-num">01</td><td class="col-file"><code>media/sergii/sergii-portrait.jpg</code></td><td class="col-work">Портрет Сергея Григоришина (личный архив автора)<div class="row-sub"><span class="st-tag st-own">Личный архив</span></div></td><td class="col-lic"><span class="badge badge-own">Собственные права</span></td><td class="col-src"><span class="muted">Личный архив</span></td></tr><tr><td class="col-num">02</td><td class="col-file"><code>media/sergii/sergii-studio-1.jpg</code></td><td class="col-work">Сергей Григоришин на лекции / в работе (личный архив)<div class="row-sub"><span class="st-tag st-own">Личный архив</span></div></td><td class="col-lic"><span class="badge badge-own">Собственные права</span></td><td class="col-src"><span class="muted">Личный архив</span></td></tr><tr><td class="col-num">03</td><td class="col-file"><code>media/sergii/sergii-studio-2.jpg</code></td><td class="col-work">Сергей Григоришин в музейной экспозиции (личный архив)<div class="row-sub"><span class="st-tag st-own">Личный архив</span></div></td><td class="col-lic"><span class="badge badge-own">Собственные права</span></td><td class="col-src"><span class="muted">Личный архив</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+    
+
+    <footer>
+      <span>Исходник реестра: <code>MEDIA_LICENSES_REPORT.md</code></span>
+      <span>Все ссылки ведут напрямую на карточки файлов Wikimedia Commons с полной историей лицензии.</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1488,7 +1488,7 @@ def render_berlin_interactive(data: dict[str, Any], lang: str, root_prefix: str)
         </div>
 
         <div class="veil-layout" id="berlin-curtain-panel">
-          <div class="veil-stage" id="veil-stage" style="--veil-pos: 52%">
+          <div class="veil-stage{' is-wide' if first.get('wide') else ''}" id="veil-stage" style="--veil-pos: 52%">
             <img class="veil-img veil-img--right is-filter-{esc(first['rightFilter'])}" id="veil-right-img" src="{esc(root_prefix + first['rightImg'])}" alt="{esc(loc(first, 'rightBadge', lang))}" />
             <img class="veil-img veil-img--left" id="veil-left-img" src="{esc(root_prefix + first['leftImg'])}" alt="{esc(loc(first, 'leftBadge', lang))}" />
             <span class="plate-year-badge veil-badge veil-badge--left" id="veil-left-badge">{esc(loc(first, 'leftBadge', lang))}</span>
@@ -2267,8 +2267,9 @@ def build_impressum_page(
             "s6Title": "6. Verbraucherstreitbeilegung (§ 36 VSBG)",
             "s6Text": "Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
             "s7Title": "7. Urheberrecht &amp; Bildnachweise",
-            "s7p1": "Die historischen Gemälde, Lithografien, Stiche und Daguerreotypien des 19. Jahrhunderts (u. a. Philipp Otto Runge, Günther Gensler, Peter &amp; Christoph Suhr, Hermann Biow, Carl Ferdinand Stelzner) sind gemeinfrei (<strong>Public Domain</strong>).",
-            "s7p2": f"Die architektur- und literaturgeschichtlichen Illustrationsrekonstruktionen für Stuttgart (Abschnitt <em>Literarisches Stuttgart</em>) wurden eigens für das redaktionelle Archiv dieses Projekts erstellt. Alle redaktionellen Texte, Routenkonzepte und Porträtaufnahmen unterliegen dem Urheberrecht von {esc(entity)}.",
+            "s7p1": "Alle historischen Gemälde, Fresken, Grafiken, Lithografien, Kupferstiche, Stadtpläne, Daguerreotypien und historischen Fotografien (18. bis frühes 20. Jahrhundert) sind frei von Rechten Dritter (<strong>Public Domain / Public Domain Mark / CC0</strong> gem. § 64 UrhG bzw. Open-Access-Freigaben). Die verwendeten Digitalisate stammen aus Wikimedia Commons sowie den offenen Sammlungen u. a. von Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam) und National Gallery of Art (Washington).",
+            "s7p2": f"Die zeitgenössischen Porträt-, Veranstaltungs- und Stadtvergleichsaufnahmen (u. a. <em>Unter den Linden</em> heute sowie Aufnahmen des Veranstalters) stammen aus dem eigenen Archiv des Projektteams. Alle redaktionellen Texte, Routenkonzepte und interaktiven Formate unterliegen dem Urheberrecht von {esc(entity)}.",
+            "s7p3": "Alle 110 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
         },
         "en": {
             "headTitle": f"Legal Notice / Impressum (§ 5 DDG) · {entity} — Philosophical Expeditions",
@@ -2291,8 +2292,9 @@ def build_impressum_page(
             "s6Title": "6. Consumer Dispute Resolution (§ 36 VSBG)",
             "s6Text": "We are neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board.",
             "s7Title": "7. Copyright &amp; Image Credits",
-            "s7p1": "The 19th-century historical paintings, lithographs, engravings, and daguerreotypes (including works by Philipp Otto Runge, Günther Gensler, Peter &amp; Christoph Suhr, Hermann Biow, and Carl Ferdinand Stelzner) are in the <strong>Public Domain</strong>.",
-            "s7p2": f"The architectural and literary historical illustration reconstructions for Stuttgart (section <em>Literary Stuttgart</em>) were created specifically for this project’s editorial archive. All editorial texts, route concepts, and portrait photographs are subject to the copyright of {esc(entity)}.",
+            "s7p1": "All historical paintings, frescoes, prints, lithographs, engravings, historical maps, daguerreotypes, and early photographs (18th to early 20th century) are in the <strong>Public Domain / Public Domain Mark / CC0</strong> (statutory term expiry / museum open-access release). Digitized works are sourced from Wikimedia Commons and open-access museum collections including the Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam), and National Gallery of Art (Washington).",
+            "s7p2": f"Contemporary portrait, lecture, and architectural comparison photographs (including the modern view of <em>Unter den Linden</em>) belong to the organizer’s own archive. All editorial texts, route concepts, and interactive features are subject to the copyright of {esc(entity)}.",
+            "s7p3": "All 110 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
         },
         "ru": {
             "headTitle": f"Impressum (Реквизиты, § 5 DDG) · {entity} — Философские экспедиции",
@@ -2315,8 +2317,9 @@ def build_impressum_page(
             "s6Title": "6. Потребительский арбитраж (§ 36 VSBG)",
             "s6Text": "Мы не обязаны и не готовы участвовать в процедурах урегулирования споров в органах потребительского арбитража.",
             "s7Title": "7. Авторское право и источники изображений",
-            "s7p1": "Исторические полотна, литографии, гравюры и дагеротипы XIX века (Ф. О. Рунге, Г. Генслер, П. и К. Зур, Г. Биов, К. Ф. Штельцнер и др.) находятся в общественном достоянии (<strong>Public Domain</strong>).",
-            "s7p2": f"Исторические и литературно-архитектурные реконструкции для Штутгарта созданы специально для редакционного архива данного проекта. Все авторские тексты, концепции маршрутов и портретные фотографии защищены авторским правом {esc(entity)}.",
+            "s7p1": "Все исторические полотна, фрески, графика, литографии, гравюры, архивные планы, дагеротипы и фотографии XVIII — начала XX века свободны от авторских прав (<strong>Public Domain / Public Domain Mark / CC0</strong> согласно § 64 UrhG и открытым музейным публикациям). Использованы оцифрованные материалы Wikimedia Commons и открытых коллекций музеев: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Вена), Alte Nationalgalerie (Берлин), Hamburger Kunsthalle, Rijksmuseum (Амстердам) и National Gallery of Art (Вашингтон).",
+            "s7p2": f"Современные портреты, лекционные кадры и актуальный снимок Унтер-ден-Линден в Берлине принадлежат личному архиву команды проекта. Все авторские тексты, концепции маршрутов и интерактивные материалы защищены авторским правом {esc(entity)}.",
+            "s7p3": "Все 110 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
         },
         "ua": {
             "headTitle": f"Impressum (Реквізити, § 5 DDG) · {entity} — Філософські експедиції",
@@ -2339,8 +2342,9 @@ def build_impressum_page(
             "s6Title": "6. Вирішення спорів із споживачами (§ 36 VSBG)",
             "s6Text": "Ми не зобов’язані й не маємо наміру брати участь у процедурах врегулювання спорів перед органами споживчого арбітражу.",
             "s7Title": "7. Авторське право та походження зображень",
-            "s7p1": "Історичні полотна, літографії, гравюри та дагеротипи XIX століття (Ф. О. Рунге, Ґ. Ґенслер, П. і К. Зур, Г. Біов, К. Ф. Штельцнер тощо) перебувають у суспільному надбанні (<strong>Public Domain</strong>).",
-            "s7p2": f"Історико-архітектурні та літературні ілюстрації-реконструкції для Штутгарта створені спеціально для редакційного архіву цього проєкту. Усі авторські тексти, концепції маршрутів та портретні світлини захищені авторським правом {esc(entity)}.",
+            "s7p1": "Усі історичні полотна, фрески, графіка, літографії, гравюри, архівні плани, дагеротипи та фотографії XVIII — початку XX століття вільні від авторських прав (<strong>Public Domain / Public Domain Mark / CC0</strong> відповідно до § 64 UrhG та відкритих музейних публікацій). Використано оцифровані матеріали Wikimedia Commons і відкритих колекцій музеїв: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Відень), Alte Nationalgalerie (Берлін), Hamburger Kunsthalle, Rijksmuseum (Амстердам) та National Gallery of Art (Вашингтон).",
+            "s7p2": f"Сучасні портрети, лекційні світлини та актуальне фото Унтер-ден-Лінден у Берліні належать особистому архіву команди проєкту. Усі авторські тексти, концепції маршрутів та інтерактивні матеріали захищені авторським правом {esc(entity)}.",
+            "s7p3": "Усі 110 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
         },
     }[lang]
 
@@ -2411,6 +2415,7 @@ def build_impressum_page(
           <h2>{copy['s7Title']}</h2>
           <p>{copy['s7p1']}</p>
           <p>{copy['s7p2']}</p>
+          <p>{copy['s7p3']}</p>
         </section>
       </div>
     </div>

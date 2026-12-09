@@ -1259,6 +1259,8 @@
     if (isMenzel) return;
 
     const layer = bi.layers.find((l) => l.id === state.berlinVeilLayer) || bi.layers[0];
+    const stageEl = document.getElementById('veil-stage');
+    if (stageEl) stageEl.classList.toggle('is-wide', Boolean(layer.wide));
     const leftImg = document.getElementById('veil-left-img');
     const rightImg = document.getElementById('veil-right-img');
     const leftBadge = document.getElementById('veil-left-badge');
