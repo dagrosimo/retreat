@@ -1,10 +1,10 @@
 {
   "meta": {
     "brand": {
-      "ru": "Философские Экспедиции",
-      "ua": "Філософські Експедиції",
-      "de": "Philosophische Expeditionen",
-      "en": "Philosophical Expeditions"
+      "ru": "Философские и культурологические экскурсии",
+      "ua": "Філософські та культурологічні екскурсії",
+      "de": "Philosophische & kulturelle Exkursionen",
+      "en": "Philosophical & Cultural Excursions"
     },
     "author": {
       "ru": "Сергей Григоришин",
@@ -28,7 +28,7 @@
   },
   "i18n": {
     "ru": {
-      "topStrip": "СЕРГЕЙ ГРИГОРИШИН · ФИЛОСОФСКИЕ ЭКСПЕДИЦИИ · ГЕРМАНИЯ · 2027",
+      "topStrip": "СЕРГЕЙ ГРИГОРИШИН · АВТОРСКИЕ ЭКСКУРСИИ · ГЕРМАНИЯ · 2027",
       "topStripRight": "ГРУППА 6–12 ЧЕЛ. · КОНФЕРЕНЦ-ЗАЛ И МУЗЕИ · ПРЕДЗАПИСЬ",
       "nav": {
         "map": "Карта и зум",
@@ -42,7 +42,7 @@
       "hero": {
         "eyebrow": "КАТАЛОГ ЭКСПЕДИЦИЙ · ВЫПУСК №01 · 2027",
         "storyHook": "«В 1840 году они позировали в мастерской, уверенные, что их мир вечен. Через два года город сгорел — а выживших запечатлела уже не кисть, а серебряная пластина дагеротипа».",
-        "title": "Уютные философские экспедиции по Германии",
+        "title": "Авторские философские и культурологические экскурсии по Германии",
         "subtitle": "Неделимые 4–5-дневные интеллектуальные погружения по личному графику к.ф.н. Сергея Григоришина. Лекции в арендованном конференц-зале в центре города и организованные визиты в музеи (группа 6–12 человек).",
         "ctaPrimary": "Карта земель и городов 2027",
         "ctaSecondary": "Открыть маршрут №1: Штутгарт (28–31 янв)",
@@ -380,7 +380,7 @@
       }
     },
     "ua": {
-      "topStrip": "СЕРГІЙ ГРИГОРИШИН · ФІЛОСОФСЬКІ ЕКСПЕДИЦІЇ · НІМЕЧЧИНА · 2027",
+      "topStrip": "СЕРГІЙ ГРИГОРИШИН · АВТОРСЬКІ ЕКСКУРСІЇ · НІМЕЧЧИНА · 2027",
       "topStripRight": "ГРУПА 6–12 ОСІБ · КОНФЕРЕНЦ-ЗАЛ І МУЗЕЇ · ПЕРЕДЗАПИС",
       "nav": {
         "map": "Карта і зум",
@@ -394,7 +394,7 @@
       "hero": {
         "eyebrow": "КАТАЛОГ ЕКСПЕДИЦІЙ · ВИПУСК №01 · 2027",
         "storyHook": "«У 1840 році вони позували в майстерні, впевнені, що їхній світ вічний. За два роки місто згоріло — а вцілілих зафіксував уже не пензель, а срібна пластина дагеротипа».",
-        "title": "Затишні філософські експедиції Німеччиною",
+        "title": "Авторські філософські та культурологічні екскурсії Німеччиною",
         "subtitle": "Неподільні 4–5-денні інтелектуальні занурення за особистим графіком к.ф.н. Сергія Григоришина. Лекції в орендованому конференц-залі в центрі міста та організовані візити до музеїв (група 6–12 осіб).",
         "ctaPrimary": "Карта земель і міст 2027",
         "ctaSecondary": "Відкрити маршрут №1: Штутгарт (28–31 січ)",
@@ -732,7 +732,7 @@
       }
     },
     "de": {
-      "topStrip": "SERGII GRYGORYSHYN · PHILOSOPHISCHE EXPEDITIONEN · DEUTSCHLAND · 2027",
+      "topStrip": "SERGII GRYGORYSHYN · KURATIERTE EXKURSIONEN · DEUTSCHLAND · 2027",
       "topStripRight": "GRUPPE 6–12 PERS. · KONFERENZRAUM & MUSEEN · VORANMELDUNG",
       "nav": {
         "map": "Karte & Zoom",
@@ -746,7 +746,7 @@
       "hero": {
         "eyebrow": "EXPEDITIONSKATALOG · AUSGABE №01 · 2027",
         "storyHook": "„1840 posierten sie im Atelier, überzeugt von der Ewigkeit ihrer bürgerlichen Welt. Zwei Jahre später brannte die Stadt nieder — und die Überlebenden hielt kein Pinsel mehr fest, sondern die Silberplatte des Daguerreotyps.“",
-        "title": "Gemütliche philosophische Expeditionen in Deutschland",
+        "title": "Kuratierte philosophische & kulturwissenschaftliche Exkursionen in Deutschland",
         "subtitle": "Ein unteilbares 4- bis 5-Tage-Studium nach dem persönlichen Forschungsplan von Dr. Sergii Grygoryshyn. Vorträge im zentral angemieteten Konferenzraum und offiziell angemeldete Museumsbesuche (6–12 Gäste).",
         "ctaPrimary": "Länderkarte & Termine 2027",
         "ctaSecondary": "Route №1: Stuttgart (28.–31. Jan)",
@@ -1084,7 +1084,7 @@
       }
     },
     "en": {
-      "topStrip": "SERGII GRYGORYSHYN · PHILOSOPHICAL EXPEDITIONS · GERMANY · 2027",
+      "topStrip": "SERGII GRYGORYSHYN · CURATED EXCURSIONS · GERMANY · 2027",
       "topStripRight": "GROUP 6–12 GUESTS · CONFERENCE HALL & MUSEUMS · PRE-REGISTRATION",
       "nav": {
         "map": "Map & Zoom",
@@ -1098,7 +1098,7 @@
       "hero": {
         "eyebrow": "EXPEDITION CATALOGUE · ISSUE №01 · 2027",
         "storyHook": "“In 1840 they posed in their studio, certain that their cozy world would endure forever. Two years later the city burned—and the survivors were captured not by brush, but on a silver daguerreotype plate.”",
-        "title": "Intimate Philosophical Expeditions in Germany",
+        "title": "Curated Philosophical & Cultural Excursions in Germany",
         "subtitle": "An indivisible 4–5 day intellectual journey led by Ph.D. philosopher Sergii Grygoryshyn. Lectures in a rented central conference hall and officially registered museum visits (6–12 participants).",
         "ctaPrimary": "Explore Map of German States & 2027 Dates",
         "ctaSecondary": "Explore Route №1: Stuttgart (Jan 28–31)",
@@ -5516,11 +5516,11 @@
       "datesDe": "25.–29. Juni 2027 (Fr–Di · 5 Tage)",
       "datesEn": "Jun 25–29, 2027 (Fri–Tue · 5 Days)",
       "accentColor": "#9A6B26",
-      "status": "waitlist",
-      "statusLabelRu": "ПРЕДЗАПИСЬ · ПТ–ВТ · 5 ДНЕЙ",
-      "statusLabelUa": "ПЕРЕДЗАПИС · ПТ–ВТ · 5 ДНІВ",
-      "statusLabelDe": "WARTELISTE · FR–DI · 5 TAGE",
-      "statusLabelEn": "WAITLIST · FRI–TUE · 5 DAYS",
+      "status": "active",
+      "statusLabelRu": "ПРЕДЗАПИСЬ ОТКРЫТА · ГРУППА 6–12",
+      "statusLabelUa": "ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12",
+      "statusLabelDe": "VORANMELDUNG OFFEN · 6–12 PERS.",
+      "statusLabelEn": "PRE-REG OPEN · 6–12 GUESTS",
       "titleRu": "Мюнхен в трёх реальностях: Людвиг I, назарейцы и бидермайер",
       "titleUa": "Мюнхен у трьох реальностях: Людвіг I, назарейці та бідермаєр",
       "titleDe": "München in drei Wirklichkeiten: Ludwig I., Nazarener & Biedermeier",
@@ -8882,7 +8882,7 @@
   },
   "siteConfig": {
     "baseUrl": "https://dagrosimo.github.io/retreat",
-    "assetVersion": "29",
+    "assetVersion": "31",
     "formEndpoint": "",
     "hideClientBotToken": true,
     "analytics": {

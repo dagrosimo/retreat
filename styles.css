@@ -3364,8 +3364,10 @@ section[id],
   }
 
   .brand {
-    gap: 8px;
+    flex: 1 1 0;
+    gap: 6px;
     min-width: 0;
+    overflow: hidden;
   }
 
   .brand__mark {
@@ -3375,27 +3377,33 @@ section[id],
     flex-shrink: 0;
   }
 
+  .brand__text {
+    min-width: 0;
+  }
+
   .brand__text strong {
     font-size: 0.88rem;
     line-height: 1.08;
-    letter-spacing: 0.025em;
+    letter-spacing: 0.02em;
   }
 
   .brand__text small {
-    font-size: 8px;
-    letter-spacing: 0.05em;
+    font-size: 7.2px;
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
   }
 
   .header-controls {
-    gap: 5px;
+    gap: 4px;
     flex-shrink: 0;
   }
 
   .lang-btn {
-    min-width: 44px;
+    min-width: 36px;
     min-height: 44px;
-    padding: 6px;
-    font-size: 10.5px;
+    padding: 6px 4px;
+    font-size: 10px;
   }
 
   .mobile-menu-btn {
@@ -3897,11 +3905,11 @@ section[id],
 }
 
 .routes-grid--active {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .routes-grid--upcoming {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .routes-grid--active.is-single {
