@@ -136,6 +136,13 @@
     bearing: -14
   };
 
+  const MUNICH_VIEW = {
+    center: [11.5735, 48.1445],
+    zoom: 14.0,
+    pitch: 52,
+    bearing: -14
+  };
+
   const GERMANY_BOUNDS = [
     [2.8, 45.2],
     [20.2, 56.2]
@@ -175,6 +182,12 @@
   const VIENNA_BOUNDS = [
     [16.342, 48.182],
     [16.408, 48.225]
+  ];
+
+  // Tight invisible walls covering Munich Königsplatz, Kunstareal, Ludwigskirche, Residenz & Nymphenburg
+  const MUNICH_BOUNDS = [
+    [11.488, 48.126],
+    [11.608, 48.168]
   ];
 
   const CITY_3D_PRESETS = {
@@ -231,6 +244,15 @@
       bounds: VIENNA_BOUNDS,
       accent: '#6E2B35',
       zoneLayers: ['vienna-zone-fill', 'vienna-zone-outline', 'vienna-zone-label']
+    },
+    munich: {
+      view: MUNICH_VIEW,
+      homeZoom: 13.85,
+      mobileZoom: 13.25,
+      minZoom: 12.8,
+      bounds: MUNICH_BOUNDS,
+      accent: '#9A6B26',
+      zoneLayers: ['munich-zone-fill', 'munich-zone-outline', 'munich-zone-label']
     }
   };
 
@@ -502,6 +524,42 @@
       ua: 'Пратер і Штадтпарк',
       de: 'Prater & Stadtpark',
       en: 'Prater & Stadtpark'
+    },
+    'mu-1': {
+      ru: 'Кёнигсплац и Глиптотека',
+      ua: 'Кенігсплац і Гліптотека',
+      de: 'Königsplatz & Glyptothek',
+      en: 'Königsplatz & Glyptothek'
+    },
+    'mu-2': {
+      ru: 'Резиденция и Хофгартен',
+      ua: 'Резиденція і Гофгартен',
+      de: 'Residenz & Hofgarten',
+      en: 'Residenz & Hofgarten'
+    },
+    'mu-3': {
+      ru: 'Людвигскирхе',
+      ua: 'Людвігскірхе',
+      de: 'Ludwigskirche & Achse',
+      en: 'Ludwigskirche & Axis'
+    },
+    'mu-4': {
+      ru: 'Кунстареал и Пинакотека',
+      ua: 'Кунстареал і Пінакотека',
+      de: 'Kunstareal & Pinakothek',
+      en: 'Kunstareal & Pinakothek'
+    },
+    'mu-5': {
+      ru: 'Площадь Макса Иосифа',
+      ua: 'Площа Макса Йосифа',
+      de: 'Max-Joseph-Platz',
+      en: 'Max-Joseph-Platz'
+    },
+    'mu-6': {
+      ru: 'Замок Нимфенбург',
+      ua: 'Замок Німфенбург',
+      de: 'Schloss Nymphenburg',
+      en: 'Nymphenburg Palace'
     }
   };
 
@@ -642,6 +700,28 @@
             [16.3765, 48.1895],
             [16.3595, 48.2022],
             [16.3600, 48.2088]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Historical Munich Athens-on-the-Isar Zone: Königsplatz, Kunstareal, Ludwigskirche, Hofgarten & Residenz
+  const MUNICH_ATHENS_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'ATHEN AN DER ISAR\nKUNSTAREAL · RESIDENZ' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [11.5632, 48.1462],
+            [11.5712, 48.1518],
+            [11.5835, 48.1502],
+            [11.5825, 48.1388],
+            [11.5735, 48.1385],
+            [11.5632, 48.1462]
           ]]
         }
       }
@@ -1472,6 +1552,7 @@
       const wantFrankfurt = !locked || locked === 'frankfurt';
       const wantDusseldorf = !locked || locked === 'dusseldorf';
       const wantVienna = !locked || locked === 'vienna';
+      const wantMunich = !locked || locked === 'munich';
 
       if (wantHamburg) {
         map.addSource('great-fire-1842', { type: 'geojson', data: GREAT_FIRE_1842_GEOJSON });
@@ -1635,6 +1716,33 @@
         });
       }
 
+      if (wantMunich) {
+        map.addSource('munich-athens-zone', { type: 'geojson', data: MUNICH_ATHENS_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'munich-zone-fill',
+          type: 'fill',
+          source: 'munich-athens-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#9A6B26', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'munich-zone-outline',
+          type: 'line',
+          source: 'munich-athens-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#9A6B26', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'munich-zone-label',
+          type: 'symbol',
+          source: 'munich-athens-zone',
+          minzoom: 13.0,
+          maxzoom: 15.8,
+          layout: { 'text-field': 'ATHEN AN DER ISAR\nKUNSTAREAL · RESIDENZ', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#7A521B', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
       // 5. EXPEDITION WALKING ROUTES (scoped cleanly to active/requested cities)
       const allCities = this.getCitiesData();
       const getLm = (cid) => {
@@ -1647,6 +1755,7 @@
       const frLandmarks = wantFrankfurt ? getLm('frankfurt') : [];
       const dusLandmarks = wantDusseldorf ? getLm('dusseldorf') : [];
       const vieLandmarks = wantVienna ? getLm('vienna') : [];
+      const munLandmarks = wantMunich ? getLm('munich') : [];
 
       if (wantHamburg) {
         const hhCoreCoords = hhLandmarks.filter((l) => l.id !== 'hm-7' && Array.isArray(l.lngLat)).map((l) => l.lngLat);
@@ -1764,6 +1873,22 @@
         }, beforeBuildings);
       }
 
+      if (wantMunich) {
+        const munCoreCoords = munLandmarks.filter((l) => Array.isArray(l.lngLat) && !l.distant).map((l) => l.lngLat);
+        map.addSource('munich-route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: munCoreCoords } }
+        });
+        map.addLayer({
+          id: 'munich-route-core',
+          type: 'line',
+          source: 'munich-route',
+          minzoom: 11.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#9A6B26', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+      }
+
       // 6. GROUND HALO ANCHORS UNDER LANDMARKS
       const allGeoLandmarks = [
         ...stLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#7A2E3A' })),
@@ -1771,7 +1896,8 @@
         ...blnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2C4A52' })),
         ...frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
         ...dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3C5A4B' })),
-        ...vieLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' }))
+        ...vieLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
+        ...munLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#9A6B26' }))
       ];
 
       map.addSource('landmark-halos', {
@@ -2102,7 +2228,8 @@
         'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label',
         'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label',
         'dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label',
-        'vienna-zone-fill', 'vienna-zone-outline', 'vienna-zone-label'
+        'vienna-zone-fill', 'vienna-zone-outline', 'vienna-zone-label',
+        'munich-zone-fill', 'munich-zone-outline', 'munich-zone-label'
       ];
       layers.forEach((layerId) => {
         if (this.map.getLayer(layerId)) {

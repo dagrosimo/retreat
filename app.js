@@ -52,6 +52,8 @@
     dusseldorfShiftId: 's1',
     // Vienna 4 Biedermeier Shifts
     viennaShiftId: 'v1',
+    // Munich 4 Reality Shifts
+    munichShiftId: 'm1',
     // City Hero mobile reel
     reelIndex: 0,
     reelTimer: null,
@@ -317,6 +319,8 @@
         ? { ru: 'Академия и Альтштадт', ua: 'Академія й Альтштадт', de: 'Akademie & Altstadt', en: 'Academy & Altstadt' }
         : cid === 'vienna'
         ? { ru: 'Бельведер и Хофбург', ua: 'Бельведер і Гофбург', de: 'Belvedere & Hofburg', en: 'Belvedere & Hofburg' }
+        : cid === 'munich'
+        ? { ru: 'Кунстареал и Резиденция', ua: 'Кунстареал і Резиденція', de: 'Kunstareal & Residenz', en: 'Kunstareal & Residence' }
         : { ru: 'Пожар 1842', ua: 'Пожежа 1842', de: 'Brand 1842', en: '1842 Fire' };
     const fireBtn = document.getElementById('btn-toggle-fire');
     if (fireBtn) fireBtn.textContent = zoneLabels[state.lang];
@@ -366,6 +370,13 @@
               ua: ['Точки Відня (01–06)', 'Бельведер · Гофбург · Альбертіна', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen Wien (01–06)', 'Belvedere · Hofburg · Albertina', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Vienna Stops (01–06)', 'Belvedere · Hofburg · Albertina', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'munich'
+          ? {
+              ru: ['Точки Мюнхена (01–06)', 'Кёнигсплац · Кунстареал · Резиденция', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Мюнхена (01–06)', 'Кенігсплац · Кунстареал · Резиденція', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen München (01–06)', 'Königsplatz · Kunstareal · Residenz', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Munich Stops (01–06)', 'Königsplatz · Kunstareal · Residence', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : {
               ru: ['Точки Гамбурга (01–07)', 'Зона пожара 1842 и маршрут', 'ПКМ / Ctrl + мышь — вращение 3D'],
@@ -1030,6 +1041,8 @@
         ? ['1844', '1844', '1842', '1853']
         : mode === 'vienna'
         ? ['1832', '1839', '1838', '1849']
+        : mode === 'munich'
+        ? ['1826', '1840', '1849', '1839']
         : ['1840', '1842', '1843'];
     const caps =
       mode === 'stuttgart'
@@ -1066,6 +1079,13 @@
             de: ['Amerling · Glanz', 'Danhauser · Revolte', 'Schindler · Rekruten', 'Waldmüller · Licht'],
             ru: ['Амерлинг · Лоск', 'Данхаузер · Бунт', 'Шиндлер · Рекруты', 'Вальдмюллер · Свет'],
             ua: ['Амерлінг · Блиск', 'Данхаузер · Бунт', 'Шиндлер · Рекрути', 'Вальдмюллер · Світло']
+          }[state.lang]
+        : mode === 'munich'
+        ? {
+            en: ['Ludwig I · Polis', 'Cornelius · Fresco', 'Rottmann · Epic', 'Spitzweg · Poet'],
+            de: ['Ludwig I. · Polis', 'Cornelius · Fresko', 'Rottmann · Epos', 'Spitzweg · Poet'],
+            ru: ['Людвиг I · Полис', 'Корнелиус · Фреска', 'Ротман · Марафон', 'Шпицвег · Поэт'],
+            ua: ['Людвіг I · Поліс', 'Корнеліус · Фреска', 'Ротман · Марафон', 'Шпіцвег · Поет']
           }[state.lang]
         : DATA.i18n[state.lang].hero.triptych;
 
@@ -1495,6 +1515,55 @@
     const idx = vi.shifts.findIndex((s) => s.id === state.viennaShiftId);
     const nextIdx = (idx + delta + vi.shifts.length) % vi.shifts.length;
     renderViennaShift(vi.shifts[nextIdx].id);
+  }
+
+  /* ------------------------------------------------------------------------
+     Munich Signature Interactive: Four Reality Shifts (Athens vs. Spitzweg)
+     ------------------------------------------------------------------------ */
+  function renderMunichShift(shiftId) {
+    const mu = DATA.munichInteractive;
+    if (!mu || !mu.shifts || !document.getElementById('munich-trial')) return;
+    const shift = mu.shifts.find((s) => s.id === shiftId) || mu.shifts[0];
+    state.munichShiftId = shift.id;
+
+    document.querySelectorAll('[data-mun-shift]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-mun-shift') === shift.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('mun-shift-headline');
+    if (headlineEl) headlineEl.textContent = loc(shift, 'headline');
+
+    const mapBtn = document.getElementById('mun-jump-map');
+    if (mapBtn) mapBtn.setAttribute('data-mun-landmark', shift.landmarkId);
+
+    [
+      ['left', shift.left],
+      ['right', shift.right]
+    ].forEach(([side, item]) => {
+      const img = document.getElementById(`mun-${side}-img`);
+      const media = img?.closest('.fr-diptych-card__media');
+      const tag = document.getElementById(`mun-${side}-tag`);
+      const title = document.getElementById(`mun-${side}-title`);
+      const thesis = document.getElementById(`mun-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
+  }
+
+  function stepMunichShift(delta) {
+    const mu = DATA.munichInteractive;
+    if (!mu || !mu.shifts || !mu.shifts.length) return;
+    const idx = mu.shifts.findIndex((s) => s.id === state.munichShiftId);
+    const nextIdx = (idx + delta + mu.shifts.length) % mu.shifts.length;
+    renderMunichShift(mu.shifts[nextIdx].id);
   }
 
   /* ------------------------------------------------------------------------
@@ -2401,6 +2470,31 @@
         return;
       }
 
+      const munShiftBtn = e.target.closest('[data-mun-shift]');
+      if (munShiftBtn) {
+        renderMunichShift(munShiftBtn.getAttribute('data-mun-shift'));
+        return;
+      }
+
+      if (e.target.closest('#mun-prev')) {
+        stepMunichShift(-1);
+        return;
+      }
+
+      if (e.target.closest('#mun-next')) {
+        stepMunichShift(1);
+        return;
+      }
+
+      const munMapBtn = e.target.closest('[data-mun-landmark]');
+      if (munMapBtn) {
+        const lmId = munMapBtn.getAttribute('data-mun-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
       const lbById = e.target.closest('[data-lightbox-id]');
       if (lbById) {
         openLightboxById(lbById.getAttribute('data-lightbox-id'));
@@ -2557,6 +2651,9 @@
       }
       if (document.getElementById('vienna-trial')) {
         renderViennaShift('v1');
+      }
+      if (document.getElementById('munich-trial')) {
+        renderMunichShift('m1');
       }
       renderCompareModule();
       updateAutoPlayButtonLabel();

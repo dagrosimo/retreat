@@ -15,11 +15,11 @@
   <meta property="og:title" content="Експедиція у Мюнхені (25–29 червня 2027 · 5 днів) — Людвіг I, назарейці та Шпіцвег | Сергій Григоришин" />
   <meta property="og:description" content="5-денна авторська експедиція у Мюнхені: Людвіг I і II, Корнеліус, Ротман, Штілер і Карл Шпіцвег." />
   <meta property="og:url" content="https://dagrosimo.github.io/retreat/uk/munich/" />
-  <meta property="og:image" content="https://dagrosimo.github.io/retreat/media/hamburg/photo_8_2026-11-18_13-34-16.jpg" />
+  <meta property="og:image" content="https://dagrosimo.github.io/retreat/media/munich/mun-02-glyptothek-koenigsplatz.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141311'/><text x='16' y='21' font-family='Georgia,serif' font-size='14' font-weight='bold' fill='%23F3EFE6' text-anchor='middle'>SG</text></svg>" />
-  <link rel="stylesheet" href="../../vendor/fonts/fonts.css?v=28" />
-  <link rel="stylesheet" href="../../styles.css?v=28" />
+  <link rel="stylesheet" href="../../vendor/fonts/fonts.css?v=29" />
+  <link rel="stylesheet" href="../../styles.css?v=29" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -44,17 +44,32 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Alte Pinakothek"
+        "name": "Кенігсплац і Гліптотека"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Lenbachhaus («Синій вершник»)"
+        "name": "Мюнхенська Резиденція та Гофгартен"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "Конференц-зал і Швабінг"
+        "name": "Церква Св. Людвіга (Ludwigskirche)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "Кунстареал (Neue Pinakothek & Schack)"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "Макс-Йозеф-плац і Національний театр"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "Замок Німфенбург («Галерея красунь»)"
       }
     ]
   }
@@ -101,8 +116,8 @@
 
       <nav class="main-nav" aria-label="City navigation">
         <a href="../../uk/">← Усі маршрути 2027</a>
-        
-        
+        <a href="#munich-trial">Афіни vs. Шпіцвег</a>
+        <a href="#city-map">Карта і зум</a>
         <a href="#dossier">Програма</a>
         <a href="#ticket-section" class="nav-cta">Передзапис</a>
       </nav>
@@ -116,8 +131,8 @@
     </div>
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="../../uk/">← Усі маршрути 2027</a>
-      
-      
+      <a href="#munich-trial">Афіни vs. Шпіцвег</a>
+      <a href="#city-map">Карта і зум</a>
       <a href="#dossier">Програма</a>
       <a href="#ticket-section">Передзапис</a>
     </div>
@@ -132,69 +147,263 @@
             <span class="track-pill" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
             <span class="mono-label">№06 · БАВАРІЯ</span>
           </div>
-          
+          <blockquote class="hero-hook">Як «Афіни на Ізарі» Людвіга I, містичні фрески назарейців і казковий міф Людвіга II стикаються з тихою іронією мансард і книжкових кутків Карла Шпіцвега.</blockquote>
           <h1 class="hero-title">Мюнхен у трьох реальностях: Людвіг I, назарейці та бідермаєр</h1>
           <p class="hero-mobile-facts mono-label">25–29 ЧЕРВНЯ 2027 (ПТ–ВТ · 5 ДНІВ) · 6–12 ОСІБ · ЗАЛ І МУЗЕЇ</p>
           <p class="hero-subtitle">Як «Афіни на Ізарі» Людвіга I, містичні цикли назарейців і мрії Людвіга II стикаються з тихою іронією Карла Шпіцвега</p>
           <div class="hero-actions">
-            <a href="#dossier" class="btn btn--primary">Програма ↓</a>
+            <a href="#munich-trial" class="btn btn--primary">Інтерактив: 3 реальності ↓</a>
             <a href="#ticket-section" class="btn btn--outline">Записатися попередньо</a>
           </div>
         </div>
         
-        <aside class="hero-showcase hero-showcase--city hero-showcase--stub">
-          <div class="showcase-header">
-            <span class="mono-label">№06 · БАВАРІЯ</span>
-            <span class="mono-label stamp-pill">25–29 ЧЕРВНЯ 2027 (ПТ–ВТ · 5 ДНІВ)</span>
+        <div class="city-hero-visual">
+          <div class="hero-mobile-reel hero-mobile-reel--city" id="hero-mobile-reel" data-reel-mode="munich" aria-label="Мюнхен 4-act visual sequence">
+            <div class="hero-reel__stage">
+              <img class="hero-reel__slide is-active" data-reel-idx="0" data-lightbox-id="mun-art-1" src="../../media/munich/mun-01-stieler-ludwig1.jpg" alt="1826 · Поліс Людвіга I" loading="eager" /><img class="hero-reel__slide" data-reel-idx="1" data-lightbox-id="mun-art-6" src="../../media/munich/mun-06-cornelius-last-judgment.jpg" alt="1840 · Корнеліус" loading="eager" /><img class="hero-reel__slide" data-reel-idx="2" data-lightbox-id="mun-art-15" src="../../media/munich/mun-15-rottmann-marathon.jpg" alt="1849 · Ротман Марафон" loading="eager" /><img class="hero-reel__slide" data-reel-idx="3" data-lightbox-id="mun-art-18" src="../../media/munich/mun-18-spitzweg-poor-poet.jpg" alt="1839 · Поет Шпіцвега" loading="eager" />
+              <div class="hero-reel__scrim"></div>
+              <div class="hero-reel__top">
+                <span class="mono-label hero-reel__badge">МЮНХЕН · 25–29 ЧЕРВНЯ 2027 (ПТ–ВТ · 5 ДНІВ)</span>
+              </div>
+              <div class="hero-reel__bottom">
+                <div class="hero-reel__meta">
+                  <span class="mono-label hero-reel__year" id="reel-year">1826</span>
+                  <strong class="hero-reel__cap" id="reel-cap">Поліс Людвіга I</strong>
+                </div>
+                <div class="hero-reel__bars" role="tablist"><button type="button" class="hero-reel__bar is-active" data-reel-pick="0" aria-label="1826"><span></span></button><button type="button" class="hero-reel__bar" data-reel-pick="1" aria-label="1840"><span></span></button><button type="button" class="hero-reel__bar" data-reel-pick="2" aria-label="1849"><span></span></button><button type="button" class="hero-reel__bar" data-reel-pick="3" aria-label="1839"><span></span></button></div>
+              </div>
+            </div>
           </div>
-          <div class="stub-hero-img">
-            <img src="../../media/hamburg/photo_8_2026-11-18_13-34-16.jpg" alt="Мюнхен" loading="eager" />
-          </div>
-          <div class="showcase-footer">
-            <span class="status-pulse" aria-hidden="true"></span>
-            <p class="mono-label showcase-status">Готовий 5-денний задум програми (Людвіг I і II, Корнеліус, Штілер, Шпіцвег); готуємо архів і карту</p>
-          </div>
-        </aside>
+
+          <aside class="hero-showcase hero-showcase--city">
+            <div class="showcase-header">
+              <span class="mono-label">№06 · МЮНХЕН</span>
+              <span class="mono-label stamp-pill">25–29 ЧЕРВНЯ 2027 (ПТ–ВТ · 5 ДНІВ)</span>
+            </div>
+            <div class="triptych triptych--quad"><figure class="triptych__item" data-lightbox-id="mun-art-1"><img src="../../media/munich/mun-01-stieler-ludwig1.jpg" alt="1826 · Поліс Людвіга I" loading="eager" /><figcaption><span>1826</span> <em>Поліс Людвіга I</em></figcaption></figure><figure class="triptych__item" data-lightbox-id="mun-art-6"><img src="../../media/munich/mun-06-cornelius-last-judgment.jpg" alt="1840 · Корнеліус" loading="eager" /><figcaption><span>1840</span> <em>Корнеліус</em></figcaption></figure><figure class="triptych__item" data-lightbox-id="mun-art-15"><img src="../../media/munich/mun-15-rottmann-marathon.jpg" alt="1849 · Ротман Марафон" loading="eager" /><figcaption><span>1849</span> <em>Ротман Марафон</em></figcaption></figure><figure class="triptych__item" data-lightbox-id="mun-art-18"><img src="../../media/munich/mun-18-spitzweg-poor-poet.jpg" alt="1839 · Поет Шпіцвега" loading="eager" /><figcaption><span>1839</span> <em>Поет Шпіцвега</em></figcaption></figure></div>
+            <div class="showcase-footer">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <p class="mono-label showcase-status">ПЕРЕДЗАПИС · ПТ–ВТ · 5 ДНІВ</p>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- 2. BESPOKE CITY SIGNATURE INTERACTIVE (Live Lecture Preview First!) -->
 
+    <section class="compare-section dusseldorf-trial-section munich-trial-section" id="munich-trial">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">ПРОБНА ЛЕКЦІЯ · ТРИ РЕАЛЬНОСТІ МЮНХЕНА</p>
+          <h2 class="section-title">Чотири зіткнення: від «Афін на Ізарі» до мансарди Шпіцвега</h2>
+          <p class="section-lead">Зіставте чотири головні напруги мюнхенської програми й перейдіть до потрібної точки на 3D-мапі.</p>
+        </div>
+
+        <div class="fr-diptych-wrap fr-diptych-wrap--dus" id="mun-diptych" aria-live="polite">
+          <div class="fr-diptych-head">
+            <div class="fr-diptych-tabs dus-shift-tabs" role="tablist" aria-label="Four Munich shifts"><button type="button" role="tab" aria-selected="true" class="pill-btn is-active" data-mun-shift="m1">01 · Два королі</button><button type="button" role="tab" aria-selected="false" class="pill-btn" data-mun-shift="m2">02 · Назарейці</button><button type="button" role="tab" aria-selected="false" class="pill-btn" data-mun-shift="m3">03 · Пейзаж</button><button type="button" role="tab" aria-selected="false" class="pill-btn" data-mun-shift="m4">04 · Штілер vs. Шпіцвег</button></div>
+            <h3 class="fr-diptych__headline" id="mun-shift-headline">Зсув 01 · Публічні «Афіни» Людвіга I проти королівства мрій Людвіга II</h3>
+          </div>
+          <div class="fr-diptych-grid">
+            <article class="fr-diptych-card">
+              <figure class="fr-diptych-card__media" data-lightbox-src="media/munich/mun-01-stieler-ludwig1.jpg">
+                <img id="mun-left-img" src="../../media/munich/mun-01-stieler-ludwig1.jpg" alt="Штілер: Король Людвіг I" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="mun-left-tag">МУЗЕЙНИЙ ПОЛІС · 1826</span>
+                <h4 id="mun-left-title">Штілер: Король Людвіг I</h4>
+                <p id="mun-left-thesis">Будує музеї та площі як єдиний державний організм «Афін на Ізарі».</p>
+              </div>
+            </article>
+            <article class="fr-diptych-card fr-diptych-card--alt">
+              <figure class="fr-diptych-card__media" data-lightbox-src="media/munich/mun-04-neuschwanstein-sengersaal.jpg">
+                <img id="mun-right-img" src="../../media/munich/mun-04-neuschwanstein-sengersaal.jpg" alt="Зала співаків у Нойшванштайні" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="mun-right-tag">МАТЕРІАЛІЗАЦІЯ СНУ · XIX СТ.</span>
+                <h4 id="mun-right-title">Зала співаків у Нойшванштайні</h4>
+                <p id="mun-right-thesis">Тікає від сучасності у власну лицарську сагу та сценічну казку.</p>
+              </div>
+            </article>
+          </div>
+          <div class="dus-diptych-foot">
+            <div class="dus-diptych-nav">
+              <button type="button" class="pill-btn" id="mun-prev">← Попер. зсув</button>
+              <button type="button" class="pill-btn" id="mun-next">Наст. зсув →</button>
+            </div>
+            <button type="button" class="btn btn--outline" id="mun-jump-map" data-mun-landmark="mu-5">Показати на 3D-карті ↓</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 3. COMPACT 56/44 EDITORIAL SPLIT 3D MAP & STOP INSPECTOR -->
 
+    <section class="hub-section city-map-section" id="city-map">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">3D CARTOGRAPHY · МЮНХЕН</p>
+          <h2 class="section-title">Мюнхен 3D · ЗУМ ЦЕНТРУ МІСТА · КОНЦЕПТУАЛЬНІ ТОЧКИ</h2>
+        </div>
+
+        <div class="city-map-split">
+          <div class="map-frame city-map-split__canvas" id="map-frame" data-lazy-map="1" data-asset-ver="29">
+            <div class="map-frame__meta">
+              <span class="mono-label" id="map-meta-label">ЗУМ ЦЕНТРУ МІСТА · КОНЦЕПТУАЛЬНІ ТОЧКИ</span>
+              <span class="mono-label" id="map-active-coords">48°08′N · 11°34′E</span>
+            </div>
+            <div class="map3d-toolbar">
+              <div class="map3d-toolbar__left">
+                <span class="mono-label city-map-badge">Мюнхен 3D · 6 точок</span>
+              </div>
+              <div class="map3d-toolbar__right">
+                <button type="button" class="pill-btn is-active" id="btn-toggle-fire">Кунстареал і Резиденція</button>
+                <button type="button" class="pill-btn" id="btn-orbit-3d">↻ Orbit</button>
+              </div>
+            </div>
+            <div class="map3d-stage map3d-stage--city" id="map3d-stage">
+              <div class="maplibre-canvas" id="maplibre-canvas" role="region" aria-label="Мюнхен 3D Map"></div>
+            </div>
+            <div class="map-zoom-bar">
+              <span class="map-legend">
+                <span class="legend-item"><i class="dot dot--active"></i> <span id="legend-active">Точки маршруту</span></span>
+                <span class="legend-item"><i class="dot dot--forming"></i> <span id="legend-forming">Історична зона</span></span>
+                <span class="legend-item"><i class="dot dot--wait"></i> <span id="legend-wait">ПКМ / Ctrl — обертати 3D</span></span>
+              </span>
+            </div>
+          </div>
+
+          <aside class="city-map-inspector" id="city-map-inspector" aria-live="polite">
+            <div class="inspector-top">
+              <span class="mono-label" id="ins-day">01 · ДЕНЬ 1 · АНТИЧНА ВІСЬ</span>
+              <div class="inspector-nav">
+                <button type="button" class="dialog-icon-btn" id="ov-prev" aria-label="Previous stop">←</button>
+                <button type="button" class="dialog-icon-btn" id="ov-next" aria-label="Next stop">→</button>
+              </div>
+            </div>
+            <div class="inspector-stops" id="hamburg-landmarks-dock" role="tablist" aria-label="City route stops"><button type="button" class="dock-chip is-active" data-dock-landmark="mu-1"><span>01</span> Кенігсплац і Гліптотека</button><button type="button" class="dock-chip" data-dock-landmark="mu-2"><span>02</span> Мюнхенська Резиденція та Гофгартен</button><button type="button" class="dock-chip" data-dock-landmark="mu-3"><span>03</span> Церква Св. Людвіга</button><button type="button" class="dock-chip" data-dock-landmark="mu-4"><span>04</span> Кунстареал</button><button type="button" class="dock-chip" data-dock-landmark="mu-5"><span>05</span> Макс-Йозеф-плац і Національний театр</button><button type="button" class="dock-chip" data-dock-landmark="mu-6"><span>06</span> Замок Німфенбург</button></div>
+            <div class="inspector-body" id="map-overlay-body">
+              <div class="map-overlay__hero">
+                <img src="../../media/munich/mun-02-glyptothek-koenigsplatz.jpg" alt="Кенігсплац і Гліптотека" data-lightbox-src="media/munich/mun-02-glyptothek-koenigsplatz.jpg" />
+                <div>
+                  <h4 class="map-overlay__title">Кенігсплац і Гліптотека</h4>
+                  <span class="map-overlay__addr">Königsplatz 3 · 80333 München</span>
+                </div>
+              </div>
+              <div class="map-overlay__section">
+                <h5>Архітектура та історія місця</h5>
+                <p>Ансамбль Лео фон Кленце втілює першу з трьох опор задуму Людвіга I.</p>
+              </div>
+              <div class="map-overlay__section">
+                <h5>Філософська практика на місці</h5>
+                <p>Огляд площі та зіставлення державної античності з оптикою Людвіга II.</p>
+              </div>
+              <div class="map-overlay__artifacts">
+                <strong>Ключові артефакти локації:</strong><br/>
+                Фотохром Гліптотеки, Штілер «Людвіг I».
+              </div></div>
+          </aside>
+        </div>
+      </div>
+    </section>
 
     <!-- 4. FULL CITY PROGRAM DOSSIER -->
     <section class="dossier-section" id="dossier">
       <div class="container">
 
         <div class="dossier-shell" id="dossier-shell">
-          <div class="lab-panel">
-            <div class="lab-stage-banner">
-              <div>
-                <span class="mono-label">ЛАБОРАТОРІЯ МАРШРУТУ · У РОЗРОБЦІ</span>
-                <p style="margin:6px 0 0; font-weight:600;">Готовий 5-денний задум програми (Людвіг I і II, Корнеліус, Штілер, Шпіцвег); готуємо архів і карту</p>
-              </div>
-              <span class="mono-label">Баварія</span>
-            </div>
-            <h3 style="margin:0 0 16px; font-family:var(--font-display); font-size:1.7rem;">Ключові концептуальні точки майбутнього маршруту</h3>
-            <div class="lab-clues-grid">
-            <article class="lab-clue-card">
-              <span class="mono-label">ДНІ 1–2 · МІФ І НАЗАРЕЙЦІ</span>
-              <h4>Внутрішній світ Людвіга II і містичний задум назарейців</h4>
-              <p>Уявний Мюнхен Людвіга II та «містичний план» Корнеліуса, Гесса і Шнорра фон Карольсфельда.</p>
-            </article>
-            <article class="lab-clue-card">
-              <span class="mono-label">ДНІ 3–4 · ФАСАД І КУТКИ</span>
-              <h4>Пейзаж в уяві короля й «Галерея красунь» проти Шпіцвега</h4>
-              <p>Квальо, Ротман і Моргенштерн проти придворного «безсмертя» Штілера і приватних ніш Карла Шпіцвега.</p>
-            </article>
-            <article class="lab-clue-card">
-              <span class="mono-label">ДЕНЬ 5 · ВИХІД ІЗ ГІПНОЗУ</span>
-              <h4>Мюнхен: вихід із гіпнозу Людвіга I та збірка власного міста</h4>
-              <p>Коли гіпноз монументальних осей розсіюється, герої Шпіцвега заселяють мансарди й щілини готового міста.</p>
-            </article></div>
+          <div class="dossier-tabs" role="tablist">
+            <button type="button" class="dossier-tab is-active" data-dossier-tab="story">📖 Історія · V актів</button>
+            <button type="button" class="dossier-tab" data-dossier-tab="schedule">🗓 Програма 5 днів</button>
+            <button type="button" class="dossier-tab" data-dossier-tab="archive">🖼 Архів (20)</button>
           </div>
+          <div class="acts-container">
+              <article class="act-block act-block--crimson is-expanded" data-mobile-accordion>
+                <div class="act-text">
+                  <button type="button" class="mobile-acc-head" data-toggle-acc aria-expanded="true">
+                    <span class="act-num">АКТ I</span>
+                    <span class="act-title">Дві оптики корони: «Афіни на Ізарі» Людвіга I та королівство мрій Людвіга II</span>
+                    <span class="mobile-acc-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="mobile-acc-body">
+                    <p>У першій половині XIX століття король Людвіг I задумав перетворити Мюнхен на цілісний музейний, храмовий і придворний організм — «Афіни на Ізарі» з трьома опорами: античністю (Гліптотека), християнством і давньонімецьким епосом.</p><p>Протилежним зсувом стає оптика Людвіга II: замість публічного проєкту уява перетворюється на автономне притулок від реальності, лицарський міф і матеріалізовану сцену.</p>
+                    <div class="act-museum-plate">Площа Макса Йосифа · Гліптотека на Кенігсплац · Нойшванштайн</div>
+                  </div>
+                </div>
+                <figure class="act-figure mobile-acc-body" data-lightbox-src="media/munich/mun-01-stieler-ludwig1.jpg">
+                  <img src="../../media/munich/mun-01-stieler-ludwig1.jpg" alt="Йозеф Карл Штілер · «Король Людвіг I у коронаційному вбранні» (1826)" loading="lazy" />
+                  <figcaption>Йозеф Карл Штілер · «Король Людвіг I у коронаційному вбранні» (1826)</figcaption>
+                </figure>
+              </article>
+              <article class="act-block act-block--slate" data-mobile-accordion>
+                <div class="act-text">
+                  <button type="button" class="mobile-acc-head" data-toggle-acc aria-expanded="false">
+                    <span class="act-num">АКТ II</span>
+                    <span class="act-title">Містичний план назарейців: від римського братства до «Страшного суду» Корнеліуса</span>
+                    <span class="mobile-acc-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="mobile-acc-body">
+                    <p>Назарейці не були лише виконавцями монаршого замовлення. Від римського братства Фрідріха Овербека до Мюнхена прийшла мрія повернути мистецтву духовну глибину й чистоту лінії.</p><p>Петер фон Корнеліус, Юліус Шнорр фон Карольсфельд, Генріх Марія фон Гесс і Йоганн фон Шраудольф переносили на стіни храму й палацу античність, християнство та германський епос — аж до драми навколо «Страшного суду» в Людвігскірхе.</p>
+                    <div class="act-museum-plate">Людвігскірхе · Зали Нібелунгів у Резиденції · Neue Pinakothek</div>
+                  </div>
+                </div>
+                <figure class="act-figure mobile-acc-body" data-lightbox-src="media/munich/mun-05-overbeck-italia-germania.jpg">
+                  <img src="../../media/munich/mun-05-overbeck-italia-germania.jpg" alt="Фрідріх Овербек · «Італія та Німеччина» (1828 · Neue Pinakothek)" loading="lazy" />
+                  <figcaption>Фрідріх Овербек · «Італія та Німеччина» (1828 · Neue Pinakothek)</figcaption>
+                </figure>
+              </article>
+              <article class="act-block act-block--ochre" data-mobile-accordion>
+                <div class="act-text">
+                  <button type="button" class="mobile-acc-head" data-toggle-acc aria-expanded="false">
+                    <span class="act-num">АКТ III</span>
+                    <span class="act-title">Реальний пейзаж у хворій уяві короля: Квальо, Кобель, Ділліс, Ротман і Моргенштерн</span>
+                    <span class="mobile-acc-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="mobile-acc-body">
+                    <p>Паралельно з назарейцями розгорталася триступенева історія простору: від архітектурної ведути Доменіко Квальо Молодшого до класичної рівноваги Вільгельма фон Кобеля та Йоганна Георга фон Ділліса.</p><p>Далі Карл Ротман перетворює пейзаж на історичну драму в Гофгартені й «Грецькому циклі», а Крістіан Моргенштерн привносить гостре реалістичне спостереження води, світла й погоди.</p>
+                    <div class="act-museum-plate">Королівська Резиденція · Аркади Гофгартена · Sammlung Schack</div>
+                  </div>
+                </div>
+                <figure class="act-figure mobile-acc-body" data-lightbox-src="media/munich/mun-11-quaglio-residenz.jpg">
+                  <img src="../../media/munich/mun-11-quaglio-residenz.jpg" alt="Доменіко Квальо Молодший · «Королівська Резиденція у Мюнхені»" loading="lazy" />
+                  <figcaption>Доменіко Квальо Молодший · «Королівська Резиденція у Мюнхені»</figcaption>
+                </figure>
+              </article>
+              <article class="act-block act-block--crimson" data-mobile-accordion>
+                <div class="act-text">
+                  <button type="button" class="mobile-acc-head" data-toggle-acc aria-expanded="false">
+                    <span class="act-num">АКТ IV</span>
+                    <span class="act-title">Боротьба за дійсність у мюнхенському бідермаєрі: Штілер проти Шпіцвега</span>
+                    <span class="mobile-acc-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="mobile-acc-body">
+                    <p>Один полюс — спроба закріпити вічність через відбір короля: Йозеф Карл Штілер і «Галерея красунь» у Німфенбурзі. На протилежному полюсі Карл Шпіцвег виводить на світло тих, кого королівська оптика викреслює: бідного поета, книголюба, диваків і одинаків.</p><p>Через лагідну іронію та захист приватного кута образи Шпіцвега доводять, що жива людська стратегія виявляється міцнішою за придворний пафос.</p>
+                    <div class="act-museum-plate">Neue Pinakothek · Замок Німфенбург (Галерея красунь)</div>
+                  </div>
+                </div>
+                <figure class="act-figure mobile-acc-body" data-lightbox-src="media/munich/mun-18-spitzweg-poor-poet.jpg">
+                  <img src="../../media/munich/mun-18-spitzweg-poor-poet.jpg" alt="Карл Шпіцвег · «Бідний поет» (1839 · Neue Pinakothek)" loading="lazy" />
+                  <figcaption>Карл Шпіцвег · «Бідний поет» (1839 · Neue Pinakothek)</figcaption>
+                </figure>
+              </article>
+              <article class="act-block act-block--slate" data-mobile-accordion>
+                <div class="act-text">
+                  <button type="button" class="mobile-acc-head" data-toggle-acc aria-expanded="false">
+                    <span class="act-num">АКТ V</span>
+                    <span class="act-title">Вихід зі стану гіпнозу: як Шпіцвег вбудовується в готові «Афіни на Ізарі»</span>
+                    <span class="mobile-acc-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="mobile-acc-body">
+                    <p>Фінальний акт повертає нас у вже збудований і розписаний Мюнхен та знімає гіпноз королівського масштабу: монументальний фасад постає як тендітна ілюзія епохи.</p><p>Персонажі Шпіцвега не руйнують палаци — вони обживають мансарди, провулки й тихі кутки всередині готового міста. З цього контрасту народжується власний образ «Містичного Мюнхена».</p>
+                    <div class="act-museum-plate">Старе місто Мюнхена · Кунстареал · Фінальний симпозіум</div>
+                  </div>
+                </div>
+                <figure class="act-figure mobile-acc-body" data-lightbox-src="media/munich/mun-20-spitzweg-sunday-walk.jpg">
+                  <img src="../../media/munich/mun-20-spitzweg-sunday-walk.jpg" alt="Карл Шпіцвег · «Недільна прогулянка»" loading="lazy" />
+                  <figcaption>Карл Шпіцвег · «Недільна прогулянка»</figcaption>
+                </figure>
+              </article></div>
         </div>
       </div>
     </section>
@@ -380,7 +589,7 @@
     </div>
   </dialog>
 
-  <script src="../../data.js?v=28"></script>
-  <script src="../../app.js?v=28"></script>
+  <script src="../../data.js?v=29"></script>
+  <script src="../../app.js?v=29"></script>
 </body>
 </html>
