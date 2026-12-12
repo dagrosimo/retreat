@@ -5680,3 +5680,12 @@ section[id],
     padding: 16px 14px;
   }
 }
+
+/* Targeted portrait focal-point overrides (only requested works, excludes lightbox) */
+main img[src*="st-14-moerike-portrait.jpg"] { object-position: 50% 8%; }
+main img[src*="st-12-herwegh-portrait.jpg"] { object-position: 50% 10%; }
+main img[src*="dus-02-schadow-portrait.jpg"] { object-position: 50% 15%; }
+main img[src*="fr-11-veit-germania.jpg"] { object-position: 50% 24%; }
+main img[src*="fr-04-oppenheim-moses-1818.jpg"] { object-position: 50% 8%; }
+main img[src*="fr-10-veit-germania-study.jpg"] { object-position: 50% 22%; }
+main img[src*="mun-01-stieler-ludwig1.jpg"] { object-position: 50% 12%; }

@@ -8886,7 +8886,7 @@ window.EXPEDITIONS_DATA = {
   },
   "siteConfig": {
     "baseUrl": "https://dagrosimo.github.io/retreat",
-    "assetVersion": "31",
+    "assetVersion": "32",
     "formEndpoint": "",
     "hideClientBotToken": true,
     "analytics": {
