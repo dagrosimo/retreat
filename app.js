@@ -31,7 +31,7 @@
     dossierTab: 'story',
     archiveFilter: 'all',
     // Stuttgart-Tübingen Idealism Trio
-    stuttgartPhilThinkerId: 'hegel',
+    stuttgartPhilThinkerId: 'hoelderlin',
     // Hamburg 1840 <-> 1843 Spotlight
     compareAutoPlay: false,
     compareTimer: null,
@@ -59,6 +59,8 @@
     munichShiftId: 'm1',
     // Dresden 4 Optical Shifts (Museum -> Nature)
     dresdenShiftId: 'd1',
+    // Jena 4 Phases of the Early Romantic Circle (1796-1803)
+    jenaShiftId: 'j1',
     // City Hero mobile reel
     reelIndex: 0,
     reelTimer: null,
@@ -341,7 +343,7 @@
     const zoneLabels =
       cid === 'stuttgart'
         ? { ru: 'Резиденция 1738', ua: 'Резиденція 1738', de: 'Residenz 1738', en: 'Altstadt 1738' }
-        : cid === 'stuttgart-philosophy'
+        : cid === 'tuebingen'
         ? { ru: 'Штифт и Неккар', ua: 'Штифт і Неккар', de: 'Stift & Neckar', en: 'Stift & Neckar' }
         : cid === 'kassel'
         ? { ru: 'Квартал Гримм', ua: 'Квартал Грімм', de: 'Grimm-Quartier', en: 'Grimm Quarter' }
@@ -361,6 +363,8 @@
         ? { ru: 'Кунстареал и Резиденция', ua: 'Кунстареал і Резиденція', de: 'Kunstareal & Residenz', en: 'Kunstareal & Residence' }
         : cid === 'dresden'
         ? { ru: 'Терраса и Эльба', ua: 'Тераса і Ельба', de: 'Elbterrasse & Altstadt', en: 'Elbe & Terrace' }
+        : cid === 'jena'
+        ? { ru: 'Лойтрагассе · 1799', ua: 'Лойтрагассе · 1799', de: 'Leutragasse · 1799', en: 'Leutragasse · 1799' }
         : { ru: 'Пожар 1842', ua: 'Пожежа 1842', de: 'Brand 1842', en: '1842 Fire' };
     const fireBtn = document.getElementById('btn-toggle-fire');
     if (fireBtn) fireBtn.textContent = zoneLabels[state.lang];
@@ -389,12 +393,12 @@
               de: ['Stationen Stuttgart (01–08)', 'Residenzstadt 1738–1848 & Route', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Stuttgart Stops (01–08)', 'Residenzstadt 1738–1848 & Route', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
-          : cid === 'stuttgart-philosophy'
+          : cid === 'tuebingen'
           ? {
-              ru: ['Точки духа (01–06)', 'Штутгарт · Леонберг · Тюбинген', 'ПКМ / Ctrl + мышь — вращение 3D'],
-              ua: ['Точки духу (01–06)', 'Штутгарт · Леонберг · Тюбінген', 'ПКМ / Ctrl + миша — обертання 3D'],
-              de: ['Stationen (01–06)', 'Stuttgart · Leonberg · Tübingen', 'Rechtsklick / Strg — 3D drehen'],
-              en: ['Philosophy Stops (01–06)', 'Stuttgart · Leonberg · Tübingen', 'Right-drag / Ctrl — Orbit 3D']
+              ru: ['Точки Тюбингена (01–06)', 'Штифт · Неккар · Леонберг · Штутгарт', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Тюбінгена (01–06)', 'Штифт · Неккар · Леонберг · Штутгарт', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Tübingen (01–06)', 'Stift · Neckar · Leonberg · Stuttgart', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Tübingen Stops (01–06)', 'Stift · Neckar · Leonberg · Stuttgart', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : cid === 'kassel'
           ? {
@@ -426,10 +430,10 @@
             }[state.lang]
           : cid === 'frankfurt'
           ? {
-              ru: ['Точки Франкфурта (01–07)', 'Ось 1848: Старый город и Штедель', 'ПКМ / Ctrl + мышь — вращение 3D'],
-              ua: ['Точки Франкфурта (01–07)', 'Вісь 1848: Старе місто і Штедель', 'ПКМ / Ctrl + миша — обертання 3D'],
-              de: ['Stationen Frankfurt (01–07)', 'Altstadt, Rothschild-Ufer & Städel 1848', 'Rechtsklick / Strg — 3D drehen'],
-              en: ['Frankfurt Stops (01–07)', 'Altstadt, Rothschild Shore & Städel 1848', 'Right-drag / Ctrl — Orbit 3D']
+              ru: ['Точки Франкфурта-на-Майне (01–07)', 'Ось 1848: Старый город и Штедель', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Франкфурта-на-Майні (01–07)', 'Вісь 1848: Старе місто і Штедель', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Frankfurt am Main (01–07)', 'Altstadt, Rothschild-Ufer & Städel 1848', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Frankfurt am Main Stops (01–07)', 'Altstadt, Rothschild Shore & Städel 1848', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : cid === 'dusseldorf'
           ? {
@@ -458,6 +462,13 @@
               ua: ['Точки Дрездена й Ельби (01–06)', 'Альбертинум · Бастай · Кайзеркроне', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen Dresden (01–06)', 'Albertinum · Bastei · Kaiserkrone', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Dresden & Elbe Stops (01–06)', 'Albertinum · Bastei · Kaiserkrone', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'jena'
+          ? {
+              ru: ['Точки Йены (01–06)', 'Лойтрагассе · Университет · Фюрстенграбен', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Єни (01–06)', 'Лойтрагассе · Університет · Фюрстенграбен', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Jena (01–06)', 'Leutragasse · Universität · Fürstengraben', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Jena Stops (01–06)', 'Leutragasse · Old University · Fürstengraben', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : {
               ru: ['Точки Гамбурга (01–07)', 'Зона пожара 1842 и маршрут', 'ПКМ / Ctrl + мышь — вращение 3D'],
@@ -1305,9 +1316,9 @@
 
     const years =
       mode === 'stuttgart'
-        ? ['1738', '1782', '1839', '1855']
-        : mode === 'stuttgart-philosophy'
-        ? ['1770', '1775', '1790', '1807']
+        ? ['1869', '1738', '1782', '1855']
+        : mode === 'tuebingen'
+        ? ['1835', '1790', '1792', '1831']
         : mode === 'kassel'
         ? ['1812', '1819', '1814', '1805']
         : mode === 'baiersbronn'
@@ -1323,24 +1334,26 @@
         : mode === 'vienna'
         ? ['1832', '1839', '1838', '1849']
         : mode === 'munich'
-        ? ['1826', '1840', '1849', '1839']
+        ? ['1839', '1826', '1840', '1849']
         : mode === 'dresden'
         ? ['1839', '1818', '1812', '1830']
+        : mode === 'jena'
+        ? ['1800', '1798', '1798', '1799']
         : ['1840', '1842', '1843'];
     const caps =
       mode === 'stuttgart'
         ? {
-            en: ['Enlightenment · Tyranny', 'Schiller · Romanticism', 'Bronze Duel · 1848', 'Hegel · Autumn Loop'],
-            de: ['Aufklärung · Willkür', 'Schiller · Romantik', 'Denkmalstreit · 1848', 'Hegel · Herbstbogen'],
-            ru: ['Просвещение · Тирания', 'Шиллер · Романтизм', 'Спор 1839 · Баррикады', 'Гегель · Петля времени'],
-            ua: ['Просвітництво · Тиранія', 'Шиллер · Романтизм', 'Спір 1839 · Барикади', 'Гегель · Петля часу']
+            en: ['1869 · Schillerplatz', 'Enlightenment · Tyranny', 'Schiller · Romanticism', 'Hegel · Autumn Loop'],
+            de: ['1869 · Schillerplatz', 'Aufklärung · Willkür', 'Schiller · Romantik', 'Hegel · Herbstbogen'],
+            ru: ['1869 · Шиллерплац', 'Просвещение · Тирания', 'Шиллер · Романтизм', 'Гегель · Петля времени'],
+            ua: ['1869 · Шиллерплац', 'Просвітництво · Тиранія', 'Шиллер · Романтизм', 'Гегель · Петля часу']
           }[state.lang]
-        : mode === 'stuttgart-philosophy'
+        : mode === 'tuebingen'
         ? {
-            en: ['Hegel-Haus', 'Schelling Leonberg', 'Tübinger Stift', 'Hölderlinturm'],
-            de: ['Hegel-Haus', 'Schelling Leonberg', 'Tübinger Stift', 'Hölderlinturm'],
-            ru: ['Дом Гегеля', 'Шеллинг и Леонберг', 'Тюбингенский штифт', 'Башня Гёльдерлина'],
-            ua: ['Будинок Гегеля', 'Шеллінг і Леонберг', 'Тюбінгенський штифт', 'Вежа Гельдерліна']
+            en: ['Neckar Bridge', 'Tübinger Stift', 'Hölderlin', 'Hegel'],
+            de: ['Neckarbrücke', 'Tübinger Stift', 'Hölderlin', 'Hegel'],
+            ru: ['Неккарский мост', 'Тюбингенский штифт', 'Гёльдерлин', 'Гегель'],
+            ua: ['Неккарський міст', 'Тюбінгенський штифт', 'Гельдерлін', 'Гегель']
           }[state.lang]
         : mode === 'kassel'
         ? {
@@ -1393,10 +1406,10 @@
           }[state.lang]
         : mode === 'munich'
         ? {
-            en: ['Ludwig I · Polis', 'Cornelius · Fresco', 'Rottmann · Epic', 'Spitzweg · Poet'],
-            de: ['Ludwig I. · Polis', 'Cornelius · Fresko', 'Rottmann · Epos', 'Spitzweg · Poet'],
-            ru: ['Людвиг I · Полис', 'Корнелиус · Фреска', 'Ротман · Марафон', 'Шпицвег · Поэт'],
-            ua: ['Людвіг I · Поліс', 'Корнеліус · Фреска', 'Ротман · Марафон', 'Шпіцвег · Поет']
+            en: ['Spitzweg · Poet', 'Ludwig I · Polis', 'Cornelius · Fresco', 'Rottmann · Epic'],
+            de: ['Spitzweg · Poet', 'Ludwig I. · Polis', 'Cornelius · Fresko', 'Rottmann · Epos'],
+            ru: ['Шпицвег · Поэт', 'Людвиг I · Полис', 'Корнелиус · Фреска', 'Ротман · Марафон'],
+            ua: ['Шпіцвег · Поет', 'Людвіг I · Поліс', 'Корнеліус · Фреска', 'Ротман · Марафон']
           }[state.lang]
         : mode === 'dresden'
         ? {
@@ -1404,6 +1417,13 @@
             de: ['Dahl · Elbe Dusk', 'Friedrich · Nebel', 'Kersting · Fenster', 'Blechen · Licht'],
             ru: ['Даль · Эльба', 'Фридрих · Туман', 'Керстинг · Окно', 'Блехен · Свет'],
             ua: ['Даль · Ельба', 'Фрідріх · Туман', 'Керстінг · Вікно', 'Блехен · Світло']
+          }[state.lang]
+        : mode === 'jena'
+        ? {
+            en: ['Jena · Marktplatz', 'Athenäum · 1798', 'Caroline · 1798', 'Novalis · 1799'],
+            de: ['Jena · Marktplatz', 'Athenäum · 1798', 'Caroline · 1798', 'Novalis · 1799'],
+            ru: ['Йена · Рынок', 'Athenäum · 1798', 'Каролина · 1798', 'Новалис · 1799'],
+            ua: ['Єна · Ринок', 'Athenäum · 1798', 'Кароліна · 1798', 'Новаліс · 1799']
           }[state.lang]
         : DATA.i18n[state.lang].hero.triptych;
 
@@ -1931,6 +1951,52 @@
     const idx = dr.shifts.findIndex((s) => s.id === state.dresdenShiftId);
     const nextIdx = (idx + delta + dr.shifts.length) % dr.shifts.length;
     renderDresdenShift(dr.shifts[nextIdx].id);
+  }
+
+  function renderJenaShift(shiftId) {
+    const jn = DATA.jenaInteractive;
+    if (!jn || !jn.shifts || !document.getElementById('jena-trial')) return;
+    const shift = jn.shifts.find((s) => s.id === shiftId) || jn.shifts[0];
+    state.jenaShiftId = shift.id;
+
+    document.querySelectorAll('[data-jn-shift]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-jn-shift') === shift.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('jn-shift-headline');
+    if (headlineEl) headlineEl.textContent = loc(shift, 'headline');
+
+    const mapBtn = document.getElementById('jn-jump-map');
+    if (mapBtn) mapBtn.setAttribute('data-jn-landmark', shift.landmarkId);
+
+    [
+      ['left', shift.left],
+      ['right', shift.right]
+    ].forEach(([side, item]) => {
+      const img = document.getElementById(`jn-${side}-img`);
+      const media = img?.closest('.fr-diptych-card__media');
+      const tag = document.getElementById(`jn-${side}-tag`);
+      const title = document.getElementById(`jn-${side}-title`);
+      const thesis = document.getElementById(`jn-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
+  }
+
+  function stepJenaShift(delta) {
+    const jn = DATA.jenaInteractive;
+    if (!jn || !jn.shifts || !jn.shifts.length) return;
+    const idx = jn.shifts.findIndex((s) => s.id === state.jenaShiftId);
+    const nextIdx = (idx + delta + jn.shifts.length) % jn.shifts.length;
+    renderJenaShift(jn.shifts[nextIdx].id);
   }
 
   /* ------------------------------------------------------------------------
@@ -2980,6 +3046,31 @@
         return;
       }
 
+      const jnShiftBtn = e.target.closest('[data-jn-shift]');
+      if (jnShiftBtn) {
+        renderJenaShift(jnShiftBtn.getAttribute('data-jn-shift'));
+        return;
+      }
+
+      if (e.target.closest('#jn-prev')) {
+        stepJenaShift(-1);
+        return;
+      }
+
+      if (e.target.closest('#jn-next')) {
+        stepJenaShift(1);
+        return;
+      }
+
+      const jnMapBtn = e.target.closest('[data-jn-landmark]');
+      if (jnMapBtn) {
+        const lmId = jnMapBtn.getAttribute('data-jn-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
       const lbById = e.target.closest('[data-lightbox-id]');
       if (lbById) {
         openLightboxById(lbById.getAttribute('data-lightbox-id'));
@@ -3161,8 +3252,11 @@
       if (document.getElementById('dresden-trial')) {
         renderDresdenShift('d1');
       }
+      if (document.getElementById('jena-trial')) {
+        renderJenaShift('j1');
+      }
       if (document.getElementById('stuttgart-phil-trial')) {
-        renderStuttgartPhilThinker('hegel');
+        renderStuttgartPhilThinker('hoelderlin');
       }
       renderCompareModule();
       updateAutoPlayButtonLabel();

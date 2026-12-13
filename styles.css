@@ -81,6 +81,7 @@ section[id],
 #city-trial,
 #berlin-veil,
 #frankfurt-trial,
+#jena-trial,
 #compare,
 #dossier {
   scroll-margin-top: calc(var(--header-h) - 44px);
@@ -3246,6 +3247,7 @@ section[id],
   #city-trial,
   #berlin-veil,
   #frankfurt-trial,
+  #jena-trial,
   #compare,
   #dossier {
     scroll-margin-top: calc(var(--header-h) - 22px);
@@ -6482,6 +6484,14 @@ main img[src*="sp-03-hoelderlin-hiemer.jpg"] { object-position: 50% 16%; }
 main img[src*="ks-01-grimm-brothers.jpg"] { object-position: 50% 16%; }
 main img[src*="bb-08-hauff-portrait.jpg"] { object-position: 50% 16%; }
 main img[src*="nh-01-hoffmann-self.jpg"] { object-position: 50% 16%; }
+main img[src*="jn-02-fichte.jpg"] { object-position: 50% 14%; }
+main img[src*="jn-03-friedrich-schlegel.jpg"] { object-position: 50% 14%; }
+main img[src*="jn-04-aw-schlegel.jpg"] { object-position: 50% 14%; }
+main img[src*="jn-05-caroline.jpg"] { object-position: 50% 16%; }
+main img[src*="jn-06-dorothea.jpg"] { object-position: 50% 14%; }
+main img[src*="jn-07-novalis.jpg"] { object-position: 50% 14%; }
+main img[src*="jn-10-schelling-young.jpg"] { object-position: 50% 14%; }
+main img[src*="jn-11-athenaeum-1798.jpg"] { object-fit: contain; object-position: 50% 50%; background: #faf8f4; }
 
 /* ------------------------------------------------------------------------
    All-Mode Calendar Scope Pills & Multi-Route Inspector Switcher

@@ -1080,15 +1080,15 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
 
     if city["id"] == "stuttgart":
         caps_st = {
-            "en": ["1738–1787 · Tyranny", "1782–1827 · Romanticism", "1839–1848 · Barricades", "1770–1855 · Hegel & Loop"],
-            "de": ["1738–1787 · Willkür", "1782–1827 · Romantik", "1839–1848 · Barrikaden", "1770–1855 · Hegel & Bogen"],
-            "ru": ["1738–1787 · Тирания", "1782–1827 · Романтизм", "1839–1848 · Баррикады", "1770–1855 · Гегель и петля"],
-            "ua": ["1738–1787 · Тиранія", "1782–1827 · Романтизм", "1839–1848 · Барикади", "1770–1855 · Гегель і петля"],
+            "en": ["1869 · Schillerplatz", "1738–1787 · Tyranny", "1782–1827 · Romanticism", "1770–1855 · Hegel & Loop"],
+            "de": ["1869 · Schillerplatz", "1738–1787 · Willkür", "1782–1827 · Romantik", "1770–1855 · Hegel & Bogen"],
+            "ru": ["1869 · Шиллерплац", "1738–1787 · Тирания", "1782–1827 · Романтизм", "1770–1855 · Гегель и петля"],
+            "ua": ["1869 · Шиллерплац", "1738–1787 · Тиранія", "1782–1827 · Романтизм", "1770–1855 · Гегель і петля"],
         }[lang]
         imgs_st = [
+            ("st-art-16", "media/stuttgart/st-16-stuttgart-view.jpg", "1869"),
             ("st-art-1", "media/stuttgart/st-01-oppenheimer-triptych.jpg", "1738"),
             ("st-art-7", "media/stuttgart/st-07-schiller-flight.jpg", "1782"),
-            ("st-art-9", "media/stuttgart/st-09-thorvaldsen-monument.jpg", "1839"),
             ("st-art-14", "media/stuttgart/st-14-moerike-portrait.jpg", "1855"),
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_st, imgs_st)
@@ -1155,31 +1155,31 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
 
     if city["id"] == "munich":
         caps_mun = {
-            "en": ["1826 · Ludwig I Polis", "1840 · Last Judgment", "1849 · Rottmann Epic", "1839 · Spitzweg Poet"],
-            "de": ["1826 · Ludwig I. Polis", "1840 · Jüngstes Gericht", "1849 · Rottmann Epos", "1839 · Armer Poet"],
-            "ru": ["1826 · Полис Людвига I", "1840 · Корнелиус", "1849 · Ротман Марафон", "1839 · Поэт Шпицвега"],
-            "ua": ["1826 · Поліс Людвіга I", "1840 · Корнеліус", "1849 · Ротман Марафон", "1839 · Поет Шпіцвега"],
+            "en": ["1839 · Spitzweg Poet", "1826 · Ludwig I Polis", "1840 · Last Judgment", "1849 · Rottmann Epic"],
+            "de": ["1839 · Armer Poet", "1826 · Ludwig I. Polis", "1840 · Jüngstes Gericht", "1849 · Rottmann Epos"],
+            "ru": ["1839 · Поэт Шпицвега", "1826 · Полис Людвига I", "1840 · Корнелиус", "1849 · Ротман Марафон"],
+            "ua": ["1839 · Поет Шпіцвега", "1826 · Поліс Людвіга I", "1840 · Корнеліус", "1849 · Ротман Марафон"],
         }[lang]
         imgs_mun = [
+            ("mun-art-18", "media/munich/mun-18-spitzweg-poor-poet.jpg", "1839"),
             ("mun-art-1", "media/munich/mun-01-stieler-ludwig1.jpg", "1826"),
             ("mun-art-6", "media/munich/mun-06-cornelius-last-judgment.jpg", "1840"),
             ("mun-art-15", "media/munich/mun-15-rottmann-marathon.jpg", "1849"),
-            ("mun-art-18", "media/munich/mun-18-spitzweg-poor-poet.jpg", "1839"),
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_mun, imgs_mun)
 
-    if city["id"] == "stuttgart-philosophy":
+    if city["id"] == "tuebingen":
         caps_sp = {
-            "en": ["1770 · Hegel-Haus", "1775 · Schelling Leonberg", "1790 · Tübinger Stift", "1807 · Hölderlinturm"],
-            "de": ["1770 · Hegel-Haus", "1775 · Schelling Leonberg", "1790 · Tübinger Stift", "1807 · Hölderlinturm"],
-            "ru": ["1770 · Дом Гегеля", "1775 · Шеллинг и Леонберг", "1790 · Тюбингенский штифт", "1807 · Башня Гёльдерлина"],
-            "ua": ["1770 · Будинок Гегеля", "1775 · Шеллінг і Леонберг", "1790 · Тюбінгенський штифт", "1807 · Вежа Гельдерліна"],
+            "en": ["1835 · Neckar Bridge", "1790 · Tübinger Stift", "1792 · Hölderlin", "1831 · Hegel"],
+            "de": ["1835 · Neckarbrücke", "1790 · Tübinger Stift", "1792 · Hölderlin", "1831 · Hegel"],
+            "ru": ["1835 · Неккарский мост", "1790 · Тюбингенский штифт", "1792 · Гёльдерлин", "1831 · Гегель"],
+            "ua": ["1835 · Неккарський міст", "1790 · Тюбінгенський штифт", "1792 · Гельдерлін", "1831 · Гегель"],
         }[lang]
         imgs_sp = [
-            ("sp-art-1", "media/stuttgart-philosophy/sp-01-hegel-schlesinger.jpg", "1770"),
-            ("sp-art-4", "media/stuttgart-philosophy/sp-02-schelling-stieler.jpg", "1775"),
+            ("sp-art-10", "media/stuttgart-philosophy/sp-10-neckarbruecke-baumann.jpg", "1835"),
             ("sp-art-8", "media/stuttgart-philosophy/sp-07-tuebinger-stift.jpg", "1790"),
-            ("sp-art-7", "media/stuttgart-philosophy/sp-03-hoelderlin-hiemer.jpg", "1807"),
+            ("sp-art-7", "media/stuttgart-philosophy/sp-03-hoelderlin-hiemer.jpg", "1792"),
+            ("sp-art-1", "media/stuttgart-philosophy/sp-01-hegel-schlesinger.jpg", "1831"),
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_sp, imgs_sp)
 
@@ -1242,6 +1242,21 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
             ("dr-art-18", "media/dresden/dr-18-blechen-sunlight.jpg", "1830"),
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_dr, imgs_dr)
+
+    if city["id"] == "jena":
+        caps_jn = {
+            "en": ["1800 · Jena Marktplatz", "1798 · Athenäum", "1798 · Caroline", "1799 · Novalis"],
+            "de": ["1800 · Jena Marktplatz", "1798 · Athenäum", "1798 · Caroline", "1799 · Novalis"],
+            "ru": ["1800 · Йена · Рынок", "1798 · Журнал Athenäum", "1798 · Каролина", "1799 · Новалис"],
+            "ua": ["1800 · Єна · Ринок", "1798 · Журнал Athenäum", "1798 · Кароліна", "1799 · Новаліс"],
+        }[lang]
+        imgs_jn = [
+            ("jn-art-1", "media/jena/jn-01-jena-view.jpg", "1800"),
+            ("jn-art-11", "media/jena/jn-11-athenaeum-1798.jpg", "1798"),
+            ("jn-art-5", "media/jena/jn-05-caroline.jpg", "1798"),
+            ("jn-art-7", "media/jena/jn-07-novalis.jpg", "1799"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_jn, imgs_jn)
 
     # Upcoming city clean concept showcase
     return f"""
@@ -1688,6 +1703,75 @@ def render_dresden_interactive(data: dict[str, Any], lang: str, root_prefix: str
               <button type="button" class="pill-btn" id="dr-next">{esc(next_lbl)}</button>
             </div>
             <button type="button" class="btn btn--outline" id="dr-jump-map" data-dr-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
+def render_jena_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
+    jn = data.get("jenaInteractive") or {}
+    shifts = jn.get("shifts") or []
+    if not shifts:
+        return ""
+    first_s = shifts[0]
+
+    prev_lbl = {"en": "← Prev Phase", "de": "← Vorherige Phase", "ru": "← Пред. фаза", "ua": "← Попер. фаза"}[lang]
+    next_lbl = {"en": "Next Phase →", "de": "Nächste Phase →", "ru": "След. фаза →", "ua": "Наст. фаза →"}[lang]
+    btn_map = {
+        "en": "Show on 3D Map ↓",
+        "de": "Auf der 3D-Karte zeigen ↓",
+        "ru": "Показать точку на 3D-карте ↓",
+        "ua": "Показати на 3D-карті ↓",
+    }[lang]
+
+    shift_tabs = "".join(
+        f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" class="pill-btn{" is-active" if i == 0 else ""}" data-jn-shift="{esc(s["id"])}">{esc(loc(s, "tab", lang))}</button>'
+        for i, s in enumerate(shifts)
+    )
+
+    return f"""
+    <section class="compare-section dusseldorf-trial-section jena-trial-section" id="jena-trial">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{esc(loc(jn, 'eyebrow', lang))}</p>
+          <h2 class="section-title">{esc(loc(jn, 'title', lang))}</h2>
+          <p class="section-lead">{esc(loc(jn, 'lead', lang))}</p>
+        </div>
+
+        <div class="fr-diptych-wrap fr-diptych-wrap--dus" id="jn-diptych" aria-live="polite">
+          <div class="fr-diptych-head">
+            <div class="fr-diptych-tabs dus-shift-tabs" role="tablist" aria-label="Four phases of Jena Circle">{shift_tabs}</div>
+            <h3 class="fr-diptych__headline" id="jn-shift-headline">{esc(loc(first_s, 'headline', lang))}</h3>
+          </div>
+          <div class="fr-diptych-grid">
+            <article class="fr-diptych-card">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['left']['image'])}">
+                <img id="jn-left-img" src="{esc(root_prefix + first_s['left']['image'])}" alt="{esc(loc(first_s['left'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="jn-left-tag">{esc(loc(first_s['left'], 'tag', lang))}</span>
+                <h4 id="jn-left-title">{esc(loc(first_s['left'], 'title', lang))}</h4>
+                <p id="jn-left-thesis">{esc(loc(first_s['left'], 'thesis', lang))}</p>
+              </div>
+            </article>
+            <article class="fr-diptych-card fr-diptych-card--alt">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['right']['image'])}">
+                <img id="jn-right-img" src="{esc(root_prefix + first_s['right']['image'])}" alt="{esc(loc(first_s['right'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="jn-right-tag">{esc(loc(first_s['right'], 'tag', lang))}</span>
+                <h4 id="jn-right-title">{esc(loc(first_s['right'], 'title', lang))}</h4>
+                <p id="jn-right-thesis">{esc(loc(first_s['right'], 'thesis', lang))}</p>
+              </div>
+            </article>
+          </div>
+          <div class="dus-diptych-foot">
+            <div class="dus-diptych-nav">
+              <button type="button" class="pill-btn" id="jn-prev">{esc(prev_lbl)}</button>
+              <button type="button" class="pill-btn" id="jn-next">{esc(next_lbl)}</button>
+            </div>
+            <button type="button" class="btn btn--outline" id="jn-jump-map" data-jn-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
           </div>
         </div>
       </div>
@@ -2200,7 +2284,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     if has_3d:
         zone_labels_map = {
             "stuttgart": {"ru": "Резиденция 1738", "ua": "Резиденція 1738", "de": "Residenz 1738", "en": "Altstadt 1738"},
-            "stuttgart-philosophy": {"ru": "Штифт и Неккар", "ua": "Штифт і Неккар", "de": "Stift & Neckar", "en": "Stift & Neckar"},
+            "tuebingen": {"ru": "Штифт и Неккар", "ua": "Штифт і Неккар", "de": "Stift & Neckar", "en": "Stift & Neckar"},
             "kassel": {"ru": "Квартал Гримм", "ua": "Квартал Грімм", "de": "Grimm-Quartier", "en": "Grimm Quarter"},
             "baiersbronn": {"ru": "Тропа Мургталь", "ua": "Стежка Мургталь", "de": "Murgtal-Pfad", "en": "Murg Valley Path"},
             "neuhausen": {"ru": "Замок и музей", "ua": "Замок і музей", "de": "Schloss & Museum", "en": "Castle & Museum"},
@@ -2210,6 +2294,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "vienna": {"ru": "Бельведер и Хофбург", "ua": "Бельведер і Гофбург", "de": "Belvedere & Hofburg", "en": "Belvedere & Hofburg"},
             "munich": {"ru": "Кунстареал и Резиденция", "ua": "Кунстареал і Резиденція", "de": "Kunstareal & Residenz", "en": "Kunstareal & Residence"},
             "dresden": {"ru": "Терраса и Эльба", "ua": "Тераса і Ельба", "de": "Elbterrasse & Altstadt", "en": "Elbe & Terrace"},
+            "jena": {"ru": "Лойтрагассе · 1799", "ua": "Лойтрагассе · 1799", "de": "Leutragasse · 1799", "en": "Leutragasse · 1799"},
             "hamburg": {"ru": "Пожар 1842", "ua": "Пожежа 1842", "de": "Brand 1842", "en": "1842 Fire"},
         }
         zone_btn_lbl = zone_labels_map.get(city["id"], zone_labels_map["hamburg"])[lang]
@@ -2311,7 +2396,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     interactive_html = ""
     if city["id"] == "stuttgart":
         interactive_html = render_stuttgart_interactive(data, lang, root_prefix)
-    elif city["id"] == "stuttgart-philosophy":
+    elif city["id"] == "tuebingen":
         interactive_html = render_stuttgart_phil_interactive(data, lang, root_prefix)
     elif city.get("isFamilyRoute"):
         interactive_html = render_family_overview_section(data, city, lang)
@@ -2327,13 +2412,15 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         interactive_html = render_munich_interactive(data, lang, root_prefix)
     elif city["id"] == "dresden":
         interactive_html = render_dresden_interactive(data, lang, root_prefix)
+    elif city["id"] == "jena":
+        interactive_html = render_jena_interactive(data, lang, root_prefix)
     elif city["id"] == "hamburg":
         interactive_html = render_hamburg_interactive(data, lang, root_prefix)
 
     nav_trial_link = ""
     if city["id"] == "stuttgart":
         nav_trial_link = '<a href="#city-trial">1738 ↺ 1855</a>'
-    elif city["id"] == "stuttgart-philosophy":
+    elif city["id"] == "tuebingen":
         sp_nav_txt = {"en": "3 Thinkers", "de": "3 Denker", "ru": "Три гения", "ua": "Три генії"}[lang]
         nav_trial_link = f'<a href="#stuttgart-phil-trial">{esc(sp_nav_txt)}</a>'
     elif city.get("isFamilyRoute"):
@@ -2355,6 +2442,8 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "dresden":
         dr_nav_txt = {"en": "Museum → Nature", "de": "Museum → Natur", "ru": "Музей → Натура", "ua": "Музей → Натура"}[lang]
         nav_trial_link = f'<a href="#dresden-trial">{esc(dr_nav_txt)}</a>'
+    elif city["id"] == "jena":
+        nav_trial_link = '<a href="#jena-trial">1796 ↺ 1803</a>'
     elif city["id"] == "hamburg":
         nav_trial_link = '<a href="#compare">1840 ↔ 1843</a>'
 
@@ -2367,7 +2456,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "ru": "Интерактив 1738 ↺ 1855 ↓",
             "ua": "Інтерактив 1738 ↺ 1855 ↓",
         },
-        "stuttgart-philosophy": {
+        "tuebingen": {
             "en": "Hegel · Schelling · Hölderlin ↓",
             "de": "Hegel · Schelling · Hölderlin ↓",
             "ru": "Гегель · Шеллинг · Гёльдерлин ↓",
@@ -2421,13 +2510,19 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "ru": "Музей ↔ Натура (4 сдвига) ↓",
             "ua": "Музей ↔ Натура (4 зсуви) ↓",
         },
+        "jena": {
+            "en": "Circle Arc 1796 ↺ 1803 ↓",
+            "de": "Kreis-Bogen 1796 ↺ 1803 ↓",
+            "ru": "Дуга кружка 1796 ↺ 1803 ↓",
+            "ua": "Дуга гуртка 1796 ↺ 1803 ↓",
+        },
     }
     if city["id"] == "stuttgart":
         cta_primary_href = "#city-trial"
         cta_primary_lbl = trial_cta_labels["stuttgart"][lang]
-    elif city["id"] == "stuttgart-philosophy":
+    elif city["id"] == "tuebingen":
         cta_primary_href = "#stuttgart-phil-trial"
-        cta_primary_lbl = trial_cta_labels["stuttgart-philosophy"][lang]
+        cta_primary_lbl = trial_cta_labels["tuebingen"][lang]
     elif city.get("isFamilyRoute"):
         cta_primary_href = "#family-games"
         cta_primary_lbl = trial_cta_labels["family"][lang]
@@ -2452,6 +2547,9 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "dresden":
         cta_primary_href = "#dresden-trial"
         cta_primary_lbl = trial_cta_labels["dresden"][lang]
+    elif city["id"] == "jena":
+        cta_primary_href = "#jena-trial"
+        cta_primary_lbl = trial_cta_labels["jena"][lang]
     else:
         cta_primary_href = "#dossier"
         cta_primary_lbl = tr["nav"]["dossier"] + " ↓"
@@ -2764,7 +2862,7 @@ def build_impressum_page(
             "s7Title": "7. Urheberrecht &amp; Bildnachweise",
             "s7p1": "Alle historischen Gemälde, Fresken, Grafiken, Lithografien, Kupferstiche, Stadtpläne, Daguerreotypien und historischen Fotografien (18. bis frühes 20. Jahrhundert) sind frei von Rechten Dritter (<strong>Public Domain / Public Domain Mark / CC0</strong> gem. § 64 UrhG bzw. Open-Access-Freigaben). Die verwendeten Digitalisate stammen aus Wikimedia Commons sowie den offenen Sammlungen u. a. von Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam) und National Gallery of Art (Washington).",
             "s7p2": f"Die zeitgenössischen Porträt-, Veranstaltungs- und Stadtvergleichsaufnahmen (u. a. <em>Unter den Linden</em> heute sowie Aufnahmen des Veranstalters) stammen aus dem eigenen Archiv des Projektteams. Alle redaktionellen Texte, Routenkonzepte und interaktiven Formate unterliegen dem Urheberrecht von {esc(entity)}.",
-            "s7p3": "Alle 185 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
+            "s7p3": "Alle 202 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
         },
         "en": {
             "headTitle": f"Legal Notice / Impressum (§ 5 DDG) · {entity} — Philosophical Expeditions",
@@ -2789,7 +2887,7 @@ def build_impressum_page(
             "s7Title": "7. Copyright &amp; Image Credits",
             "s7p1": "All historical paintings, frescoes, prints, lithographs, engravings, historical maps, daguerreotypes, and early photographs (18th to early 20th century) are in the <strong>Public Domain / Public Domain Mark / CC0</strong> (statutory term expiry / museum open-access release). Digitized works are sourced from Wikimedia Commons and open-access museum collections including the Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam), and National Gallery of Art (Washington).",
             "s7p2": f"Contemporary portrait, lecture, and architectural comparison photographs (including the modern view of <em>Unter den Linden</em>) belong to the organizer’s own archive. All editorial texts, route concepts, and interactive features are subject to the copyright of {esc(entity)}.",
-            "s7p3": "All 185 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
+            "s7p3": "All 202 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
         },
         "ru": {
             "headTitle": f"Impressum (Реквизиты, § 5 DDG) · {entity} — Философские экспедиции",
@@ -2814,7 +2912,7 @@ def build_impressum_page(
             "s7Title": "7. Авторское право и источники изображений",
             "s7p1": "Все исторические полотна, фрески, графика, литографии, гравюры, архивные планы, дагеротипы и фотографии XVIII — начала XX века свободны от авторских прав (<strong>Public Domain / Public Domain Mark / CC0</strong> согласно § 64 UrhG и открытым музейным публикациям). Использованы оцифрованные материалы Wikimedia Commons и открытых коллекций музеев: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Вена), Alte Nationalgalerie (Берлин), Hamburger Kunsthalle, Rijksmuseum (Амстердам) и National Gallery of Art (Вашингтон).",
             "s7p2": f"Современные портреты, лекционные кадры и актуальный снимок Унтер-ден-Линден в Берлине принадлежат личному архиву команды проекта. Все авторские тексты, концепции маршрутов и интерактивные материалы защищены авторским правом {esc(entity)}.",
-            "s7p3": "Все 185 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
+            "s7p3": "Все 202 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
         },
         "ua": {
             "headTitle": f"Impressum (Реквізити, § 5 DDG) · {entity} — Філософські експедиції",
@@ -2839,7 +2937,7 @@ def build_impressum_page(
             "s7Title": "7. Авторське право та походження зображень",
             "s7p1": "Усі історичні полотна, фрески, графіка, літографії, гравюри, архівні плани, дагеротипи та фотографії XVIII — початку XX століття вільні від авторських прав (<strong>Public Domain / Public Domain Mark / CC0</strong> відповідно до § 64 UrhG та відкритих музейних публікацій). Використано оцифровані матеріали Wikimedia Commons і відкритих колекцій музеїв: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Відень), Alte Nationalgalerie (Берлін), Hamburger Kunsthalle, Rijksmuseum (Амстердам) та National Gallery of Art (Вашингтон).",
             "s7p2": f"Сучасні портрети, лекційні світлини та актуальне фото Унтер-ден-Лінден у Берліні належать особистому архіву команди проєкту. Усі авторські тексти, концепції маршрутів та інтерактивні матеріали захищені авторським правом {esc(entity)}.",
-            "s7p3": "Усі 185 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
+            "s7p3": "Усі 202 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
         },
     }[lang]
 

@@ -143,11 +143,11 @@
     bearing: -14
   };
 
-  const STUTTGART_PHIL_VIEW = {
-    center: [9.105, 48.665],
-    zoom: 10.2,
-    pitch: 40,
-    bearing: -10
+  const TUEBINGEN_VIEW = {
+    center: [9.0558, 48.5194],
+    zoom: 14.9,
+    pitch: 52,
+    bearing: -16
   };
 
   const KASSEL_VIEW = {
@@ -176,6 +176,13 @@
     zoom: 14.1,
     pitch: 52,
     bearing: -16
+  };
+
+  const JENA_VIEW = {
+    center: [11.5865, 50.9284],
+    zoom: 15.6,
+    pitch: 52,
+    bearing: -14
   };
 
   const GERMANY_BOUNDS = [
@@ -225,8 +232,8 @@
     [11.608, 48.168]
   ];
 
-  // Regional corridor covering Stuttgart Hegel-Haus, Leonberg Schellinghaus & Tübingen Stift/Hölderlinturm
-  const STUTTGART_PHIL_BOUNDS = [
+  // Regional corridor covering Tübingen (core) + Leonberg Schellinghaus & Stuttgart Hegel-Haus
+  const TUEBINGEN_BOUNDS = [
     [8.920, 48.460],
     [9.260, 48.850]
   ];
@@ -253,6 +260,12 @@
   const DRESDEN_BOUNDS = [
     [13.660, 50.850],
     [14.240, 51.090]
+  ];
+
+  // Tight bounds covering Jena Old Town, Leutragasse, Collegium & Botanical Garden
+  const JENA_BOUNDS = [
+    [11.552, 50.910],
+    [11.622, 50.946]
   ];
 
   const CITY_3D_PRESETS = {
@@ -319,14 +332,14 @@
       accent: '#9A6B26',
       zoneLayers: ['munich-zone-fill', 'munich-zone-outline', 'munich-zone-label']
     },
-    'stuttgart-philosophy': {
-      view: STUTTGART_PHIL_VIEW,
-      homeZoom: 9.95,
-      mobileZoom: 9.6,
+    tuebingen: {
+      view: TUEBINGEN_VIEW,
+      homeZoom: 14.5,
+      mobileZoom: 14.1,
       minZoom: 9.3,
-      bounds: STUTTGART_PHIL_BOUNDS,
+      bounds: TUEBINGEN_BOUNDS,
       accent: '#6B2D3E',
-      zoneLayers: ['stuttgart-phil-zone-fill', 'stuttgart-phil-zone-outline', 'stuttgart-phil-zone-label']
+      zoneLayers: ['tuebingen-zone-fill', 'tuebingen-zone-outline', 'tuebingen-zone-label']
     },
     kassel: {
       view: KASSEL_VIEW,
@@ -363,22 +376,32 @@
       bounds: DRESDEN_BOUNDS,
       accent: '#3B5B6D',
       zoneLayers: ['dresden-zone-fill', 'dresden-zone-outline', 'dresden-zone-label']
+    },
+    jena: {
+      view: JENA_VIEW,
+      homeZoom: 15.2,
+      mobileZoom: 14.5,
+      minZoom: 12.2,
+      bounds: JENA_BOUNDS,
+      accent: '#6B3A42',
+      zoneLayers: ['jena-zone-fill', 'jena-zone-outline', 'jena-zone-label']
     }
   };
 
   const CITY_COORDS = {
     stuttgart: [9.1829, 48.7758],
-    'stuttgart-philosophy': [9.1829, 48.7758],
+    tuebingen: [9.0576, 48.5216],
     hamburg: [9.9937, 53.5511],
     dresden: [13.7373, 51.0504],
     berlin: [13.405, 52.52],
     'berlin-writers': [13.405, 52.52],
     frankfurt: [8.6821, 50.1109],
+    'frankfurt-oder': [14.5506, 52.3471],
     munich: [11.582, 48.1351],
     vienna: [16.3738, 48.2082],
     dusseldorf: [6.7735, 51.2277],
     weimar: [11.3235, 50.9795],
-    jena: [11.5892, 50.9271],
+    jena: [11.5865, 50.9284],
     kassel: [9.4945, 51.3112],
     baiersbronn: [8.3712, 48.5067],
     neuhausen: [13.4658, 50.6762]
@@ -386,12 +409,13 @@
 
   const CITY_TO_STATE = {
     stuttgart: 'baden',
-    'stuttgart-philosophy': 'baden',
+    tuebingen: 'baden',
     hamburg: 'hamburg',
     dresden: 'sachsen',
     berlin: 'berlin',
     'berlin-writers': 'berlin',
     frankfurt: 'hessen',
+    'frankfurt-oder': 'brandenburg',
     munich: 'bayern',
     vienna: 'austria',
     dusseldorf: 'nrw',
@@ -721,12 +745,12 @@
       de: 'Schloss Nymphenburg',
       en: 'Nymphenburg Palace'
     },
-    'sp-1': { ru: 'Дом Гегеля · Штутгарт', ua: 'Будинок Гегеля · Штутгарт', de: 'Hegel-Haus · Stuttgart', en: 'Hegel-Haus · Stuttgart' },
-    'sp-2': { ru: 'Gymnasium Illustre', ua: 'Gymnasium Illustre', de: 'Gymnasium Illustre', en: 'Gymnasium Illustre' },
-    'sp-3': { ru: 'Дом Шеллинга · Леонберг', ua: 'Будинок Шеллінга · Леонберг', de: 'Schellinghaus · Leonberg', en: 'Schellinghaus · Leonberg' },
-    'sp-4': { ru: 'Померанценгартен', ua: 'Померанценгартен', de: 'Pomeranzengarten', en: 'Pomeranzengarten' },
-    'sp-5': { ru: 'Тюбингенский штифт', ua: 'Тюбінгенський штіфт', de: 'Tübinger Stift', en: 'Tübinger Stift' },
-    'sp-6': { ru: 'Башня Гёльдерлина', ua: 'Вежа Гельдерліна', de: 'Hölderlinturm', en: 'Hölderlin Tower' },
+    'sp-1': { ru: 'Тюбингенский штифт', ua: 'Тюбінгенський штіфт', de: 'Tübinger Stift', en: 'Tübinger Stift' },
+    'sp-2': { ru: 'Башня Гёльдерлина', ua: 'Вежа Гельдерліна', de: 'Hölderlinturm', en: 'Hölderlin Tower' },
+    'sp-3': { ru: 'Неккарский мост', ua: 'Неккарський міст', de: 'Neckarbrücke', en: 'Neckar Bridge' },
+    'sp-4': { ru: 'Старый университет', ua: 'Старий університет', de: 'Alte Universität', en: 'Old University' },
+    'sp-5': { ru: 'Дом Шеллинга · Леонберг', ua: 'Будинок Шеллінга · Леонберг', de: 'Schellinghaus · Leonberg', en: 'Schellinghaus · Leonberg' },
+    'sp-6': { ru: 'Дом Гегеля · Штутгарт', ua: 'Будинок Гегеля · Штутгарт', de: 'Hegel-Haus · Stuttgart', en: 'Hegel-Haus · Stuttgart' },
     'ks-1': { ru: 'Фридрихсплац', ua: 'Фрідріхсплац', de: 'Friedrichsplatz', en: 'Friedrichsplatz' },
     'ks-2': { ru: 'Музей GRIMMWELT', ua: 'Музей GRIMMWELT', de: 'GRIMMWELT', en: 'GRIMMWELT' },
     'ks-3': { ru: 'Обед у Вайнберга', ua: 'Обід біля Вайнберга', de: 'Pause am Weinberg', en: 'Weinberg Lunch' },
@@ -738,7 +762,13 @@
     'nh-1': { ru: 'Музей Щелкунчика', ua: 'Музей Лускунчика', de: 'Nussknackermuseum', en: 'Nutcracker Museum' },
     'nh-2': { ru: '5000 фигурок и шкатулки', ua: '5000 фігурок і шкатулки', de: '5.000 Figuren & Uhren', en: '5,000 Figures' },
     'nh-3': { ru: 'Обед · Оживший предмет', ua: 'Обід · Ожилий предмет', de: 'Pause · Spiel', en: 'Lunch · Game' },
-    'nh-4': { ru: 'Замок Пуршенштайн', ua: 'Замок Пуршенштайн', de: 'Schloss Purschenstein', en: 'Purschenstein Castle' }
+    'nh-4': { ru: 'Замок Пуршенштайн', ua: 'Замок Пуршенштайн', de: 'Schloss Purschenstein', en: 'Purschenstein Castle' },
+    'jn-1': { ru: 'Romantikerhaus · 1799', ua: 'Romantikerhaus · 1799', de: 'Romantikerhaus · 1799', en: 'Romantikerhaus · 1799' },
+    'jn-2': { ru: 'Collegium Jenense · Фихте', ua: 'Collegium Jenense · Фіхте', de: 'Collegium Jenense · Fichte', en: 'Collegium Jenense · Fichte' },
+    'jn-3': { ru: 'Рыночная площадь', ua: 'Ринкова площа', de: 'Marktplatz & Rathaus', en: 'Marktplatz & Rathaus' },
+    'jn-4': { ru: 'Сад Фроммана · 1800', ua: 'Сад Фроммана · 1800', de: 'Frommannsches Anwesen', en: 'Frommann Estate · 1800' },
+    'jn-5': { ru: 'Садовый дом · Лойтра', ua: 'Садовий будинок · Лойтра', de: 'Schillers Gartenhaus', en: 'Schiller’s Garden House' },
+    'jn-6': { ru: 'Фюрстенграбен · 1803', ua: 'Фюрстенграбен · 1803', de: 'Fürstengraben · 1803', en: 'Fürstengraben · 1803' }
   };
 
   // Historical May 5-8, 1842 Great Fire of Hamburg footprint (real geographic coordinates)
@@ -906,23 +936,21 @@
     ]
   };
 
-  // Regional Idealism Triangle: Stuttgart · Leonberg · Tübingen
-  const STUTTGART_PHIL_ZONE_GEOJSON = {
+  // Tübingen Idealism Historic Quarter: Stift, Hölderlinturm & Neckarbrücke
+  const TUEBINGEN_ZONE_GEOJSON = {
     type: 'FeatureCollection',
     features: [
       {
         type: 'Feature',
-        properties: { name: 'STUTTGART · LEONBERG · TÜBINGEN' },
+        properties: { name: 'TÜBINGEN · STIFT & NECKAR' },
         geometry: {
           type: 'Polygon',
           coordinates: [[
-            [8.995, 48.812],
-            [9.205, 48.790],
-            [9.190, 48.758],
-            [9.075, 48.508],
-            [9.038, 48.512],
-            [8.995, 48.795],
-            [8.995, 48.812]
+            [9.050, 48.522],
+            [9.060, 48.522],
+            [9.060, 48.516],
+            [9.051, 48.516],
+            [9.050, 48.522]
           ]]
         }
       }
@@ -1007,6 +1035,27 @@
             [13.751, 51.049],
             [13.734, 51.049],
             [13.733, 51.055]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Jena Circle Zone: Leutragasse (Romantikerhaus), Collegium Jenense, Marktplatz & Fürstengraben
+  const JENA_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'LEUTRAGASSE · ROMANTIKERKREIS 1799' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [11.5844, 50.9319],
+            [11.5886, 50.9315],
+            [11.5884, 50.9252],
+            [11.5846, 50.9254],
+            [11.5844, 50.9319]
           ]]
         }
       }
@@ -1774,10 +1823,12 @@
         const citiesList = this.getCitiesData();
         const artistCoords = citiesList.filter((c) => c.trackId === 'artists' && CITY_COORDS[c.id]).map((c) => CITY_COORDS[c.id]);
         const writerCoords = [
+          CITY_COORDS.tuebingen,
           CITY_COORDS.stuttgart,
           CITY_COORDS.weimar,
           CITY_COORDS.jena,
-          CITY_COORDS['berlin-writers']
+          CITY_COORDS['berlin-writers'],
+          CITY_COORDS['frankfurt-oder']
         ].filter(Boolean);
         const kidsCoords = citiesList.filter((c) => c.trackId === 'kids' && CITY_COORDS[c.id]).map((c) => CITY_COORDS[c.id]);
 
@@ -1804,7 +1855,7 @@
             type: 'FeatureCollection',
             features: [
               ...(writerCoords.length >= 2 ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: writerCoords } }] : []),
-              ...[CITY_COORDS.stuttgart, CITY_COORDS.weimar, CITY_COORDS.jena, CITY_COORDS['berlin-writers']].filter(Boolean).map((pt) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: pt } }))
+              ...[CITY_COORDS.tuebingen, CITY_COORDS.stuttgart, CITY_COORDS.weimar, CITY_COORDS.jena, CITY_COORDS['berlin-writers'], CITY_COORDS['frankfurt-oder']].filter(Boolean).map((pt) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: pt } }))
             ]
           }
         });
@@ -1897,11 +1948,12 @@
       const wantDusseldorf = !locked || locked === 'dusseldorf';
       const wantVienna = !locked || locked === 'vienna';
       const wantMunich = !locked || locked === 'munich';
-      const wantStuttgartPhil = !locked || locked === 'stuttgart-philosophy';
+      const wantTuebingen = !locked || locked === 'tuebingen';
       const wantKassel = !locked || locked === 'kassel';
       const wantBaiersbronn = !locked || locked === 'baiersbronn';
       const wantNeuhausen = !locked || locked === 'neuhausen';
       const wantDresden = !locked || locked === 'dresden';
+      const wantJena = !locked || locked === 'jena';
 
       if (wantHamburg) {
         map.addSource('great-fire-1842', { type: 'geojson', data: GREAT_FIRE_1842_GEOJSON });
@@ -2092,30 +2144,30 @@
         });
       }
 
-      if (wantStuttgartPhil) {
-        map.addSource('stuttgart-phil-zone', { type: 'geojson', data: STUTTGART_PHIL_ZONE_GEOJSON });
+      if (wantTuebingen) {
+        map.addSource('tuebingen-zone', { type: 'geojson', data: TUEBINGEN_ZONE_GEOJSON });
         map.addLayer({
-          id: 'stuttgart-phil-zone-fill',
+          id: 'tuebingen-zone-fill',
           type: 'fill',
-          source: 'stuttgart-phil-zone',
-          minzoom: 8.8,
-          paint: { 'fill-color': '#6B2D3E', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8.8, 0, 9.8, 0.11] }
+          source: 'tuebingen-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#6B2D3E', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
         }, beforeBuildings);
         map.addLayer({
-          id: 'stuttgart-phil-zone-outline',
+          id: 'tuebingen-zone-outline',
           type: 'line',
-          source: 'stuttgart-phil-zone',
-          minzoom: 8.8,
-          paint: { 'line-color': '#6B2D3E', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8.8, 0, 9.8, 0.72] }
+          source: 'tuebingen-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#6B2D3E', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
         }, beforeBuildings);
         map.addLayer({
-          id: 'stuttgart-phil-zone-label',
+          id: 'tuebingen-zone-label',
           type: 'symbol',
-          source: 'stuttgart-phil-zone',
-          minzoom: 9.2,
-          maxzoom: 15.5,
-          layout: { 'text-field': 'STUTTGART · LEONBERG · TÜBINGEN', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.14 },
-          paint: { 'text-color': '#5C212A', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+          source: 'tuebingen-zone',
+          minzoom: 13.0,
+          maxzoom: 16.0,
+          layout: { 'text-field': 'TÜBINGEN · STIFT & NECKAR', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#4F1E2B', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
         });
       }
 
@@ -2227,6 +2279,33 @@
         });
       }
 
+      if (wantJena) {
+        map.addSource('jena-romantic-zone', { type: 'geojson', data: JENA_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'jena-zone-fill',
+          type: 'fill',
+          source: 'jena-romantic-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#6B3A42', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'jena-zone-outline',
+          type: 'line',
+          source: 'jena-romantic-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#6B3A42', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'jena-zone-label',
+          type: 'symbol',
+          source: 'jena-romantic-zone',
+          minzoom: 13.0,
+          maxzoom: 16.5,
+          layout: { 'text-field': 'LEUTRAGASSE · ATHENÄUM 1799', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#4F242D', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
       // 5. EXPEDITION WALKING ROUTES (scoped cleanly to active/requested cities)
       const allCities = this.getCitiesData();
       const getLm = (cid) => {
@@ -2240,11 +2319,12 @@
       const dusLandmarks = wantDusseldorf ? getLm('dusseldorf') : [];
       const vieLandmarks = wantVienna ? getLm('vienna') : [];
       const munLandmarks = wantMunich ? getLm('munich') : [];
-      const spLandmarks = wantStuttgartPhil ? getLm('stuttgart-philosophy') : [];
+      const tueLandmarks = wantTuebingen ? getLm('tuebingen') : [];
       const ksLandmarks = wantKassel ? getLm('kassel') : [];
       const bbLandmarks = wantBaiersbronn ? getLm('baiersbronn') : [];
       const nhLandmarks = wantNeuhausen ? getLm('neuhausen') : [];
       const drLandmarks = wantDresden ? getLm('dresden') : [];
+      const jnLandmarks = wantJena ? getLm('jena') : [];
 
       if (wantHamburg) {
         const hhCoreCoords = hhLandmarks.filter((l) => l.id !== 'hm-7' && Array.isArray(l.lngLat)).map((l) => l.lngLat);
@@ -2378,19 +2458,38 @@
         }, beforeBuildings);
       }
 
-      if (wantStuttgartPhil) {
-        const spCoreCoords = spLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
-        map.addSource('stuttgart-phil-route', {
+      if (wantTuebingen) {
+        const tueCoreCoords = tueLandmarks.filter((l) => !l.distant && Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        const tueDistant = tueLandmarks.filter((l) => l.distant && Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        const tueAnchor = tueLandmarks.find((l) => l.id === 'sp-1');
+        const tueExtCoords = tueAnchor && tueDistant.length ? [tueAnchor.lngLat, ...tueDistant] : tueDistant;
+        map.addSource('tuebingen-route', {
           type: 'geojson',
-          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: spCoreCoords } }
+          data: {
+            type: 'FeatureCollection',
+            features: [
+              ...(tueCoreCoords.length >= 2 ? [{ type: 'Feature', properties: { kind: 'core' }, geometry: { type: 'LineString', coordinates: tueCoreCoords } }] : []),
+              ...(tueExtCoords.length >= 2 ? [{ type: 'Feature', properties: { kind: 'ext' }, geometry: { type: 'LineString', coordinates: tueExtCoords } }] : [])
+            ]
+          }
         });
         map.addLayer({
-          id: 'stuttgart-phil-route-core',
+          id: 'tuebingen-route-core',
           type: 'line',
-          source: 'stuttgart-phil-route',
+          source: 'tuebingen-route',
+          filter: ['==', ['get', 'kind'], 'core'],
+          minzoom: 11.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#6B2D3E', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.82] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'tuebingen-route-ext',
+          type: 'line',
+          source: 'tuebingen-route',
+          filter: ['==', ['get', 'kind'], 'ext'],
           minzoom: 8.8,
           layout: { 'line-cap': 'round', 'line-join': 'round' },
-          paint: { 'line-color': '#6B2D3E', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8.8, 0, 9.8, 0.82] }
+          paint: { 'line-color': '#6B2D3E', 'line-width': 2, 'line-dasharray': [2, 4], 'line-opacity': 0.72 }
         }, beforeBuildings);
       }
 
@@ -2477,6 +2576,24 @@
         }, beforeBuildings);
       }
 
+      if (wantJena) {
+        const jnCoords = jnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        if (jnCoords.length >= 2) {
+          map.addSource('jena-route', {
+            type: 'geojson',
+            data: { type: 'Feature', geometry: { type: 'LineString', coordinates: jnCoords } }
+          });
+          map.addLayer({
+            id: 'jena-route-core',
+            type: 'line',
+            source: 'jena-route',
+            minzoom: 11.2,
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#6B3A42', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.82] }
+          }, beforeBuildings);
+        }
+      }
+
       // 6. GROUND HALO ANCHORS UNDER LANDMARKS
       const allGeoLandmarks = [
         ...stLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#7A2E3A' })),
@@ -2486,11 +2603,12 @@
         ...dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3C5A4B' })),
         ...vieLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
         ...munLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#9A6B26' })),
-        ...spLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6B2D3E' })),
+        ...tueLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6B2D3E' })),
         ...ksLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2E5A44' })),
         ...bbLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#35634C' })),
         ...nhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#254E42' })),
-        ...drLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3B5B6D' }))
+        ...drLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3B5B6D' })),
+        ...jnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6B3A42' }))
       ];
 
       map.addSource('landmark-halos', {
@@ -2565,7 +2683,7 @@
       this.syncMarkerVisibility();
     }
 
-    getShortCountryName(city, groupCities) {
+    getShortCountryName(city, groupCities, isCompactAll) {
       const lang = this.getLang();
       if (groupCities.length > 1) {
         if (city.mapGroup === 'stuttgart') {
@@ -2573,6 +2691,14 @@
         }
         if (city.mapGroup === 'berlin') {
           return { ru: 'Берлин', ua: 'Берлін', de: 'Berlin', en: 'Berlin' }[lang] || 'Berlin';
+        }
+      }
+      if (isCompactAll) {
+        if (city.id === 'frankfurt') {
+          return { ru: 'Франкфурт-М.', ua: 'Франкфурт-М.', de: 'Frankfurt/M.', en: 'Frankfurt/M.' }[lang] || 'Frankfurt/M.';
+        }
+        if (city.id === 'frankfurt-oder') {
+          return { ru: 'Франкфурт-О.', ua: 'Франкфурт-О.', de: 'Frankfurt/O.', en: 'Frankfurt/O.' }[lang] || 'Frankfurt/O.';
         }
       }
       return this.loc(city, 'name');
@@ -2598,17 +2724,19 @@
 
       const dotOffsetsAll = {
         vienna: { anchor: 'bottom-right', offset: [30, -2] },
-        munich: { anchor: 'top', offset: [-10, 6] },
+        munich: { anchor: 'top', offset: [8, 12] },
         weimar: { anchor: 'right', offset: [-10, -4] },
         jena: { anchor: 'left', offset: [10, 4] },
         dresden: { anchor: 'bottom', offset: [10, -4] },
         neuhausen: { anchor: 'top', offset: [-4, 6] },
-        stuttgart: { anchor: 'bottom-left', offset: [5, -4] },
-        baiersbronn: { anchor: 'top-right', offset: [-4, 6] },
+        stuttgart: { anchor: 'bottom-left', offset: [6, -6] },
+        tuebingen: { anchor: 'top-left', offset: [-6, 0] },
+        baiersbronn: { anchor: 'bottom-right', offset: [6, -8] },
         kassel: { anchor: 'bottom-left', offset: [8, -6] },
         frankfurt: { anchor: 'bottom', offset: [-8, -2] },
-        dusseldorf: { anchor: 'right', offset: [-6, 0] },
-        berlin: { anchor: 'bottom', offset: [0, -2] },
+        dusseldorf: { anchor: 'bottom', offset: [6, -14] },
+        berlin: { anchor: 'bottom-right', offset: [18, -4] },
+        'frankfurt-oder': { anchor: 'top-left', offset: [-16, -2] },
         hamburg: { anchor: 'bottom', offset: [0, -2] }
       };
 
@@ -2617,7 +2745,11 @@
         munich: { anchor: 'bottom', offset: [-6, 0] },
         weimar: { anchor: 'right', offset: [-6, -2] },
         jena: { anchor: 'left', offset: [6, 2] },
-        stuttgart: { anchor: 'bottom', offset: [0, -2] }
+        stuttgart: { anchor: 'bottom', offset: [0, -8] },
+        tuebingen: { anchor: 'top', offset: [0, 10] },
+        'berlin-writers': { anchor: 'bottom-right', offset: [14, -2] },
+        berlin: { anchor: 'bottom-right', offset: [14, -2] },
+        'frankfurt-oder': { anchor: 'top-right', offset: [28, 10] }
       };
 
       const dotFeatures = [];
@@ -2648,7 +2780,7 @@
         root.dataset.trackId = activeInGroup.trackId || 'artists';
         root.dataset.groupKey = gKey;
 
-        const displayName = this.getShortCountryName(activeInGroup, groupCities);
+        const displayName = this.getShortCountryName(activeInGroup, groupCities, isCompactAll);
         const btn = document.createElement('button');
         btn.type = 'button';
         const isGroupSelected = groupCities.some((c) => c.id === this.activeCityId);
@@ -2911,7 +3043,7 @@
       const layers = [
         'great-fire-fill', 'great-fire-outline', 'great-fire-label',
         'stuttgart-zone-fill', 'stuttgart-zone-outline', 'stuttgart-zone-label',
-        'stuttgart-phil-zone-fill', 'stuttgart-phil-zone-outline', 'stuttgart-phil-zone-label',
+        'tuebingen-zone-fill', 'tuebingen-zone-outline', 'tuebingen-zone-label',
         'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label',
         'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label',
         'dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label',
@@ -2920,7 +3052,8 @@
         'kassel-zone-fill', 'kassel-zone-outline', 'kassel-zone-label',
         'baiersbronn-zone-fill', 'baiersbronn-zone-outline', 'baiersbronn-zone-label',
         'neuhausen-zone-fill', 'neuhausen-zone-outline', 'neuhausen-zone-label',
-        'dresden-zone-fill', 'dresden-zone-outline', 'dresden-zone-label'
+        'dresden-zone-fill', 'dresden-zone-outline', 'dresden-zone-label',
+        'jena-zone-fill', 'jena-zone-outline', 'jena-zone-label'
       ];
       layers.forEach((layerId) => {
         if (this.map.getLayer(layerId)) {
