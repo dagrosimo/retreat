@@ -144,8 +144,8 @@
   };
 
   const GERMANY_BOUNDS = [
-    [2.8, 45.2],
-    [20.2, 56.2]
+    [0.5, 44.8],
+    [22.5, 56.6]
   ];
 
   // Tight invisible walls covering Hamburg historic center up through Ohlsdorf
@@ -2018,7 +2018,9 @@
 
         const markerOpts =
           city.id === 'vienna'
-            ? { element: root, anchor: 'bottom-right', offset: [18, 0] }
+            ? { element: root, anchor: 'bottom-right', offset: [30, 0] }
+            : city.id === 'munich'
+            ? { element: root, anchor: 'bottom', offset: [-6, 0] }
             : { element: root, anchor: 'bottom' };
         const marker = new window.maplibregl.Marker(markerOpts)
           .setLngLat(coords)

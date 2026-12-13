@@ -83,13 +83,11 @@ window.EXPEDITIONS_DATA = {
             "head": "Предварительная запись без оплаты",
             "body": "Сейчас открыт сбор предварительных заявок. Оплата на сайте не взимается: стоимость программы, расписание зала и рекомендацию отеля мы направляем после набора минимальной группы от 6 человек."
           }
-        ],
-        "smallFormatNote": "Гарантия встречи даже для 1–2 участников: если в городе вместо группы 6–12 человек соберутся 1–2 гостя, поездка Сергея по личному графику не отменяется — мы предложим уютную 3-часовую музейную встречу и беседу за кофе."
+        ]
       },
       "hub": {
         "eyebrow": "КАРТОГРАФИЯ МАРШРУТОВ · 2027",
         "title": "Атлас маршрутов 2027 и 3D-превью городов",
-        "lead": "Спокойно сравнивайте все 7 городов Германии 2027 года и спецмаршрут в Вену (лист ожидания) на карте и в расписании справа. Для Штутгарта, Гамбурга, Берлина, Франкфурта, Дюссельдорфа и Вены уже открыты 3D-превью центра и полные программы.",
         "filters": {
           "all": "Все города (7)",
           "active": "Открыт набор",
@@ -136,13 +134,13 @@ window.EXPEDITIONS_DATA = {
             "id": "jul27",
             "label": "ИЮЛ",
             "year": "2027",
-            "cityId": "vienna"
+            "cityId": null
           },
           {
             "id": "aug27",
             "label": "АВГ",
             "year": "2027",
-            "cityId": null
+            "cityId": "dusseldorf"
           },
           {
             "id": "sep27",
@@ -178,10 +176,26 @@ window.EXPEDITIONS_DATA = {
         "legend": [
           "Идёт предзапись (январь)",
           "Формирование группы",
-          "3D-обзор: Штутгарт · Гамбург · Берлин · Франкфурт · Дюссельдорф"
+          "Лист ожидания"
         ],
         "landmarkHint": "Нажмите на любую цифровую точку на карте города, чтобы прочесть её роль в экспедиции.",
-        "reserveBtn": "Записаться предварительно"
+        "reserveBtn": "Записаться предварительно",
+        "calendarTitle": "КАЛЕНДАРЬ ЭКСПЕДИЦИЙ · 2027",
+        "calendarAria": "Календарь экспедиций 2027",
+        "mapBarCountry": "ГЕРМАНИЯ И АВСТРИЯ · 2027",
+        "backToMapShort": "← Вся карта",
+        "open3DShort": "3D-обзор",
+        "view2DOnly": "2D-обзор",
+        "inspectorFacts": {
+          "dates": "Даты",
+          "format": "Формат",
+          "group": "Группа",
+          "groupVal": "6–12 чел.",
+          "waitDates": "По запросу",
+          "preReg": "Предзапись",
+          "yearSuffix": "2027",
+          "waitBadge": "ЛИСТ ОЖИДАНИЯ"
+        }
       },
       "dossier": {
         "tabs": {
@@ -259,38 +273,7 @@ window.EXPEDITIONS_DATA = {
       },
       "tariffs": {
         "eyebrow": "ПРЕДВАРИТЕЛЬНАЯ ЗАПИСЬ · БЕЗ ОПЛАТЫ НА САЙТЕ",
-        "title": "Формат участия и предварительная запись",
-        "cards": [
-          {
-            "id": "full",
-            "tag": "ОТКРЫТА ПРЕДЗАПИСЬ · 3–5 ДНЕЙ",
-            "name": "Активные города: Штутгарт (янв) · Гамбург (фев) · Берлин (апр) · Франкфурт (май) · Дюссельдорф (авг)",
-            "priceMain": "Предзапись",
-            "priceNote": "Группа 6–12 чел. · 3, 4 или 5 дней · стоимость подтверждается при наборе группы",
-            "features": [
-              "Арендованный конференц-зал в центре города для утренних и вечерних сессий",
-              "Авторские лекции, разбор первоисточников и рабочая тетрадь маршрута",
-              "Официально аккредитованные визиты в музеи и городские прогулки",
-              "Рекомендация удобного отеля в центре для самостоятельного бронирования"
-            ],
-            "cta": "Записаться предварительно (Штутгарт)"
-          },
-          {
-            "id": "waitlist",
-            "tag": "ЛИСТ ОЖИДАНИЯ · ДРЕЗДЕН · МЮНХЕН · ВЕНА",
-            "name": "Ранний список: Дрезден · Мюнхен · Вена",
-            "priceMain": "Без оплаты",
-            "priceNote": "Дрезден (мар 2027), Мюнхен (июн 2027) и спецмаршрут Вена (лист ожидания, даты по запросу)",
-            "features": [
-              "Фиксация вашего интереса к одному или нескольким городам маршрута",
-              "Первое персональное уведомление, когда откроется набор в выбранный город",
-              "Возможность указать желаемый язык группы (RU / UA / DE / EN)",
-              "Приоритетное место в группе 6–12 участников"
-            ],
-            "cta": "Выбрать город в форме ниже"
-          }
-        ],
-        "includedNote": "Никакой оплаты на сайте нет. Когда собирается минимальная группа от 6 человек, организатор (Сергей Григоришин) связывается с вами, подтверждает стоимость 3–5-дневной программы (лекции, аренда зала, музейные маршруты) и присылает рекомендацию отеля для самостоятельного бронирования.",
+        "title": "Предварительная запись",
         "ticketTitle": "Предварительная заявка-билет (Fahrkarte)",
         "ticketSubtitle": "Заполните билет ниже — мы лично свяжемся с вами в Telegram (@Grygoryshyn) или по E-mail для подтверждения места.",
         "badgeText": "ПРЕДЗАПИСЬ · ОПЛАТА НЕ ТРЕБУЕТСЯ",
@@ -435,13 +418,11 @@ window.EXPEDITIONS_DATA = {
             "head": "Попередній запис без оплати",
             "body": "Зараз відкрито збір попередніх заявок. Оплата на сайті не стягується: вартість програми, розклад залу та рекомендацію готелю ми надсилаємо після формування мінімальної групи від 6 осіб."
           }
-        ],
-        "smallFormatNote": "Гарантія зустрічі навіть для 1–2 учасників: якщо в місті замість групи 6–12 осіб зберуться 1–2 гості, поїздка Сергія за графіком не скасовується — ми запропонуємо затишну 3-годинну музейну зустріч та бесіду за кавою."
+        ]
       },
       "hub": {
         "eyebrow": "КАРТОГРАФІЯ МАРШРУТІВ · 2027",
         "title": "Атлас маршрутів 2027 і 3D-прев’ю міст",
-        "lead": "Спокійно порівнюйте всі 7 міст Німеччини 2027 року та спецмаршрут до Відня (лист очікування) на карті й у розкладі праворуч. Для Штутгарта, Гамбурга, Берліна, Франкфурта, Дюссельдорфа й Відня вже відкрито 3D-перегляд центру та повні програми.",
         "filters": {
           "all": "Усі міста (7)",
           "active": "Відкрито набір",
@@ -488,13 +469,13 @@ window.EXPEDITIONS_DATA = {
             "id": "jul27",
             "label": "ЛИП",
             "year": "2027",
-            "cityId": "vienna"
+            "cityId": null
           },
           {
             "id": "aug27",
             "label": "СЕР",
             "year": "2027",
-            "cityId": null
+            "cityId": "dusseldorf"
           },
           {
             "id": "sep27",
@@ -530,10 +511,26 @@ window.EXPEDITIONS_DATA = {
         "legend": [
           "Триває передзапис (січень)",
           "Формування групи",
-          "3D-огляд: Штутгарт · Гамбург · Берлін · Франкфурт · Дюссельдорф"
+          "Лист очікування"
         ],
         "landmarkHint": "Натисніть на будь-яку цифрову точку на карті міста, щоб прочитати її роль в експедиції.",
-        "reserveBtn": "Записатися попередньо"
+        "reserveBtn": "Записатися попередньо",
+        "calendarTitle": "КАЛЕНДАР ЕКСПЕДИЦІЙ · 2027",
+        "calendarAria": "Календар експедицій 2027",
+        "mapBarCountry": "НІМЕЧЧИНА ТА АВСТРІЯ · 2027",
+        "backToMapShort": "← Вся карта",
+        "open3DShort": "3D-огляд",
+        "view2DOnly": "2D-огляд",
+        "inspectorFacts": {
+          "dates": "Дати",
+          "format": "Формат",
+          "group": "Група",
+          "groupVal": "6–12 осіб",
+          "waitDates": "За запитом",
+          "preReg": "Передзапис",
+          "yearSuffix": "2027",
+          "waitBadge": "ЛИСТ ОЧІКУВАННЯ"
+        }
       },
       "dossier": {
         "tabs": {
@@ -611,38 +608,7 @@ window.EXPEDITIONS_DATA = {
       },
       "tariffs": {
         "eyebrow": "ПОПЕРЕДНІЙ ЗАПИС · БЕЗ ОПЛАТИ НА САЙТІ",
-        "title": "Формат участі та попередній запис",
-        "cards": [
-          {
-            "id": "full",
-            "tag": "ВІДКРИТИЙ ПЕРЕДЗАПИС · 3–5 ДНІВ",
-            "name": "Активні маршрути: Штутгарт (січ) · Гамбург (лют) · Берлін (кві) · Франкфурт (тра) · Дюссельдорф (сер)",
-            "priceMain": "Передзапис",
-            "priceNote": "Група 6–12 осіб · 3, 4 або 5 днів · вартість підтверджується при формуванні групи",
-            "features": [
-              "Орендований конференц-зал у центрі міста для ранкових і вечірніх сесій",
-              "Авторські лекції, розбір першоджерел та робочий зошит маршруту",
-              "Офіційно акредитовані візити до музеїв і міські прогулянки",
-              "Рекомендація зручного готелю в центрі для самостійного бронювання"
-            ],
-            "cta": "Записатися попередньо (Штутгарт)"
-          },
-          {
-            "id": "waitlist",
-            "tag": "ЛИСТ ОЧІКУВАННЯ · ДРЕЗДЕН · МЮНХЕН · ВІДЕНЬ",
-            "name": "Ранній список: Дрезден · Мюнхен · Відень",
-            "priceMain": "Без оплати",
-            "priceNote": "Дрезден (бер 2027), Мюнхен (чер 2027) і спецмаршрут Відень (лист очікування, дати за запитом)",
-            "features": [
-              "Фіксація вашого інтересу до одного або кількох міст маршруту",
-              "Перше персональне сповіщення, коли відкриється набір у обране місто",
-              "Можливість вказати бажану мову групи (UA / RU / DE / EN)",
-              "Пріоритетне місце у групі 6–12 учасників"
-            ],
-            "cta": "Обрати місто у формі нижче"
-          }
-        ],
-        "includedNote": "Оплата на сайті зараз не стягується. Коли збереться мінімальна група від 6 осіб, організатор (Сергій Григоришин) зв’яжеться з вами, підтвердить вартість 3–5-денної програми (лекції, оренда залу, музейні маршрути) та надішле рекомендацію готелю для самостійного бронювання.",
+        "title": "Попередній запис",
         "ticketTitle": "Попередня заявка-квиток (Fahrkarte)",
         "ticketSubtitle": "Заповніть квиток нижче — ми особисто зв’яжемося з вами в Telegram (@Grygoryshyn) або через E-mail.",
         "badgeText": "ПЕРЕДЗАПИС · ОПЛАТА НЕ ПОТРІБНА",
@@ -787,13 +753,11 @@ window.EXPEDITIONS_DATA = {
             "head": "Unverbindliche Voranmeldung",
             "body": "Auf dieser Website erfolgt noch keine Bezahlung. Nach Erreichen der Mindestgruppe nennen wir Ihnen den Programmpreis, den Zeitplan im Seminarraum sowie unsere Hotel-Empfehlung."
           }
-        ],
-        "smallFormatNote": "Durchführungsgarantie auch für 1–2 Gäste: Melden sich in einer Stadt zunächst 1–2 Interessierte an, findet Sergiis Forschungsreise dennoch statt — wir bieten ein kompaktes 3-stündiges Museumsgespräch."
+        ]
       },
       "hub": {
         "eyebrow": "ROUTEN-KARTOGRAPHIE · 2027",
         "title": "Routen-Atlas 2027 & 3D-Stadtansichten",
-        "lead": "Vergleichen Sie alle 7 deutschen Saisonziele 2027 sowie unsere Sonderroute Wien (Warteliste ohne 2027-Termin) auf der Karte und rechts auf der Abfahrtstafel. Für Stuttgart, Hamburg, Berlin, Frankfurt, Düsseldorf und Wien sind bereits 3D-Ansichten und Vollprogramme verfügbar.",
         "filters": {
           "all": "Alle Städte (7)",
           "active": "Voranmeldung offen",
@@ -840,13 +804,13 @@ window.EXPEDITIONS_DATA = {
             "id": "jul27",
             "label": "JUL",
             "year": "2027",
-            "cityId": "vienna"
+            "cityId": null
           },
           {
             "id": "aug27",
             "label": "AUG",
             "year": "2027",
-            "cityId": null
+            "cityId": "dusseldorf"
           },
           {
             "id": "sep27",
@@ -882,10 +846,26 @@ window.EXPEDITIONS_DATA = {
         "legend": [
           "Voranmeldung (Januar)",
           "Gruppenbildung",
-          "3D-Vorschau: Stuttgart · Hamburg · Berlin · Frankfurt · Düsseldorf"
+          "Warteliste"
         ],
         "landmarkHint": "Wählen Sie einen nummerierten Ort auf dem Stadtplan, um seine Rolle im Gedankengang der Expedition zu sehen.",
-        "reserveBtn": "Unverbindlich vormerken"
+        "reserveBtn": "Unverbindlich vormerken",
+        "calendarTitle": "REISEKALENDER · 2027",
+        "calendarAria": "Reisekalender 2027",
+        "mapBarCountry": "DEUTSCHLAND & ÖSTERREICH · 2027",
+        "backToMapShort": "← Übersicht",
+        "open3DShort": "3D-Ansicht",
+        "view2DOnly": "2D-Ansicht",
+        "inspectorFacts": {
+          "dates": "Termine",
+          "format": "Dauer",
+          "group": "Gruppe",
+          "groupVal": "6–12 Pers.",
+          "waitDates": "Auf Anfrage",
+          "preReg": "Vormerken",
+          "yearSuffix": "2027",
+          "waitBadge": "WARTELISTE"
+        }
       },
       "dossier": {
         "tabs": {
@@ -963,38 +943,7 @@ window.EXPEDITIONS_DATA = {
       },
       "tariffs": {
         "eyebrow": "VORANMELDUNG · OHNE ONLINE-ZAHLUNG",
-        "title": "Format & unverbindliche Vormerkung",
-        "cards": [
-          {
-            "id": "full",
-            "tag": "VORANMELDUNG OFFEN · 3–5 TAGE",
-            "name": "Aktive Termine: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (Mai) · Düsseldorf (Aug)",
-            "priceMain": "Voranmeldung",
-            "priceNote": "6–12 Gäste · 3, 4 oder 5 Tage · Honorarbestätigung bei Gruppenbildung",
-            "features": [
-              "Eigener zentraler Konferenzraum für Morgen- und Abendvorträge",
-              "Kuratiertes Seminarprogramm, Quellendiskussion & Arbeitsheft",
-              "Angemeldete Studienbesuche in Museen & literarisch-historische Gänge",
-              "Zentrale Hotel-Empfehlung für Ihre eigenständige Zimmerbuchung"
-            ],
-            "cta": "Unverbindlich für Stuttgart vormerken"
-          },
-          {
-            "id": "waitlist",
-            "tag": "WARTELISTE · DRESDEN · MÜNCHEN · WIEN",
-            "name": "Interessentenliste: Dresden · München · Wien",
-            "priceMain": "Ohne Gebühr",
-            "priceNote": "Dresden (Mär 2027), München (Jun 2027) & Sonderroute Wien (Warteliste, Termine auf Anfrage)",
-            "features": [
-              "Unverbindliche Interessenbekundung für Wunschstädte",
-              "Erste Benachrichtigung beim Start der Anmeldung in der Stadt",
-              "Wunschsprache der Gruppe wählbar (DE / EN / RU / UA)",
-              "Priorität innerhalb der 6–12 Plätze"
-            ],
-            "cta": "Stadt im Formular wählen"
-          }
-        ],
-        "includedNote": "Auf dieser Website erfolgt keine Zahlung. Sobald sich ab 6 Personen eine Gruppe bildet, meldet sich Dr. Sergii Grygoryshyn persönlich mit der genauen Programmgebühr (3–5 Tage inkl. Seminarraum und Museumsführungen) und der unverbindlichen Hotelempfehlung.",
+        "title": "Unverbindliche Vormerkung",
         "ticketTitle": "Voranmelde-Ticket (Fahrkarte)",
         "ticketSubtitle": "Tragen Sie Ihre Wünsche unten ein — die Rückmeldung erfolgt persönlich per E-Mail oder Telegram (@Grygoryshyn).",
         "badgeText": "VORANMELDUNG · KEINE ZAHLUNG",
@@ -1139,13 +1088,11 @@ window.EXPEDITIONS_DATA = {
             "head": "Pre-Registration Without Payment",
             "body": "No payment is charged on this website. Once a minimum group of 6 forms, we confirm the program fee, seminar room schedule, and our hotel recommendation."
           }
-        ],
-        "smallFormatNote": "Guaranteed Even for 1–2 Guests: If a city forms 1–2 participants instead of 6–12, Sergii’s scheduled research trip still goes ahead—and we offer a private 3-hour museum walk and seminar over coffee."
+        ]
       },
       "hub": {
         "eyebrow": "ROUTE CARTOGRAPHY · 2027",
         "title": "2027 Atlas of Routes & Live 3D Previews",
-        "lead": "Browse all 7 German 2027 destinations plus our Vienna special route (Waitlist, no 2027 dates) on the atlas and departure board. Live 3D street previews and full curatorial dossiers are ready for Stuttgart, Hamburg, Berlin, Frankfurt, Düsseldorf, and Vienna.",
         "filters": {
           "all": "All Cities (7)",
           "active": "Pre-Reg Open",
@@ -1192,13 +1139,13 @@ window.EXPEDITIONS_DATA = {
             "id": "jul27",
             "label": "JUL",
             "year": "2027",
-            "cityId": "vienna"
+            "cityId": null
           },
           {
             "id": "aug27",
             "label": "AUG",
             "year": "2027",
-            "cityId": null
+            "cityId": "dusseldorf"
           },
           {
             "id": "sep27",
@@ -1234,10 +1181,26 @@ window.EXPEDITIONS_DATA = {
         "legend": [
           "Pre-Reg Open (Jan)",
           "Forming Group",
-          "3D Preview: Stuttgart · Hamburg · Berlin · Frankfurt · Düsseldorf"
+          "Waitlist"
         ],
         "landmarkHint": "Click any numbered marker on the zoomed city map to inspect its conceptual role in the retreat.",
-        "reserveBtn": "Pre-Register Interest"
+        "reserveBtn": "Pre-Register Interest",
+        "calendarTitle": "2027 EXPEDITION CALENDAR",
+        "calendarAria": "2027 Expedition Calendar",
+        "mapBarCountry": "GERMANY & AUSTRIA · 2027",
+        "backToMapShort": "← Full map",
+        "open3DShort": "3D Preview",
+        "view2DOnly": "2D View",
+        "inspectorFacts": {
+          "dates": "Dates",
+          "format": "Duration",
+          "group": "Group",
+          "groupVal": "6–12 guests",
+          "waitDates": "On request",
+          "preReg": "Pre-Register",
+          "yearSuffix": "2027",
+          "waitBadge": "WAITLIST"
+        }
       },
       "dossier": {
         "tabs": {
@@ -1315,38 +1278,7 @@ window.EXPEDITIONS_DATA = {
       },
       "tariffs": {
         "eyebrow": "PRE-REGISTRATION · NO ONLINE PAYMENT",
-        "title": "How It Works & Pre-Registration",
-        "cards": [
-          {
-            "id": "full",
-            "tag": "OPEN PRE-REGISTRATION · 3–5 DAYS",
-            "name": "Active Departures: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (May) · Düsseldorf (Aug)",
-            "priceMain": "Pre-Register",
-            "priceNote": "6–12 guests · 3, 4, or 5 days · fee confirmed once group forms",
-            "features": [
-              "Private central conference room rented for morning and evening sessions",
-              "Author lectures, primary-source discussions & printed route workbook",
-              "Officially registered museum & literary-historical study visits",
-              "Recommended central hotel shared in advance for direct booking"
-            ],
-            "cta": "Pre-Register for Stuttgart"
-          },
-          {
-            "id": "waitlist",
-            "tag": "WAITLIST · DRESDEN · MUNICH · VIENNA",
-            "name": "Early List: Dresden · Munich · Vienna",
-            "priceMain": "Free Sign-Up",
-            "priceNote": "Dresden (Mar 2027), Munich (Jun 2027) & Vienna Special Route (Waitlist, dates on request)",
-            "features": [
-              "Register your interest in one or more cities on the 2027 route",
-              "Priority notification when enrollment opens for the city",
-              "Select preferred group language (EN / DE / RU / UA)",
-              "Priority spot among the 6–12 participants"
-            ],
-            "cta": "Select City Below"
-          }
-        ],
-        "includedNote": "No payment is charged on this website. Once a group of 6+ forms, Sergii Grygoryshyn reaches out with the confirmed fee for the 3–5-day program (lectures, rented conference hall, and museum visits) and shares our recommended seminar hotel for independent booking.",
+        "title": "Pre-Registration",
         "ticketTitle": "Pre-Registration Ticket (Fahrkarte)",
         "ticketSubtitle": "Fill out your ticket below — we confirm availability personally via Telegram (@Grygoryshyn) or E-mail.",
         "badgeText": "PRE-REG · NO PAYMENT NOW",
@@ -2414,7 +2346,15 @@ window.EXPEDITIONS_DATA = {
       "durationEn": "4 Days / 3 Nights",
       "durationDe": "4 Tage / 3 Nächte",
       "durationRu": "4 дня / 3 ночи",
-      "durationUa": "4 дні / 3 ночі"
+      "durationUa": "4 дні / 3 ночі",
+      "calMonthRu": "ЯНВ",
+      "calMonthUa": "СІЧ",
+      "calMonthDe": "JAN",
+      "calMonthEn": "JAN",
+      "calDatesRu": "28–31",
+      "calDatesUa": "28–31",
+      "calDatesDe": "28.–31.",
+      "calDatesEn": "28–31"
     },
     {
       "id": "hamburg",
@@ -3311,7 +3251,15 @@ window.EXPEDITIONS_DATA = {
       "durationEn": "4 Days / 3 Nights",
       "durationDe": "4 Tage / 3 Nächte",
       "durationRu": "4 дня / 3 ночи",
-      "durationUa": "4 дні / 3 ночі"
+      "durationUa": "4 дні / 3 ночі",
+      "calMonthRu": "ФЕВ",
+      "calMonthUa": "ЛЮТ",
+      "calMonthDe": "FEB",
+      "calMonthEn": "FEB",
+      "calDatesRu": "25–28",
+      "calDatesUa": "25–28",
+      "calDatesDe": "25.–28.",
+      "calDatesEn": "25–28"
     },
     {
       "id": "dresden",
@@ -3484,7 +3432,15 @@ window.EXPEDITIONS_DATA = {
       "durationEn": "4 Days / 3 Nights",
       "durationDe": "4 Tage / 3 Nächte",
       "durationRu": "4 дня / 3 ночи",
-      "durationUa": "4 дні / 3 ночі"
+      "durationUa": "4 дні / 3 ночі",
+      "calMonthRu": "МАР",
+      "calMonthUa": "БЕР",
+      "calMonthDe": "MÄR",
+      "calMonthEn": "MAR",
+      "calDatesRu": "26–29",
+      "calDatesUa": "26–29",
+      "calDatesDe": "26.–29.",
+      "calDatesEn": "26–29"
     },
     {
       "id": "berlin",
@@ -4419,7 +4375,15 @@ window.EXPEDITIONS_DATA = {
       "durationEn": "5 Days / 4 Nights (incl. Day 5 AM)",
       "durationDe": "5 Tage / 4 Nächte (inkl. Tag 5 Vorm.)",
       "durationRu": "5 дней / 4 ночи (вкл. утро 5-го дня)",
-      "durationUa": "5 днів / 4 ночі (вкл. ранок 5-го дня)"
+      "durationUa": "5 днів / 4 ночі (вкл. ранок 5-го дня)",
+      "calMonthRu": "АПР",
+      "calMonthUa": "КВІ",
+      "calMonthDe": "APR",
+      "calMonthEn": "APR",
+      "calDatesRu": "23–27",
+      "calDatesUa": "23–27",
+      "calDatesDe": "23.–27.",
+      "calDatesEn": "23–27"
     },
     {
       "id": "frankfurt",
@@ -5496,7 +5460,15 @@ window.EXPEDITIONS_DATA = {
           "title": "Експедиція у Франкфурті (28 травня – 1 червня 2027 · 5 днів) — Назарейці, Оппенгейм і Ретель | Сергій Григоришин",
           "description": "5-денна авторська експедиція у Франкфурті-на-Майні з к.ф.н. Сергієм Григоришиним: Штедель, Моргенштерн, Оппенгейм, назарейці та «Танець смерті» Ретеля."
         }
-      }
+      },
+      "calMonthRu": "МАЙ",
+      "calMonthUa": "ТРА",
+      "calMonthDe": "MAI",
+      "calMonthEn": "MAY",
+      "calDatesRu": "28–1 июн",
+      "calDatesUa": "28–1 чер",
+      "calDatesDe": "28.–1. Jun",
+      "calDatesEn": "28–Jun 1"
     },
     {
       "id": "munich",
@@ -6546,7 +6518,15 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Schlussakkord: Austritt aus der Hypnose des Monumentalen ins menschliche Maß.",
           "noteEn": "Program finale: stepping outside monumental hypnosis back into human scale."
         }
-      ]
+      ],
+      "calMonthRu": "ИЮН",
+      "calMonthUa": "ЧЕР",
+      "calMonthDe": "JUN",
+      "calMonthEn": "JUN",
+      "calDatesRu": "25–29",
+      "calDatesUa": "25–29",
+      "calDatesDe": "25.–29.",
+      "calDatesEn": "25–29"
     },
     {
       "id": "dusseldorf",
@@ -7506,7 +7486,15 @@ window.EXPEDITIONS_DATA = {
           "title": "Дюссельдорфська експедиція (27–29 серпня 2027) — Внутрішній Дюссельдорф",
           "description": "Затишна 3-денна філософсько-мистецька експедиція в Дюссельдорфі з к.ф.н. Сергієм Григоришиним: Шадов, Бозер, Хазенклевер, Хюбнер, Лессінг, Ретель, Ширмер і брати Ахенбах."
         }
-      }
+      },
+      "calMonthRu": "АВГ",
+      "calMonthUa": "СЕР",
+      "calMonthDe": "AUG",
+      "calMonthEn": "AUG",
+      "calDatesRu": "27–29",
+      "calDatesUa": "27–29",
+      "calDatesDe": "27.–29.",
+      "calDatesEn": "27–29"
     },
     {
       "id": "vienna",
@@ -8532,7 +8520,15 @@ window.EXPEDITIONS_DATA = {
           "title": "Відень (лист очікування) — Гіпноз і порядок: таємниці віденського бідермаєра | к.ф.н. Сергій Григоришин",
           "description": "Повна 5-денна програма Відня (лист очікування, без дат у 2027): Верхній Бельведер, Крафт, Амерлінг, Шиндлер, Тремл, Данхаузер, Якоб Альт і Вальдмюллер. 3D-мапа й архів."
         }
-      }
+      },
+      "calMonthRu": "ОЖИД.",
+      "calMonthUa": "ОЧІК.",
+      "calMonthDe": "LISTE",
+      "calMonthEn": "WAITLIST",
+      "calDatesRu": "по запросу",
+      "calDatesUa": "за запитом",
+      "calDatesDe": "auf Anfrage",
+      "calDatesEn": "on request"
     }
   ],
   "faceComparison": {
@@ -8886,7 +8882,7 @@ window.EXPEDITIONS_DATA = {
   },
   "siteConfig": {
     "baseUrl": "https://dagrosimo.github.io/retreat",
-    "assetVersion": "32",
+    "assetVersion": "44",
     "formEndpoint": "",
     "hideClientBotToken": true,
     "analytics": {

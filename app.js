@@ -153,14 +153,22 @@
     return (months[cityId] && months[cityId][state.lang]) || '';
   }
 
-  function formatTariffPrimaryCta(city) {
-    const cname = loc(city, 'name');
-    return {
-      en: `Pre-Register for ${cname}`,
-      de: `Unverbindlich für ${cname} vormerken`,
-      ru: `Записаться предварительно (${cname})`,
-      ua: `Записатися попередньо (${cname})`
-    }[state.lang];
+  function formatDaysCount(days) {
+    const n = Number(days) || 4;
+    if (state.lang === 'ru') return n === 1 ? '1 день' : n >= 2 && n <= 4 ? `${n} дня` : `${n} дней`;
+    if (state.lang === 'ua') return n === 1 ? '1 день' : n >= 2 && n <= 4 ? `${n} дні` : `${n} днів`;
+    if (state.lang === 'de') return n === 1 ? '1 Tag' : `${n} Tage`;
+    return n === 1 ? '1 day' : `${n} days`;
+  }
+
+  function formatInspectorShortDate(city) {
+    const facts = DATA.i18n[state.lang].hub.inspectorFacts || {};
+    if (city.status === 'waitlist') return facts.waitDates || '';
+    return loc(city, 'dates')
+      .split('(')[0]
+      .replace(/,?\s*2027\b/g, '')
+      .replace(/,\s*$/, '')
+      .trim();
   }
 
   /* ------------------------------------------------------------------------
@@ -292,15 +300,24 @@
   function updateMap3DButtonsText() {
     const city3d = getActive3DCity();
     const cid = city3d ? city3d.id : 'stuttgart';
+    const hub = DATA.i18n[state.lang].hub;
 
-    const btnCountry = document.getElementById('btn-back-country');
-    if (btnCountry) {
-      btnCountry.textContent = DATA.i18n[state.lang].hub.backToCountry;
-    }
-
-    const zoomBtn = document.getElementById('btn-zoom-city');
-    if (zoomBtn && city3d) {
-      zoomBtn.textContent = `${loc(city3d, 'name')} 3D`;
+    const toggleBtn = document.getElementById('btn-home-3d-toggle');
+    if (toggleBtn && PAGE_TYPE === 'home') {
+      const activeCity = getActiveCity();
+      if (state.mapView === 'city') {
+        toggleBtn.hidden = false;
+        toggleBtn.textContent = hub.backToMapShort || hub.backToCountry;
+        toggleBtn.classList.remove('is-accent');
+        toggleBtn.setAttribute('data-home-3d-action', 'country');
+      } else if (activeCity && activeCity.has3DMap) {
+        toggleBtn.hidden = false;
+        toggleBtn.textContent = `${loc(activeCity, 'name')} · ${hub.open3DShort || '3D'} →`;
+        toggleBtn.classList.add('is-accent');
+        toggleBtn.setAttribute('data-home-3d-action', 'city');
+      } else {
+        toggleBtn.hidden = true;
+      }
     }
 
     const orbitBtn = document.getElementById('btn-orbit-3d');
@@ -331,8 +348,8 @@
     if (state.mapView === 'country' && PAGE_TYPE === 'home') {
       const tW = getTrack('writers');
       const tA = getTrack('artists');
-      if (la) la.textContent = `${tW.symbol} ${loc(tW, 'name')}`;
-      if (lf) lf.textContent = `${tA.symbol} ${loc(tA, 'name')}`;
+      if (la) la.textContent = loc(tW, 'name');
+      if (lf) lf.textContent = loc(tA, 'name');
       if (lw) lw.textContent = DATA.i18n[state.lang].hub.legend[2];
     } else {
       const legendLabels =
@@ -390,74 +407,37 @@
     }
   }
 
-  function renderHome3DPreviewBar() {
-    const bar = document.getElementById('home-3d-preview-bar');
-    if (!bar) return;
-    if (PAGE_TYPE !== 'home' || state.mapView !== 'city') {
-      bar.hidden = true;
-      return;
-    }
-    const city3d = getActive3DCity();
-    const landmarks = (city3d && city3d.cityMap && city3d.cityMap.landmarks) || [];
-    const activeLm = landmarks.find((l) => l.id === state.activeLandmarkId);
-    const shortMap = window.HAMBURG_SHORT_LANDMARK_NAMES || {};
-    const stopLblEl = document.getElementById('home-3d-stop-label');
-    const linkEl = document.getElementById('home-3d-city-link');
-    const backBtn = document.getElementById('home-3d-back-btn');
-
-    if (stopLblEl) {
-      if (activeLm) {
-        const sName = (shortMap[activeLm.id] && shortMap[activeLm.id][state.lang]) || loc(activeLm, 'name').split('(')[0].trim();
-        stopLblEl.textContent = `${loc(city3d, 'name').toUpperCase()} · ${activeLm.num} ${sName}`;
-      } else {
-        const tapHint = {
-          en: '3D Overview · Click any numbered stop',
-          de: '3D-Überblick · Station antippen',
-          ru: '3D-обзор · Нажмите любую точку (01–08)',
-          ua: '3D-огляд · Натисніть будь-яку точку'
-        }[state.lang];
-        stopLblEl.textContent = `${loc(city3d, 'name').toUpperCase()} · ${tapHint}`;
-      }
-    }
-    if (linkEl) {
-      linkEl.href = cityPageUrl(city3d.id);
-      linkEl.textContent = `${loc(city3d, 'name')}: ${DATA.i18n[state.lang].v3.enterCityBtn}`;
-    }
-    if (backBtn) {
-      backBtn.textContent = DATA.i18n[state.lang].hub.backToCountry;
-    }
-    bar.hidden = false;
-  }
-
   function syncMapToolbarUI(mode, cityId) {
     state.mapView = mode;
     if (cityId && DATA.cities.some((c) => c.id === cityId && c.has3DMap)) {
       state.active3DCityId = cityId;
     }
     const isCity = mode === 'city';
-    const btnBack = document.getElementById('btn-back-country');
-    const btnZoom = document.getElementById('btn-zoom-city');
     const metaLbl = document.getElementById('map-meta-label');
-    if (btnBack) btnBack.classList.toggle('is-active', !isCity);
-    if (btnZoom) btnZoom.classList.toggle('is-active', isCity);
-    if (metaLbl) {
-      metaLbl.textContent = isCity
-        ? DATA.i18n[state.lang].hub.mapMetaCity
-        : DATA.i18n[state.lang].hub.mapMetaCountry;
+    if (metaLbl && PAGE_TYPE === 'home') {
+      const hub = DATA.i18n[state.lang].hub;
+      const city3d = getActive3DCity();
+      const lmsCount = (city3d && city3d.cityMap && city3d.cityMap.landmarks && city3d.cityMap.landmarks.length) || 0;
+      metaLbl.textContent = isCity && city3d
+        ? `${loc(city3d, 'name').toUpperCase()} · ${hub.open3DShort || '3D'}${lmsCount ? ` (${lmsCount})` : ''}`
+        : (hub.mapBarCountry || hub.mapMetaCountry);
     }
 
     updateMap3DButtonsText();
 
-    const fireBtn = document.getElementById('btn-toggle-fire');
-    const orbitBtn = document.getElementById('btn-orbit-3d');
-    if (fireBtn) fireBtn.hidden = !isCity;
-    if (orbitBtn) orbitBtn.hidden = !isCity;
-    renderHome3DPreviewBar();
+    if (PAGE_TYPE === 'city') {
+      const fireBtn = document.getElementById('btn-toggle-fire');
+      const orbitBtn = document.getElementById('btn-orbit-3d');
+      if (fireBtn) fireBtn.hidden = false;
+      if (orbitBtn) orbitBtn.hidden = false;
+    } else {
+      renderHubInspector();
+    }
   }
 
   function setBoardCardHover(cityId) {
-    document.querySelectorAll('.city-card--hub').forEach((card) => {
-      card.classList.toggle('is-hovered', Boolean(cityId && card.getAttribute('data-select-city') === cityId));
+    document.querySelectorAll('#calendar-ribbon .cal-tile').forEach((tile) => {
+      tile.classList.toggle('is-hovered', Boolean(cityId && tile.getAttribute('data-select-city') === cityId));
     });
   }
 
@@ -497,8 +477,6 @@
         renderLandmarksDock();
         if (PAGE_TYPE === 'city') {
           renderLandmarkInspector(landmarkId);
-        } else {
-          renderHome3DPreviewBar();
         }
       },
       onSelectCityFromCountry: (cityId, want3D = false) => {
@@ -540,14 +518,19 @@
     const target = getActive3DCity(cityId);
     if (!target) return Promise.resolve();
     return ensureMapEngineLoaded().then(() => {
+      const lms = (target.cityMap && target.cityMap.landmarks) || [];
+      const firstId = (lms[0] && lms[0].id) || null;
       state.activeCityId = target.id;
       state.active3DCityId = target.id;
-      state.activeLandmarkId = null;
-      syncMapToolbarUI('city', target.id);
-      renderLandmarksDock();
+      state.activeLandmarkId = firstId;
       if (state.dioramaStage) {
         state.dioramaStage.whooshToCity(target.id);
+        if (firstId && state.dioramaStage.setActiveLandmarkPin) {
+          state.dioramaStage.setActiveLandmarkPin(firstId);
+        }
       }
+      syncMapToolbarUI('city', target.id);
+      renderLandmarksDock();
     });
   }
 
@@ -567,8 +550,6 @@
       }
       if (PAGE_TYPE === 'city') {
         renderLandmarkInspector(lm.id);
-      } else {
-        renderHome3DPreviewBar();
       }
     });
   }
@@ -715,113 +696,197 @@
     if (visible.length && !visible.some((c) => c.id === state.activeCityId)) {
       selectCity(visible[0].id, { syncForm: true, flyToCity: false, scrollTab: false });
     } else {
-      renderCityCards();
+      renderCalendarRibbon(false);
+      renderHubInspector();
     }
   }
 
-  function renderMobileCityTabs(scrollIntoView = false) {
-    const tabsEl = document.getElementById('mobile-city-tabs');
-    if (!tabsEl) return;
-
-    tabsEl.innerHTML = getVisibleCities()
-      .map((city) => {
-        const isActive = city.id === state.activeCityId;
-        const mon = getCityShortMonth(city.id);
-        const trk = getTrack(city.trackId);
-        return `
-        <button type="button"
-          role="tab"
-          aria-selected="${isActive ? 'true' : 'false'}"
-          class="mobile-city-tab ${isActive ? 'is-active' : ''}"
-          style="--tab-accent: ${city.accentColor}"
-          data-select-city="${city.id}">
-          <span class="mobile-city-tab__num">${trk.symbol} ${city.issueNo}</span>
-          <span class="mobile-city-tab__name">${loc(city, 'name')}</span>
-          <span class="mobile-city-tab__mon">${mon}</span>
-        </button>`;
-      })
-      .join('');
-
-    if (scrollIntoView) {
-      const activeBtn = tabsEl.querySelector('.mobile-city-tab.is-active');
-      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
-        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
+  function scrollCalendarTileIntoView(tile) {
+    if (!tile || typeof tile.scrollIntoView !== 'function') return;
+    try {
+      tile.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest', container: 'nearest' });
+    } catch {
+      tile.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
     }
   }
 
-  function renderMobileActiveCityCard() {
-    const wrap = document.getElementById('mobile-active-city');
-    if (!wrap) return;
-    const city = getActiveCity();
-    if (!city) return;
-    const trk = getTrack(city.trackId);
-    const v3 = DATA.i18n[state.lang].v3;
+  function renderCalendarRibbon(scrollIntoView = false) {
+    const ribbon = document.getElementById('calendar-ribbon');
+    if (!ribbon) return;
 
-    const statusClass =
-      city.status === 'active' ? 'is-active-status' : city.status === 'forming' ? 'is-forming-status' : '';
-    const reserveLbl = { en: 'Pre-Register', de: 'Vormerken', ru: 'Предзапись', ua: 'Передзапис' }[state.lang];
-
-    wrap.innerHTML = `
-      <article class="mobile-active-card" style="--card-accent: ${city.accentColor}">
-        <div class="mobile-active-card__head">
-          <span class="track-pill track-pill--sm" style="--pill-accent: ${trk.accentColor}">${trk.symbol} ${loc(trk, 'name')}</span>
-          <span class="city-card__status ${statusClass}">${loc(city, 'statusLabel')}</span>
-        </div>
-        <span class="mono-label mobile-active-card__issue">${fmtIssue(city.issueNo)} · ${loc(city, 'dates')}</span>
-        <h3 class="mobile-active-card__title">${loc(city, 'name')}: ${loc(city, 'title')}</h3>
-        <p class="mobile-active-card__sub">${loc(city, 'subtitle')}</p>
-        <div class="mobile-active-card__actions">
-          <a href="${cityPageUrl(city.id)}" class="btn btn--primary mobile-active-card__btn">${v3.enterCityBtn}</a>
-          ${city.has3DMap ? `<button type="button" class="btn btn--outline mobile-active-card__btn" data-preview-3d="${city.id}">3D →</button>` : ''}
-          <button type="button" class="btn btn--outline mobile-active-card__btn" data-prefill-city="${city.id}">${reserveLbl}</button>
-        </div>
-      </article>`;
-  }
-
-  function renderCityCards() {
-    const container = document.getElementById('city-cards');
-    const v3 = DATA.i18n[state.lang].v3;
-    if (container) {
-      container.innerHTML = getVisibleCities()
+    const existingTiles = ribbon.querySelectorAll('.cal-tile[data-select-city]');
+    if (existingTiles.length === DATA.cities.length) {
+      existingTiles.forEach((tile) => {
+        const cid = tile.getAttribute('data-select-city');
+        const trkId = tile.getAttribute('data-city-track');
+        const isActive = cid === state.activeCityId;
+        const isDimmed = state.activeTrack !== 'all' && trkId !== state.activeTrack;
+        tile.classList.toggle('is-active', isActive);
+        tile.classList.toggle('is-dimmed-track', isDimmed);
+        tile.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tile.setAttribute('tabindex', isActive ? '0' : '-1');
+      });
+    } else {
+      ribbon.innerHTML = DATA.cities
         .map((city) => {
           const isActive = city.id === state.activeCityId;
-          const trk = getTrack(city.trackId);
-          const statusClass =
-            city.status === 'active' ? 'is-active-status' : city.status === 'forming' ? 'is-forming-status' : '';
-          const previewBtn = city.has3DMap
-            ? `<button type="button" class="city-card__3d-btn" data-preview-3d="${city.id}">3D →</button>`
-            : '';
-
+          const isWait = city.status === 'waitlist';
+          const isDimmed = state.activeTrack !== 'all' && city.trackId !== state.activeTrack;
           return `
-          <div class="city-card city-card--hub ${isActive ? 'is-active' : ''}"
-            style="--card-accent: ${city.accentColor}"
+          <button type="button"
+            id="cal-tab-${city.id}"
+            role="tab"
+            aria-selected="${isActive ? 'true' : 'false'}"
+            tabindex="${isActive ? '0' : '-1'}"
+            class="cal-tile ${isActive ? 'is-active' : ''} ${isWait ? 'is-waitlist' : ''} ${isDimmed ? 'is-dimmed-track' : ''}"
+            style="--tile-accent: ${city.accentColor}"
             data-select-city="${city.id}"
-            data-city-track="${city.trackId}"
-            tabindex="0">
-            <span class="city-card__issue">${fmtIssue(city.issueNo)}</span>
-            <div class="city-card__main">
-              <div class="city-card__top">
-                <strong class="city-card__name">${loc(city, 'name')}</strong>
-                <span class="city-card__dates">${loc(city, 'dates')}</span>
-              </div>
-              <span class="track-pill track-pill--sm" style="--pill-accent: ${trk.accentColor}">${trk.symbol} ${loc(trk, 'name')}</span>
-              <p class="city-card__theme">${loc(city, 'title')}</p>
-              <div class="city-card__foot">
-                <span class="city-card__status ${statusClass}">${loc(city, 'statusLabel')}</span>
-                <div class="city-card__actions">
-                  ${previewBtn}
-                  <a href="${cityPageUrl(city.id)}" class="city-card__enter-link" data-city-link>${v3.enterCityBtn}</a>
-                </div>
-              </div>
-            </div>
-          </div>`;
+            data-city-track="${city.trackId}">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">${loc(city, 'calMonth') || getCityShortMonth(city.id)}</span>
+              <span class="cal-tile__issue">${fmtIssue(city.issueNo)}</span>
+            </span>
+            <span class="cal-tile__city">${loc(city, 'name')}</span>
+            <span class="cal-tile__dates">${loc(city, 'calDates') || ''}</span>
+          </button>`;
         })
         .join('');
     }
 
-    renderMobileCityTabs(false);
-    renderMobileActiveCityCard();
+    if (scrollIntoView) {
+      const activeTile = ribbon.querySelector('.cal-tile[aria-selected="true"]');
+      scrollCalendarTileIntoView(activeTile);
+    }
+  }
+
+  function renderHubInspector() {
+    const panel = document.getElementById('hub-inspector');
+    if (!panel) return;
+    const v3 = DATA.i18n[state.lang].v3;
+    const hub = DATA.i18n[state.lang].hub;
+
+    if (PAGE_TYPE === 'home' && state.mapView === 'city') {
+      const city3d = getActive3DCity();
+      const landmarks = (city3d && city3d.cityMap && city3d.cityMap.landmarks) || [];
+      const lm = landmarks.find((l) => l.id === state.activeLandmarkId) || landmarks[0];
+      if (city3d && lm) {
+        const trk3d = getTrack(city3d.trackId);
+        const shortMap = window.HAMBURG_SHORT_LANDMARK_NAMES || {};
+        const secTitles = {
+          ru: ['Архитектура и история места', 'Философская практика на месте', 'Ключевые артефакты локации'],
+          ua: ['Архітектура та історія місця', 'Філософська практика на місці', 'Ключові артефакти локації'],
+          de: ['Architektur & Ortsgeschichte', 'Philosophische Praxis vor Ort', 'Zentrale Artefakte'],
+          en: ['Architecture & Site History', 'On-Site Philosophical Practice', 'Key Site Artifacts']
+        }[state.lang];
+        const prevLbl = { ru: 'Предыдущая точка', ua: 'Попередня точка', de: 'Vorherige Station', en: 'Previous stop' }[state.lang];
+        const nextLbl = { ru: 'Следующая точка', ua: 'Наступна точка', de: 'Nächste Station', en: 'Next stop' }[state.lang];
+
+        panel.classList.add('is-3d-mode');
+        panel.setAttribute('aria-labelledby', `cal-tab-${city3d.id}`);
+        panel.style.setProperty('--card-accent', city3d.accentColor);
+        panel.style.setProperty('--trk-accent', trk3d.accentColor);
+
+        const chipsHtml = landmarks
+          .map((s) => {
+            const isActive = s.id === lm.id;
+            const sName =
+              (shortMap[s.id] && shortMap[s.id][state.lang]) ||
+              loc(s, 'name').split('(')[0].split('—')[0].trim();
+            return `
+              <button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" class="dock-chip ${isActive ? 'is-active' : ''}" data-dock-landmark="${s.id}">
+                <span>${s.num}</span> ${sName}
+              </button>`;
+          })
+          .join('');
+
+        const historyTxt = loc(lm, 'history') || loc(lm, 'concept');
+        const practiceTxt = loc(lm, 'practice') || '';
+        const artifactsTxt = loc(lm, 'artifacts') || '';
+
+        panel.innerHTML = `
+          <div class="hub-ins3d">
+            <div class="hub-ins3d__top">
+              <span class="mono-label">${lm.num} · ${(loc(lm, 'day') || loc(city3d, 'name')).toUpperCase()}</span>
+              <div class="inspector-nav">
+                <button type="button" class="dialog-icon-btn" data-home-step-lm="-1" aria-label="${prevLbl}">←</button>
+                <button type="button" class="dialog-icon-btn" data-home-step-lm="1" aria-label="${nextLbl}">→</button>
+              </div>
+            </div>
+            <div class="hub-ins3d__stops" role="tablist" aria-label="${loc(city3d, 'name')} 3D">${chipsHtml}</div>
+            <div class="hub-ins3d__body">
+              <div class="map-overlay__hero">
+                ${lm.img ? `<img src="${asset(lm.img)}" alt="${loc(lm, 'name')}" data-lightbox-src="${lm.img}" />` : ''}
+                <div>
+                  <h4 class="map-overlay__title">${loc(lm, 'name')}</h4>
+                  <span class="map-overlay__addr">${lm.address || ''}</span>
+                </div>
+              </div>
+              <div class="map-overlay__section">
+                <h5>${secTitles[0]}</h5>
+                <p>${historyTxt}</p>
+              </div>
+              ${practiceTxt ? `<div class="map-overlay__section"><h5>${secTitles[1]}</h5><p>${practiceTxt}</p></div>` : ''}
+              ${artifactsTxt ? `<div class="map-overlay__artifacts"><strong>${secTitles[2]}:</strong><br/>${artifactsTxt}</div>` : ''}
+            </div>
+            <div class="hub-ins3d__foot">
+              <a href="${cityPageUrl(city3d.id)}" class="btn btn--primary hub-inspector__primary" data-city-link>${v3.enterCityBtn}</a>
+              <button type="button" class="btn btn--outline hub-inspector__secondary" data-home-back-country>${hub.backToMapShort || hub.backToCountry}</button>
+            </div>
+          </div>`;
+        return;
+      }
+    }
+
+    panel.classList.remove('is-3d-mode');
+    const city = getActiveCity();
+    if (!city) return;
+    const trk = getTrack(city.trackId);
+    const facts = hub.inspectorFacts || {};
+    const statusClass =
+      city.status === 'active' ? 'is-active-status' : city.status === 'forming' ? 'is-forming-status' : '';
+    const issueBadge =
+      city.status === 'waitlist'
+        ? `${fmtIssue(city.issueNo)} · ${facts.waitBadge || 'WAITLIST'}`
+        : `${fmtIssue(city.issueNo)} · ${loc(city, 'calMonth') || getCityShortMonth(city.id)} ${facts.yearSuffix || '2027'}`;
+
+    panel.setAttribute('aria-labelledby', `cal-tab-${city.id}`);
+    panel.style.setProperty('--card-accent', city.accentColor);
+    panel.style.setProperty('--trk-accent', trk.accentColor);
+
+    panel.innerHTML = `
+      <div class="hub-inspector__body">
+        <div class="hub-inspector__meta">
+          <span class="hub-inspector__issue mono-label">${issueBadge}</span>
+          <span class="city-card__status ${statusClass}">${loc(city, 'statusLabel')}</span>
+        </div>
+        <span class="track-pill track-pill--sm" style="--pill-accent: ${trk.accentColor}">${trk.symbol} ${loc(trk, 'name')}</span>
+        <h3 class="hub-inspector__city">${loc(city, 'name')}</h3>
+        <p class="hub-inspector__theme">${loc(city, 'title')}</p>
+        <p class="hub-inspector__sub">${loc(city, 'subtitle')}</p>
+        <dl class="hub-inspector__facts">
+          <div class="hub-fact">
+            <dt class="mono-label">${facts.dates || 'Dates'}</dt>
+            <dd>${formatInspectorShortDate(city)}</dd>
+          </div>
+          <div class="hub-fact">
+            <dt class="mono-label">${facts.format || 'Format'}</dt>
+            <dd>${formatDaysCount(city.durationDays)}</dd>
+          </div>
+          <div class="hub-fact">
+            <dt class="mono-label">${facts.group || 'Group'}</dt>
+            <dd>${facts.groupVal || '6–12'}</dd>
+          </div>
+        </dl>
+        <div class="hub-inspector__actions">
+          <a href="${cityPageUrl(city.id)}" class="btn btn--primary hub-inspector__primary" data-city-link>${v3.enterCityBtn}</a>
+          <button type="button" class="btn btn--outline hub-inspector__secondary" data-prefill-city="${city.id}">${facts.preReg || hub.reserveBtn}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderHomeHub() {
+    renderCalendarRibbon(false);
+    renderHubInspector();
     updateMobileStickyCta();
   }
 
@@ -2043,10 +2108,35 @@
     }
   }
 
-  function scrollToRegistrationForm(flashPrefill = false) {
+  let registrationScrollId = 0;
+
+  function scrollIntoViewAsync(element, options) {
+    const result = element.scrollIntoView(options);
+    if (result instanceof Promise) return result;
+    return new Promise((resolve) => {
+      let timerId;
+      const finish = () => {
+        clearTimeout(timerId);
+        window.removeEventListener('scrollend', finish);
+        window.removeEventListener('scroll', onScroll);
+        resolve();
+      };
+      const onScroll = () => {
+        clearTimeout(timerId);
+        timerId = setTimeout(finish, 120);
+      };
+      window.addEventListener('scrollend', finish, { once: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      timerId = setTimeout(finish, 140);
+    });
+  }
+
+  async function scrollToRegistrationForm(flashPrefill = false) {
     const target = document.getElementById('ticket-section');
     if (!target) return;
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const scrollId = ++registrationScrollId;
+    await scrollIntoViewAsync(target, { behavior: 'smooth', block: 'start' });
+    if (scrollId !== registrationScrollId) return;
     if (flashPrefill) {
       const fCity = document.getElementById('f-city');
       const aside = document.getElementById('ticket-preview-aside');
@@ -2057,10 +2147,8 @@
         el.classList.add('is-prefill-flash');
       });
     }
-    setTimeout(() => {
-      const nameInput = document.getElementById('f-name');
-      if (nameInput) nameInput.focus({ preventScroll: true });
-    }, 450);
+    const nameInput = document.getElementById('f-name');
+    if (nameInput) nameInput.focus({ preventScroll: true });
   }
 
   async function submitFahrkarte() {
@@ -2151,11 +2239,8 @@
     const coordsEl = document.getElementById('map-active-coords');
     if (coordsEl) coordsEl.textContent = city.coords;
 
-    const primaryCardBtn = document.getElementById('tariff-primary-cta');
-    if (primaryCardBtn) primaryCardBtn.textContent = formatTariffPrimaryCta(city);
-
-    renderCityCards();
-    if (scrollTab) renderMobileCityTabs(true);
+    renderHomeHub();
+    if (scrollTab) renderCalendarRibbon(true);
 
     if (city.has3DMap) {
       state.active3DCityId = cityId;
@@ -2207,16 +2292,16 @@
       });
     }
 
-    const btnBack = document.getElementById('btn-back-country');
-    const homeBackBtn = document.getElementById('home-3d-back-btn');
-    if (btnBack) btnBack.addEventListener('click', () => flyToGermanyMacro());
-    if (homeBackBtn) homeBackBtn.addEventListener('click', () => flyToGermanyMacro());
-
-    const btnZoom = document.getElementById('btn-zoom-city');
-    if (btnZoom) {
-      btnZoom.addEventListener('click', () => {
-        const target3D = state.active3DCityId || 'stuttgart';
-        selectCity(target3D, { syncForm: true, flyToCity: true, scrollTab: true });
+    const home3dToggle = document.getElementById('btn-home-3d-toggle');
+    if (home3dToggle) {
+      home3dToggle.addEventListener('click', () => {
+        if (state.mapView === 'city') {
+          flyToGermanyMacro();
+        } else {
+          const cur = getActiveCity();
+          const targetId = cur && cur.has3DMap ? cur.id : state.active3DCityId || 'stuttgart';
+          selectCity(targetId, { syncForm: true, flyToCity: true, scrollTab: true });
+        }
       });
     }
 
@@ -2226,6 +2311,7 @@
         if (state.dioramaStage && state.dioramaStage.toggleFireLayer) {
           const isOn = state.dioramaStage.toggleFireLayer();
           fireBtn.classList.toggle('is-active', isOn);
+          fireBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         }
       });
     }
@@ -2245,30 +2331,42 @@
     const tlAuto = document.getElementById('btn-timeloop-auto');
     if (tlAuto) tlAuto.addEventListener('click', () => toggleTimeLoopAuto());
 
-    // Bidirectional hover sync between Home Departure Board & Germany Map
-    const cardsHost = document.getElementById('city-cards');
-    if (cardsHost) {
-      cardsHost.addEventListener('mouseover', (e) => {
-        const card = e.target.closest('.city-card--hub');
-        if (card && state.dioramaStage && state.dioramaStage.setHoveredCity) {
-          state.dioramaStage.setHoveredCity(card.getAttribute('data-select-city'));
+    // Bidirectional hover sync + roving-tabindex ArrowLeft/ArrowRight/Home/End keyboard navigation on Calendar Ribbon
+    const calRibbon = document.getElementById('calendar-ribbon');
+    if (calRibbon) {
+      calRibbon.addEventListener('mouseover', (e) => {
+        const tile = e.target.closest('.cal-tile');
+        if (tile && state.dioramaStage && state.dioramaStage.setHoveredCity) {
+          state.dioramaStage.setHoveredCity(tile.getAttribute('data-select-city'));
         }
       });
-      cardsHost.addEventListener('mouseout', (e) => {
-        const card = e.target.closest('.city-card--hub');
-        if (!card) return;
-        const related = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.city-card--hub') : null;
-        if (related !== card && state.dioramaStage && state.dioramaStage.setHoveredCity) {
+      calRibbon.addEventListener('mouseout', (e) => {
+        const tile = e.target.closest('.cal-tile');
+        if (!tile) return;
+        const related = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest('.cal-tile') : null;
+        if (related !== tile && state.dioramaStage && state.dioramaStage.setHoveredCity) {
           state.dioramaStage.setHoveredCity(related ? related.getAttribute('data-select-city') : null);
         }
       });
-      cardsHost.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter' && e.key !== ' ') return;
-        const card = e.target.closest('.city-card--hub');
-        if (!card) return;
-        if (e.target !== card && e.target.closest('a, button')) return;
+      calRibbon.addEventListener('keydown', (e) => {
+        const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+        if (!keys.includes(e.key)) return;
+        const tiles = Array.from(calRibbon.querySelectorAll('.cal-tile[data-select-city]'));
+        const curIdx = tiles.indexOf(e.target.closest('.cal-tile'));
+        if (curIdx === -1 || !tiles.length) return;
         e.preventDefault();
-        selectCity(card.getAttribute('data-select-city'), { syncForm: true, flyToCity: false, scrollTab: false });
+        let nextIdx = curIdx;
+        if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % tiles.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tiles.length) % tiles.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tiles.length - 1;
+        const nextTile = tiles[nextIdx];
+        const nextCityId = nextTile.getAttribute('data-select-city');
+        if (state.activeTrack !== 'all' && nextTile.getAttribute('data-city-track') !== state.activeTrack) {
+          setTrackLens('all');
+        }
+        selectCity(nextCityId, { syncForm: true, flyToCity: false, scrollTab: true });
+        nextTile.focus();
       });
     }
 
@@ -2299,28 +2397,33 @@
         return;
       }
 
+      const homeStepBtn = e.target.closest('[data-home-step-lm]');
+      if (homeStepBtn) {
+        const delta = parseInt(homeStepBtn.getAttribute('data-home-step-lm'), 10) || 1;
+        stepLandmarkInspector(delta);
+        return;
+      }
+
+      if (e.target.closest('[data-home-back-country]')) {
+        flyToGermanyMacro();
+        return;
+      }
+
       const selectOnly = e.target.closest('[data-select-city]');
       if (selectOnly) {
-        const fromTab = selectOnly.classList.contains('mobile-city-tab');
-        selectCity(selectOnly.getAttribute('data-select-city'), { syncForm: true, flyToCity: false, scrollTab: fromTab });
+        const cid = selectOnly.getAttribute('data-select-city');
+        const trkId = selectOnly.getAttribute('data-city-track');
+        if (state.activeTrack !== 'all' && trkId && trkId !== state.activeTrack) {
+          setTrackLens('all');
+        }
+        const fromTile = selectOnly.classList.contains('cal-tile');
+        selectCity(cid, { syncForm: true, flyToCity: false, scrollTab: fromTile });
         return;
       }
 
       const prefillBtn = e.target.closest('[data-prefill-city]');
       if (prefillBtn) {
         selectCity(prefillBtn.getAttribute('data-prefill-city'), { syncForm: true, flyToCity: false });
-        scrollToRegistrationForm(true);
-        return;
-      }
-
-      const pickCardBtn = e.target.closest('[data-pick-card]');
-      if (pickCardBtn) {
-        const cardId = pickCardBtn.getAttribute('data-pick-card');
-        if (cardId === 'full') {
-          const cur = getActiveCity();
-          const targetId = cur && cur.status === 'active' ? cur.id : 'stuttgart';
-          selectCity(targetId, { syncForm: true, flyToCity: false });
-        }
         scrollToRegistrationForm(true);
         return;
       }
@@ -2635,7 +2738,8 @@
     setAccentColor(getActiveCity().accentColor);
     initLazyMapObserver();
     if (PAGE_TYPE === 'home') {
-      renderCityCards();
+      renderHomeHub();
+      updateMap3DButtonsText();
     } else {
       renderStuttgartTimeNode('n1');
       if (document.getElementById('berlin-veil')) {

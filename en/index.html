@@ -18,8 +18,8 @@
   <meta property="og:image" content="https://dagrosimo.github.io/retreat/media/stuttgart/st-09-thorvaldsen-monument.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141311'/><text x='16' y='21' font-family='Georgia,serif' font-size='14' font-weight='bold' fill='%23F3EFE6' text-anchor='middle'>SG</text></svg>" />
-  <link rel="stylesheet" href="../vendor/fonts/fonts.css?v=32" />
-  <link rel="stylesheet" href="../styles.css?v=32" />
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css?v=44" />
+  <link rel="stylesheet" href="../styles.css?v=44" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -401,216 +401,204 @@
         <div class="section-head">
           <p class="eyebrow" id="hub-eyebrow">ROUTE CARTOGRAPHY · 2027</p>
           <h2 class="section-title" id="hub-title">2027 Atlas of Routes &amp; Live 3D Previews</h2>
-          <p class="section-lead" id="hub-lead">Browse all 7 German 2027 destinations plus our Vienna special route (Waitlist, no 2027 dates) on the atlas and departure board. Live 3D street previews and full curatorial dossiers are ready for Stuttgart, Hamburg, Berlin, Frankfurt, Düsseldorf, and Vienna.</p>
         </div>
 
-        <!-- 3-Way Conceptual Track Lens Switcher -->
-        <div class="track-lens-bar" id="track-lens-bar" role="tablist" aria-label="Curatorial tracks">
-          <button type="button" class="track-lens-btn is-active" data-track-lens="all">All Routes · 2027 (8)</button><button type="button" class="track-lens-btn" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym">◆</span> Writers &amp; Philosophers (1)</button><button type="button" class="track-lens-btn" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym">●</span> Artists &amp; Photographers (7)</button>
-        </div>
-        <div class="track-manifesto-banner" id="track-manifesto-banner" hidden>
-          <p id="track-manifesto-text"></p>
-          <span class="mono-label" id="track-future-note"></span>
-        </div>
-
-        <!-- Mobile Horizontal City Tabs right above Map -->
-        <div class="mobile-city-tabs" id="mobile-city-tabs" role="tablist" aria-label="2027 Cities"></div>
-
-        <div class="hub-grid">
-          <div class="map-frame map-frame--sticky" id="map-frame" data-lazy-map="1" data-asset-ver="32">
-            <div class="map-frame__meta">
-              <span class="mono-label" id="map-meta-label">GERMANY (16 STATES) &amp; VIENNA EXTENSION</span>
-              <span class="mono-label" id="map-active-coords">48°46′N · 09°11′E</span>
-            </div>
-
-            <div class="map3d-toolbar">
-              <div class="map3d-toolbar__left">
-                <button type="button" class="pill-btn is-active" id="btn-back-country">← Back to Germany &amp; Austria Map</button>
-                <button type="button" class="pill-btn" id="btn-zoom-city">Stuttgart 3D</button>
+        <div class="hub-grid hub-grid--atlas">
+          <div class="map-frame map-frame--atlas" id="map-frame" data-lazy-map="1" data-asset-ver="44">
+            <div class="map-frame__bar">
+              <div class="map-frame__bar-info">
+                <span class="mono-label map-frame__bar-title" id="map-meta-label">GERMANY &amp; AUSTRIA · 2027</span>
+                <span class="mono-label map-frame__bar-coords" id="map-active-coords">48°46′N · 09°11′E</span>
               </div>
-              <div class="map3d-toolbar__right">
-                <button type="button" class="pill-btn is-active" id="btn-toggle-fire" hidden>Altstadt 1738</button>
-                <button type="button" class="pill-btn" id="btn-orbit-3d" hidden>↻ Orbit</button>
+              <div class="map-frame__bar-actions">
+                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">Stuttgart · 3D Preview →</button>
               </div>
             </div>
 
-            <div class="map3d-stage" id="map3d-stage">
+            <div class="map3d-stage map3d-stage--home" id="map3d-stage">
               <div class="maplibre-canvas" id="maplibre-canvas" role="region" aria-label="Interactive Germany and 3D City Map"></div>
-            </div>
-
-            <div class="home-3d-bar" id="home-3d-preview-bar" hidden>
-              <span class="mono-label home-3d-bar__stop" id="home-3d-stop-label"></span>
-              <div class="home-3d-bar__actions">
-                <button type="button" class="pill-btn" id="home-3d-back-btn">← Back to Germany &amp; Austria Map</button>
-                <a href="../en/stuttgart/" class="btn btn--primary home-3d-bar__link" id="home-3d-city-link">Open City Page →</a>
-              </div>
             </div>
 
             <div class="map-zoom-bar">
               <span class="map-legend">
                 <span class="legend-item"><i class="dot" style="background:#7A2E3A"></i> <span id="legend-active">Writers &amp; Philosophers</span></span>
                 <span class="legend-item"><i class="dot" style="background:#C23B1A"></i> <span id="legend-forming">Artists &amp; Photographers</span></span>
-                <span class="legend-item"><i class="dot dot--wait"></i> <span id="legend-wait">3D Preview: Stuttgart · Hamburg · Berlin · Frankfurt · Düsseldorf</span></span>
+                <span class="legend-item"><i class="dot dot--wait"></i> <span id="legend-wait">Waitlist</span></span>
               </span>
             </div>
           </div>
 
-          <!-- Mobile Live Active City Card directly under map -->
-          <div class="mobile-active-city" id="mobile-active-city" aria-live="polite"></div>
+          <!-- Right Column: Compact 2x4 Calendar Grid + Style A Dossier / Live 3D Landmarks Inspector -->
+          <div class="hub-right-stack">
+            <div class="cal-ribbon-wrap">
+              <div class="right-cal-head">
+                <span class="mono-label" id="cal-ribbon-title">2027 EXPEDITION CALENDAR</span>
+                <span class="mono-label" id="board-threshold">GROUP: 6–12 GUESTS</span>
+              </div>
+              <div class="cal-ribbon" id="calendar-ribbon" role="tablist" aria-label="2027 Expedition Calendar">
 
-          <!-- Desktop 7-City Departure Board with direct links into each City Page -->
-          <div class="board-column">
-            <div class="board-header">
-              <span class="mono-label" id="board-title">2027 DEPARTURE BOARD (ABFAHRTSTAFEL)</span>
-              <span class="mono-label" id="board-threshold">GROUP: 6–12 GUESTS</span>
-            </div>
-            <div class="city-cards" id="city-cards">
-
-              <div class="city-card city-card--hub is-active" style="--card-accent: #7A2E3A" data-select-city="stuttgart" data-city-track="writers" tabindex="0">
-                <span class="city-card__issue">№01</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Stuttgart</strong>
-                    <span class="city-card__dates">Jan 28–31, 2027 (Thu–Sun)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #7A2E3A">◆ Writers &amp; Philosophers</span>
-                  <p class="city-card__theme">Literary Stuttgart: Enlightenment, Romanticism &amp; Revolution of Spirit</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">PRE-REG OPEN · 6–12 GUESTS</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="stuttgart">3D →</button>
-                      <a href="../en/stuttgart/" class="city-card__enter-link" data-city-link>Open City Page →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #C23B1A" data-select-city="hamburg" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№02</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Hamburg</strong>
-                    <span class="city-card__dates">Feb 25–28, 2027 (Thu–Sun)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Artists &amp; Photographers</span>
-                  <p class="city-card__theme">Runge’s Light and the Ruins of Old Hamburg</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">PRE-REG OPEN · 6–12 GUESTS</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="hamburg">3D →</button>
-                      <a href="../en/hamburg/" class="city-card__enter-link" data-city-link>Open City Page →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #3B5B6D" data-select-city="dresden" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№03</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Dresden</strong>
-                    <span class="city-card__dates">Mar 26–29, 2027 (Fri–Mon)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Artists &amp; Photographers</span>
-                  <p class="city-card__theme">Metaphysics of Fog and the Romanticism of Ruins</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-forming-status">PRE-REG · FRI–MON</span>
-                    <div class="city-card__actions">
-                      
-                      <a href="../en/dresden/" class="city-card__enter-link" data-city-link>Open City Page →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #2C4A52" data-select-city="berlin" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№04</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Berlin</strong>
-                    <span class="city-card__dates">Apr 23–27, 2027 (Fri–Tue · 4 Days + Day 5 AM)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Artists &amp; Photographers</span>
-                  <p class="city-card__theme">The Granite Bowl in Sacred and Profane Reality</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">PRE-REG OPEN · 6–12 GUESTS</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="berlin">3D →</button>
-                      <a href="../en/berlin/" class="city-card__enter-link" data-city-link>Open City Page →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #6E2B35" data-select-city="frankfurt" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№05</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Frankfurt</strong>
-                    <span class="city-card__dates">May 28 – Jun 1, 2027 (Fri–Tue · 5 Days)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Artists &amp; Photographers</span>
-                  <p class="city-card__theme">Nazarenes, Biedermeier &amp; Rothschilds: Frankfurt on the Eve of 1848</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">PRE-REG OPEN · 6–12 GUESTS</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="frankfurt">3D →</button>
-                      <a href="../en/frankfurt/" class="city-card__enter-link" data-city-link>Open City Page →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #9A6B26" data-select-city="munich" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№06</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Munich</strong>
-                    <span class="city-card__dates">Jun 25–29, 2027 (Fri–Tue · 5 Days)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Artists &amp; Photographers</span>
-                  <p class="city-card__theme">Munich in Three Realities: Ludwig I, the Nazarenes &amp; Spitzweg</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">PRE-REG OPEN · 6–12 GUESTS</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="munich">3D →</button>
-                      <a href="../en/munich/" class="city-card__enter-link" data-city-link>Open City Page →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #3C5A4B" data-select-city="dusseldorf" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№07</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Düsseldorf</strong>
-                    <span class="city-card__dates">Aug 27–29, 2027 (Fri–Sun · 3 Days)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Artists &amp; Photographers</span>
-                  <p class="city-card__theme">Inner Düsseldorf: How to Fill an Empty Space with Reality</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">PRE-REG OPEN · 6–12 GUESTS</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="dusseldorf">3D →</button>
-                      <a href="../en/dusseldorf/" class="city-card__enter-link" data-city-link>Open City Page →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #6E2B35" data-select-city="vienna" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">AT</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Vienna</strong>
-                    <span class="city-card__dates">Waitlist · Dates on Request (5 days)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Artists &amp; Photographers</span>
-                  <p class="city-card__theme">Hypnosis &amp; Order — Secrets of Viennese Biedermeier</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status ">WAITLIST ONLY · NO 2027 DATES · 6–12 GUESTS</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="vienna">3D →</button>
-                      <a href="../en/vienna/" class="city-card__enter-link" data-city-link>Open City Page →</a>
-                    </div>
-                  </div>
-                </div>
+          <button type="button"
+            id="cal-tab-stuttgart"
+            role="tab"
+            aria-selected="true"
+            tabindex="0"
+            class="cal-tile is-active"
+            style="--tile-accent: #7A2E3A"
+            data-select-city="stuttgart"
+            data-city-track="writers">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">JAN</span>
+              <span class="cal-tile__issue">№01</span>
+            </span>
+            <span class="cal-tile__city">Stuttgart</span>
+            <span class="cal-tile__dates">28–31</span>
+          </button>
+          <button type="button"
+            id="cal-tab-hamburg"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #C23B1A"
+            data-select-city="hamburg"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">FEB</span>
+              <span class="cal-tile__issue">№02</span>
+            </span>
+            <span class="cal-tile__city">Hamburg</span>
+            <span class="cal-tile__dates">25–28</span>
+          </button>
+          <button type="button"
+            id="cal-tab-dresden"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #3B5B6D"
+            data-select-city="dresden"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">MAR</span>
+              <span class="cal-tile__issue">№03</span>
+            </span>
+            <span class="cal-tile__city">Dresden</span>
+            <span class="cal-tile__dates">26–29</span>
+          </button>
+          <button type="button"
+            id="cal-tab-berlin"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #2C4A52"
+            data-select-city="berlin"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">APR</span>
+              <span class="cal-tile__issue">№04</span>
+            </span>
+            <span class="cal-tile__city">Berlin</span>
+            <span class="cal-tile__dates">23–27</span>
+          </button>
+          <button type="button"
+            id="cal-tab-frankfurt"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #6E2B35"
+            data-select-city="frankfurt"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">MAY</span>
+              <span class="cal-tile__issue">№05</span>
+            </span>
+            <span class="cal-tile__city">Frankfurt</span>
+            <span class="cal-tile__dates">28–Jun 1</span>
+          </button>
+          <button type="button"
+            id="cal-tab-munich"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #9A6B26"
+            data-select-city="munich"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">JUN</span>
+              <span class="cal-tile__issue">№06</span>
+            </span>
+            <span class="cal-tile__city">Munich</span>
+            <span class="cal-tile__dates">25–29</span>
+          </button>
+          <button type="button"
+            id="cal-tab-dusseldorf"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #3C5A4B"
+            data-select-city="dusseldorf"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">AUG</span>
+              <span class="cal-tile__issue">№07</span>
+            </span>
+            <span class="cal-tile__city">Düsseldorf</span>
+            <span class="cal-tile__dates">27–29</span>
+          </button>
+          <button type="button"
+            id="cal-tab-vienna"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile is-waitlist"
+            style="--tile-accent: #6E2B35"
+            data-select-city="vienna"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">WAITLIST</span>
+              <span class="cal-tile__issue">AT</span>
+            </span>
+            <span class="cal-tile__city">Vienna</span>
+            <span class="cal-tile__dates">on request</span>
+          </button>
               </div>
             </div>
+
+            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-stuttgart" aria-live="polite" style="--card-accent: #7A2E3A; --trk-accent: #7A2E3A">
+
+          <div class="hub-inspector__body">
+            <div class="hub-inspector__meta">
+              <span class="hub-inspector__issue mono-label">№01 · JAN 2027</span>
+              <span class="city-card__status is-active-status">PRE-REG OPEN · 6–12 GUESTS</span>
+            </div>
+            <span class="track-pill track-pill--sm" style="--pill-accent: #7A2E3A">◆ Writers &amp; Philosophers</span>
+            <h3 class="hub-inspector__city">Stuttgart</h3>
+            <p class="hub-inspector__theme">Literary Stuttgart: Enlightenment, Romanticism &amp; Revolution of Spirit</p>
+            <p class="hub-inspector__sub">From Joseph Süß Oppenheimer and Schubart through young Schiller’s escape, Hauff’s Romanticism, and 1848 barricades to Hegel’s dialectic and Eduard Mörike’s autumn loop</p>
+            <dl class="hub-inspector__facts">
+              <div class="hub-fact">
+                <dt class="mono-label">Dates</dt>
+                <dd>Jan 28–31</dd>
+              </div>
+              <div class="hub-fact">
+                <dt class="mono-label">Duration</dt>
+                <dd>4 days</dd>
+              </div>
+              <div class="hub-fact">
+                <dt class="mono-label">Group</dt>
+                <dd>6–12 guests</dd>
+              </div>
+            </dl>
+            <div class="hub-inspector__actions">
+              <a href="../en/stuttgart/" class="btn btn--primary hub-inspector__primary" data-city-link>Open City Page →</a>
+              <button type="button" class="btn btn--outline hub-inspector__secondary" data-prefill-city="stuttgart">Pre-Register</button>
+            </div>
+          </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -644,7 +632,6 @@
             <h3>Pre-Registration Without Payment</h3>
             <p>No payment is charged on this website. Once a minimum group of 6 forms, we confirm the program fee, seminar room schedule, and our hotel recommendation.</p>
           </article></div>
-        <p class="guarantee-callout" id="small-format-note">Guaranteed Even for 1–2 Guests: If a city forms 1–2 participants instead of 6–12, Sergii’s scheduled research trip still goes ahead—and we offer a private 3-hour museum walk and seminar over coffee.</p>
       </div>
     </section>
 
@@ -671,8 +658,8 @@
           </div>
           <div class="lecture-chronicle">
             <div class="lecture-chronicle__grid">
-              <img src="../media/sergii/sergii-studio-1.jpg?v=32" alt="Sergii Grygoryshyn, Ph.D." loading="lazy" />
-              <img src="../media/sergii/sergii-studio-2.jpg?v=32" alt="Sergii Grygoryshyn, Ph.D." loading="lazy" />
+              <img src="../media/sergii/sergii-studio-1.jpg?v=44" alt="Sergii Grygoryshyn, Ph.D." loading="lazy" />
+              <img src="../media/sergii/sergii-studio-2.jpg?v=44" alt="Sergii Grygoryshyn, Ph.D." loading="lazy" />
             </div>
             <span class="mono-label" id="lecture-caption">Sergii Grygoryshyn · Author &amp; Lead Scholar of the 2027 Expeditions</span>
           </div>
@@ -686,39 +673,8 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" id="tariffs-eyebrow">PRE-REGISTRATION · NO ONLINE PAYMENT</p>
-          <h2 class="section-title" id="tariffs-title">How It Works &amp; Pre-Registration</h2>
+          <h2 class="section-title" id="tariffs-title">Pre-Registration</h2>
         </div>
-
-        <div class="tariffs-grid tariffs-grid--two" id="tariffs-grid">
-          <article class="tariff-card tariff-card--featured">
-            <div>
-              <span class="mono-label">OPEN PRE-REGISTRATION · 3–5 DAYS</span>
-              <h3 class="tariff-card__name">Active Departures: Stuttgart (Jan) · Hamburg (Feb) · Berlin (Apr) · Frankfurt (May) · Düsseldorf (Aug)</h3>
-              <div class="tariff-card__price"><strong>Pre-Register</strong></div>
-              <p class="tariff-card__note">6–12 guests · 3, 4, or 5 days · fee confirmed once group forms</p>
-              <ul class="tariff-card__list">
-                <li>Private central conference room rented for morning and evening sessions</li><li>Author lectures, primary-source discussions &amp; printed route workbook</li><li>Officially registered museum &amp; literary-historical study visits</li><li>Recommended central hotel shared in advance for direct booking</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn--primary" id="tariff-primary-cta" data-pick-card="full">
-              Pre-Register for Stuttgart
-            </button>
-          </article>
-          <article class="tariff-card ">
-            <div>
-              <span class="mono-label">WAITLIST · DRESDEN · MUNICH · VIENNA</span>
-              <h3 class="tariff-card__name">Early List: Dresden · Munich · Vienna</h3>
-              <div class="tariff-card__price"><strong>Free Sign-Up</strong></div>
-              <p class="tariff-card__note">Dresden (Mar 2027), Munich (Jun 2027) &amp; Vienna Special Route (Waitlist, dates on request)</p>
-              <ul class="tariff-card__list">
-                <li>Register your interest in one or more cities on the 2027 route</li><li>Priority notification when enrollment opens for the city</li><li>Select preferred group language (EN / DE / RU / UA)</li><li>Priority spot among the 6–12 participants</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn--outline"  data-pick-card="waitlist">
-              Select City Below
-            </button>
-          </article></div>
-        <p class="included-note" id="included-note">No payment is charged on this website. Once a group of 6+ forms, Sergii Grygoryshyn reaches out with the confirmed fee for the 3–5-day program (lectures, rented conference hall, and museum visits) and shares our recommended seminar hotel for independent booking.</p>
         <div class="fahrkarte-wrap">
           <div class="fahrkarte-header">
             <div>
@@ -889,7 +845,7 @@
     </div>
   </dialog>
 
-  <script src="../data.js?v=32"></script>
-  <script src="../app.js?v=32"></script>
+  <script src="../data.js?v=44"></script>
+  <script src="../app.js?v=44"></script>
 </body>
 </html>

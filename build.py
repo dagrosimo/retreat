@@ -169,30 +169,6 @@ def render_ticket_section(
         "en": ["1 seat", "2 seats", "3–4 seats"],
     }[lang]
 
-    cards_html = ""
-    if not locked_city_id:
-        cards_items = "".join(
-            f"""
-          <article class="tariff-card {'tariff-card--featured' if idx == 0 else ''}">
-            <div>
-              <span class="mono-label">{esc(card['tag'])}</span>
-              <h3 class="tariff-card__name">{esc(card['name'])}</h3>
-              <div class="tariff-card__price"><strong>{esc(card['priceMain'])}</strong></div>
-              <p class="tariff-card__note">{esc(card['priceNote'])}</p>
-              <ul class="tariff-card__list">
-                {''.join(f'<li>{esc(feat)}</li>' for feat in card['features'])}
-              </ul>
-            </div>
-            <button type="button" class="btn {'btn--primary' if idx == 0 else 'btn--outline'}" {'id="tariff-primary-cta"' if idx == 0 else ''} data-pick-card="{esc(card['id'])}">
-              {esc(card['cta'])}
-            </button>
-          </article>"""
-            for idx, card in enumerate(tr["cards"])
-        )
-        cards_html = f"""
-        <div class="tariffs-grid tariffs-grid--two" id="tariffs-grid">{cards_items}</div>
-        <p class="included-note" id="included-note">{esc(tr['includedNote'])}</p>"""
-
     city_options = "".join(
         f'<option value="{esc(c["id"])}"{" selected" if c["id"] == default_city["id"] else ""}>'
         f'{esc(loc(c, "name", lang))} · {esc(loc(c, "dates", lang))}</option>'
@@ -209,7 +185,6 @@ def render_ticket_section(
           <p class="eyebrow" id="tariffs-eyebrow">{esc(tr['eyebrow'])}</p>
           <h2 class="section-title" id="tariffs-title">{esc(tr['title'])}</h2>
         </div>
-{cards_html}
         <div class="fahrkarte-wrap">
           <div class="fahrkarte-header">
             <div>
@@ -563,36 +538,72 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             f'<span class="track-lens-sym">{esc(t["symbol"])}</span> {esc(loc(t, "name", lang))} ({count})</button>'
         )
 
-    # City Departure Board (pre-rendered in static HTML with real <a> links + explicit 3D preview buttons!)
-    board_cards_html = ""
+    # 8-City Horizontal 2027 Calendar Ribbon + Initial Style A Inspector Card (pre-rendered SSR!)
+    cal_tiles_html = ""
     for idx, c in enumerate(cities):
-        trk = get_track(data, c["trackId"])
-        c_href = f"{root_prefix}{url_lang}/{c['id']}/"
-        status_cls = "is-active-status" if c["status"] == "active" else ("is-forming-status" if c["status"] == "forming" else "")
-        preview_btn = (
-            f'<button type="button" class="city-card__3d-btn" data-preview-3d="{esc(c["id"])}">3D →</button>'
-            if c.get("has3DMap")
-            else ""
-        )
-        board_cards_html += f"""
-              <div class="city-card city-card--hub {'is-active' if idx == 0 else ''}" style="--card-accent: {esc(c['accentColor'])}" data-select-city="{esc(c['id'])}" data-city-track="{esc(c['trackId'])}" tabindex="0">
-                <span class="city-card__issue">{esc(fmt_issue(c['issueNo']))}</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">{esc(loc(c, 'name', lang))}</strong>
-                    <span class="city-card__dates">{esc(loc(c, 'dates', lang))}</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
-                  <p class="city-card__theme">{esc(loc(c, 'title', lang))}</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status {status_cls}">{esc(loc(c, 'statusLabel', lang))}</span>
-                    <div class="city-card__actions">
-                      {preview_btn}
-                      <a href="{esc(c_href)}" class="city-card__enter-link" data-city-link>{esc(v3['enterCityBtn'])}</a>
-                    </div>
-                  </div>
-                </div>
-              </div>"""
+        is_first = idx == 0
+        is_wait = c["status"] == "waitlist"
+        cal_mon = loc(c, "calMonth", lang)
+        cal_dt = loc(c, "calDates", lang)
+        cal_tiles_html += f"""
+          <button type="button"
+            id="cal-tab-{esc(c['id'])}"
+            role="tab"
+            aria-selected="{'true' if is_first else 'false'}"
+            tabindex="{'0' if is_first else '-1'}"
+            class="cal-tile{' is-active' if is_first else ''}{' is-waitlist' if is_wait else ''}"
+            style="--tile-accent: {esc(c['accentColor'])}"
+            data-select-city="{esc(c['id'])}"
+            data-city-track="{esc(c['trackId'])}">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">{esc(cal_mon)}</span>
+              <span class="cal-tile__issue">{esc(fmt_issue(c['issueNo']))}</span>
+            </span>
+            <span class="cal-tile__city">{esc(loc(c, 'name', lang))}</span>
+            <span class="cal-tile__dates">{esc(cal_dt)}</span>
+          </button>"""
+
+    c0 = cities[0]
+    trk0 = get_track(data, c0["trackId"])
+    c0_href = f"{root_prefix}{url_lang}/{c0['id']}/"
+    c0_status_cls = "is-active-status" if c0["status"] == "active" else ("is-forming-status" if c0["status"] == "forming" else "")
+    facts = tr["hub"]["inspectorFacts"]
+    c0_short_dt = facts["waitDates"] if c0["status"] == "waitlist" else _short_date(loc(c0, "dates", lang))
+    c0_days_lbl = _format_days(int(c0.get("durationDays", 4)), lang)
+    c0_issue_badge = (
+        f"{fmt_issue(c0['issueNo'])} · {facts['waitBadge']}"
+        if c0["status"] == "waitlist"
+        else f"{fmt_issue(c0['issueNo'])} · {loc(c0, 'calMonth', lang)} {facts['yearSuffix']}"
+    )
+    initial_inspector_html = f"""
+          <div class="hub-inspector__body">
+            <div class="hub-inspector__meta">
+              <span class="hub-inspector__issue mono-label">{esc(c0_issue_badge)}</span>
+              <span class="city-card__status {c0_status_cls}">{esc(loc(c0, 'statusLabel', lang))}</span>
+            </div>
+            <span class="track-pill track-pill--sm" style="--pill-accent: {esc(trk0['accentColor'])}">{esc(trk0['symbol'])} {esc(loc(trk0, 'name', lang))}</span>
+            <h3 class="hub-inspector__city">{esc(loc(c0, 'name', lang))}</h3>
+            <p class="hub-inspector__theme">{esc(loc(c0, 'title', lang))}</p>
+            <p class="hub-inspector__sub">{esc(loc(c0, 'subtitle', lang))}</p>
+            <dl class="hub-inspector__facts">
+              <div class="hub-fact">
+                <dt class="mono-label">{esc(facts['dates'])}</dt>
+                <dd>{esc(c0_short_dt)}</dd>
+              </div>
+              <div class="hub-fact">
+                <dt class="mono-label">{esc(facts['format'])}</dt>
+                <dd>{esc(c0_days_lbl)}</dd>
+              </div>
+              <div class="hub-fact">
+                <dt class="mono-label">{esc(facts['group'])}</dt>
+                <dd>{esc(facts['groupVal'])}</dd>
+              </div>
+            </dl>
+            <div class="hub-inspector__actions">
+              <a href="{esc(c0_href)}" class="btn btn--primary hub-inspector__primary" data-city-link>{esc(v3['enterCityBtn'])}</a>
+              <button type="button" class="btn btn--outline hub-inspector__secondary" data-prefill-city="{esc(c0['id'])}">{esc(facts['preReg'])}</button>
+            </div>
+          </div>"""
 
     # Speaker block (pre-rendered!)
     speaker_bio_html = "".join(f"<p>{esc(p)}</p>" for p in tr["speaker"]["bio"])
@@ -786,49 +797,22 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         <div class="section-head">
           <p class="eyebrow" id="hub-eyebrow">{esc(tr['hub']['eyebrow'])}</p>
           <h2 class="section-title" id="hub-title">{esc(tr['hub']['title'])}</h2>
-          <p class="section-lead" id="hub-lead">{esc(tr['hub']['lead'])}</p>
         </div>
 
-        <!-- 3-Way Conceptual Track Lens Switcher -->
-        <div class="track-lens-bar" id="track-lens-bar" role="tablist" aria-label="Curatorial tracks">
-          {track_btns}
-        </div>
-        <div class="track-manifesto-banner" id="track-manifesto-banner" hidden>
-          <p id="track-manifesto-text"></p>
-          <span class="mono-label" id="track-future-note"></span>
-        </div>
-
-        <!-- Mobile Horizontal City Tabs right above Map -->
-        <div class="mobile-city-tabs" id="mobile-city-tabs" role="tablist" aria-label="2027 Cities"></div>
-
-        <div class="hub-grid">
-          <div class="map-frame map-frame--sticky" id="map-frame" data-lazy-map="1" data-asset-ver="{ver}">
-            <div class="map-frame__meta">
-              <span class="mono-label" id="map-meta-label">{esc(tr['hub']['mapMetaCountry'])}</span>
-              <span class="mono-label" id="map-active-coords">{esc(cities[0]['coords'])}</span>
-            </div>
-
-            <div class="map3d-toolbar">
-              <div class="map3d-toolbar__left">
-                <button type="button" class="pill-btn is-active" id="btn-back-country">{esc(tr['hub']['backToCountry'])}</button>
-                <button type="button" class="pill-btn" id="btn-zoom-city">{esc(loc(cities[0], 'name', lang))} 3D</button>
+        <div class="hub-grid hub-grid--atlas">
+          <div class="map-frame map-frame--atlas" id="map-frame" data-lazy-map="1" data-asset-ver="{ver}">
+            <div class="map-frame__bar">
+              <div class="map-frame__bar-info">
+                <span class="mono-label map-frame__bar-title" id="map-meta-label">{esc(tr['hub']['mapBarCountry'])}</span>
+                <span class="mono-label map-frame__bar-coords" id="map-active-coords">{esc(cities[0]['coords'])}</span>
               </div>
-              <div class="map3d-toolbar__right">
-                <button type="button" class="pill-btn is-active" id="btn-toggle-fire" hidden>Altstadt 1738</button>
-                <button type="button" class="pill-btn" id="btn-orbit-3d" hidden>↻ Orbit</button>
+              <div class="map-frame__bar-actions">
+                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">{esc(loc(cities[0], 'name', lang))} · {esc(tr['hub']['open3DShort'])} →</button>
               </div>
             </div>
 
-            <div class="map3d-stage" id="map3d-stage">
+            <div class="map3d-stage map3d-stage--home" id="map3d-stage">
               <div class="maplibre-canvas" id="maplibre-canvas" role="region" aria-label="Interactive Germany and 3D City Map"></div>
-            </div>
-
-            <div class="home-3d-bar" id="home-3d-preview-bar" hidden>
-              <span class="mono-label home-3d-bar__stop" id="home-3d-stop-label"></span>
-              <div class="home-3d-bar__actions">
-                <button type="button" class="pill-btn" id="home-3d-back-btn">{esc(tr['hub']['backToCountry'])}</button>
-                <a href="{esc(root_prefix)}{esc(url_lang)}/{esc(cities[0]['id'])}/" class="btn btn--primary home-3d-bar__link" id="home-3d-city-link">{esc(v3['enterCityBtn'])}</a>
-              </div>
             </div>
 
             <div class="map-zoom-bar">
@@ -840,18 +824,21 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             </div>
           </div>
 
-          <!-- Mobile Live Active City Card directly under map -->
-          <div class="mobile-active-city" id="mobile-active-city" aria-live="polite"></div>
+          <!-- Right Column: Compact 2x4 Calendar Grid + Style A Dossier / Live 3D Landmarks Inspector -->
+          <div class="hub-right-stack">
+            <div class="cal-ribbon-wrap">
+              <div class="right-cal-head">
+                <span class="mono-label" id="cal-ribbon-title">{esc(tr['hub']['calendarTitle'])}</span>
+                <span class="mono-label" id="board-threshold">{esc(tr['hub']['boardThreshold'])}</span>
+              </div>
+              <div class="cal-ribbon" id="calendar-ribbon" role="tablist" aria-label="{esc(tr['hub']['calendarAria'])}">
+{cal_tiles_html}
+              </div>
+            </div>
 
-          <!-- Desktop 7-City Departure Board with direct links into each City Page -->
-          <div class="board-column">
-            <div class="board-header">
-              <span class="mono-label" id="board-title">{esc(tr['hub']['boardTitle'])}</span>
-              <span class="mono-label" id="board-threshold">{esc(tr['hub']['boardThreshold'])}</span>
-            </div>
-            <div class="city-cards" id="city-cards">
-{board_cards_html}
-            </div>
+            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-{esc(cities[0]['id'])}" aria-live="polite" style="--card-accent: {esc(cities[0]['accentColor'])}; --trk-accent: {esc(trk0['accentColor'])}">
+{initial_inspector_html}
+            </aside>
           </div>
         </div>
       </div>
@@ -865,7 +852,6 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
           <h2 class="section-title" id="principles-title">{esc(tr['principles']['title'])}</h2>
         </div>
         <div class="principles-grid" id="principles-grid">{principles_html}</div>
-        <p class="guarantee-callout" id="small-format-note">{esc(tr['principles']['smallFormatNote'])}</p>
       </div>
     </section>
 
@@ -1906,6 +1892,8 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             else ""
         )
 
+        orbit_lbl = {"ru": "↻ Ракурс", "ua": "↻ Ракурс", "de": "↻ Winkel", "en": "↻ Orbit"}[lang]
+
         map_section_html = f"""
     <section class="hub-section city-map-section" id="city-map">
       <div class="container">
@@ -1916,17 +1904,14 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
 
         <div class="city-map-split">
           <div class="map-frame city-map-split__canvas" id="map-frame" data-lazy-map="1" data-asset-ver="{ver}">
-            <div class="map-frame__meta">
-              <span class="mono-label" id="map-meta-label">{esc(tr['hub']['mapMetaCity'])}</span>
-              <span class="mono-label" id="map-active-coords">{esc(city['coords'])}</span>
-            </div>
-            <div class="map3d-toolbar">
-              <div class="map3d-toolbar__left">
+            <div class="map-frame__bar map-frame__bar--city">
+              <div class="map-frame__bar-info">
                 <span class="mono-label city-map-badge">{esc(loc(city, 'name', lang))} 3D · {len(landmarks)} {esc(stops_word)}</span>
+                <span class="mono-label map-frame__bar-coords" id="map-active-coords">{esc(city['coords'])}</span>
               </div>
-              <div class="map3d-toolbar__right">
-                <button type="button" class="pill-btn is-active" id="btn-toggle-fire">{esc(zone_btn_lbl)}</button>
-                <button type="button" class="pill-btn" id="btn-orbit-3d">↻ Orbit</button>
+              <div class="map-frame__bar-actions">
+                <button type="button" class="map-bar-btn is-active" id="btn-toggle-fire" aria-pressed="true">{esc(zone_btn_lbl)}</button>
+                <button type="button" class="map-bar-btn" id="btn-orbit-3d">{esc(orbit_lbl)}</button>
               </div>
             </div>
             <div class="map3d-stage map3d-stage--city" id="map3d-stage">

@@ -18,8 +18,8 @@
   <meta property="og:image" content="https://dagrosimo.github.io/retreat/media/stuttgart/st-09-thorvaldsen-monument.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23141311'/><text x='16' y='21' font-family='Georgia,serif' font-size='14' font-weight='bold' fill='%23F3EFE6' text-anchor='middle'>SG</text></svg>" />
-  <link rel="stylesheet" href="../vendor/fonts/fonts.css?v=32" />
-  <link rel="stylesheet" href="../styles.css?v=32" />
+  <link rel="stylesheet" href="../vendor/fonts/fonts.css?v=44" />
+  <link rel="stylesheet" href="../styles.css?v=44" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -401,216 +401,204 @@
         <div class="section-head">
           <p class="eyebrow" id="hub-eyebrow">КАРТОГРАФІЯ МАРШРУТІВ · 2027</p>
           <h2 class="section-title" id="hub-title">Атлас маршрутів 2027 і 3D-прев’ю міст</h2>
-          <p class="section-lead" id="hub-lead">Спокійно порівнюйте всі 7 міст Німеччини 2027 року та спецмаршрут до Відня (лист очікування) на карті й у розкладі праворуч. Для Штутгарта, Гамбурга, Берліна, Франкфурта, Дюссельдорфа й Відня вже відкрито 3D-перегляд центру та повні програми.</p>
         </div>
 
-        <!-- 3-Way Conceptual Track Lens Switcher -->
-        <div class="track-lens-bar" id="track-lens-bar" role="tablist" aria-label="Curatorial tracks">
-          <button type="button" class="track-lens-btn is-active" data-track-lens="all">Усі маршрути · 2027 (8)</button><button type="button" class="track-lens-btn" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym">◆</span> Письменники та філософи (1)</button><button type="button" class="track-lens-btn" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym">●</span> Художники та фотографи (7)</button>
-        </div>
-        <div class="track-manifesto-banner" id="track-manifesto-banner" hidden>
-          <p id="track-manifesto-text"></p>
-          <span class="mono-label" id="track-future-note"></span>
-        </div>
-
-        <!-- Mobile Horizontal City Tabs right above Map -->
-        <div class="mobile-city-tabs" id="mobile-city-tabs" role="tablist" aria-label="2027 Cities"></div>
-
-        <div class="hub-grid">
-          <div class="map-frame map-frame--sticky" id="map-frame" data-lazy-map="1" data-asset-ver="32">
-            <div class="map-frame__meta">
-              <span class="mono-label" id="map-meta-label">НІМЕЧЧИНА (16 ЗЕМЕЛЬ) ТА РОЗШИРЕННЯ НА ВІДЕНЬ</span>
-              <span class="mono-label" id="map-active-coords">48°46′N · 09°11′E</span>
-            </div>
-
-            <div class="map3d-toolbar">
-              <div class="map3d-toolbar__left">
-                <button type="button" class="pill-btn is-active" id="btn-back-country">← До карти Німеччини та Австрії</button>
-                <button type="button" class="pill-btn" id="btn-zoom-city">Штутгарт 3D</button>
+        <div class="hub-grid hub-grid--atlas">
+          <div class="map-frame map-frame--atlas" id="map-frame" data-lazy-map="1" data-asset-ver="44">
+            <div class="map-frame__bar">
+              <div class="map-frame__bar-info">
+                <span class="mono-label map-frame__bar-title" id="map-meta-label">НІМЕЧЧИНА ТА АВСТРІЯ · 2027</span>
+                <span class="mono-label map-frame__bar-coords" id="map-active-coords">48°46′N · 09°11′E</span>
               </div>
-              <div class="map3d-toolbar__right">
-                <button type="button" class="pill-btn is-active" id="btn-toggle-fire" hidden>Altstadt 1738</button>
-                <button type="button" class="pill-btn" id="btn-orbit-3d" hidden>↻ Orbit</button>
+              <div class="map-frame__bar-actions">
+                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">Штутгарт · 3D-огляд →</button>
               </div>
             </div>
 
-            <div class="map3d-stage" id="map3d-stage">
+            <div class="map3d-stage map3d-stage--home" id="map3d-stage">
               <div class="maplibre-canvas" id="maplibre-canvas" role="region" aria-label="Interactive Germany and 3D City Map"></div>
-            </div>
-
-            <div class="home-3d-bar" id="home-3d-preview-bar" hidden>
-              <span class="mono-label home-3d-bar__stop" id="home-3d-stop-label"></span>
-              <div class="home-3d-bar__actions">
-                <button type="button" class="pill-btn" id="home-3d-back-btn">← До карти Німеччини та Австрії</button>
-                <a href="../uk/stuttgart/" class="btn btn--primary home-3d-bar__link" id="home-3d-city-link">Відкрити сторінку міста →</a>
-              </div>
             </div>
 
             <div class="map-zoom-bar">
               <span class="map-legend">
                 <span class="legend-item"><i class="dot" style="background:#7A2E3A"></i> <span id="legend-active">Письменники та філософи</span></span>
                 <span class="legend-item"><i class="dot" style="background:#C23B1A"></i> <span id="legend-forming">Художники та фотографи</span></span>
-                <span class="legend-item"><i class="dot dot--wait"></i> <span id="legend-wait">3D-огляд: Штутгарт · Гамбург · Берлін · Франкфурт · Дюссельдорф</span></span>
+                <span class="legend-item"><i class="dot dot--wait"></i> <span id="legend-wait">Лист очікування</span></span>
               </span>
             </div>
           </div>
 
-          <!-- Mobile Live Active City Card directly under map -->
-          <div class="mobile-active-city" id="mobile-active-city" aria-live="polite"></div>
+          <!-- Right Column: Compact 2x4 Calendar Grid + Style A Dossier / Live 3D Landmarks Inspector -->
+          <div class="hub-right-stack">
+            <div class="cal-ribbon-wrap">
+              <div class="right-cal-head">
+                <span class="mono-label" id="cal-ribbon-title">КАЛЕНДАР ЕКСПЕДИЦІЙ · 2027</span>
+                <span class="mono-label" id="board-threshold">ГРУПА: 6–12 ОСІБ</span>
+              </div>
+              <div class="cal-ribbon" id="calendar-ribbon" role="tablist" aria-label="Календар експедицій 2027">
 
-          <!-- Desktop 7-City Departure Board with direct links into each City Page -->
-          <div class="board-column">
-            <div class="board-header">
-              <span class="mono-label" id="board-title">ТАБЛО ВІДПРАВЛЕНЬ · ABFAHRTSTAFEL 2027</span>
-              <span class="mono-label" id="board-threshold">ГРУПА: 6–12 ОСІБ</span>
-            </div>
-            <div class="city-cards" id="city-cards">
-
-              <div class="city-card city-card--hub is-active" style="--card-accent: #7A2E3A" data-select-city="stuttgart" data-city-track="writers" tabindex="0">
-                <span class="city-card__issue">№01</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Штутгарт</strong>
-                    <span class="city-card__dates">28–31 січня 2027 (Чт–Нд)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #7A2E3A">◆ Письменники та філософи</span>
-                  <p class="city-card__theme">Літературний Штутгарт: Просвітництво, романтизм і революція духу</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="stuttgart">3D →</button>
-                      <a href="../uk/stuttgart/" class="city-card__enter-link" data-city-link>Відкрити сторінку міста →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #C23B1A" data-select-city="hamburg" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№02</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Гамбург</strong>
-                    <span class="city-card__dates">25–28 лютого 2027 (Чт–Нд)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
-                  <p class="city-card__theme">Вогонь Рунге і руїни старого Гамбурга</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="hamburg">3D →</button>
-                      <a href="../uk/hamburg/" class="city-card__enter-link" data-city-link>Відкрити сторінку міста →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #3B5B6D" data-select-city="dresden" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№03</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Дрезден</strong>
-                    <span class="city-card__dates">26–29 березня 2027 (Пт–Пн)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
-                  <p class="city-card__theme">Метафізика туману і романтизм руїн</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-forming-status">ПЕРЕДЗАПИС · ПТ–ПН · БЕРЕЗЕНЬ</span>
-                    <div class="city-card__actions">
-                      
-                      <a href="../uk/dresden/" class="city-card__enter-link" data-city-link>Відкрити сторінку міста →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #2C4A52" data-select-city="berlin" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№04</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Берлін</strong>
-                    <span class="city-card__dates">23–27 квітня 2027 (Пт–Вт · 4 дні + ранок 5-го)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
-                  <p class="city-card__theme">Гранітна чаша у сакральній та профанній реальності</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="berlin">3D →</button>
-                      <a href="../uk/berlin/" class="city-card__enter-link" data-city-link>Відкрити сторінку міста →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #6E2B35" data-select-city="frankfurt" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№05</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Франкфурт</strong>
-                    <span class="city-card__dates">28 травня – 1 червня 2027 (Пт–Вт · 5 днів)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
-                  <p class="city-card__theme">Назарейці, бідермаєр і Ротшильди: Франкфурт XIX століття у передчутті кінця світу</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="frankfurt">3D →</button>
-                      <a href="../uk/frankfurt/" class="city-card__enter-link" data-city-link>Відкрити сторінку міста →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #9A6B26" data-select-city="munich" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№06</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Мюнхен</strong>
-                    <span class="city-card__dates">25–29 червня 2027 (Пт–Вт · 5 днів)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
-                  <p class="city-card__theme">Мюнхен у трьох реальностях: Людвіг I, назарейці та бідермаєр</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="munich">3D →</button>
-                      <a href="../uk/munich/" class="city-card__enter-link" data-city-link>Відкрити сторінку міста →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #3C5A4B" data-select-city="dusseldorf" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">№07</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Дюссельдорф</strong>
-                    <span class="city-card__dates">27–29 серпня 2027 (Пт–Нд · 3 дні)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
-                  <p class="city-card__theme">Внутрішній Дюссельдорф: як наповнити реальністю порожній простір</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status is-active-status">ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="dusseldorf">3D →</button>
-                      <a href="../uk/dusseldorf/" class="city-card__enter-link" data-city-link>Відкрити сторінку міста →</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="city-card city-card--hub " style="--card-accent: #6E2B35" data-select-city="vienna" data-city-track="artists" tabindex="0">
-                <span class="city-card__issue">AT</span>
-                <div class="city-card__main">
-                  <div class="city-card__top">
-                    <strong class="city-card__name">Відень</strong>
-                    <span class="city-card__dates">Лист очікування · Дати за запитом (5 днів)</span>
-                  </div>
-                  <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
-                  <p class="city-card__theme">Гіпноз і порядок — таємниці віденського бідермаєра</p>
-                  <div class="city-card__foot">
-                    <span class="city-card__status ">ЛИСТ ОЧІКУВАННЯ · БЕЗ ДАТ У 2027 · ГРУПА 6–12</span>
-                    <div class="city-card__actions">
-                      <button type="button" class="city-card__3d-btn" data-preview-3d="vienna">3D →</button>
-                      <a href="../uk/vienna/" class="city-card__enter-link" data-city-link>Відкрити сторінку міста →</a>
-                    </div>
-                  </div>
-                </div>
+          <button type="button"
+            id="cal-tab-stuttgart"
+            role="tab"
+            aria-selected="true"
+            tabindex="0"
+            class="cal-tile is-active"
+            style="--tile-accent: #7A2E3A"
+            data-select-city="stuttgart"
+            data-city-track="writers">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">СІЧ</span>
+              <span class="cal-tile__issue">№01</span>
+            </span>
+            <span class="cal-tile__city">Штутгарт</span>
+            <span class="cal-tile__dates">28–31</span>
+          </button>
+          <button type="button"
+            id="cal-tab-hamburg"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #C23B1A"
+            data-select-city="hamburg"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">ЛЮТ</span>
+              <span class="cal-tile__issue">№02</span>
+            </span>
+            <span class="cal-tile__city">Гамбург</span>
+            <span class="cal-tile__dates">25–28</span>
+          </button>
+          <button type="button"
+            id="cal-tab-dresden"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #3B5B6D"
+            data-select-city="dresden"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">БЕР</span>
+              <span class="cal-tile__issue">№03</span>
+            </span>
+            <span class="cal-tile__city">Дрезден</span>
+            <span class="cal-tile__dates">26–29</span>
+          </button>
+          <button type="button"
+            id="cal-tab-berlin"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #2C4A52"
+            data-select-city="berlin"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">КВІ</span>
+              <span class="cal-tile__issue">№04</span>
+            </span>
+            <span class="cal-tile__city">Берлін</span>
+            <span class="cal-tile__dates">23–27</span>
+          </button>
+          <button type="button"
+            id="cal-tab-frankfurt"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #6E2B35"
+            data-select-city="frankfurt"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">ТРА</span>
+              <span class="cal-tile__issue">№05</span>
+            </span>
+            <span class="cal-tile__city">Франкфурт</span>
+            <span class="cal-tile__dates">28–1 чер</span>
+          </button>
+          <button type="button"
+            id="cal-tab-munich"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #9A6B26"
+            data-select-city="munich"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">ЧЕР</span>
+              <span class="cal-tile__issue">№06</span>
+            </span>
+            <span class="cal-tile__city">Мюнхен</span>
+            <span class="cal-tile__dates">25–29</span>
+          </button>
+          <button type="button"
+            id="cal-tab-dusseldorf"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
+            style="--tile-accent: #3C5A4B"
+            data-select-city="dusseldorf"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">СЕР</span>
+              <span class="cal-tile__issue">№07</span>
+            </span>
+            <span class="cal-tile__city">Дюссельдорф</span>
+            <span class="cal-tile__dates">27–29</span>
+          </button>
+          <button type="button"
+            id="cal-tab-vienna"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile is-waitlist"
+            style="--tile-accent: #6E2B35"
+            data-select-city="vienna"
+            data-city-track="artists">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">ОЧІК.</span>
+              <span class="cal-tile__issue">AT</span>
+            </span>
+            <span class="cal-tile__city">Відень</span>
+            <span class="cal-tile__dates">за запитом</span>
+          </button>
               </div>
             </div>
+
+            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-stuttgart" aria-live="polite" style="--card-accent: #7A2E3A; --trk-accent: #7A2E3A">
+
+          <div class="hub-inspector__body">
+            <div class="hub-inspector__meta">
+              <span class="hub-inspector__issue mono-label">№01 · СІЧ 2027</span>
+              <span class="city-card__status is-active-status">ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12</span>
+            </div>
+            <span class="track-pill track-pill--sm" style="--pill-accent: #7A2E3A">◆ Письменники та філософи</span>
+            <h3 class="hub-inspector__city">Штутгарт</h3>
+            <p class="hub-inspector__theme">Літературний Штутгарт: Просвітництво, романтизм і революція духу</p>
+            <p class="hub-inspector__sub">Від трагедії Зюсса Оппенгеймера й в’язня Шубарта через бунт юного Шиллера, казки Гауфа та барикади 1848 року до діалектики Гегеля й осінньої петлі Едуарда Мьоріке</p>
+            <dl class="hub-inspector__facts">
+              <div class="hub-fact">
+                <dt class="mono-label">Дати</dt>
+                <dd>28–31 січня</dd>
+              </div>
+              <div class="hub-fact">
+                <dt class="mono-label">Формат</dt>
+                <dd>4 дні</dd>
+              </div>
+              <div class="hub-fact">
+                <dt class="mono-label">Група</dt>
+                <dd>6–12 осіб</dd>
+              </div>
+            </dl>
+            <div class="hub-inspector__actions">
+              <a href="../uk/stuttgart/" class="btn btn--primary hub-inspector__primary" data-city-link>Відкрити сторінку міста →</a>
+              <button type="button" class="btn btn--outline hub-inspector__secondary" data-prefill-city="stuttgart">Передзапис</button>
+            </div>
+          </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -644,7 +632,6 @@
             <h3>Попередній запис без оплати</h3>
             <p>Зараз відкрито збір попередніх заявок. Оплата на сайті не стягується: вартість програми, розклад залу та рекомендацію готелю ми надсилаємо після формування мінімальної групи від 6 осіб.</p>
           </article></div>
-        <p class="guarantee-callout" id="small-format-note">Гарантія зустрічі навіть для 1–2 учасників: якщо в місті замість групи 6–12 осіб зберуться 1–2 гості, поїздка Сергія за графіком не скасовується — ми запропонуємо затишну 3-годинну музейну зустріч та бесіду за кавою.</p>
       </div>
     </section>
 
@@ -671,8 +658,8 @@
           </div>
           <div class="lecture-chronicle">
             <div class="lecture-chronicle__grid">
-              <img src="../media/sergii/sergii-studio-1.jpg?v=32" alt="Сергій Григоришин" loading="lazy" />
-              <img src="../media/sergii/sergii-studio-2.jpg?v=32" alt="Сергій Григоришин" loading="lazy" />
+              <img src="../media/sergii/sergii-studio-1.jpg?v=44" alt="Сергій Григоришин" loading="lazy" />
+              <img src="../media/sergii/sergii-studio-2.jpg?v=44" alt="Сергій Григоришин" loading="lazy" />
             </div>
             <span class="mono-label" id="lecture-caption">Сергій Григоришин · автор і ведучий філософських експедицій 2027</span>
           </div>
@@ -686,39 +673,8 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" id="tariffs-eyebrow">ПОПЕРЕДНІЙ ЗАПИС · БЕЗ ОПЛАТИ НА САЙТІ</p>
-          <h2 class="section-title" id="tariffs-title">Формат участі та попередній запис</h2>
+          <h2 class="section-title" id="tariffs-title">Попередній запис</h2>
         </div>
-
-        <div class="tariffs-grid tariffs-grid--two" id="tariffs-grid">
-          <article class="tariff-card tariff-card--featured">
-            <div>
-              <span class="mono-label">ВІДКРИТИЙ ПЕРЕДЗАПИС · 3–5 ДНІВ</span>
-              <h3 class="tariff-card__name">Активні маршрути: Штутгарт (січ) · Гамбург (лют) · Берлін (кві) · Франкфурт (тра) · Дюссельдорф (сер)</h3>
-              <div class="tariff-card__price"><strong>Передзапис</strong></div>
-              <p class="tariff-card__note">Група 6–12 осіб · 3, 4 або 5 днів · вартість підтверджується при формуванні групи</p>
-              <ul class="tariff-card__list">
-                <li>Орендований конференц-зал у центрі міста для ранкових і вечірніх сесій</li><li>Авторські лекції, розбір першоджерел та робочий зошит маршруту</li><li>Офіційно акредитовані візити до музеїв і міські прогулянки</li><li>Рекомендація зручного готелю в центрі для самостійного бронювання</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn--primary" id="tariff-primary-cta" data-pick-card="full">
-              Записатися попередньо (Штутгарт)
-            </button>
-          </article>
-          <article class="tariff-card ">
-            <div>
-              <span class="mono-label">ЛИСТ ОЧІКУВАННЯ · ДРЕЗДЕН · МЮНХЕН · ВІДЕНЬ</span>
-              <h3 class="tariff-card__name">Ранній список: Дрезден · Мюнхен · Відень</h3>
-              <div class="tariff-card__price"><strong>Без оплати</strong></div>
-              <p class="tariff-card__note">Дрезден (бер 2027), Мюнхен (чер 2027) і спецмаршрут Відень (лист очікування, дати за запитом)</p>
-              <ul class="tariff-card__list">
-                <li>Фіксація вашого інтересу до одного або кількох міст маршруту</li><li>Перше персональне сповіщення, коли відкриється набір у обране місто</li><li>Можливість вказати бажану мову групи (UA / RU / DE / EN)</li><li>Пріоритетне місце у групі 6–12 учасників</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn--outline"  data-pick-card="waitlist">
-              Обрати місто у формі нижче
-            </button>
-          </article></div>
-        <p class="included-note" id="included-note">Оплата на сайті зараз не стягується. Коли збереться мінімальна група від 6 осіб, організатор (Сергій Григоришин) зв’яжеться з вами, підтвердить вартість 3–5-денної програми (лекції, оренда залу, музейні маршрути) та надішле рекомендацію готелю для самостійного бронювання.</p>
         <div class="fahrkarte-wrap">
           <div class="fahrkarte-header">
             <div>
@@ -889,7 +845,7 @@
     </div>
   </dialog>
 
-  <script src="../data.js?v=32"></script>
-  <script src="../app.js?v=32"></script>
+  <script src="../data.js?v=44"></script>
+  <script src="../app.js?v=44"></script>
 </body>
 </html>
