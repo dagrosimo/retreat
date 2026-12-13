@@ -62,6 +62,44 @@ def get_track(data: dict[str, Any], track_id: str) -> dict[str, Any]:
     return data["tracks"][0]
 
 
+def render_track_lens_buttons(
+    data: dict[str, Any],
+    lang: str,
+    active_track: str = "artists",
+    btn_prefix: str = "routes",
+) -> str:
+    tr = data["i18n"][lang]
+    v3 = tr["v3"]
+    cities = data["cities"]
+    tracks = data["tracks"]
+    btns: list[str] = []
+    for t in tracks:
+        tid = t["id"]
+        cnt = sum(1 for c in cities if c["trackId"] == tid)
+        is_sel = tid == active_track
+        cls = " is-active" if is_sel else ""
+        sel = "true" if is_sel else "false"
+        tidx = "0" if is_sel else "-1"
+        sym = esc(t.get("symbol") or "●")
+        btns.append(
+            f'<button type="button" id="{esc(btn_prefix)}-tab-{esc(tid)}" '
+            f'class="track-lens-btn{cls}" role="tab" aria-selected="{sel}" tabindex="{tidx}" '
+            f'data-track-lens="{esc(tid)}" style="--lens-accent: {esc(t["accentColor"])}">'
+            f'<span class="track-lens-sym" aria-hidden="true">{sym}</span> '
+            f'{esc(loc(t, "short", lang))} <span class="cnt">({cnt})</span></button>'
+        )
+    all_sel = active_track == "all"
+    all_cls = " is-active" if all_sel else ""
+    btns.append(
+        f'<button type="button" id="{esc(btn_prefix)}-tab-all" '
+        f'class="track-lens-btn{all_cls}" role="tab" '
+        f'aria-selected="{"true" if all_sel else "false"}" '
+        f'tabindex="{"0" if all_sel else "-1"}" '
+        f'data-track-lens="all">{esc(v3["allTracksBtn"])} <span class="cnt">({len(cities)})</span></button>'
+    )
+    return "".join(btns)
+
+
 def analytics_snippet(cfg: dict[str, Any]) -> str:
     an = cfg.get("analytics") or {}
     parts = []
@@ -169,11 +207,18 @@ def render_ticket_section(
         "en": ["1 seat", "2 seats", "3–4 seats"],
     }[lang]
 
-    city_options = "".join(
-        f'<option value="{esc(c["id"])}"{" selected" if c["id"] == default_city["id"] else ""}>'
-        f'{esc(loc(c, "name", lang))} · {esc(loc(c, "dates", lang))}</option>'
-        for c in cities
-    )
+    optgroups: list[str] = []
+    for trk in data.get("tracks", []):
+        trk_cities = [c for c in cities if c.get("trackId") == trk["id"]]
+        if not trk_cities:
+            continue
+        opts = "".join(
+            f'<option value="{esc(c["id"])}"{" selected" if c["id"] == default_city["id"] else ""}>'
+            f'{esc(loc(c, "name", lang))} · {esc(loc(c, "dates", lang))}</option>'
+            for c in trk_cities
+        )
+        optgroups.append(f'<optgroup label="{esc(loc(trk, "short", lang))}">{opts}</optgroup>')
+    city_options = "".join(optgroups)
     default_lang_val = {"en": "EN", "de": "DE", "ru": "RU", "ua": "UA"}[lang]
     initial_dur = loc(default_city, "duration", lang) or tr["ticketLabels"]["formatValue"]
     serial_code = f"SER. 2027-{default_city['id'][:3].upper()}-{default_city['issueNo']}"
@@ -274,8 +319,8 @@ def render_ticket_section(
                     <dd id="tp-status">{esc(tr['ticketLabels']['statusValue'])}</dd>
                   </div>
                   <div>
-                    <dt id="tp-label-group">{esc(tr['ticketLabels']['group'])}</dt>
-                    <dd id="tp-group">{esc(tr['ticketLabels']['groupValue'])}</dd>
+                    <dt id="tp-label-group">{esc(data['i18n'][lang]['hub']['familyMeta']['ageLabel'] if default_city.get('isFamilyRoute') else tr['ticketLabels']['group'])}</dt>
+                    <dd id="tp-group">{esc(loc(default_city, 'ageRange', lang) if default_city.get('isFamilyRoute') else tr['ticketLabels']['groupValue'])}</dd>
                   </div>
                   <div>
                     <dt id="tp-label-person">{esc(tr['ticketLabels']['person'])}</dt>
@@ -438,7 +483,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
     tracks = data["tracks"]
 
     # Featured 2 upcoming full active cities in Hero (Stuttgart #01 + Hamburg #02)
-    featured = [c for c in cities if c.get("status") == "active"][:2]
+    featured = [c for c in cities if c.get("status") == "active" and c.get("hasFixedDates", True)][:2]
     featured_cards_html = ""
     for c in featured:
         trk = get_track(data, c["trackId"])
@@ -458,33 +503,49 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
               </div>
             </a>"""
 
-    # Exhibition Catalogue (#routes): Row 1 (Active 2027 German departures) + Row 2 (Waitlist & Vienna special route)
-    active_cities = [c for c in cities if c.get("status") == "active"]
-    upcoming_cities = [c for c in cities if c.get("status") != "active"]
+    # Exhibition Catalogue (#routes): All full photo-card routes (Vienna placed last with In-Development note) + Stubs
+    default_track = "artists"
+    track_cities = [c for c in cities if c["trackId"] == default_track]
+    active_cities = sorted(
+        [c for c in cities if not c.get("isLabStub")],
+        key=lambda c: (1 if c.get("status") == "waitlist" else 0),
+    )
+    upcoming_cities = [c for c in cities if c.get("isLabStub")]
+    vis_active = sum(1 for c in active_cities if c["trackId"] == default_track)
+    vis_upcoming = sum(1 for c in upcoming_cities if c["trackId"] == default_track)
 
     active_route_cards_html = ""
     for idx, c in enumerate(active_cities):
         trk = get_track(data, c["trackId"])
         c_href = f"{root_prefix}{url_lang}/{c['id']}/"
-        days_lbl = _format_days(int(c.get("durationDays", 4)), lang)
+        days_lbl = tr["hub"]["familyMeta"]["format"] if c.get("isFamilyRoute") else _format_days(int(c.get("durationDays", 4)), lang)
         short_dt = _short_date(loc(c, "dates", lang))
-        img_loading = "eager" if idx < 2 else "lazy"
+        is_dev = bool(c.get("isInDevelopment") or c.get("status") == "waitlist")
+        dev_badge = loc(c, "devBadge", lang) if is_dev else ""
+        dev_cls = " route-card--dev" if is_dev else ""
+        is_hidden = " hidden" if c["trackId"] != default_track else ""
+        img_loading = "eager" if (not is_hidden and idx < 4) else "lazy"
         badge_3d = (
             f'<span class="mono-label route-card__badge-3d">{esc(v3["routesBadge3D"])}</span>'
             if c.get("has3DMap")
             else ""
         )
+        dev_pill = f'<span class="mono-label route-card__dev-pill">{esc(dev_badge)}</span>' if dev_badge else ""
+        dates_line = f"{short_dt} · {days_lbl}" + (f" · {dev_badge}" if dev_badge else "")
         active_route_cards_html += f"""
-            <a href="{esc(c_href)}" class="route-card route-card--active" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="active" data-city-link>
+            <a href="{esc(c_href)}" class="route-card route-card--active{dev_cls}" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="active" data-city-link{is_hidden}>
               <div class="route-card__media">
                 <img src="{esc(root_prefix + c['heroImage'])}" alt="{esc(loc(c, 'name', lang))}" loading="{img_loading}" />
                 <span class="mono-label route-card__num">{esc(fmt_issue(c['issueNo']))}</span>
                 {badge_3d}
               </div>
               <div class="route-card__body">
-                <span class="track-pill track-pill--sm" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
+                <div class="route-card__pills">
+                  <span class="track-pill track-pill--sm" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
+                  {dev_pill}
+                </div>
                 <h3 class="route-card__city">{esc(loc(c, 'name', lang))}</h3>
-                <span class="mono-label route-card__dates">{esc(short_dt)} · {esc(days_lbl)}</span>
+                <span class="mono-label route-card__dates">{esc(dates_line)}</span>
                 <p class="route-card__theme">{esc(loc(c, 'title', lang))}</p>
                 <div class="route-card__foot">
                   <span class="mono-label route-card__cta">{esc(v3['enterCityBtn'])}</span>
@@ -499,10 +560,11 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         days_lbl = _format_days(int(c.get("durationDays", 5)), lang)
         short_dt = _short_date(loc(c, "dates", lang))
         is_full_route = not c.get("isLabStub")
+        is_hidden = " hidden" if c["trackId"] != default_track else ""
         num_label = f"{fmt_issue(c['issueNo'])} · 3D" if (is_full_route and c.get("has3DMap")) else fmt_issue(c["issueNo"])
         cta_label = v3["enterCityBtn"] if is_full_route else v3["routesPreviewCta"]
         upcoming_route_cards_html += f"""
-            <a href="{esc(c_href)}" class="route-card route-card--upcoming" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="upcoming" data-city-link>
+            <a href="{esc(c_href)}" class="route-card route-card--upcoming" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="upcoming" data-city-link{is_hidden}>
               <div class="route-card__body">
                 <div class="route-card__stub-top">
                   <span class="mono-label route-card__stub-num">{esc(num_label)}</span>
@@ -528,19 +590,13 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         for item in tr["principles"]["items"]
     )
 
-    # Track switcher buttons (dynamic total count)
-    track_btns = f'<button type="button" class="track-lens-btn is-active" data-track-lens="all">{esc(v3["allTracksBtn"])} ({len(cities)})</button>'
-    for t in tracks:
-        count = sum(1 for c in cities if c["trackId"] == t["id"])
-        track_btns += (
-            f'<button type="button" class="track-lens-btn" data-track-lens="{esc(t["id"])}" '
-            f'style="--lens-accent: {esc(t["accentColor"])}">'
-            f'<span class="track-lens-sym">{esc(t["symbol"])}</span> {esc(loc(t, "name", lang))} ({count})</button>'
-        )
+    # Track switcher buttons (artists default -> writers -> kids -> all)
+    routes_track_btns = render_track_lens_buttons(data, lang, default_track, "routes")
+    hub_track_btns = render_track_lens_buttons(data, lang, default_track, "hub")
 
-    # 8-City Horizontal 2027 Calendar Ribbon + Initial Style A Inspector Card (pre-rendered SSR!)
+    # Track-scoped Calendar Ribbon + Initial Style A Inspector Card (pre-rendered SSR!)
     cal_tiles_html = ""
-    for idx, c in enumerate(cities):
+    for idx, c in enumerate(track_cities):
         is_first = idx == 0
         is_wait = c["status"] == "waitlist"
         cal_mon = loc(c, "calMonth", lang)
@@ -563,13 +619,15 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             <span class="cal-tile__dates">{esc(cal_dt)}</span>
           </button>"""
 
-    c0 = cities[0]
+    c0 = track_cities[0] if track_cities else cities[0]
     trk0 = get_track(data, c0["trackId"])
     c0_href = f"{root_prefix}{url_lang}/{c0['id']}/"
     c0_status_cls = "is-active-status" if c0["status"] == "active" else ("is-forming-status" if c0["status"] == "forming" else "")
     facts = tr["hub"]["inspectorFacts"]
     c0_short_dt = facts["waitDates"] if c0["status"] == "waitlist" else _short_date(loc(c0, "dates", lang))
-    c0_days_lbl = _format_days(int(c0.get("durationDays", 4)), lang)
+    c0_days_lbl = tr["hub"]["familyMeta"]["format"] if c0.get("isFamilyRoute") else _format_days(int(c0.get("durationDays", 4)), lang)
+    c0_group_dt = tr["hub"]["familyMeta"]["ageLabel"] if c0.get("isFamilyRoute") else facts["group"]
+    c0_group_val = loc(c0, "ageRange", lang) if c0.get("isFamilyRoute") else facts["groupVal"]
     c0_issue_badge = (
         f"{fmt_issue(c0['issueNo'])} · {facts['waitBadge']}"
         if c0["status"] == "waitlist"
@@ -595,8 +653,8 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
                 <dd>{esc(c0_days_lbl)}</dd>
               </div>
               <div class="hub-fact">
-                <dt class="mono-label">{esc(facts['group'])}</dt>
-                <dd>{esc(facts['groupVal'])}</dd>
+                <dt class="mono-label">{esc(c0_group_dt)}</dt>
+                <dd>{esc(c0_group_val)}</dd>
               </div>
             </dl>
             <div class="hub-inspector__actions">
@@ -677,7 +735,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
     )
 
     body = f"""
-<body data-page="home" data-lang="{esc(lang)}" data-url-lang="{esc(url_lang)}" data-root="{esc(root_prefix)}" data-city="{esc(cities[0]['id'])}">
+<body data-page="home" data-lang="{esc(lang)}" data-url-lang="{esc(url_lang)}" data-root="{esc(root_prefix)}" data-city="{esc(c0['id'])}" data-track="{esc(default_track)}">
   <div class="archival-strip">
     <div class="container archival-strip__inner">
       <span class="mono-label" id="top-strip-text">{esc(tr['topStrip'])}</span>
@@ -753,34 +811,34 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" id="routes-eyebrow">{esc(v3['routesEyebrow'])}</p>
-          <h2 class="section-title" id="routes-title">{esc(v3['routesTitle'])}</h2>
+          <h2 class="section-title" id="routes-title">{esc(v3['routesTitleByTrack'].get(default_track, v3['routesTitle']))}</h2>
           <p class="section-lead" id="routes-lead">{esc(v3['routesLead'])}</p>
         </div>
 
         <div class="track-lens-bar" id="routes-lens-bar" role="tablist" aria-label="Curatorial tracks">
-          {track_btns}
+          {routes_track_btns}
         </div>
-        <div class="track-manifesto-banner" id="routes-manifesto-banner" hidden>
-          <p id="routes-manifesto-text"></p>
-          <span class="mono-label" id="routes-future-note"></span>
+        <div class="track-manifesto-banner" id="routes-manifesto-banner">
+          <p id="routes-manifesto-text">{esc(loc(get_track(data, default_track), 'manifesto', lang))}</p>
+          <span class="mono-label" id="routes-future-note">{esc(loc(get_track(data, default_track), 'futureNote', lang))}</span>
         </div>
 
         <div class="routes-tier routes-tier--active" id="routes-tier-active">
           <div class="routes-tier__head">
             <span class="mono-label">{esc(v3['routesActiveHeading'])}</span>
-            <span class="mono-label routes-tier__count" data-tier-count="active">{len(active_cities)}</span>
+            <span class="mono-label routes-tier__count" data-tier-count="active">{vis_active}</span>
           </div>
-          <div class="routes-grid routes-grid--active" id="routes-grid-active">
+          <div class="routes-grid routes-grid--active{' is-two' if vis_active == 2 else ''}" id="routes-grid-active">
 {active_route_cards_html}
           </div>
         </div>
         {f'''
-        <div class="routes-tier routes-tier--upcoming" id="routes-tier-upcoming">
+        <div class="routes-tier routes-tier--upcoming" id="routes-tier-upcoming"{' hidden' if vis_upcoming == 0 else ''}>
           <div class="routes-tier__head">
             <span class="mono-label">{esc(v3['routesUpcomingHeading'])}</span>
-            <span class="mono-label routes-tier__count" data-tier-count="upcoming">{len(upcoming_cities)}</span>
+            <span class="mono-label routes-tier__count" data-tier-count="upcoming">{vis_upcoming}</span>
           </div>
-          <div class="routes-grid routes-grid--upcoming" id="routes-grid-upcoming">
+          <div class="routes-grid routes-grid--upcoming{' is-three' if vis_upcoming == 3 else ''}" id="routes-grid-upcoming">
 {upcoming_route_cards_html}
           </div>
         </div>''' if upcoming_cities else ''}
@@ -791,12 +849,17 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
       </div>
     </section>
 
-    <!-- 3. INTERACTIVE GERMANY ATLAS + 2-TRACK LENS SWITCHER + 2027 BOARD -->
+    <!-- 3. INTERACTIVE GERMANY ATLAS + 3-TRACK LENS SWITCHER + 2027 BOARD -->
     <section class="hub-section" id="hub">
       <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" id="hub-eyebrow">{esc(tr['hub']['eyebrow'])}</p>
-          <h2 class="section-title" id="hub-title">{esc(tr['hub']['title'])}</h2>
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow" id="hub-eyebrow">{esc(tr['hub']['eyebrow'])}</p>
+            <h2 class="section-title" id="hub-title">{esc(tr['hub']['title'])}</h2>
+          </div>
+          <div class="track-lens-bar track-lens-bar--compact" id="hub-lens-bar" role="tablist" aria-label="Series on map">
+            {hub_track_btns}
+          </div>
         </div>
 
         <div class="hub-grid hub-grid--atlas">
@@ -804,10 +867,10 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             <div class="map-frame__bar">
               <div class="map-frame__bar-info">
                 <span class="mono-label map-frame__bar-title" id="map-meta-label">{esc(tr['hub']['mapBarCountry'])}</span>
-                <span class="mono-label map-frame__bar-coords" id="map-active-coords">{esc(cities[0]['coords'])}</span>
+                <span class="mono-label map-frame__bar-coords" id="map-active-coords">{esc(c0['coords'])}</span>
               </div>
               <div class="map-frame__bar-actions">
-                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">{esc(loc(cities[0], 'name', lang))} · {esc(tr['hub']['open3DShort'])} →</button>
+                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">{esc(loc(c0, 'name', lang))} · {esc(tr['hub']['open3DShort'])} →</button>
               </div>
             </div>
 
@@ -817,8 +880,9 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
 
             <div class="map-zoom-bar">
               <span class="map-legend">
-                <span class="legend-item"><i class="dot" style="background:#7A2E3A"></i> <span id="legend-active">{esc(loc(tracks[0], 'name', lang))}</span></span>
-                <span class="legend-item"><i class="dot" style="background:#C23B1A"></i> <span id="legend-forming">{esc(loc(tracks[1], 'name', lang))}</span></span>
+                <span class="legend-item"><i class="dot" style="background:#C23B1A"></i> <span id="legend-active">{esc(loc(get_track(data, 'artists'), 'short', lang))}</span></span>
+                <span class="legend-item"><i class="dot" style="background:#7A2E3A"></i> <span id="legend-forming">{esc(loc(get_track(data, 'writers'), 'short', lang))}</span></span>
+                <span class="legend-item" id="legend-kids-wrap"><i class="dot" style="background:#2E5A44"></i> <span id="legend-kids">{esc(loc(get_track(data, 'kids'), 'short', lang))}</span></span>
                 <span class="legend-item"><i class="dot dot--wait"></i> <span id="legend-wait">{esc(tr['hub']['legend'][2])}</span></span>
               </span>
             </div>
@@ -829,6 +893,10 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             <div class="cal-ribbon-wrap">
               <div class="right-cal-head">
                 <span class="mono-label" id="cal-ribbon-title">{esc(tr['hub']['calendarTitle'])}</span>
+                <div class="cal-scope-pills" id="all-cal-scope-bar" role="tablist" aria-label="Schedule scope" hidden>
+                  <button type="button" class="cal-scope-btn is-active" id="cal-scope-dated" role="tab" aria-selected="true" data-cal-scope="dated">{esc(tr['hub']['allCalTabs']['dated'])} ({sum(1 for c in cities if c.get('hasFixedDates', True))})</button>
+                  <button type="button" class="cal-scope-btn" id="cal-scope-undated" role="tab" aria-selected="false" data-cal-scope="undated">{esc(tr['hub']['allCalTabs']['undated'])} ({sum(1 for c in cities if not c.get('hasFixedDates', True))})</button>
+                </div>
                 <span class="mono-label" id="board-threshold">{esc(tr['hub']['boardThreshold'])}</span>
               </div>
               <div class="cal-ribbon" id="calendar-ribbon" role="tablist" aria-label="{esc(tr['hub']['calendarAria'])}">
@@ -836,7 +904,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
               </div>
             </div>
 
-            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-{esc(cities[0]['id'])}" aria-live="polite" style="--card-accent: {esc(cities[0]['accentColor'])}; --trk-accent: {esc(trk0['accentColor'])}">
+            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-{esc(c0['id'])}" aria-live="polite" style="--card-accent: {esc(c0['accentColor'])}; --trk-accent: {esc(trk0['accentColor'])}">
 {initial_inspector_html}
             </aside>
           </div>
@@ -888,7 +956,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
     </section>
 
     <!-- 5. UNIVERSAL FAHRKARTE PRE-REGISTRATION -->
-{render_ticket_section(data, lang, url_lang=url_lang, root_prefix=root_prefix, locked_city_id=None)}
+{render_ticket_section(data, lang, url_lang=url_lang, root_prefix=root_prefix, locked_city_id=c0['id'])}
 
     <!-- 6. FAQ -->
     <section class="faq-section" id="faq">
@@ -901,7 +969,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
       </div>
     </section>
   </main>
-{render_footer_and_chrome(data, lang, url_lang, root_prefix, cities[0], include_maplibre=False, include_bundeslaender=True)}"""
+{render_footer_and_chrome(data, lang, url_lang, root_prefix, c0, include_maplibre=False, include_bundeslaender=True)}"""
 
     return head + body
 
@@ -1099,6 +1167,81 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
             ("mun-art-18", "media/munich/mun-18-spitzweg-poor-poet.jpg", "1839"),
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_mun, imgs_mun)
+
+    if city["id"] == "stuttgart-philosophy":
+        caps_sp = {
+            "en": ["1770 · Hegel-Haus", "1775 · Schelling Leonberg", "1790 · Tübinger Stift", "1807 · Hölderlinturm"],
+            "de": ["1770 · Hegel-Haus", "1775 · Schelling Leonberg", "1790 · Tübinger Stift", "1807 · Hölderlinturm"],
+            "ru": ["1770 · Дом Гегеля", "1775 · Шеллинг и Леонберг", "1790 · Тюбингенский штифт", "1807 · Башня Гёльдерлина"],
+            "ua": ["1770 · Будинок Гегеля", "1775 · Шеллінг і Леонберг", "1790 · Тюбінгенський штифт", "1807 · Вежа Гельдерліна"],
+        }[lang]
+        imgs_sp = [
+            ("sp-art-1", "media/stuttgart-philosophy/sp-01-hegel-schlesinger.jpg", "1770"),
+            ("sp-art-4", "media/stuttgart-philosophy/sp-02-schelling-stieler.jpg", "1775"),
+            ("sp-art-8", "media/stuttgart-philosophy/sp-07-tuebinger-stift.jpg", "1790"),
+            ("sp-art-7", "media/stuttgart-philosophy/sp-03-hoelderlin-hiemer.jpg", "1807"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_sp, imgs_sp)
+
+    if city["id"] == "kassel":
+        caps_ks = {
+            "en": ["1812 · Brothers Grimm", "1819 · Fairy Tales", "1814 · Kassel Square", "1805 · Karlsaue Park"],
+            "de": ["1812 · Brüder Grimm", "1819 · Märchen-Ausgabe", "1814 · Friedrichsplatz", "1805 · Karlsaue Park"],
+            "ru": ["1812 · Братья Гримм", "1819 · Издание сказок", "1814 · Фридрихсплац", "1805 · Парк Карлсауэ"],
+            "ua": ["1812 · Брати Грімм", "1819 · Видання казок", "1814 · Фрідріхсплац", "1805 · Парк Карлсауе"],
+        }[lang]
+        imgs_ks = [
+            ("ks-art-1", "media/kassel/ks-01-grimm-brothers.jpg", "1812"),
+            ("ks-art-2", "media/kassel/ks-02-maerchen-1819.jpg", "1819"),
+            ("ks-art-7", "media/kassel/ks-03-friedrichsplatz.jpg", "1814"),
+            ("ks-art-8", "media/kassel/ks-04-orangerie-karlsaue.jpg", "1805"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_ks, imgs_ks)
+
+    if city["id"] == "baiersbronn":
+        caps_bb = {
+            "en": ["1826 · Wilhelm Hauff", "1827 · Cold Heart", "1878 · Black Forest", "1820 · Murg Valley"],
+            "de": ["1826 · Wilhelm Hauff", "1827 · Das kalte Herz", "1878 · Schwarzwald", "1820 · Murgtal"],
+            "ru": ["1826 · Вильгельм Гауф", "1827 · Холодное сердце", "1878 · Шварцвальд Тома", "1820 · Долина Мург"],
+            "ua": ["1826 · Вільгельм Гауф", "1827 · Холодне серце", "1878 · Шварцвальд Тома", "1820 · Долина Мург"],
+        }[lang]
+        imgs_bb = [
+            ("bb-art-5", "media/baiersbronn/bb-08-hauff-portrait.jpg", "1826"),
+            ("bb-art-1", "media/baiersbronn/bb-01-kalte-herz.jpg", "1827"),
+            ("bb-art-6", "media/baiersbronn/bb-05-schwarzwald-thoma.jpg", "1878"),
+            ("bb-art-7", "media/baiersbronn/bb-06-murgtal-fohr.jpg", "1820"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_bb, imgs_bb)
+
+    if city["id"] == "neuhausen":
+        caps_nh = {
+            "en": ["1816 · E. T. A. Hoffmann", "1816 · Nutcracker", "1840 · Toy & Clock Craft", "1856 · Purschenstein"],
+            "de": ["1816 · E. T. A. Hoffmann", "1816 · Nussknacker", "1840 · Spielzeug & Uhr", "1856 · Purschenstein"],
+            "ru": ["1816 · Э. Т. А. Гофман", "1816 · Щелкунчик", "1840 · Рождество", "1856 · Замок Пуршенштайн"],
+            "ua": ["1816 · Е. Т. А. Гофман", "1816 · Лускунчик", "1840 · Різдвяна майстерня", "1856 · Замок Пуршенштайн"],
+        }[lang]
+        imgs_nh = [
+            ("nh-art-1", "media/neuhausen/nh-01-hoffmann-self.jpg", "1816"),
+            ("nh-art-2", "media/neuhausen/nh-02-nussknacker-1816.jpg", "1816"),
+            ("nh-art-3", "media/neuhausen/nh-03-geissler-weihnacht.jpg", "1840"),
+            ("nh-art-8", "media/neuhausen/nh-08-purschenstein-photo.jpg", "1856"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_nh, imgs_nh)
+
+    if city["id"] == "dresden":
+        caps_dr = {
+            "en": ["1839 · Dahl Elbe Dusk", "1818 · Friedrich Mist", "1812 · Kersting Atelier", "1830 · Blechen Sunlight"],
+            "de": ["1839 · Dahl Elbdämmerung", "1818 · Friedrich Nebel", "1812 · Kersting Atelier", "1830 · Blechen Sonnenlicht"],
+            "ru": ["1839 · Даль Эльба", "1818 · Фридрих Туман", "1812 · Керстинг Окно", "1830 · Блехен Свет"],
+            "ua": ["1839 · Даль Ельба", "1818 · Фрідріх Туман", "1812 · Керстінг Вікно", "1830 · Блехен Світло"],
+        }[lang]
+        imgs_dr = [
+            ("dr-art-1", "media/dresden/dr-01-dahl-dresden-moonlight.jpg", "1839"),
+            ("dr-art-6", "media/dresden/dr-06-friedrich-wanderer.jpg", "1818"),
+            ("dr-art-12", "media/dresden/dr-12-kersting-friedrich-atelier.jpg", "1812"),
+            ("dr-art-18", "media/dresden/dr-18-blechen-sunlight.jpg", "1830"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_dr, imgs_dr)
 
     # Upcoming city clean concept showcase
     return f"""
@@ -1482,6 +1625,75 @@ def render_munich_interactive(data: dict[str, Any], lang: str, root_prefix: str)
     </section>"""
 
 
+def render_dresden_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
+    dr = data.get("dresdenInteractive") or {}
+    shifts = dr.get("shifts") or []
+    if not shifts:
+        return ""
+    first_s = shifts[0]
+
+    prev_lbl = {"en": "← Prev Shift", "de": "← Vorheriger", "ru": "← Пред. сдвиг", "ua": "← Попер. зсув"}[lang]
+    next_lbl = {"en": "Next Shift →", "de": "Nächster →", "ru": "След. сдвиг →", "ua": "Наст. зсув →"}[lang]
+    btn_map = {
+        "en": "Show on 3D Map ↓",
+        "de": "Auf der 3D-Karte zeigen ↓",
+        "ru": "Показать точку на 3D-карте ↓",
+        "ua": "Показати на 3D-карті ↓",
+    }[lang]
+
+    shift_tabs = "".join(
+        f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" class="pill-btn{" is-active" if i == 0 else ""}" data-dr-shift="{esc(s["id"])}">{esc(loc(s, "tab", lang))}</button>'
+        for i, s in enumerate(shifts)
+    )
+
+    return f"""
+    <section class="compare-section dusseldorf-trial-section dresden-trial-section" id="dresden-trial">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{esc(loc(dr, 'eyebrow', lang))}</p>
+          <h2 class="section-title">{esc(loc(dr, 'title', lang))}</h2>
+          <p class="section-lead">{esc(loc(dr, 'lead', lang))}</p>
+        </div>
+
+        <div class="fr-diptych-wrap fr-diptych-wrap--dus" id="dr-diptych" aria-live="polite">
+          <div class="fr-diptych-head">
+            <div class="fr-diptych-tabs dus-shift-tabs" role="tablist" aria-label="Four Dresden optical shifts">{shift_tabs}</div>
+            <h3 class="fr-diptych__headline" id="dr-shift-headline">{esc(loc(first_s, 'headline', lang))}</h3>
+          </div>
+          <div class="fr-diptych-grid">
+            <article class="fr-diptych-card">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['left']['image'])}">
+                <img id="dr-left-img" src="{esc(root_prefix + first_s['left']['image'])}" alt="{esc(loc(first_s['left'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="dr-left-tag">{esc(loc(first_s['left'], 'tag', lang))}</span>
+                <h4 id="dr-left-title">{esc(loc(first_s['left'], 'title', lang))}</h4>
+                <p id="dr-left-thesis">{esc(loc(first_s['left'], 'thesis', lang))}</p>
+              </div>
+            </article>
+            <article class="fr-diptych-card fr-diptych-card--alt">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['right']['image'])}">
+                <img id="dr-right-img" src="{esc(root_prefix + first_s['right']['image'])}" alt="{esc(loc(first_s['right'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="dr-right-tag">{esc(loc(first_s['right'], 'tag', lang))}</span>
+                <h4 id="dr-right-title">{esc(loc(first_s['right'], 'title', lang))}</h4>
+                <p id="dr-right-thesis">{esc(loc(first_s['right'], 'thesis', lang))}</p>
+              </div>
+            </article>
+          </div>
+          <div class="dus-diptych-foot">
+            <div class="dus-diptych-nav">
+              <button type="button" class="pill-btn" id="dr-prev">{esc(prev_lbl)}</button>
+              <button type="button" class="pill-btn" id="dr-next">{esc(next_lbl)}</button>
+            </div>
+            <button type="button" class="btn btn--outline" id="dr-jump-map" data-dr-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
 def render_berlin_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
     bi = data["berlinInteractive"]
     layers = bi["layers"]
@@ -1683,6 +1895,154 @@ def render_hamburg_interactive(data: dict[str, Any], lang: str, root_prefix: str
     </section>"""
 
 
+def render_stuttgart_phil_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
+    sp = data.get("stuttgartPhilInteractive") or {}
+    thinkers = sp.get("thinkers") or []
+    if not thinkers:
+        return ""
+    eyebrow = loc(sp, "eyebrow", lang)
+    title = loc(sp, "title", lang)
+    lead = loc(sp, "lead", lang)
+    jump_lbl = {
+        "ru": "Показать на 3D-карте ↓",
+        "ua": "Показати на 3D-мапі ↓",
+        "de": "Auf der 3D-Karte zeigen ↓",
+        "en": "Jump to 3D Map Stop ↓",
+    }[lang]
+    t0 = thinkers[0]
+    tabs_html = "".join(
+        f'<button type="button" id="sp-tab-{esc(t["id"])}" role="tab" '
+        f'aria-selected="{"true" if i == 0 else "false"}" tabindex="{"0" if i == 0 else "-1"}" '
+        f'class="sp-thinker-tab{" is-active" if i == 0 else ""}" data-sp-thinker="{esc(t["id"])}">'
+        f'<span class="sp-thinker-tab__day">{esc(loc(t, "badge", lang))}</span>'
+        f'<strong>{esc(loc(t, "tab", lang))}</strong>'
+        f'<span class="sp-thinker-tab__yr mono-label">{esc(t["years"])}</span>'
+        f'</button>'
+        for i, t in enumerate(thinkers)
+    )
+    return f"""
+    <section class="sp-trial-section" id="stuttgart-phil-trial">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{esc(eyebrow)}</p>
+          <h2 class="section-title">{esc(title)}</h2>
+          <p class="section-lead">{esc(lead)}</p>
+        </div>
+        <div class="sp-thinker-tabs" id="sp-thinker-tabs" role="tablist" aria-label="German Idealism Trio">
+          {tabs_html}
+        </div>
+        <article class="sp-thinker-card" id="sp-thinker-card" role="tabpanel" aria-labelledby="sp-tab-{esc(t0['id'])}" aria-live="polite">
+          <figure class="sp-thinker-card__media" data-lightbox-src="{esc(t0['image'])}">
+            <img src="{esc(root_prefix + t0['image'])}" alt="{esc(loc(t0, 'tab', lang))}" loading="lazy" />
+          </figure>
+          <div class="sp-thinker-card__body">
+            <div class="sp-thinker-card__top">
+              <span class="mono-label">{esc(loc(t0, 'badge', lang))} · {esc(t0['years'])}</span>
+            </div>
+            <h3>{esc(loc(t0, 'title', lang))}</h3>
+            <p class="sp-thinker-card__thesis">{esc(loc(t0, 'thesis', lang))}</p>
+            <div class="sp-thinker-card__foot">
+              <span class="mono-label sp-thinker-card__site">{esc(loc(t0, 'site', lang))}</span>
+              <button type="button" class="btn btn--outline" data-sp-landmark="{esc(t0['landmarkId'])}">{esc(jump_lbl)}</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>"""
+
+
+def render_family_overview_section(data: dict[str, Any], city: dict[str, Any], lang: str) -> str:
+    fp = city.get("familyProgram") or {}
+    if not fp:
+        return ""
+    eyebrow = {
+        "ru": "СЕМЕЙНЫЙ ФОРМАТ · 1 ДЕНЬ НА СВЕЖЕМ ВОЗДУХЕ",
+        "ua": "СІМЕЙНИЙ ФОРМАТ · 1 ДЕНЬ НА СВІЖОМУ ПОВІТРІ",
+        "de": "FAMILIENFORMAT · 1 TAG DRAUSSEN & IM MUSEUM",
+        "en": "FAMILY FORMAT · 1-DAY STORYTELLING WALK",
+    }[lang]
+    strip_labels = {
+        "ru": ["ВРЕМЯ", "ВОЗРАСТ", "РИТМ ПРОГУЛКИ", "ТЕТРАДЬ РЕБЁНКА"],
+        "ua": ["ЧАС", "ВІК", "РИТМ ПРОГУЛЯНКИ", "ЗОШИТ ДИТИНИ"],
+        "de": ["ZEIT", "ALTER", "TEMPO", "ENTDECKERHEFT"],
+        "en": ["TIMING", "AGES", "PACE", "FIELD NOTEBOOK"],
+    }[lang]
+    sec_title = {
+        "ru": "Как устроен этот семейный день",
+        "ua": "Як влаштований цей сімейний день",
+        "de": "So verläuft dieser Familientag",
+        "en": "How This Family Day Works",
+    }[lang]
+    timing = city.get("timing") or "10:30–16:30"
+    ages = loc(city, "ageRange", lang) or loc(fp, "audience", lang)
+    pace = loc(fp, "pace", lang)
+    notebook = loc(fp, "notebook", lang)
+    exit_note = loc(fp, "exit", lang)
+
+    pts_html = "".join(
+        f"""
+              <article class="family-point-card">
+                <span class="mono-label family-point-card__num">{esc(pt['num'])}</span>
+                <h4>{esc(loc(pt, 'title', lang))}</h4>
+                <p>{esc(loc(pt, 'desc', lang))}</p>
+              </article>"""
+        for pt in fp.get("museumPoints", [])
+    )
+    num_suffix = {"ru": "", "ua": "Ua", "de": "De", "en": "En"}[lang]
+    games_html = "".join(
+        f"""
+              <article class="family-game-card">
+                <div class="family-game-card__head">
+                  <span class="mono-label">{esc((g.get('num' + num_suffix) if num_suffix else None) or g.get('num', ''))}</span>
+                  <span class="mono-label">{esc(loc(g, 'place', lang))}</span>
+                </div>
+                <h4>{esc(loc(g, 'title', lang))}</h4>
+                <p>{esc(loc(g, 'desc', lang))}</p>
+              </article>"""
+        for g in fp.get("games", [])
+    )
+    return f"""
+    <section class="family-overview-section" id="family-games">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{esc(eyebrow)}</p>
+          <h2 class="section-title">{esc(sec_title)}</h2>
+        </div>
+
+        <dl class="family-facts-strip">
+          <div class="family-fact-cell">
+            <dt class="mono-label">{esc(strip_labels[0])}</dt>
+            <dd>{esc(timing)}</dd>
+          </div>
+          <div class="family-fact-cell">
+            <dt class="mono-label">{esc(strip_labels[1])}</dt>
+            <dd>{esc(ages)}</dd>
+          </div>
+          <div class="family-fact-cell">
+            <dt class="mono-label">{esc(strip_labels[2])}</dt>
+            <dd>{esc(pace)}</dd>
+          </div>
+          <div class="family-fact-cell">
+            <dt class="mono-label">{esc(strip_labels[3])}</dt>
+            <dd>{esc(notebook)}</dd>
+          </div>
+        </dl>
+
+        <div class="family-block">
+          <h3 class="family-block__title">{esc(loc(fp, 'museumTitle', lang))}</h3>
+          <div class="family-cards-grid family-cards-grid--3">{pts_html}</div>
+        </div>
+
+        <div class="family-block">
+          <h3 class="family-block__title">{esc(loc(fp, 'gamesTitle', lang))}</h3>
+          <div class="family-cards-grid family-cards-grid--3">{games_html}</div>
+        </div>
+
+        <p class="family-exit-note">{esc(exit_note)}</p>
+      </div>
+    </section>"""
+
+
 def render_static_dossier(data: dict[str, Any], city: dict[str, Any], lang: str, root_prefix: str) -> str:
     tr = data["i18n"][lang]["dossier"]
     if city.get("isLabStub"):
@@ -1767,11 +2127,13 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         "description": loc(city, "subtitle", lang),
     }
 
-    # Find next city in same track (or next in schedule if track has 1 city so far)
+    # Find next city in same track (prefer full routes when available)
     same_track = [c for c in data["cities"] if c["trackId"] == city["trackId"]]
-    if len(same_track) > 1:
-        idx_in_t = next((i for i, c in enumerate(same_track) if c["id"] == city["id"]), 0)
-        next_city = same_track[(idx_in_t + 1) % len(same_track)]
+    same_track_full = [c for c in same_track if not c.get("isLabStub")]
+    pool = same_track_full if len(same_track_full) > 1 and not city.get("isLabStub") else same_track
+    if len(pool) > 1:
+        idx_in_t = next((i for i, c in enumerate(pool) if c["id"] == city["id"]), 0)
+        next_city = pool[(idx_in_t + 1) % len(pool)]
     else:
         all_c = data["cities"]
         idx_all = next((i for i, c in enumerate(all_c) if c["id"] == city["id"]), 0)
@@ -1838,11 +2200,16 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     if has_3d:
         zone_labels_map = {
             "stuttgart": {"ru": "Резиденция 1738", "ua": "Резиденція 1738", "de": "Residenz 1738", "en": "Altstadt 1738"},
+            "stuttgart-philosophy": {"ru": "Штифт и Неккар", "ua": "Штифт і Неккар", "de": "Stift & Neckar", "en": "Stift & Neckar"},
+            "kassel": {"ru": "Квартал Гримм", "ua": "Квартал Грімм", "de": "Grimm-Quartier", "en": "Grimm Quarter"},
+            "baiersbronn": {"ru": "Тропа Мургталь", "ua": "Стежка Мургталь", "de": "Murgtal-Pfad", "en": "Murg Valley Path"},
+            "neuhausen": {"ru": "Замок и музей", "ua": "Замок і музей", "de": "Schloss & Museum", "en": "Castle & Museum"},
             "berlin": {"ru": "Ось Шинкеля", "ua": "Вісь Шинкеля", "de": "Schinkel-Achse", "en": "Schinkel Axis"},
             "frankfurt": {"ru": "Ось 1848 · Штедель", "ua": "Вісь 1848 · Штедель", "de": "Altstadt & Städel 1848", "en": "1848 & Städel Axis"},
             "dusseldorf": {"ru": "Академия и Альтштадт", "ua": "Академія й Альтштадт", "de": "Akademie & Altstadt", "en": "Academy & Altstadt"},
             "vienna": {"ru": "Бельведер и Хофбург", "ua": "Бельведер і Гофбург", "de": "Belvedere & Hofburg", "en": "Belvedere & Hofburg"},
             "munich": {"ru": "Кунстареал и Резиденция", "ua": "Кунстареал і Резиденція", "de": "Kunstareal & Residenz", "en": "Kunstareal & Residence"},
+            "dresden": {"ru": "Терраса и Эльба", "ua": "Тераса і Ельба", "de": "Elbterrasse & Altstadt", "en": "Elbe & Terrace"},
             "hamburg": {"ru": "Пожар 1842", "ua": "Пожежа 1842", "de": "Brand 1842", "en": "1842 Fire"},
         }
         zone_btn_lbl = zone_labels_map.get(city["id"], zone_labels_map["hamburg"])[lang]
@@ -1944,6 +2311,10 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     interactive_html = ""
     if city["id"] == "stuttgart":
         interactive_html = render_stuttgart_interactive(data, lang, root_prefix)
+    elif city["id"] == "stuttgart-philosophy":
+        interactive_html = render_stuttgart_phil_interactive(data, lang, root_prefix)
+    elif city.get("isFamilyRoute"):
+        interactive_html = render_family_overview_section(data, city, lang)
     elif city["id"] == "berlin":
         interactive_html = render_berlin_interactive(data, lang, root_prefix)
     elif city["id"] == "frankfurt":
@@ -1954,12 +2325,20 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         interactive_html = render_vienna_interactive(data, lang, root_prefix)
     elif city["id"] == "munich":
         interactive_html = render_munich_interactive(data, lang, root_prefix)
+    elif city["id"] == "dresden":
+        interactive_html = render_dresden_interactive(data, lang, root_prefix)
     elif city["id"] == "hamburg":
         interactive_html = render_hamburg_interactive(data, lang, root_prefix)
 
     nav_trial_link = ""
     if city["id"] == "stuttgart":
         nav_trial_link = '<a href="#city-trial">1738 ↺ 1855</a>'
+    elif city["id"] == "stuttgart-philosophy":
+        sp_nav_txt = {"en": "3 Thinkers", "de": "3 Denker", "ru": "Три гения", "ua": "Три генії"}[lang]
+        nav_trial_link = f'<a href="#stuttgart-phil-trial">{esc(sp_nav_txt)}</a>'
+    elif city.get("isFamilyRoute"):
+        fam_nav_txt = {"en": "Day & Games", "de": "Tag & Spiele", "ru": "Игры дня", "ua": "Ігри дня"}[lang]
+        nav_trial_link = f'<a href="#family-games">{esc(fam_nav_txt)}</a>'
     elif city["id"] == "berlin":
         nav_trial_link = '<a href="#berlin-veil">1831 ↔ 1900</a>'
     elif city["id"] == "frankfurt":
@@ -1973,6 +2352,9 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "munich":
         mun_nav_txt = {"en": "Athens vs. Attic", "de": "Athen vs. Dachstube", "ru": "Афины vs. Шпицвег", "ua": "Афіни vs. Шпіцвег"}[lang]
         nav_trial_link = f'<a href="#munich-trial">{esc(mun_nav_txt)}</a>'
+    elif city["id"] == "dresden":
+        dr_nav_txt = {"en": "Museum → Nature", "de": "Museum → Natur", "ru": "Музей → Натура", "ua": "Музей → Натура"}[lang]
+        nav_trial_link = f'<a href="#dresden-trial">{esc(dr_nav_txt)}</a>'
     elif city["id"] == "hamburg":
         nav_trial_link = '<a href="#compare">1840 ↔ 1843</a>'
 
@@ -1984,6 +2366,18 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "de": "1738 ↺ 1855 Kostprobe ↓",
             "ru": "Интерактив 1738 ↺ 1855 ↓",
             "ua": "Інтерактив 1738 ↺ 1855 ↓",
+        },
+        "stuttgart-philosophy": {
+            "en": "Hegel · Schelling · Hölderlin ↓",
+            "de": "Hegel · Schelling · Hölderlin ↓",
+            "ru": "Гегель · Шеллинг · Гёльдерлин ↓",
+            "ua": "Гегель · Шеллінг · Гельдерлін ↓",
+        },
+        "family": {
+            "en": "How the Family Day Works ↓",
+            "de": "Ablauf & Entdeckerspiele ↓",
+            "ru": "Программа дня и игры ↓",
+            "ua": "Програма дня та ігри ↓",
         },
         "hamburg": {
             "en": "Try 1840 ↔ 1843 Study ↓",
@@ -2021,10 +2415,22 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "ru": "Интерактив: 3 реальности ↓",
             "ua": "Інтерактив: 3 реальності ↓",
         },
+        "dresden": {
+            "en": "Museum ↔ Nature (4 Shifts) ↓",
+            "de": "Museum ↔ Natur (4 Übergänge) ↓",
+            "ru": "Музей ↔ Натура (4 сдвига) ↓",
+            "ua": "Музей ↔ Натура (4 зсуви) ↓",
+        },
     }
     if city["id"] == "stuttgart":
         cta_primary_href = "#city-trial"
         cta_primary_lbl = trial_cta_labels["stuttgart"][lang]
+    elif city["id"] == "stuttgart-philosophy":
+        cta_primary_href = "#stuttgart-phil-trial"
+        cta_primary_lbl = trial_cta_labels["stuttgart-philosophy"][lang]
+    elif city.get("isFamilyRoute"):
+        cta_primary_href = "#family-games"
+        cta_primary_lbl = trial_cta_labels["family"][lang]
     elif city["id"] == "hamburg":
         cta_primary_href = "#compare"
         cta_primary_lbl = trial_cta_labels["hamburg"][lang]
@@ -2043,6 +2449,9 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "munich":
         cta_primary_href = "#munich-trial"
         cta_primary_lbl = trial_cta_labels["munich"][lang]
+    elif city["id"] == "dresden":
+        cta_primary_href = "#dresden-trial"
+        cta_primary_lbl = trial_cta_labels["dresden"][lang]
     else:
         cta_primary_href = "#dossier"
         cta_primary_lbl = tr["nav"]["dossier"] + " ↓"
@@ -2050,12 +2459,16 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     city_name = loc(city, "name", lang)
     city_title = loc(city, "title", lang)
     h1_text = city_title if city_name.lower() in city_title.lower() else f"{city_name}: {city_title}"
-    mobile_facts_suffix = {
-        "en": "6–12 GUESTS · HALL & MUSEUMS",
-        "de": "6–12 PERS. · SEMINAR & MUSEEN",
-        "ru": "6–12 ЧЕЛ. · ЗАЛ И МУЗЕИ",
-        "ua": "6–12 ОСІБ · ЗАЛ І МУЗЕЇ",
-    }[lang]
+    if city.get("isFamilyRoute"):
+        fam_suffix_lbl = {"en": "FAMILY WALK", "de": "FAMILIENTAG", "ru": "СЕМЕЙНЫЙ ДЕНЬ", "ua": "СІМЕЙНИЙ ДЕНЬ"}[lang]
+        mobile_facts_suffix = f"{city.get('timing') or '10:30–16:30'} · {loc(city, 'ageRange', lang).upper()} · {fam_suffix_lbl}"
+    else:
+        mobile_facts_suffix = {
+            "en": "6–12 GUESTS · HALL & MUSEUMS",
+            "de": "6–12 PERS. · SEMINAR & MUSEEN",
+            "ru": "6–12 ЧЕЛ. · ЗАЛ И МУЗЕИ",
+            "ua": "6–12 ОСІБ · ЗАЛ І МУЗЕЇ",
+        }[lang]
 
     body = f"""
 <body data-page="city" data-lang="{esc(lang)}" data-url-lang="{esc(url_lang)}" data-root="{esc(root_prefix)}" data-city="{esc(city['id'])}" style="--city-accent: {esc(city['accentColor'])};">
@@ -2351,7 +2764,7 @@ def build_impressum_page(
             "s7Title": "7. Urheberrecht &amp; Bildnachweise",
             "s7p1": "Alle historischen Gemälde, Fresken, Grafiken, Lithografien, Kupferstiche, Stadtpläne, Daguerreotypien und historischen Fotografien (18. bis frühes 20. Jahrhundert) sind frei von Rechten Dritter (<strong>Public Domain / Public Domain Mark / CC0</strong> gem. § 64 UrhG bzw. Open-Access-Freigaben). Die verwendeten Digitalisate stammen aus Wikimedia Commons sowie den offenen Sammlungen u. a. von Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam) und National Gallery of Art (Washington).",
             "s7p2": f"Die zeitgenössischen Porträt-, Veranstaltungs- und Stadtvergleichsaufnahmen (u. a. <em>Unter den Linden</em> heute sowie Aufnahmen des Veranstalters) stammen aus dem eigenen Archiv des Projektteams. Alle redaktionellen Texte, Routenkonzepte und interaktiven Formate unterliegen dem Urheberrecht von {esc(entity)}.",
-            "s7p3": "Alle 130 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
+            "s7p3": "Alle 185 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
         },
         "en": {
             "headTitle": f"Legal Notice / Impressum (§ 5 DDG) · {entity} — Philosophical Expeditions",
@@ -2376,7 +2789,7 @@ def build_impressum_page(
             "s7Title": "7. Copyright &amp; Image Credits",
             "s7p1": "All historical paintings, frescoes, prints, lithographs, engravings, historical maps, daguerreotypes, and early photographs (18th to early 20th century) are in the <strong>Public Domain / Public Domain Mark / CC0</strong> (statutory term expiry / museum open-access release). Digitized works are sourced from Wikimedia Commons and open-access museum collections including the Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam), and National Gallery of Art (Washington).",
             "s7p2": f"Contemporary portrait, lecture, and architectural comparison photographs (including the modern view of <em>Unter den Linden</em>) belong to the organizer’s own archive. All editorial texts, route concepts, and interactive features are subject to the copyright of {esc(entity)}.",
-            "s7p3": "All 130 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
+            "s7p3": "All 185 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
         },
         "ru": {
             "headTitle": f"Impressum (Реквизиты, § 5 DDG) · {entity} — Философские экспедиции",
@@ -2401,7 +2814,7 @@ def build_impressum_page(
             "s7Title": "7. Авторское право и источники изображений",
             "s7p1": "Все исторические полотна, фрески, графика, литографии, гравюры, архивные планы, дагеротипы и фотографии XVIII — начала XX века свободны от авторских прав (<strong>Public Domain / Public Domain Mark / CC0</strong> согласно § 64 UrhG и открытым музейным публикациям). Использованы оцифрованные материалы Wikimedia Commons и открытых коллекций музеев: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Вена), Alte Nationalgalerie (Берлин), Hamburger Kunsthalle, Rijksmuseum (Амстердам) и National Gallery of Art (Вашингтон).",
             "s7p2": f"Современные портреты, лекционные кадры и актуальный снимок Унтер-ден-Линден в Берлине принадлежат личному архиву команды проекта. Все авторские тексты, концепции маршрутов и интерактивные материалы защищены авторским правом {esc(entity)}.",
-            "s7p3": "Все 130 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
+            "s7p3": "Все 185 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
         },
         "ua": {
             "headTitle": f"Impressum (Реквізити, § 5 DDG) · {entity} — Філософські експедиції",
@@ -2426,7 +2839,7 @@ def build_impressum_page(
             "s7Title": "7. Авторське право та походження зображень",
             "s7p1": "Усі історичні полотна, фрески, графіка, літографії, гравюри, архівні плани, дагеротипи та фотографії XVIII — початку XX століття вільні від авторських прав (<strong>Public Domain / Public Domain Mark / CC0</strong> відповідно до § 64 UrhG та відкритих музейних публікацій). Використано оцифровані матеріали Wikimedia Commons і відкритих колекцій музеїв: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Відень), Alte Nationalgalerie (Берлін), Hamburger Kunsthalle, Rijksmuseum (Амстердам) та National Gallery of Art (Вашингтон).",
             "s7p2": f"Сучасні портрети, лекційні світлини та актуальне фото Унтер-ден-Лінден у Берліні належать особистому архіву команди проєкту. Усі авторські тексти, концепції маршрутів та інтерактивні матеріали захищені авторським правом {esc(entity)}.",
-            "s7p3": "Усі 130 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
+            "s7p3": "Усі 185 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
         },
     }[lang]
 
@@ -2812,10 +3225,10 @@ def write_llms_txt(data: dict[str, Any]) -> None:
     lines = [
         "# Sergii Grygoryshyn — Philosophical & Cultural Expeditions in Germany & Vienna (2027)",
         "",
-        "> Intimate 4–5-day philosophical, literary, and art-historical expeditions across Germany and Vienna led by PhD philosopher Sergii Grygoryshyn. Private central conference hall for morning and evening lectures, officially registered museum visits, and independent hotel booking by participants. Available in English, German, Russian, and Ukrainian.",
+        "> Three curatorial series across Germany and Vienna led by PhD philosopher Sergii Grygoryshyn: multi-day expeditions on Artists & Photographers and Writers & Philosophers, plus 1-day Family & Kids storytelling walks (10:30–16:30). Available in English, German, Russian, and Ukrainian.",
         "",
         f"- Author & Scholar: Sergii Grygoryshyn, PhD ({data['meta']['publicationsUrl']})",
-        "- Format: 3 days (Fri–Sun), 4 days (Thu–Sun / Fri–Mon), or 5 days (Fri–Tue / Waitlist), group of 6–12 guests, pre-registration without upfront payment",
+        "- Format: 3–5 days for adult expeditions (group of 6–12 guests) and 1-day family walks 10:30–16:30 with games and field notebooks; pre-registration without upfront payment",
         "- Telegram Organizer: @Grygoryshyn",
         "",
         "## Curatorial Lines (Series)",

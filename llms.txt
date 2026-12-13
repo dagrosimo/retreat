@@ -1,14 +1,15 @@
 # Sergii Grygoryshyn — Philosophical & Cultural Expeditions in Germany & Vienna (2027)
 
-> Intimate 4–5-day philosophical, literary, and art-historical expeditions across Germany and Vienna led by PhD philosopher Sergii Grygoryshyn. Private central conference hall for morning and evening lectures, officially registered museum visits, and independent hotel booking by participants. Available in English, German, Russian, and Ukrainian.
+> Three curatorial series across Germany and Vienna led by PhD philosopher Sergii Grygoryshyn: multi-day expeditions on Artists & Photographers and Writers & Philosophers, plus 1-day Family & Kids storytelling walks (10:30–16:30). Available in English, German, Russian, and Ukrainian.
 
 - Author & Scholar: Sergii Grygoryshyn, PhD (https://grygoryshyn.com/publications)
-- Format: 3 days (Fri–Sun), 4 days (Thu–Sun / Fri–Mon), or 5 days (Fri–Tue / Waitlist), group of 6–12 guests, pre-registration without upfront payment
+- Format: 3–5 days for adult expeditions (group of 6–12 guests) and 1-day family walks 10:30–16:30 with games and field notebooks; pre-registration without upfront payment
 - Telegram Organizer: @Grygoryshyn
 
 ## Curatorial Lines (Series)
-- **Writers & Philosophers** (Dichter & Denker / Писатели и философы): Cities where literature and philosophy clashed with tyranny—from 18th-century Enlightenment and Romantic longing to Hegel’s dialectic and 1848.
 - **Artists & Photographers** (Maler & Fotografen / Художники и фотографы): How the European eye transformed—from Romantic light mysticism and Biedermeier studios to the first silver daguerreotypes and modern rupture.
+- **Writers & Philosophers** (Dichter & Denker / Писатели и философы): Cities where literature and philosophy clashed with tyranny—from 18th-century Enlightenment and Romantic longing to Hegel’s dialectic and 1848.
+- **Family & Kids** (Familien & Kinder / Детские и семейные): Calm, story-led one-day museum & park journeys (10:30–16:30, ages 6–13 with parents) through the real German worlds of the Brothers Grimm, Wilhelm Hauff, and E. T. A. Hoffmann.
 
 ## 2027 Expedition Cities & Direct Pages
 ### №01 Stuttgart (Штутгарт / Stuttgart) — Jan 28–31, 2027 (Thu–Sun)
@@ -25,12 +26,12 @@
 - URLs: [EN](https://dagrosimo.github.io/retreat/en/hamburg/) · [DE](https://dagrosimo.github.io/retreat/de/hamburg/) · [RU](https://dagrosimo.github.io/retreat/ru/hamburg/) · [UK](https://dagrosimo.github.io/retreat/uk/hamburg/)
 - Key Landmarks & Museums: Conference Hall by the Binnenalster; Hamburger Kunsthalle (Runge & Gensler Galleries); Deichstraße & Nikolaifleet (1842 Fire Origin); St. Nikolai Memorial Spire & Old Town Hall Site; Museum of Hamburg History (Holstenwall); Caffamacherreihe (Artists’ Association Garden, May 6, 1843); Ohlsdorf Park Cemetery (Graves of Runge & the Genslers)
 
-### №03 Dresden (Дрезден / Dresden) — Mar 26–29, 2027 (Fri–Mon)
+### №03 Dresden (Дрезден / Dresden) — Mar 26–30, 2027 (Fri–Tue · 5 Days)
 - Track: Artists & Photographers
-- Theme: Metaphysics of Fog and the Romanticism of Ruins / Метафизика тумана и романтизм руин
-- Summary: Caspar David Friedrich, Dresden Romanticism, and the phenomenology of stone
+- Theme: Acquiring Mystical Vision: In the Footsteps of Dresden Romanticism / Обретая мистическое зрение: путешествие вслед дрезденским романтикам
+- Summary: From the galleries of Albertinum to the Elbe embankment, Kaiserkrone's sea of fog, the Uttewalder Grund gorge, and Kersting's quiet rooms: Dahl, Friedrich, Carus, Kersting, and six heirs.
 - URLs: [EN](https://dagrosimo.github.io/retreat/en/dresden/) · [DE](https://dagrosimo.github.io/retreat/de/dresden/) · [RU](https://dagrosimo.github.io/retreat/ru/dresden/) · [UK](https://dagrosimo.github.io/retreat/uk/dresden/)
-- Key Landmarks & Museums: Conference Hall & Albertinum; Frauenkirche; Trinitatisfriedhof (Friedrich’s Grave)
+- Key Landmarks & Museums: Albertinum Gallery & Brühlsche Terrasse; Altstadt Streets & Quiet Rooms; Ostragehege River Floodplain; Trinitatisfriedhof & Friedrich's Grave; Bastei, Rathen & Uttewalder Grund Gorge; Kaiserkrone Rock Summit
 
 ### №04 Berlin (Берлин / Berlin) — Apr 23–27, 2027 (Fri–Tue · 4 Days + Day 5 AM)
 - Track: Artists & Photographers
@@ -66,3 +67,49 @@
 - Summary: Metternich’s Vienna between imperial portraiture, hidden domestic revolt, biopolitics of warmth, and Waldmüller’s plein-air light.
 - URLs: [EN](https://dagrosimo.github.io/retreat/en/vienna/) · [DE](https://dagrosimo.github.io/retreat/de/vienna/) · [RU](https://dagrosimo.github.io/retreat/ru/vienna/) · [UK](https://dagrosimo.github.io/retreat/uk/vienna/)
 - Key Landmarks & Museums: Upper Belvedere · Biedermeier Core; Hofburg · Imperial Audience Halls; Albertina & Academy of Fine Arts; Kunsthistorisches Museum · Imperial Vault; Peterskirche & St. Stephen’s · Alt’s Panorama; Prater & Stadtpark · Waldmüller’s Sunlight
+
+### Ф1 Stuttgart · Tübingen (Штутгарт · Тюбинген / Stuttgart · Tübingen) — Dates forming · Pre-Registration (3 Days)
+- Track: Writers & Philosophers
+- Theme: Three German Geniuses: Hölderlin, Schelling, Hegel / Три немецких гения: Гёльдерлин, Шеллинг, Гегель
+- Summary: From Stuttgart’s Hegel-Haus and Leonberg’s Schellinghaus & Pomeranzengarten to Room No. 10 at the Tübinger Stift and Hölderlin’s Tower above the Neckar
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/stuttgart-philosophy/) · [DE](https://dagrosimo.github.io/retreat/de/stuttgart-philosophy/) · [RU](https://dagrosimo.github.io/retreat/ru/stuttgart-philosophy/) · [UK](https://dagrosimo.github.io/retreat/uk/stuttgart-philosophy/)
+- Key Landmarks & Museums: Hegel-Haus Museum; Königstraße & Former Gymnasium Illustre; Schellinghaus & Leonberg City Museum; Pomeranzengarten at Leonberg Palace; Tübinger Stift & Liberty Tree Meadow; Hölderlin’s Tower above the Neckar
+
+### П2 Berlin (Берлин / Berlin) — In Preparation · Waitlist
+- Track: Writers & Philosophers
+- Theme: Berlin of Philosophers & Romantics: University, Hoffmann & Salons / Берлин философов и романтиков: от Гегеля на кафедре до салонов Шпрее
+- Summary: Humboldt University, Fichte and mature Hegel’s lecture halls, Hoffmann’s uncanny Berlin, Kleist, and Rahel Varnhagen’s salons
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/berlin-writers/) · [DE](https://dagrosimo.github.io/retreat/de/berlin-writers/) · [RU](https://dagrosimo.github.io/retreat/ru/berlin-writers/) · [UK](https://dagrosimo.github.io/retreat/uk/berlin-writers/)
+
+### П3 Weimar (Веймар / Weimar) — In Preparation · Waitlist
+- Track: Writers & Philosophers
+- Theme: Weimar Classicism: Goethe, Schiller, and Their Pact Against Time / Веймарская классика: Гёте, Шиллер и союз против времени
+- Summary: Goethe’s House on Frauenplan, Duchess Anna Amalia Library, Schiller’s final years, and the Park an der Ilm
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/weimar/) · [DE](https://dagrosimo.github.io/retreat/de/weimar/) · [RU](https://dagrosimo.github.io/retreat/ru/weimar/) · [UK](https://dagrosimo.github.io/retreat/uk/weimar/)
+
+### П4 Jena (Йена / Jena) — In Preparation · Waitlist
+- Track: Writers & Philosophers
+- Theme: Jena: Laboratory of Early Romanticism & Idealism / Йена: лаборатория раннего романтизма и немецкого идеализма
+- Summary: The Schlegel brothers’ Jena Circle, Novalis, Fichte & Schelling’s lectures, and Hegel finishing the Phenomenology under 1806 cannon fire
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/jena/) · [DE](https://dagrosimo.github.io/retreat/de/jena/) · [RU](https://dagrosimo.github.io/retreat/ru/jena/) · [UK](https://dagrosimo.github.io/retreat/uk/jena/)
+
+### Д1 Kassel (Кассель / Kassel) — Dates forming · 1 Day (10:30–16:30)
+- Track: Family & Kids
+- Theme: In the Footsteps of the Brothers Grimm / По следам сказок Братьев Гримм
+- Summary: Calm one-day journey for kids ages 6–12 & parents: GRIMMWELT Kassel, Karlsaue Park, Orangerie, and 3 quiet storytelling games
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/kassel/) · [DE](https://dagrosimo.github.io/retreat/de/kassel/) · [RU](https://dagrosimo.github.io/retreat/ru/kassel/) · [UK](https://dagrosimo.github.io/retreat/uk/kassel/)
+- Key Landmarks & Museums: Friedrichsplatz — Welcome & Warm-Up; GRIMMWELT Kassel Museum; Weinberg Café — Lunch & Chain Tale; Karlsaue Park & Orangerie
+
+### Д2 Baiersbronn (Байерсброн / Baiersbronn) — Dates forming · 1 Day (10:30–16:30)
+- Track: Family & Kids
+- Theme: In the Footsteps of Wilhelm Hauff / По следам сказок Вильгельма Гауфа
+- Summary: Atmospheric Hauff Fairy-Tale Museum, Black Forest legends of The Cold Heart, level Murg valley walk, and 3 quiet family games
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/baiersbronn/) · [DE](https://dagrosimo.github.io/retreat/de/baiersbronn/) · [RU](https://dagrosimo.github.io/retreat/ru/baiersbronn/) · [UK](https://dagrosimo.github.io/retreat/uk/baiersbronn/)
+- Key Landmarks & Museums: Rosenplatz & Hauff Fairy-Tale Museum; Black Forest Displays & 1826–1828 Almanacs; Village Café & Game 2 (‘Caravan Halt’); Murg River Valley & Black Forest Edge
+
+### Д3 Neuhausen (Нойхаузен / Neuhausen) — Dates forming · 1 Day (10:30–16:30)
+- Track: Family & Kids
+- Theme: In the Footsteps of E. T. A. Hoffmann / По следам сказок Э. Т. А. Гофмана
+- Summary: First German Nutcracker Museum in Neuhausen (5,000+ figures & music boxes), gentle walk to Purschenstein Castle, and 3 quiet games
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/neuhausen/) · [DE](https://dagrosimo.github.io/retreat/de/neuhausen/) · [RU](https://dagrosimo.github.io/retreat/ru/neuhausen/) · [UK](https://dagrosimo.github.io/retreat/uk/neuhausen/)
+- Key Landmarks & Museums: First German Nutcracker Museum Square; Collection Halls & Music Boxes; Family Lunch & Game 2 (‘Awakening Object’); Schloss Purschenstein & Castle Park

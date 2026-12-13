@@ -143,6 +143,41 @@
     bearing: -14
   };
 
+  const STUTTGART_PHIL_VIEW = {
+    center: [9.105, 48.665],
+    zoom: 10.2,
+    pitch: 40,
+    bearing: -10
+  };
+
+  const KASSEL_VIEW = {
+    center: [9.496, 51.310],
+    zoom: 14.3,
+    pitch: 50,
+    bearing: -14
+  };
+
+  const BAIERSBRONN_VIEW = {
+    center: [8.374, 48.5055],
+    zoom: 14.6,
+    pitch: 48,
+    bearing: -12
+  };
+
+  const NEUHAUSEN_VIEW = {
+    center: [13.4675, 50.6782],
+    zoom: 14.8,
+    pitch: 48,
+    bearing: -12
+  };
+
+  const DRESDEN_VIEW = {
+    center: [13.743, 51.0545],
+    zoom: 14.1,
+    pitch: 52,
+    bearing: -16
+  };
+
   const GERMANY_BOUNDS = [
     [0.5, 44.8],
     [22.5, 56.6]
@@ -188,6 +223,36 @@
   const MUNICH_BOUNDS = [
     [11.488, 48.126],
     [11.608, 48.168]
+  ];
+
+  // Regional corridor covering Stuttgart Hegel-Haus, Leonberg Schellinghaus & Tübingen Stift/Hölderlinturm
+  const STUTTGART_PHIL_BOUNDS = [
+    [8.920, 48.460],
+    [9.260, 48.850]
+  ];
+
+  // Tight bounds covering Kassel Friedrichsplatz, GRIMMWELT & Karlsaue/Orangerie
+  const KASSEL_BOUNDS = [
+    [9.462, 51.295],
+    [9.528, 51.326]
+  ];
+
+  // Tight bounds covering Baiersbronn Rosenplatz, Märchenmuseum & Murgtal
+  const BAIERSBRONN_BOUNDS = [
+    [8.342, 48.490],
+    [8.400, 48.522]
+  ];
+
+  // Tight bounds covering Neuhausen Nussknackermuseum & Schloss Purschenstein
+  const NEUHAUSEN_BOUNDS = [
+    [13.440, 50.662],
+    [13.492, 50.692]
+  ];
+
+  // Bounds covering Dresden historic center through Elbe valley to Bastei & Kaiserkrone
+  const DRESDEN_BOUNDS = [
+    [13.660, 50.850],
+    [14.240, 51.090]
   ];
 
   const CITY_3D_PRESETS = {
@@ -253,29 +318,88 @@
       bounds: MUNICH_BOUNDS,
       accent: '#9A6B26',
       zoneLayers: ['munich-zone-fill', 'munich-zone-outline', 'munich-zone-label']
+    },
+    'stuttgart-philosophy': {
+      view: STUTTGART_PHIL_VIEW,
+      homeZoom: 9.95,
+      mobileZoom: 9.6,
+      minZoom: 9.3,
+      bounds: STUTTGART_PHIL_BOUNDS,
+      accent: '#6B2D3E',
+      zoneLayers: ['stuttgart-phil-zone-fill', 'stuttgart-phil-zone-outline', 'stuttgart-phil-zone-label']
+    },
+    kassel: {
+      view: KASSEL_VIEW,
+      homeZoom: 13.9,
+      mobileZoom: 13.5,
+      minZoom: 12.6,
+      bounds: KASSEL_BOUNDS,
+      accent: '#2E5A44',
+      zoneLayers: ['kassel-zone-fill', 'kassel-zone-outline', 'kassel-zone-label']
+    },
+    baiersbronn: {
+      view: BAIERSBRONN_VIEW,
+      homeZoom: 14.2,
+      mobileZoom: 13.8,
+      minZoom: 12.8,
+      bounds: BAIERSBRONN_BOUNDS,
+      accent: '#35634C',
+      zoneLayers: ['baiersbronn-zone-fill', 'baiersbronn-zone-outline', 'baiersbronn-zone-label']
+    },
+    neuhausen: {
+      view: NEUHAUSEN_VIEW,
+      homeZoom: 14.3,
+      mobileZoom: 13.9,
+      minZoom: 12.8,
+      bounds: NEUHAUSEN_BOUNDS,
+      accent: '#254E42',
+      zoneLayers: ['neuhausen-zone-fill', 'neuhausen-zone-outline', 'neuhausen-zone-label']
+    },
+    dresden: {
+      view: DRESDEN_VIEW,
+      homeZoom: 13.7,
+      mobileZoom: 13.2,
+      minZoom: 9.8,
+      bounds: DRESDEN_BOUNDS,
+      accent: '#3B5B6D',
+      zoneLayers: ['dresden-zone-fill', 'dresden-zone-outline', 'dresden-zone-label']
     }
   };
 
   const CITY_COORDS = {
     stuttgart: [9.1829, 48.7758],
+    'stuttgart-philosophy': [9.1829, 48.7758],
     hamburg: [9.9937, 53.5511],
     dresden: [13.7373, 51.0504],
     berlin: [13.405, 52.52],
+    'berlin-writers': [13.405, 52.52],
     frankfurt: [8.6821, 50.1109],
     munich: [11.582, 48.1351],
     vienna: [16.3738, 48.2082],
-    dusseldorf: [6.7735, 51.2277]
+    dusseldorf: [6.7735, 51.2277],
+    weimar: [11.3235, 50.9795],
+    jena: [11.5892, 50.9271],
+    kassel: [9.4945, 51.3112],
+    baiersbronn: [8.3712, 48.5067],
+    neuhausen: [13.4658, 50.6762]
   };
 
   const CITY_TO_STATE = {
     stuttgart: 'baden',
+    'stuttgart-philosophy': 'baden',
     hamburg: 'hamburg',
     dresden: 'sachsen',
     berlin: 'berlin',
+    'berlin-writers': 'berlin',
     frankfurt: 'hessen',
     munich: 'bayern',
     vienna: 'austria',
-    dusseldorf: 'nrw'
+    dusseldorf: 'nrw',
+    weimar: 'thueringen',
+    jena: 'thueringen',
+    kassel: 'hessen',
+    baiersbronn: 'baden',
+    neuhausen: 'sachsen'
   };
 
   const SHORT_LANDMARK_NAMES = {
@@ -525,6 +649,42 @@
       de: 'Prater & Stadtpark',
       en: 'Prater & Stadtpark'
     },
+    'dr-1': {
+      ru: 'Альбертинум и Терраса',
+      ua: 'Альбертінум і Тераса',
+      de: 'Albertinum & Terrasse',
+      en: 'Albertinum & Terrace'
+    },
+    'dr-2': {
+      ru: 'Старый город · Окно',
+      ua: 'Старе місто · Вікно',
+      de: 'Altstadt · Fensterlicht',
+      en: 'Altstadt · Window'
+    },
+    'dr-3': {
+      ru: 'Острагеге (Эльба)',
+      ua: 'Острагеге (Ельба)',
+      de: 'Ostragehege (Elbe)',
+      en: 'Ostragehege (Elbe)'
+    },
+    'dr-4': {
+      ru: 'Тринитатисфридхоф',
+      ua: 'Тринітатісфрідгоф',
+      de: 'Trinitatisfriedhof',
+      en: 'Trinitatisfriedhof'
+    },
+    'dr-5': {
+      ru: 'Бастай и Утенвальдер',
+      ua: 'Бастай і Утенвальдер',
+      de: 'Bastei & Uttewalder',
+      en: 'Bastei & Uttewalder'
+    },
+    'dr-6': {
+      ru: 'Гора Кайзеркроне',
+      ua: 'Гора Кайзеркроне',
+      de: 'Kaiserkrone',
+      en: 'Kaiserkrone Peak'
+    },
     'mu-1': {
       ru: 'Кёнигсплац и Глиптотека',
       ua: 'Кенігсплац і Гліптотека',
@@ -560,7 +720,25 @@
       ua: 'Замок Німфенбург',
       de: 'Schloss Nymphenburg',
       en: 'Nymphenburg Palace'
-    }
+    },
+    'sp-1': { ru: 'Дом Гегеля · Штутгарт', ua: 'Будинок Гегеля · Штутгарт', de: 'Hegel-Haus · Stuttgart', en: 'Hegel-Haus · Stuttgart' },
+    'sp-2': { ru: 'Gymnasium Illustre', ua: 'Gymnasium Illustre', de: 'Gymnasium Illustre', en: 'Gymnasium Illustre' },
+    'sp-3': { ru: 'Дом Шеллинга · Леонберг', ua: 'Будинок Шеллінга · Леонберг', de: 'Schellinghaus · Leonberg', en: 'Schellinghaus · Leonberg' },
+    'sp-4': { ru: 'Померанценгартен', ua: 'Померанценгартен', de: 'Pomeranzengarten', en: 'Pomeranzengarten' },
+    'sp-5': { ru: 'Тюбингенский штифт', ua: 'Тюбінгенський штіфт', de: 'Tübinger Stift', en: 'Tübinger Stift' },
+    'sp-6': { ru: 'Башня Гёльдерлина', ua: 'Вежа Гельдерліна', de: 'Hölderlinturm', en: 'Hölderlin Tower' },
+    'ks-1': { ru: 'Фридрихсплац', ua: 'Фрідріхсплац', de: 'Friedrichsplatz', en: 'Friedrichsplatz' },
+    'ks-2': { ru: 'Музей GRIMMWELT', ua: 'Музей GRIMMWELT', de: 'GRIMMWELT', en: 'GRIMMWELT' },
+    'ks-3': { ru: 'Обед у Вайнберга', ua: 'Обід біля Вайнберга', de: 'Pause am Weinberg', en: 'Weinberg Lunch' },
+    'ks-4': { ru: 'Карлсауэ · Оранжерея', ua: 'Карлсауе · Оранжерея', de: 'Karlsaue · Orangerie', en: 'Karlsaue · Orangerie' },
+    'bb-1': { ru: 'Розенплац · Музей', ua: 'Розенплац · Музей', de: 'Rosenplatz · Museum', en: 'Rosenplatz · Museum' },
+    'bb-2': { ru: 'Альманахи Гауфа', ua: 'Альманахи Гауфа', de: 'Hauff-Almanache', en: 'Hauff Almanacs' },
+    'bb-3': { ru: 'Кафе · Привал каравана', ua: 'Кафе · Привал каравану', de: 'Café · Karawane', en: 'Café · Caravan' },
+    'bb-4': { ru: 'Долина реки Мург', ua: 'Долина річки Мург', de: 'Murgtal · Wald', en: 'Murg Valley' },
+    'nh-1': { ru: 'Музей Щелкунчика', ua: 'Музей Лускунчика', de: 'Nussknackermuseum', en: 'Nutcracker Museum' },
+    'nh-2': { ru: '5000 фигурок и шкатулки', ua: '5000 фігурок і шкатулки', de: '5.000 Figuren & Uhren', en: '5,000 Figures' },
+    'nh-3': { ru: 'Обед · Оживший предмет', ua: 'Обід · Ожилий предмет', de: 'Pause · Spiel', en: 'Lunch · Game' },
+    'nh-4': { ru: 'Замок Пуршенштайн', ua: 'Замок Пуршенштайн', de: 'Schloss Purschenstein', en: 'Purschenstein Castle' }
   };
 
   // Historical May 5-8, 1842 Great Fire of Hamburg footprint (real geographic coordinates)
@@ -722,6 +900,113 @@
             [11.5825, 48.1388],
             [11.5735, 48.1385],
             [11.5632, 48.1462]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Regional Idealism Triangle: Stuttgart · Leonberg · Tübingen
+  const STUTTGART_PHIL_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'STUTTGART · LEONBERG · TÜBINGEN' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [8.995, 48.812],
+            [9.205, 48.790],
+            [9.190, 48.758],
+            [9.075, 48.508],
+            [9.038, 48.512],
+            [8.995, 48.795],
+            [8.995, 48.812]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Kassel Family Grimm Zone: Friedrichsplatz, GRIMMWELT & Karlsaue Orangerie
+  const KASSEL_GRIMM_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'GRIMMWELT · KARLSAUE' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [9.486, 51.314],
+            [9.500, 51.316],
+            [9.506, 51.305],
+            [9.493, 51.304],
+            [9.486, 51.314]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Baiersbronn Hauff Zone: Rosenplatz Märchenmuseum & Murgtal
+  const BAIERSBRONN_HAUFF_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'MÄRCHENMUSEUM · MURGTAL' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [8.368, 48.508],
+            [8.378, 48.508],
+            [8.382, 48.501],
+            [8.370, 48.502],
+            [8.368, 48.508]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Neuhausen Hoffmann Zone: Nussknackermuseum & Schloss Purschenstein
+  const NEUHAUSEN_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'NUSSKNACKER · PURSCHENSTEIN' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [13.462, 50.675],
+            [13.470, 50.683],
+            [13.474, 50.680],
+            [13.468, 50.674],
+            [13.462, 50.675]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Dresden Romantic Zone: Albertinum, Brühlsche Terrasse, Frauenkirche & Elbe Bank
+  const DRESDEN_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'ALBERTINUM · BRÜHLSCHE TERRASSE' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [13.733, 51.055],
+            [13.750, 51.056],
+            [13.751, 51.049],
+            [13.734, 51.049],
+            [13.733, 51.055]
           ]]
         }
       }
@@ -1155,8 +1440,8 @@
       this.activeCityId = this.lockedCityId || opts.initialCityId || 'stuttgart';
       this.active3DCityId = (this.lockedCityId && CITY_3D_PRESETS[this.lockedCityId])
         ? this.lockedCityId
-        : (opts.initialCityId && CITY_3D_PRESETS[opts.initialCityId] ? opts.initialCityId : 'stuttgart');
-      this.trackFilter = 'all'; // 'all' | 'writers' | 'artists'
+        : (opts.initialCityId && CITY_3D_PRESETS[opts.initialCityId] ? opts.initialCityId : 'hamburg');
+      this.trackFilter = opts.initialTrack || 'artists'; // 'artists' | 'writers' | 'kids' | 'all'
       this.fireLayerVisible = true;
       this.hoveredStateId = null;
       this.hoveredAustria = false;
@@ -1300,11 +1585,12 @@
             const isSN = normName === 'sachsen' || normName.includes('saxony');
             const isHE = normName.includes('hessen') || normName.includes('hesse');
             const isBY = normName.includes('bayern') || normName.includes('bavaria');
+            const isTH = normName.includes('thür') || normName.includes('thuer') || normName.includes('thur');
             const isNRW = normName.includes('nordrhein') || normName.includes('westfalen') || normName.includes('westphalia');
             f.properties._isHamburg = isHH;
             f.properties._isBaden = isBW;
             f.properties._isBerlin = isBLN;
-            f.properties._cityId = isBW ? 'stuttgart' : isHH ? 'hamburg' : isSN ? 'dresden' : isBLN ? 'berlin' : isHE ? 'frankfurt' : isBY ? 'munich' : isNRW ? 'dusseldorf' : '';
+            f.properties._cityId = isBW ? 'stuttgart' : isHH ? 'hamburg' : isSN ? 'dresden' : isBLN ? 'berlin' : isHE ? 'frankfurt' : isBY ? 'munich' : isTH ? 'weimar' : isNRW ? 'dusseldorf' : '';
             f.properties._baseColor = isBW ? '#D9C2C6' : isHH ? '#C23B1A' : isBLN ? '#C5D1D4' : palette[idx % palette.length];
             if (isBW) this.stateFeatureIds.baden = f.id;
             else if (isHH) this.stateFeatureIds.hamburg = f.id;
@@ -1312,6 +1598,7 @@
             else if (isBLN) this.stateFeatureIds.berlin = f.id;
             else if (isHE) this.stateFeatureIds.hessen = f.id;
             else if (isBY) this.stateFeatureIds.bayern = f.id;
+            else if (isTH) this.stateFeatureIds.thueringen = f.id;
             else if (isNRW) this.stateFeatureIds.nrw = f.id;
           });
 
@@ -1486,7 +1773,13 @@
         // 3. SEPARATE CONCEPTUAL TRACK ROUTES
         const citiesList = this.getCitiesData();
         const artistCoords = citiesList.filter((c) => c.trackId === 'artists' && CITY_COORDS[c.id]).map((c) => CITY_COORDS[c.id]);
-        const writerCoords = citiesList.filter((c) => c.trackId === 'writers' && CITY_COORDS[c.id]).map((c) => CITY_COORDS[c.id]);
+        const writerCoords = [
+          CITY_COORDS.stuttgart,
+          CITY_COORDS.weimar,
+          CITY_COORDS.jena,
+          CITY_COORDS['berlin-writers']
+        ].filter(Boolean);
+        const kidsCoords = citiesList.filter((c) => c.trackId === 'kids' && CITY_COORDS[c.id]).map((c) => CITY_COORDS[c.id]);
 
         map.addSource('country-route-artists', {
           type: 'geojson',
@@ -1511,7 +1804,7 @@
             type: 'FeatureCollection',
             features: [
               ...(writerCoords.length >= 2 ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: writerCoords } }] : []),
-              ...writerCoords.map((pt) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: pt } }))
+              ...[CITY_COORDS.stuttgart, CITY_COORDS.weimar, CITY_COORDS.jena, CITY_COORDS['berlin-writers']].filter(Boolean).map((pt) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: pt } }))
             ]
           }
         });
@@ -1523,9 +1816,9 @@
           filter: ['==', '$type', 'LineString'],
           paint: {
             'line-color': '#7A2E3A',
-            'line-width': 2.4,
+            'line-width': 2.3,
             'line-dasharray': [3, 3],
-            'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.85, 8.8, 0]
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.78, 8.8, 0]
           }
         });
         map.addLayer({
@@ -1535,12 +1828,63 @@
           maxzoom: 9.0,
           filter: ['==', '$type', 'Point'],
           paint: {
-            'circle-radius': 18,
+            'circle-radius': 15,
             'circle-color': '#7A2E3A',
-            'circle-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.22, 8.8, 0],
+            'circle-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.16, 8.8, 0],
             'circle-stroke-color': '#7A2E3A',
+            'circle-stroke-width': 1.2,
+            'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.55, 8.8, 0]
+          }
+        });
+
+        map.addSource('country-route-kids', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: kidsCoords } }
+        });
+        map.addLayer({
+          id: 'country-route-kids-line',
+          type: 'line',
+          source: 'country-route-kids',
+          maxzoom: 9.0,
+          paint: {
+            'line-color': '#2E5A44',
+            'line-width': 2.3,
+            'line-dasharray': [2.5, 3],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.78, 8.8, 0]
+          }
+        });
+
+        // Exact geographic coordinate dots beneath country city chips (prevents ambiguity when chips offset)
+        const geoDotFeatures = [];
+        const seenGroups = new Set();
+        citiesList.forEach((c) => {
+          const gk = c.mapGroup || c.id;
+          if (seenGroups.has(gk) || !CITY_COORDS[c.id]) return;
+          seenGroups.add(gk);
+          geoDotFeatures.push({
+            type: 'Feature',
+            properties: {
+              groupKey: gk,
+              color: c.trackId === 'kids' ? '#2E5A44' : (c.trackId === 'writers' ? '#7A2E3A' : '#C23B1A')
+            },
+            geometry: { type: 'Point', coordinates: CITY_COORDS[c.id] }
+          });
+        });
+        map.addSource('country-city-dots', {
+          type: 'geojson',
+          data: { type: 'FeatureCollection', features: geoDotFeatures }
+        });
+        map.addLayer({
+          id: 'country-city-dots-layer',
+          type: 'circle',
+          source: 'country-city-dots',
+          maxzoom: 9.0,
+          paint: {
+            'circle-radius': 4,
+            'circle-color': '#141311',
+            'circle-stroke-color': '#FAF6EC',
             'circle-stroke-width': 1.5,
-            'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.7, 8.8, 0]
+            'circle-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.9, 8.8, 0]
           }
         });
       }
@@ -1553,6 +1897,11 @@
       const wantDusseldorf = !locked || locked === 'dusseldorf';
       const wantVienna = !locked || locked === 'vienna';
       const wantMunich = !locked || locked === 'munich';
+      const wantStuttgartPhil = !locked || locked === 'stuttgart-philosophy';
+      const wantKassel = !locked || locked === 'kassel';
+      const wantBaiersbronn = !locked || locked === 'baiersbronn';
+      const wantNeuhausen = !locked || locked === 'neuhausen';
+      const wantDresden = !locked || locked === 'dresden';
 
       if (wantHamburg) {
         map.addSource('great-fire-1842', { type: 'geojson', data: GREAT_FIRE_1842_GEOJSON });
@@ -1743,6 +2092,141 @@
         });
       }
 
+      if (wantStuttgartPhil) {
+        map.addSource('stuttgart-phil-zone', { type: 'geojson', data: STUTTGART_PHIL_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'stuttgart-phil-zone-fill',
+          type: 'fill',
+          source: 'stuttgart-phil-zone',
+          minzoom: 8.8,
+          paint: { 'fill-color': '#6B2D3E', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 8.8, 0, 9.8, 0.11] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'stuttgart-phil-zone-outline',
+          type: 'line',
+          source: 'stuttgart-phil-zone',
+          minzoom: 8.8,
+          paint: { 'line-color': '#6B2D3E', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8.8, 0, 9.8, 0.72] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'stuttgart-phil-zone-label',
+          type: 'symbol',
+          source: 'stuttgart-phil-zone',
+          minzoom: 9.2,
+          maxzoom: 15.5,
+          layout: { 'text-field': 'STUTTGART · LEONBERG · TÜBINGEN', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.14 },
+          paint: { 'text-color': '#5C212A', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
+      if (wantKassel) {
+        map.addSource('kassel-grimm-zone', { type: 'geojson', data: KASSEL_GRIMM_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'kassel-zone-fill',
+          type: 'fill',
+          source: 'kassel-grimm-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#2E5A44', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'kassel-zone-outline',
+          type: 'line',
+          source: 'kassel-grimm-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#2E5A44', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'kassel-zone-label',
+          type: 'symbol',
+          source: 'kassel-grimm-zone',
+          minzoom: 13.0,
+          maxzoom: 16.0,
+          layout: { 'text-field': 'GRIMMWELT · KARLSAUE', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#214433', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
+      if (wantBaiersbronn) {
+        map.addSource('baiersbronn-hauff-zone', { type: 'geojson', data: BAIERSBRONN_HAUFF_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'baiersbronn-zone-fill',
+          type: 'fill',
+          source: 'baiersbronn-hauff-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#35634C', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'baiersbronn-zone-outline',
+          type: 'line',
+          source: 'baiersbronn-hauff-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#35634C', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'baiersbronn-zone-label',
+          type: 'symbol',
+          source: 'baiersbronn-hauff-zone',
+          minzoom: 13.0,
+          maxzoom: 16.0,
+          layout: { 'text-field': 'MÄRCHENMUSEUM · MURGTAL', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#244735', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
+      if (wantNeuhausen) {
+        map.addSource('neuhausen-hoffmann-zone', { type: 'geojson', data: NEUHAUSEN_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'neuhausen-zone-fill',
+          type: 'fill',
+          source: 'neuhausen-hoffmann-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#254E42', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'neuhausen-zone-outline',
+          type: 'line',
+          source: 'neuhausen-hoffmann-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#254E42', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'neuhausen-zone-label',
+          type: 'symbol',
+          source: 'neuhausen-hoffmann-zone',
+          minzoom: 13.0,
+          maxzoom: 16.0,
+          layout: { 'text-field': 'NUSSKNACKER · PURSCHENSTEIN', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#1B3B32', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
+      if (wantDresden) {
+        map.addSource('dresden-romantic-zone', { type: 'geojson', data: DRESDEN_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'dresden-zone-fill',
+          type: 'fill',
+          source: 'dresden-romantic-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#3B5B6D', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'dresden-zone-outline',
+          type: 'line',
+          source: 'dresden-romantic-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#3B5B6D', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'dresden-zone-label',
+          type: 'symbol',
+          source: 'dresden-romantic-zone',
+          minzoom: 13.0,
+          maxzoom: 16.0,
+          layout: { 'text-field': 'ALBERTINUM · ELBTERRASSE', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#253D4B', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
       // 5. EXPEDITION WALKING ROUTES (scoped cleanly to active/requested cities)
       const allCities = this.getCitiesData();
       const getLm = (cid) => {
@@ -1756,6 +2240,11 @@
       const dusLandmarks = wantDusseldorf ? getLm('dusseldorf') : [];
       const vieLandmarks = wantVienna ? getLm('vienna') : [];
       const munLandmarks = wantMunich ? getLm('munich') : [];
+      const spLandmarks = wantStuttgartPhil ? getLm('stuttgart-philosophy') : [];
+      const ksLandmarks = wantKassel ? getLm('kassel') : [];
+      const bbLandmarks = wantBaiersbronn ? getLm('baiersbronn') : [];
+      const nhLandmarks = wantNeuhausen ? getLm('neuhausen') : [];
+      const drLandmarks = wantDresden ? getLm('dresden') : [];
 
       if (wantHamburg) {
         const hhCoreCoords = hhLandmarks.filter((l) => l.id !== 'hm-7' && Array.isArray(l.lngLat)).map((l) => l.lngLat);
@@ -1889,6 +2378,105 @@
         }, beforeBuildings);
       }
 
+      if (wantStuttgartPhil) {
+        const spCoreCoords = spLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        map.addSource('stuttgart-phil-route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: spCoreCoords } }
+        });
+        map.addLayer({
+          id: 'stuttgart-phil-route-core',
+          type: 'line',
+          source: 'stuttgart-phil-route',
+          minzoom: 8.8,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#6B2D3E', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 8.8, 0, 9.8, 0.82] }
+        }, beforeBuildings);
+      }
+
+      if (wantKassel) {
+        const ksCoreCoords = ksLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        map.addSource('kassel-route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: ksCoreCoords } }
+        });
+        map.addLayer({
+          id: 'kassel-route-core',
+          type: 'line',
+          source: 'kassel-route',
+          minzoom: 11.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#2E5A44', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.8] }
+        }, beforeBuildings);
+      }
+
+      if (wantBaiersbronn) {
+        const bbCoreCoords = bbLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        map.addSource('baiersbronn-route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: bbCoreCoords } }
+        });
+        map.addLayer({
+          id: 'baiersbronn-route-core',
+          type: 'line',
+          source: 'baiersbronn-route',
+          minzoom: 11.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#35634C', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.8] }
+        }, beforeBuildings);
+      }
+
+      if (wantNeuhausen) {
+        const nhCoreCoords = nhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        map.addSource('neuhausen-route', {
+          type: 'geojson',
+          data: { type: 'Feature', geometry: { type: 'LineString', coordinates: nhCoreCoords } }
+        });
+        map.addLayer({
+          id: 'neuhausen-route-core',
+          type: 'line',
+          source: 'neuhausen-route',
+          minzoom: 11.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#254E42', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.8] }
+        }, beforeBuildings);
+      }
+
+      if (wantDresden) {
+        const drCoreCoords = drLandmarks.filter((l) => !l.distant && Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        const drDistant = drLandmarks.filter((l) => l.distant && Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        const drAnchor = drLandmarks.find((l) => l.id === 'dr-4');
+        const drExtCoords = drAnchor && drDistant.length ? [drAnchor.lngLat, ...drDistant] : drDistant;
+        map.addSource('dresden-route', {
+          type: 'geojson',
+          data: {
+            type: 'FeatureCollection',
+            features: [
+              ...(drCoreCoords.length >= 2 ? [{ type: 'Feature', properties: { kind: 'core' }, geometry: { type: 'LineString', coordinates: drCoreCoords } }] : []),
+              ...(drExtCoords.length >= 2 ? [{ type: 'Feature', properties: { kind: 'ext' }, geometry: { type: 'LineString', coordinates: drExtCoords } }] : [])
+            ]
+          }
+        });
+        map.addLayer({
+          id: 'dresden-route-core',
+          type: 'line',
+          source: 'dresden-route',
+          filter: ['==', ['get', 'kind'], 'core'],
+          minzoom: 10.5,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#3B5B6D', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0, 12.2, 0.82] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'dresden-route-ext',
+          type: 'line',
+          source: 'dresden-route',
+          filter: ['==', ['get', 'kind'], 'ext'],
+          minzoom: 9.2,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#3B5B6D', 'line-width': 2, 'line-dasharray': [2, 4], 'line-opacity': 0.72 }
+        }, beforeBuildings);
+      }
+
       // 6. GROUND HALO ANCHORS UNDER LANDMARKS
       const allGeoLandmarks = [
         ...stLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#7A2E3A' })),
@@ -1897,7 +2485,12 @@
         ...frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
         ...dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3C5A4B' })),
         ...vieLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
-        ...munLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#9A6B26' }))
+        ...munLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#9A6B26' })),
+        ...spLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6B2D3E' })),
+        ...ksLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2E5A44' })),
+        ...bbLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#35634C' })),
+        ...nhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#254E42' })),
+        ...drLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3B5B6D' }))
       ];
 
       map.addSource('landmark-halos', {
@@ -1916,9 +2509,9 @@
         id: 'landmark-halos-circle',
         type: 'circle',
         source: 'landmark-halos',
-        minzoom: 11.8,
+        minzoom: 9.2,
         paint: {
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 8, 16, 22],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9.2, 7, 12, 9, 16, 22],
           'circle-color': ['get', 'accent'],
           'circle-opacity': 0.16,
           'circle-stroke-color': ['get', 'accent'],
@@ -1972,42 +2565,130 @@
       this.syncMarkerVisibility();
     }
 
+    getShortCountryName(city, groupCities) {
+      const lang = this.getLang();
+      if (groupCities.length > 1) {
+        if (city.mapGroup === 'stuttgart') {
+          return { ru: 'Штутгарт', ua: 'Штутгарт', de: 'Stuttgart', en: 'Stuttgart' }[lang] || 'Stuttgart';
+        }
+        if (city.mapGroup === 'berlin') {
+          return { ru: 'Берлин', ua: 'Берлін', de: 'Berlin', en: 'Berlin' }[lang] || 'Berlin';
+        }
+      }
+      return this.loc(city, 'name');
+    }
+
     buildCountryCityPins() {
       Object.values(this.countryMarkers).forEach((m) => m.marker.remove());
       this.countryMarkers = {};
       if (!this.map || this.lockedCityId) return;
 
-      const cities = this.getCitiesData();
-      cities.forEach((city) => {
-        const coords = CITY_COORDS[city.id];
+      const f = this.trackFilter || 'artists';
+      const allCities = this.getCitiesData();
+      const visible = f === 'all' ? allCities : allCities.filter((c) => c.trackId === f);
+      const isCompactAll = f === 'all';
+
+      // Group visible cities by mapGroup || id so 1 city = 1 pin
+      const groupsMap = new Map();
+      visible.forEach((city) => {
+        const gKey = city.mapGroup || city.id;
+        if (!groupsMap.has(gKey)) groupsMap.set(gKey, []);
+        groupsMap.get(gKey).push(city);
+      });
+
+      const dotOffsetsAll = {
+        vienna: { anchor: 'bottom-right', offset: [30, -2] },
+        munich: { anchor: 'top', offset: [-10, 6] },
+        weimar: { anchor: 'right', offset: [-10, -4] },
+        jena: { anchor: 'left', offset: [10, 4] },
+        dresden: { anchor: 'bottom', offset: [10, -4] },
+        neuhausen: { anchor: 'top', offset: [-4, 6] },
+        stuttgart: { anchor: 'bottom-left', offset: [5, -4] },
+        baiersbronn: { anchor: 'top-right', offset: [-4, 6] },
+        kassel: { anchor: 'bottom-left', offset: [8, -6] },
+        frankfurt: { anchor: 'bottom', offset: [-8, -2] },
+        dusseldorf: { anchor: 'right', offset: [-6, 0] },
+        berlin: { anchor: 'bottom', offset: [0, -2] },
+        hamburg: { anchor: 'bottom', offset: [0, -2] }
+      };
+
+      const dotOffsetsSingle = {
+        vienna: { anchor: 'bottom-right', offset: [30, 0] },
+        munich: { anchor: 'bottom', offset: [-6, 0] },
+        weimar: { anchor: 'right', offset: [-6, -2] },
+        jena: { anchor: 'left', offset: [6, 2] },
+        stuttgart: { anchor: 'bottom', offset: [0, -2] }
+      };
+
+      const dotFeatures = [];
+
+      groupsMap.forEach((groupCities, gKey) => {
+        const activeInGroup = groupCities.find((c) => c.id === this.activeCityId) || groupCities[0];
+        const coords = CITY_COORDS[activeInGroup.id];
         if (!coords) return;
 
-        const has3D = Boolean(CITY_3D_PRESETS[city.id]);
-        const isWriter = city.trackId === 'writers';
-        const trackSym = isWriter ? '◆' : '●';
+        dotFeatures.push({
+          type: 'Feature',
+          properties: { groupKey: gKey },
+          geometry: { type: 'Point', coordinates: coords }
+        });
+
+        const hasMulti = groupCities.length > 1;
+        const has3D = !hasMulti && Boolean(CITY_3D_PRESETS[activeInGroup.id]);
+        const trackSym = activeInGroup.trackId === 'writers' ? '◆' : activeInGroup.trackId === 'kids' ? '✦' : '●';
+        const trackCls =
+          activeInGroup.trackId === 'writers'
+            ? 'is-track-writers'
+            : activeInGroup.trackId === 'kids'
+            ? 'is-track-kids'
+            : 'is-track-artists';
+
         const root = document.createElement('div');
         root.className = 'map-marker-root';
-        root.dataset.trackId = city.trackId || 'artists';
+        root.dataset.trackId = activeInGroup.trackId || 'artists';
+        root.dataset.groupKey = gKey;
 
+        const displayName = this.getShortCountryName(activeInGroup, groupCities);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `country-city-pin ${isWriter ? 'is-track-writers' : 'is-track-artists'} ${has3D ? 'is-hamburg-hero' : ''} ${city.id === this.activeCityId ? 'is-selected' : ''}`;
-        btn.innerHTML = `
-          <span class="map3d-pin__num">${trackSym} №${city.issueNo}</span>
-          <span>${this.loc(city, 'name')}</span>
-          ${has3D ? '<span class="country-pin-cta">3D →</span>' : ''}
-        `;
+        const isGroupSelected = groupCities.some((c) => c.id === this.activeCityId);
+
+        if (isCompactAll) {
+          const dotsHtml = groupCities
+            .map((gc) => gc.trackId)
+            .filter((t, i, arr) => arr.indexOf(t) === i)
+            .map((t) => {
+              const col = t === 'kids' ? '#2E5A44' : t === 'writers' ? '#7A2E3A' : '#C23B1A';
+              return `<i class="compact-pin-dot" style="background:${col}"></i>`;
+            })
+            .join('');
+          btn.className = `country-city-pin country-city-pin--compact ${trackCls} ${isGroupSelected ? 'is-selected' : ''}`;
+          btn.innerHTML = `
+            <span class="compact-pin-dots">${dotsHtml}</span>
+            <span>${displayName}</span>
+            ${hasMulti ? '<span class="country-pin-multi">×2</span>' : ''}
+          `;
+        } else {
+          btn.className = `country-city-pin ${trackCls} ${has3D ? 'is-hamburg-hero' : ''} ${isGroupSelected ? 'is-selected' : ''}`;
+          btn.innerHTML = `
+            <span class="map3d-pin__num">${trackSym} №${activeInGroup.issueNo}</span>
+            <span>${displayName}</span>
+            ${hasMulti ? '<span class="country-pin-multi">×2</span>' : (has3D ? '<span class="country-pin-cta">3D →</span>' : '')}
+          `;
+        }
 
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const want3D = Boolean(has3D && e.target && e.target.closest && e.target.closest('.country-pin-cta'));
-          this.activeCityId = city.id;
-          this.onSelectCityFromCountry(city.id, want3D);
+          const currentActive = groupCities.find((c) => c.id === this.activeCityId) || groupCities[0];
+          const can3D = Boolean(CITY_3D_PRESETS[currentActive.id]);
+          const want3D = Boolean(can3D && e.target && e.target.closest && e.target.closest('.country-pin-cta'));
+          this.activeCityId = currentActive.id;
+          this.onSelectCityFromCountry(currentActive.id, want3D);
         });
 
         btn.addEventListener('mouseenter', () => {
-          this.setHoveredCity(city.id);
-          this.onHoverCity(city.id);
+          this.setHoveredCity(activeInGroup.id);
+          this.onHoverCity(activeInGroup.id);
         });
         btn.addEventListener('mouseleave', () => {
           this.setHoveredCity(null);
@@ -2016,18 +2697,29 @@
 
         root.appendChild(btn);
 
-        const markerOpts =
-          city.id === 'vienna'
-            ? { element: root, anchor: 'bottom-right', offset: [30, 0] }
-            : city.id === 'munich'
-            ? { element: root, anchor: 'bottom', offset: [-6, 0] }
-            : { element: root, anchor: 'bottom' };
+        const posSpec = (isCompactAll ? dotOffsetsAll[gKey] : dotOffsetsSingle[gKey]) || { anchor: 'bottom' };
+        const markerOpts = posSpec.offset ? { element: root, anchor: posSpec.anchor, offset: posSpec.offset } : { element: root, anchor: posSpec.anchor };
         const marker = new window.maplibregl.Marker(markerOpts)
           .setLngLat(coords)
           .addTo(this.map);
 
-        this.countryMarkers[city.id] = { marker, root, el: btn, trackId: city.trackId || 'artists' };
+        this.countryMarkers[gKey] = {
+          marker,
+          root,
+          el: btn,
+          trackId: activeInGroup.trackId || 'artists',
+          cityIds: groupCities.map((c) => c.id)
+        };
       });
+
+      if (this.mapReady && this.map.getSource('country-city-dots')) {
+        try {
+          this.map.getSource('country-city-dots').setData({
+            type: 'FeatureCollection',
+            features: dotFeatures
+          });
+        } catch {}
+      }
 
       this.syncMarkerVisibility();
       this.applyTrackFilterToMap();
@@ -2035,8 +2727,9 @@
 
     setHoveredCity(cityId) {
       this.hoveredCityId = cityId || null;
-      Object.keys(this.countryMarkers).forEach((cid) => {
-        this.countryMarkers[cid].el.classList.toggle('is-hovered', cid === this.hoveredCityId);
+      Object.values(this.countryMarkers).forEach((entry) => {
+        const hit = this.hoveredCityId && entry.cityIds.includes(this.hoveredCityId);
+        entry.el.classList.toggle('is-hovered', Boolean(hit));
       });
       if (!this.map || !this.mapReady || !this.stateFeatureIds) return;
       if (this.hoveredStateId !== null) {
@@ -2067,38 +2760,26 @@
     }
 
     setTrackFilter(trackId) {
-      this.trackFilter = trackId || 'all';
-      this.applyTrackFilterToMap();
+      this.trackFilter = trackId || 'artists';
+      this.buildCountryCityPins();
+      this.updateCountryPinSelection();
       if (this.map && this.mapReady && this.mode === 'country' && !this.lockedCityId) {
         const countryView = this.getCountryView();
-        const dur = this.animDuration(560);
-        if (this.trackFilter === 'writers') {
-          this.map.easeTo({
-            center: [10.1, 49.4],
-            zoom: Math.min(5.35, countryView.zoom + 0.32),
-            duration: dur,
-            essential: true
-          });
-        } else {
-          this.map.easeTo({
-            center: countryView.center,
-            zoom: countryView.zoom,
-            duration: dur,
-            essential: true
-          });
-        }
+        this.map.easeTo({
+          center: countryView.center,
+          zoom: countryView.zoom,
+          duration: this.animDuration(480),
+          essential: true
+        });
       }
     }
 
     applyTrackFilterToMap() {
-      const f = this.trackFilter || 'all';
-      Object.values(this.countryMarkers).forEach(({ el, trackId }) => {
-        const dimmed = f !== 'all' && trackId !== f;
-        el.classList.toggle('is-dimmed', dimmed);
-      });
+      const f = this.trackFilter || 'artists';
       if (this.map && this.mapReady) {
         const showArtists = f === 'all' || f === 'artists';
         const showWriters = f === 'all' || f === 'writers';
+        const showKids = f === 'all' || f === 'kids';
         if (this.map.getLayer('country-route-artists-line')) {
           this.map.setLayoutProperty('country-route-artists-line', 'visibility', showArtists ? 'visible' : 'none');
         }
@@ -2107,6 +2788,9 @@
             this.map.setLayoutProperty(lid, 'visibility', showWriters ? 'visible' : 'none');
           }
         });
+        if (this.map.getLayer('country-route-kids-line')) {
+          this.map.setLayoutProperty('country-route-kids-line', 'visibility', showKids ? 'visible' : 'none');
+        }
       }
     }
 
@@ -2116,8 +2800,9 @@
     }
 
     updateCountryPinSelection() {
-      Object.keys(this.countryMarkers).forEach((cid) => {
-        this.countryMarkers[cid].el.classList.toggle('is-selected', cid === this.activeCityId);
+      Object.values(this.countryMarkers).forEach((entry) => {
+        const isSel = entry.cityIds.includes(this.activeCityId);
+        entry.el.classList.toggle('is-selected', isSel);
       });
 
       if (this.map && this.mapReady && this.stateFeatureIds && !this.lockedCityId) {
@@ -2192,9 +2877,8 @@
 
     syncMarkerVisibility() {
       if (!this.map) return;
-      const z = this.map.getZoom();
-      const showCityPins = this.lockedCityId ? true : z >= 10.2;
-      const showCountryPins = !this.lockedCityId && z < 9.2;
+      const showCityPins = this.lockedCityId ? true : this.mode === 'city';
+      const showCountryPins = !this.lockedCityId && this.mode === 'country';
 
       Object.values(this.landmarkMarkers).forEach(({ root }) => {
         root.style.display = showCityPins ? '' : 'none';
@@ -2227,11 +2911,16 @@
       const layers = [
         'great-fire-fill', 'great-fire-outline', 'great-fire-label',
         'stuttgart-zone-fill', 'stuttgart-zone-outline', 'stuttgart-zone-label',
+        'stuttgart-phil-zone-fill', 'stuttgart-phil-zone-outline', 'stuttgart-phil-zone-label',
         'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label',
         'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label',
         'dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label',
         'vienna-zone-fill', 'vienna-zone-outline', 'vienna-zone-label',
-        'munich-zone-fill', 'munich-zone-outline', 'munich-zone-label'
+        'munich-zone-fill', 'munich-zone-outline', 'munich-zone-label',
+        'kassel-zone-fill', 'kassel-zone-outline', 'kassel-zone-label',
+        'baiersbronn-zone-fill', 'baiersbronn-zone-outline', 'baiersbronn-zone-label',
+        'neuhausen-zone-fill', 'neuhausen-zone-outline', 'neuhausen-zone-label',
+        'dresden-zone-fill', 'dresden-zone-outline', 'dresden-zone-label'
       ];
       layers.forEach((layerId) => {
         if (this.map.getLayer(layerId)) {

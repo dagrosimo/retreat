@@ -616,23 +616,23 @@ section[id],
    ========================================================================== */
 
 .hub-section {
-  padding: 36px 0 48px;
+  padding: 20px 0 36px;
   border-bottom: 1px solid var(--line-strong);
 }
 
 .hub-section .section-head,
 .ticket-section .section-head {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .hub-section .eyebrow,
 .ticket-section .eyebrow {
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .hub-section .section-title,
 .ticket-section .section-title {
-  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  font-size: clamp(1.32rem, 1.85vw, 1.65rem);
   margin-bottom: 0;
 }
 
@@ -3880,8 +3880,16 @@ section[id],
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.routes-grid--active.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .routes-grid--upcoming {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.routes-grid--upcoming.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .routes-grid--active.is-single {
@@ -3952,6 +3960,29 @@ section[id],
   border: 1px solid color-mix(in srgb, var(--route-accent, var(--city-accent)) 40%, transparent);
   font-size: 9px;
   font-weight: 600;
+}
+
+.route-card--dev {
+  border-top-style: dashed;
+}
+
+.route-card__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.route-card__dev-pill {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px dashed var(--line-strong);
+  background: var(--bg-paper-alt);
+  color: var(--ink-muted);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .route-card__body {
@@ -4084,10 +4115,25 @@ section[id],
   margin-bottom: 14px;
 }
 
+.track-lens-bar--compact {
+  margin-bottom: 0;
+  gap: 6px;
+}
+
+#hub .section-head--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
 .track-lens-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   padding: 9px 14px;
   border: 1px solid var(--line-strong);
   background: var(--bg-card);
@@ -4096,22 +4142,48 @@ section[id],
   font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.track-lens-bar--compact .track-lens-btn {
+  padding: 5px 10px;
+  font-size: 10px;
 }
 
 .track-lens-btn:hover {
   border-color: var(--lens-accent, var(--ink));
 }
 
-.track-lens-btn.is-active {
+.track-lens-btn.is-active,
+.track-lens-btn[aria-selected="true"] {
   background: var(--lens-accent, var(--ink));
   border-color: var(--lens-accent, var(--ink));
   color: #FAF6EC;
 }
 
+.track-lens-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background: #141311;
+  pointer-events: none;
+}
+
 .track-lens-sym {
   font-size: 10px;
+  color: var(--lens-accent, var(--ink));
+}
+
+.track-lens-btn[aria-selected="true"] .track-lens-sym {
+  color: #FAF6EC;
+}
+
+.track-lens-btn .cnt {
+  opacity: 0.82;
 }
 
 .track-manifesto-banner {
@@ -4148,6 +4220,60 @@ section[id],
 .country-city-pin.is-track-writers.is-hamburg-hero .map3d-pin__num,
 .country-city-pin.is-track-writers.is-selected .map3d-pin__num {
   background: #141311;
+}
+
+/* Family / Kids Series Pin Palette */
+.country-city-pin.is-track-kids.is-hamburg-hero,
+.country-city-pin.is-track-kids.is-selected {
+  background: #2E5A44;
+}
+
+.country-city-pin.is-track-kids .map3d-pin__num {
+  background: #2E5A44;
+  border-radius: 999px;
+}
+
+.country-city-pin.is-track-kids.is-hamburg-hero .map3d-pin__num,
+.country-city-pin.is-track-kids.is-selected .map3d-pin__num {
+  background: #141311;
+}
+
+/* Compact 12-Pin "All" Overview Pills */
+.country-city-pin--compact {
+  padding: 3px 7px;
+  gap: 5px;
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+}
+
+.compact-pin-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.compact-pin-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.country-pin-multi {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 4px;
+  background: rgba(20, 19, 17, 0.86);
+  color: #FAF6EC;
+  border-radius: 2px;
+}
+
+.country-city-pin.is-selected .country-pin-multi {
+  background: #FAF6EC;
+  color: #141311;
 }
 
 .country-city-pin.is-dimmed {
@@ -4589,9 +4715,14 @@ main {
   }
 
   .routes-grid--active.is-single,
-  .routes-grid--upcoming {
+  .routes-grid--upcoming,
+  .routes-grid--upcoming.is-three {
     grid-template-columns: 1fr;
     gap: 10px;
+  }
+
+  .routes-grid--active.is-two {
+    grid-template-columns: 1fr 1fr;
   }
 
   .routes-grid--active .route-card__body {
@@ -4622,15 +4753,21 @@ main {
   }
 
   .track-lens-bar {
-    flex-wrap: wrap;
-    overflow-x: visible;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     max-width: 100%;
-    padding-bottom: 0;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .track-lens-bar::-webkit-scrollbar {
+    display: none;
   }
 
   .track-lens-btn {
-    flex: 0 1 auto;
-    white-space: normal;
+    flex: 0 0 auto;
+    white-space: nowrap;
     padding: 7px 10px;
     font-size: 10px;
   }
@@ -5781,7 +5918,7 @@ main {
 
 /* Variant B Home Split: Full-Height Square Atlas Map Left + 2x4 Calendar & 2D/3D Inspector Right */
 .hub-grid--atlas {
-  --atlas-total-h: clamp(540px, calc(100vh - 166px), 620px);
+  --atlas-total-h: clamp(515px, calc(100vh - 178px), 595px);
   display: grid;
   grid-template-columns: minmax(460px, 550px) minmax(0, 1fr);
   grid-template-rows: minmax(0, var(--atlas-total-h));
@@ -5933,7 +6070,8 @@ main {
   margin-top: 0;
   padding-top: 0;
   border-top: none;
-  gap: 12px 16px;
+  gap: 6px 11px;
+  font-size: 10.5px;
 }
 
 .city-map-split__canvas {
@@ -5961,7 +6099,7 @@ main {
 
 .hub-inspector__body {
   flex: 1;
-  padding: 13px 20px 13px;
+  padding: 9px 18px 9px;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -6053,27 +6191,27 @@ main {
 }
 
 .hub-inspector__city {
-  margin: 6px 0 0;
+  margin: 4px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 2.2vw, 2.05rem);
+  font-size: clamp(1.48rem, 1.9vw, 1.82rem);
   font-weight: 600;
   line-height: 1.08;
   color: var(--ink);
 }
 
 .hub-inspector__theme {
-  margin: 5px 0 0;
+  margin: 4px 0 0;
   font-family: var(--font-display);
-  font-size: 1.08rem;
-  line-height: 1.28;
+  font-size: 1.02rem;
+  line-height: 1.24;
   color: var(--ink);
   max-width: 48ch;
 }
 
 .hub-inspector__sub {
-  margin: 6px 0 0;
-  font-size: 0.9rem;
-  line-height: 1.48;
+  margin: 4px 0 0;
+  font-size: 0.87rem;
+  line-height: 1.4;
   color: var(--ink-muted);
   max-width: 56ch;
 }
@@ -6083,7 +6221,7 @@ main {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 0.85fr);
   gap: 8px;
   margin: auto 0 0;
-  padding-top: 10px;
+  padding-top: 8px;
 }
 
 .hub-fact {
@@ -6111,8 +6249,8 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
   border-top: 1px solid var(--line);
 }
 
@@ -6338,3 +6476,367 @@ main img[src*="fr-10-veit-germania-study.jpg"] { object-position: 50% 22%; }
 main img[src*="mun-01-stieler-ludwig1.jpg"] { object-position: 50% 12%; }
 main img[src*="vie-01-krafft-franz-portrait.jpg"] { object-position: 50% 10%; }
 main img[src*="vie-08-waldmueller-juettner.jpg"] { object-position: 50% 12%; }
+main img[src*="sp-01-hegel-schlesinger.jpg"] { object-position: 50% 16%; }
+main img[src*="sp-02-schelling-stieler.jpg"] { object-position: 50% 16%; }
+main img[src*="sp-03-hoelderlin-hiemer.jpg"] { object-position: 50% 16%; }
+main img[src*="ks-01-grimm-brothers.jpg"] { object-position: 50% 16%; }
+main img[src*="bb-08-hauff-portrait.jpg"] { object-position: 50% 16%; }
+main img[src*="nh-01-hoffmann-self.jpg"] { object-position: 50% 16%; }
+
+/* ------------------------------------------------------------------------
+   All-Mode Calendar Scope Pills & Multi-Route Inspector Switcher
+   ------------------------------------------------------------------------ */
+.cal-scope-pills {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.cal-scope-pills[hidden] {
+  display: none !important;
+}
+
+.cal-scope-btn {
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.cal-scope-btn.is-active,
+.cal-scope-btn[aria-selected="true"] {
+  background: #141311;
+  border-color: #141311;
+  color: #FAF6EC;
+}
+
+.hub-inspector__group-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hub-group-tab {
+  position: relative;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-paper-alt);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.hub-group-tab.is-active,
+.hub-group-tab[aria-selected="true"] {
+  background: #FFFDF9;
+  border-color: var(--card-accent, var(--ink));
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.hub-group-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 2px;
+  background: var(--card-accent, var(--ink));
+}
+
+/* ------------------------------------------------------------------------
+   Stuttgart–Tübingen Philosophy Trio Interactive (#stuttgart-phil-trial)
+   ------------------------------------------------------------------------ */
+.sp-trial-section {
+  padding: 56px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-paper);
+}
+
+.sp-thinker-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.sp-thinker-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.sp-thinker-tab__day,
+.sp-thinker-tab__yr {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.sp-thinker-tab strong {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sp-thinker-tab[aria-selected="true"],
+.sp-thinker-tab.is-active {
+  background: #FFFDF9;
+  border-color: var(--city-accent, #7A2E3A);
+}
+
+.sp-thinker-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  block-size: 3px;
+  background: var(--city-accent, #7A2E3A);
+}
+
+.sp-thinker-card {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 24px;
+  padding: 20px;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--city-accent, #7A2E3A);
+  background: var(--bg-card);
+  align-items: start;
+}
+
+.sp-thinker-card__media {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #141311;
+  cursor: zoom-in;
+}
+
+.sp-thinker-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 16%;
+  display: block;
+}
+
+.sp-thinker-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sp-thinker-card__body h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.sp-thinker-card__thesis {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 68ch;
+}
+
+.sp-thinker-card__foot {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.sp-thinker-card__site {
+  color: var(--ink-muted);
+}
+
+/* ------------------------------------------------------------------------
+   Family & Kids Day Overview Section (#family-games)
+   ------------------------------------------------------------------------ */
+.family-overview-section {
+  padding: 52px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-paper);
+}
+
+.family-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.family-fact-cell {
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--city-accent, #2E5A44);
+  background: var(--bg-card);
+}
+
+.family-fact-cell dt {
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.family-fact-cell dd {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.family-block {
+  margin-top: 22px;
+}
+
+.family-block__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 600;
+}
+
+.family-cards-grid--3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.family-point-card,
+.family-game-card {
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.family-point-card {
+  border-left: 3px solid var(--city-accent, #2E5A44);
+}
+
+.family-game-card {
+  border-top: 3px solid var(--city-accent, #2E5A44);
+}
+
+.family-point-card__num {
+  color: var(--city-accent, #2E5A44);
+  font-weight: 700;
+}
+
+.family-game-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--ink-muted);
+}
+
+.family-point-card h4,
+.family-game-card h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  line-height: 1.25;
+}
+
+.family-point-card p,
+.family-game-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.family-exit-note {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line-strong);
+  background: rgba(46, 90, 68, 0.06);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.day-slots--timeline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+  .sp-thinker-tabs,
+  .family-cards-grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-thinker-card {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-thinker-card__media {
+    max-width: 280px;
+  }
+
+  .family-facts-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .day-slots--timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  #hub .section-head--split {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .right-cal-head {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .family-facts-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .routes-grid--active.is-two {
+    grid-template-columns: 1fr;
+  }
+}

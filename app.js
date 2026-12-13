@@ -23,12 +23,15 @@
   const state = {
     lang: PAGE_LANG,
     activeCityId: INITIAL_CITY,
-    active3DCityId: DATA.cities.some((c) => c.id === INITIAL_CITY && c.has3DMap) ? INITIAL_CITY : 'stuttgart',
-    activeTrack: 'all', // 'all' | 'writers' | 'artists'
+    active3DCityId: DATA.cities.some((c) => c.id === INITIAL_CITY && c.has3DMap) ? INITIAL_CITY : 'hamburg',
+    activeTrack: BODY.dataset.track || 'artists', // 'artists' | 'writers' | 'kids' | 'all'
+    allCalScope: 'dated', // 'dated' | 'undated' when activeTrack === 'all'
     mapView: PAGE_TYPE === 'home' ? 'country' : 'city',
     activeLandmarkId: null,
     dossierTab: 'story',
     archiveFilter: 'all',
+    // Stuttgart-Tübingen Idealism Trio
+    stuttgartPhilThinkerId: 'hegel',
     // Hamburg 1840 <-> 1843 Spotlight
     compareAutoPlay: false,
     compareTimer: null,
@@ -54,6 +57,8 @@
     viennaShiftId: 'v1',
     // Munich 4 Reality Shifts
     munichShiftId: 'm1',
+    // Dresden 4 Optical Shifts (Museum -> Nature)
+    dresdenShiftId: 'd1',
     // City Hero mobile reel
     reelIndex: 0,
     reelTimer: null,
@@ -129,6 +134,14 @@
   function getVisibleCities() {
     if (state.activeTrack === 'all') return DATA.cities;
     return DATA.cities.filter((c) => c.trackId === state.activeTrack);
+  }
+
+  function getCalendarCities() {
+    if (state.activeTrack !== 'all') return getVisibleCities();
+    if (state.allCalScope === 'undated') {
+      return DATA.cities.filter((c) => c.hasFixedDates === false);
+    }
+    return DATA.cities.filter((c) => c.hasFixedDates !== false);
   }
 
   function getAllArtifacts() {
@@ -328,6 +341,14 @@
     const zoneLabels =
       cid === 'stuttgart'
         ? { ru: 'Резиденция 1738', ua: 'Резиденція 1738', de: 'Residenz 1738', en: 'Altstadt 1738' }
+        : cid === 'stuttgart-philosophy'
+        ? { ru: 'Штифт и Неккар', ua: 'Штифт і Неккар', de: 'Stift & Neckar', en: 'Stift & Neckar' }
+        : cid === 'kassel'
+        ? { ru: 'Квартал Гримм', ua: 'Квартал Грімм', de: 'Grimm-Quartier', en: 'Grimm Quarter' }
+        : cid === 'baiersbronn'
+        ? { ru: 'Тропа Мургталь', ua: 'Стежка Мургталь', de: 'Murgtal-Pfad', en: 'Murg Valley Path' }
+        : cid === 'neuhausen'
+        ? { ru: 'Замок и музей', ua: 'Замок і музей', de: 'Schloss & Museum', en: 'Castle & Museum' }
         : cid === 'berlin'
         ? { ru: 'Ось Шинкеля', ua: 'Вісь Шинкеля', de: 'Schinkel-Achse', en: 'Schinkel Axis' }
         : cid === 'frankfurt'
@@ -338,20 +359,28 @@
         ? { ru: 'Бельведер и Хофбург', ua: 'Бельведер і Гофбург', de: 'Belvedere & Hofburg', en: 'Belvedere & Hofburg' }
         : cid === 'munich'
         ? { ru: 'Кунстареал и Резиденция', ua: 'Кунстареал і Резиденція', de: 'Kunstareal & Residenz', en: 'Kunstareal & Residence' }
+        : cid === 'dresden'
+        ? { ru: 'Терраса и Эльба', ua: 'Тераса і Ельба', de: 'Elbterrasse & Altstadt', en: 'Elbe & Terrace' }
         : { ru: 'Пожар 1842', ua: 'Пожежа 1842', de: 'Brand 1842', en: '1842 Fire' };
     const fireBtn = document.getElementById('btn-toggle-fire');
     if (fireBtn) fireBtn.textContent = zoneLabels[state.lang];
 
     const la = document.getElementById('legend-active');
     const lf = document.getElementById('legend-forming');
+    const lkWrap = document.getElementById('legend-kids-wrap');
+    const lk = document.getElementById('legend-kids');
     const lw = document.getElementById('legend-wait');
     if (state.mapView === 'country' && PAGE_TYPE === 'home') {
-      const tW = getTrack('writers');
       const tA = getTrack('artists');
-      if (la) la.textContent = loc(tW, 'name');
-      if (lf) lf.textContent = loc(tA, 'name');
+      const tW = getTrack('writers');
+      const tK = getTrack('kids');
+      if (lkWrap) lkWrap.hidden = false;
+      if (la) la.textContent = loc(tA, 'short') || loc(tA, 'name');
+      if (lf) lf.textContent = loc(tW, 'short') || loc(tW, 'name');
+      if (lk) lk.textContent = loc(tK, 'short') || loc(tK, 'name');
       if (lw) lw.textContent = DATA.i18n[state.lang].hub.legend[2];
     } else {
+      if (lkWrap) lkWrap.hidden = true;
       const legendLabels =
         cid === 'stuttgart'
           ? {
@@ -359,6 +388,34 @@
               ua: ['Точки Штутгарта (01–08)', 'Резиденція 1738–1848 і маршрут', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen Stuttgart (01–08)', 'Residenzstadt 1738–1848 & Route', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Stuttgart Stops (01–08)', 'Residenzstadt 1738–1848 & Route', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'stuttgart-philosophy'
+          ? {
+              ru: ['Точки духа (01–06)', 'Штутгарт · Леонберг · Тюбинген', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки духу (01–06)', 'Штутгарт · Леонберг · Тюбінген', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen (01–06)', 'Stuttgart · Leonberg · Tübingen', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Philosophy Stops (01–06)', 'Stuttgart · Leonberg · Tübingen', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'kassel'
+          ? {
+              ru: ['Точки Касселя (01–04)', 'Квартал братьев Гримм и Карлсауэ', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Касселя (01–04)', 'Квартал братів Грімм і Карлсауе', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Kassel (01–04)', 'Grimm-Quartier & Karlsaue', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Kassel Stops (01–04)', 'Grimm Quarter & Karlsaue', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'baiersbronn'
+          ? {
+              ru: ['Тропа Гауфа (01–04)', 'Шварцвальд и музей сказок', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Стежка Гауфа (01–04)', 'Шварцвальд і музей казок', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Hauff-Route (01–04)', 'Schwarzwald & Märchenmuseum', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Hauff Trail (01–04)', 'Black Forest & Fairy Tale Museum', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'neuhausen'
+          ? {
+              ru: ['Точки Гофмана (01–04)', 'Музей Щелкунчика и замок', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Гофмана (01–04)', 'Музей Лускунчика і замок', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Hoffmann-Route (01–04)', 'Nussknackermuseum & Schloss', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Hoffmann Stops (01–04)', 'Nutcracker Museum & Castle', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : cid === 'berlin'
           ? {
@@ -394,6 +451,13 @@
               ua: ['Точки Мюнхена (01–06)', 'Кенігсплац · Кунстареал · Резиденція', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen München (01–06)', 'Königsplatz · Kunstareal · Residenz', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Munich Stops (01–06)', 'Königsplatz · Kunstareal · Residence', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'dresden'
+          ? {
+              ru: ['Точки Дрездена и Эльбы (01–06)', 'Альбертинум · Бастай · Кайзеркроне', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Дрездена й Ельби (01–06)', 'Альбертинум · Бастай · Кайзеркроне', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Dresden (01–06)', 'Albertinum · Bastei · Kaiserkrone', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Dresden & Elbe Stops (01–06)', 'Albertinum · Bastei · Kaiserkrone', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : {
               ru: ['Точки Гамбурга (01–07)', 'Зона пожара 1842 и маршрут', 'ПКМ / Ctrl + мышь — вращение 3D'],
@@ -454,6 +518,7 @@
       container,
       initialMode,
       initialCityId: state.activeCityId,
+      initialTrack: state.activeTrack,
       lockedCityId,
       isHomePreview: PAGE_TYPE === 'home',
       getLandmarksData: (cityId) => {
@@ -626,13 +691,38 @@
   /* ------------------------------------------------------------------------
      Home Hub: 2-Track Lens Switcher, Departure Board & Mobile Tabs
      ------------------------------------------------------------------------ */
-  function setTrackLens(trackId) {
-    state.activeTrack = trackId || 'all';
+  function centerTabInBar(btn) {
+    const bar = btn && btn.parentElement;
+    if (!bar || bar.scrollWidth <= bar.clientWidth + 1) return;
+    const btnLeft = btn.offsetLeft;
+    const btnRight = btnLeft + btn.offsetWidth;
+    if (btnLeft < bar.scrollLeft) {
+      bar.scrollTo({ left: Math.max(0, btnLeft - 8), behavior: 'smooth' });
+    } else if (btnRight > bar.scrollLeft + bar.clientWidth) {
+      bar.scrollTo({ left: btnRight - bar.clientWidth + 8, behavior: 'smooth' });
+    }
+  }
+
+  function setTrackLens(trackId, anchorSource = null) {
+    const hubEl = document.getElementById('hub');
+    const hubBeforeTop = anchorSource === 'hub' && hubEl ? hubEl.getBoundingClientRect().top : null;
+
+    state.activeTrack = trackId || 'artists';
     document.querySelectorAll('[data-track-lens].track-lens-btn').forEach((btn) => {
       const isActive = btn.getAttribute('data-track-lens') === state.activeTrack;
       btn.classList.toggle('is-active', isActive);
       btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.setAttribute('tabindex', isActive ? '0' : '-1');
+      if (isActive) {
+        centerTabInBar(btn);
+      }
     });
+
+    const v3 = DATA.i18n[state.lang].v3 || {};
+    const routesTitle = document.getElementById('routes-title');
+    if (routesTitle && v3.routesTitleByTrack && v3.routesTitleByTrack[state.activeTrack]) {
+      routesTitle.textContent = v3.routesTitleByTrack[state.activeTrack];
+    }
 
     const banners = [
       {
@@ -682,8 +772,19 @@
       const activeGrid = document.getElementById('routes-grid-active');
       if (activeGrid) {
         activeGrid.classList.toggle('is-single', counts.active === 1);
+        activeGrid.classList.toggle('is-two', counts.active === 2);
+      }
+      const upcomingGrid = document.getElementById('routes-grid-upcoming');
+      if (upcomingGrid) {
+        upcomingGrid.classList.toggle('is-two', counts.upcoming === 2);
+        upcomingGrid.classList.toggle('is-three', counts.upcoming === 3);
       }
     }
+
+    const scopeBar = document.getElementById('all-cal-scope-bar');
+    const boardThresh = document.getElementById('board-threshold');
+    if (scopeBar) scopeBar.hidden = state.activeTrack !== 'all';
+    if (boardThresh) boardThresh.hidden = state.activeTrack === 'all';
 
     if (state.dioramaStage && state.dioramaStage.setTrackFilter) {
       if (state.mapView === 'city') {
@@ -696,62 +797,75 @@
     if (visible.length && !visible.some((c) => c.id === state.activeCityId)) {
       selectCity(visible[0].id, { syncForm: true, flyToCity: false, scrollTab: false });
     } else {
+      const curCity = getActiveCity();
+      if (state.activeTrack === 'all' && curCity) {
+        state.allCalScope = curCity.hasFixedDates === false ? 'undated' : 'dated';
+      }
       renderCalendarRibbon(false);
       renderHubInspector();
+    }
+
+    // Keep viewport anchored to the section where the user clicked
+    if (anchorSource === 'hub' && hubEl && hubBeforeTop !== null) {
+      const delta = hubEl.getBoundingClientRect().top - hubBeforeTop;
+      if (Math.abs(delta) > 1) {
+        window.scrollBy(0, delta);
+      }
+    } else if (anchorSource === 'routes' && routesSection) {
+      const header = document.getElementById('site-header');
+      const headerH = header ? header.getBoundingClientRect().height : 69;
+      const anchorEl = document.getElementById('routes-eyebrow') || routesSection;
+      const targetY = Math.max(0, window.scrollY + anchorEl.getBoundingClientRect().top - headerH - 18);
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
     }
   }
 
   function scrollCalendarTileIntoView(tile) {
-    if (!tile || typeof tile.scrollIntoView !== 'function') return;
-    try {
-      tile.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest', container: 'nearest' });
-    } catch {
-      tile.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-    }
+    if (!tile) return;
+    centerTabInBar(tile);
   }
 
   function renderCalendarRibbon(scrollIntoView = false) {
     const ribbon = document.getElementById('calendar-ribbon');
     if (!ribbon) return;
 
-    const existingTiles = ribbon.querySelectorAll('.cal-tile[data-select-city]');
-    if (existingTiles.length === DATA.cities.length) {
-      existingTiles.forEach((tile) => {
-        const cid = tile.getAttribute('data-select-city');
-        const trkId = tile.getAttribute('data-city-track');
-        const isActive = cid === state.activeCityId;
-        const isDimmed = state.activeTrack !== 'all' && trkId !== state.activeTrack;
-        tile.classList.toggle('is-active', isActive);
-        tile.classList.toggle('is-dimmed-track', isDimmed);
-        tile.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        tile.setAttribute('tabindex', isActive ? '0' : '-1');
-      });
-    } else {
-      ribbon.innerHTML = DATA.cities
-        .map((city) => {
-          const isActive = city.id === state.activeCityId;
-          const isWait = city.status === 'waitlist';
-          const isDimmed = state.activeTrack !== 'all' && city.trackId !== state.activeTrack;
-          return `
-          <button type="button"
-            id="cal-tab-${city.id}"
-            role="tab"
-            aria-selected="${isActive ? 'true' : 'false'}"
-            tabindex="${isActive ? '0' : '-1'}"
-            class="cal-tile ${isActive ? 'is-active' : ''} ${isWait ? 'is-waitlist' : ''} ${isDimmed ? 'is-dimmed-track' : ''}"
-            style="--tile-accent: ${city.accentColor}"
-            data-select-city="${city.id}"
-            data-city-track="${city.trackId}">
-            <span class="cal-tile__top">
-              <span class="cal-tile__mon">${loc(city, 'calMonth') || getCityShortMonth(city.id)}</span>
-              <span class="cal-tile__issue">${fmtIssue(city.issueNo)}</span>
-            </span>
-            <span class="cal-tile__city">${loc(city, 'name')}</span>
-            <span class="cal-tile__dates">${loc(city, 'calDates') || ''}</span>
-          </button>`;
-        })
-        .join('');
+    const datedBtn = document.getElementById('cal-scope-dated');
+    const undatedBtn = document.getElementById('cal-scope-undated');
+    if (datedBtn) {
+      const dActive = state.allCalScope === 'dated';
+      datedBtn.classList.toggle('is-active', dActive);
+      datedBtn.setAttribute('aria-selected', dActive ? 'true' : 'false');
     }
+    if (undatedBtn) {
+      const uActive = state.allCalScope === 'undated';
+      undatedBtn.classList.toggle('is-active', uActive);
+      undatedBtn.setAttribute('aria-selected', uActive ? 'true' : 'false');
+    }
+
+    const calCities = getCalendarCities();
+    ribbon.innerHTML = calCities
+      .map((city) => {
+        const isActive = city.id === state.activeCityId;
+        const isWait = city.status === 'waitlist';
+        return `
+        <button type="button"
+          id="cal-tab-${city.id}"
+          role="tab"
+          aria-selected="${isActive ? 'true' : 'false'}"
+          tabindex="${isActive ? '0' : '-1'}"
+          class="cal-tile ${isActive ? 'is-active' : ''} ${isWait ? 'is-waitlist' : ''}"
+          style="--tile-accent: ${city.accentColor}"
+          data-select-city="${city.id}"
+          data-city-track="${city.trackId}">
+          <span class="cal-tile__top">
+            <span class="cal-tile__mon">${loc(city, 'calMonth') || getCityShortMonth(city.id)}</span>
+            <span class="cal-tile__issue">${fmtIssue(city.issueNo)}</span>
+          </span>
+          <span class="cal-tile__city">${loc(city, 'name')}</span>
+          <span class="cal-tile__dates">${loc(city, 'calDates') || ''}</span>
+        </button>`;
+      })
+      .join('');
 
     if (scrollIntoView) {
       const activeTile = ribbon.querySelector('.cal-tile[aria-selected="true"]');
@@ -849,12 +963,35 @@
         ? `${fmtIssue(city.issueNo)} · ${facts.waitBadge || 'WAITLIST'}`
         : `${fmtIssue(city.issueNo)} · ${loc(city, 'calMonth') || getCityShortMonth(city.id)} ${facts.yearSuffix || '2027'}`;
 
+    const groupKey = city.mapGroup || city.id;
+    const siblings = getVisibleCities().filter((c) => (c.mapGroup || c.id) === groupKey);
+    const groupSwitchHtml =
+      siblings.length > 1
+        ? `
+        <div class="hub-inspector__group-tabs" role="tablist" aria-label="${hub.groupSwitchLabel || 'City routes'}">
+          ${siblings
+            .map((sib) => {
+              const sibActive = sib.id === city.id;
+              const sibLbl = loc(sib, 'mapTab') || loc(sib, 'name');
+              return `<button type="button" class="hub-group-tab ${sibActive ? 'is-active' : ''}" role="tab" aria-selected="${sibActive ? 'true' : 'false'}" tabindex="${sibActive ? '0' : '-1'}" data-select-city="${sib.id}" data-city-track="${sib.trackId}">${sibLbl}</button>`;
+            })
+            .join('')}
+        </div>`
+        : '';
+
+    const fmtVal = city.isFamilyRoute
+      ? (hub.familyMeta && hub.familyMeta.format) || formatDaysCount(city.durationDays)
+      : formatDaysCount(city.durationDays);
+    const groupDt = city.isFamilyRoute ? (hub.familyMeta && hub.familyMeta.ageLabel) || facts.group : facts.group;
+    const groupDd = city.isFamilyRoute ? loc(city, 'ageRange') : facts.groupVal;
+
     panel.setAttribute('aria-labelledby', `cal-tab-${city.id}`);
     panel.style.setProperty('--card-accent', city.accentColor);
     panel.style.setProperty('--trk-accent', trk.accentColor);
 
     panel.innerHTML = `
       <div class="hub-inspector__body">
+        ${groupSwitchHtml}
         <div class="hub-inspector__meta">
           <span class="hub-inspector__issue mono-label">${issueBadge}</span>
           <span class="city-card__status ${statusClass}">${loc(city, 'statusLabel')}</span>
@@ -870,11 +1007,11 @@
           </div>
           <div class="hub-fact">
             <dt class="mono-label">${facts.format || 'Format'}</dt>
-            <dd>${formatDaysCount(city.durationDays)}</dd>
+            <dd>${fmtVal}</dd>
           </div>
           <div class="hub-fact">
-            <dt class="mono-label">${facts.group || 'Group'}</dt>
-            <dd>${facts.groupVal || '6–12'}</dd>
+            <dt class="mono-label">${groupDt || 'Group'}</dt>
+            <dd>${groupDd || '6–12'}</dd>
           </div>
         </dl>
         <div class="hub-inspector__actions">
@@ -964,17 +1101,21 @@
             .join('')}
         </div>`;
     } else if (state.dossierTab === 'schedule') {
-      const dayMetaBadge = {
-        en: '6–12 PARTICIPANTS · SEMINAR HALL & MUSEUMS',
-        de: '6–12 TEILNEHMENDE · KONFERENZRAUM & MUSEEN',
-        ru: '6–12 УЧАСТНИКОВ · ЗАЛ И МУЗЕИ',
-        ua: '6–12 УЧАСНИКІВ · ЗАЛ І МУЗЕЇ'
-      }[state.lang];
+      const famBadge = `${city.timing || '10:30–16:30'} · ${(loc(city, 'ageRange') || '').toUpperCase()}`;
+      const dayMetaBadge = city.isFamilyRoute
+        ? famBadge
+        : {
+            en: '6–12 PARTICIPANTS · SEMINAR HALL & MUSEUMS',
+            de: '6–12 TEILNEHMENDE · KONFERENZRAUM & MUSEEN',
+            ru: '6–12 УЧАСТНИКОВ · ЗАЛ И МУЗЕИ',
+            ua: '6–12 УЧАСНИКІВ · ЗАЛ І МУЗЕЇ'
+          }[state.lang];
 
-      const schedNotice =
-        city.durationDays && city.durationDays !== 4
-          ? tr.scheduleNotice.replace(/\b4(?=-|\s)/g, String(city.durationDays))
-          : tr.scheduleNotice;
+      const schedNotice = city.isFamilyRoute && city.familyProgram
+        ? loc(city.familyProgram, 'pace')
+        : city.durationDays && city.durationDays !== 4
+        ? tr.scheduleNotice.replace(/\b4(?=-|\s)/g, String(city.durationDays))
+        : tr.scheduleNotice;
 
       bodyHtml = `
         <div class="schedule-panel">
@@ -982,6 +1123,32 @@
           <div class="days-grid">
             ${city.days
               .map((day, idx) => {
+                if (Array.isArray(day.slots) && day.slots.length) {
+                  const customSlotsHtml = day.slots
+                    .map(
+                      (s) =>
+                        `<div class="day-slot"><h4>${s.time ? `${s.time} · ` : ''}${loc(s, 'head')}</h4><p>${loc(s, 'body')}</p></div>`
+                    )
+                    .join('');
+                  return `
+              <article class="day-card is-expanded" data-mobile-accordion>
+                <button type="button" class="day-card__trigger" data-toggle-acc aria-expanded="true">
+                  <div class="day-card__top">
+                    <span class="mono-label">${loc(day, 'weekday')}</span>
+                    <span class="mono-label day-card__meta">${dayMetaBadge}</span>
+                  </div>
+                  <div class="day-card__title-row">
+                    <h3 class="day-card__title">${loc(day, 'title')}</h3>
+                    <span class="mobile-acc-chevron" aria-hidden="true"></span>
+                  </div>
+                </button>
+                <div class="mobile-acc-body">
+                  <p class="day-card__lead">${loc(day, 'lead')}</p>
+                  <div class="day-slots day-slots--timeline">${customSlotsHtml}</div>
+                </div>
+              </article>`;
+                }
+
                 const isFinalDay3 = day.dayNum === 3 && city.days.length === 3;
                 const isFinalDay4 = day.dayNum === 4 && city.days.length === 4;
                 const slotLabels =
@@ -1081,6 +1248,47 @@
     shell.innerHTML = `${tabsHtml}${bodyHtml}`;
   }
 
+  function renderStuttgartPhilThinker(thinkerId) {
+    const sp = DATA.stuttgartPhilInteractive;
+    const card = document.getElementById('sp-thinker-card');
+    if (!sp || !card) return;
+    const thinkers = sp.thinkers || [];
+    const t = thinkers.find((x) => x.id === thinkerId) || thinkers[0];
+    if (!t) return;
+    state.stuttgartPhilThinkerId = t.id;
+
+    document.querySelectorAll('[data-sp-thinker]').forEach((btn) => {
+      const isActive = btn.getAttribute('data-sp-thinker') === t.id;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      btn.setAttribute('tabindex', isActive ? '0' : '-1');
+    });
+
+    const jumpLbl = {
+      ru: 'Показать на 3D-карте ↓',
+      ua: 'Показати на 3D-мапі ↓',
+      de: 'Auf der 3D-Karte zeigen ↓',
+      en: 'Jump to 3D Map Stop ↓'
+    }[state.lang];
+
+    card.setAttribute('aria-labelledby', `sp-tab-${t.id}`);
+    card.innerHTML = `
+      <figure class="sp-thinker-card__media" data-lightbox-src="${t.image}">
+        <img src="${asset(t.image)}" alt="${loc(t, 'tab')}" loading="lazy" />
+      </figure>
+      <div class="sp-thinker-card__body">
+        <div class="sp-thinker-card__top">
+          <span class="mono-label">${loc(t, 'badge')} · ${t.years}</span>
+        </div>
+        <h3>${loc(t, 'title')}</h3>
+        <p class="sp-thinker-card__thesis">${loc(t, 'thesis')}</p>
+        <div class="sp-thinker-card__foot">
+          <span class="mono-label sp-thinker-card__site">${loc(t, 'site')}</span>
+          <button type="button" class="btn btn--outline" data-sp-landmark="${t.landmarkId}">${jumpLbl}</button>
+        </div>
+      </div>`;
+  }
+
   /* ------------------------------------------------------------------------
      City Hero Mobile Reel (Hamburg 3-frame OR Stuttgart/Berlin 4-frame)
      ------------------------------------------------------------------------ */
@@ -1098,6 +1306,14 @@
     const years =
       mode === 'stuttgart'
         ? ['1738', '1782', '1839', '1855']
+        : mode === 'stuttgart-philosophy'
+        ? ['1770', '1775', '1790', '1807']
+        : mode === 'kassel'
+        ? ['1812', '1819', '1814', '1805']
+        : mode === 'baiersbronn'
+        ? ['1826', '1827', '1878', '1820']
+        : mode === 'neuhausen'
+        ? ['1816', '1816', '1840', '1856']
         : mode === 'berlin'
         ? ['1813', '1831', '1834', '1846']
         : mode === 'frankfurt'
@@ -1108,6 +1324,8 @@
         ? ['1832', '1839', '1838', '1849']
         : mode === 'munich'
         ? ['1826', '1840', '1849', '1839']
+        : mode === 'dresden'
+        ? ['1839', '1818', '1812', '1830']
         : ['1840', '1842', '1843'];
     const caps =
       mode === 'stuttgart'
@@ -1116,6 +1334,34 @@
             de: ['Aufklärung · Willkür', 'Schiller · Romantik', 'Denkmalstreit · 1848', 'Hegel · Herbstbogen'],
             ru: ['Просвещение · Тирания', 'Шиллер · Романтизм', 'Спор 1839 · Баррикады', 'Гегель · Петля времени'],
             ua: ['Просвітництво · Тиранія', 'Шиллер · Романтизм', 'Спір 1839 · Барикади', 'Гегель · Петля часу']
+          }[state.lang]
+        : mode === 'stuttgart-philosophy'
+        ? {
+            en: ['Hegel-Haus', 'Schelling Leonberg', 'Tübinger Stift', 'Hölderlinturm'],
+            de: ['Hegel-Haus', 'Schelling Leonberg', 'Tübinger Stift', 'Hölderlinturm'],
+            ru: ['Дом Гегеля', 'Шеллинг и Леонберг', 'Тюбингенский штифт', 'Башня Гёльдерлина'],
+            ua: ['Будинок Гегеля', 'Шеллінг і Леонберг', 'Тюбінгенський штифт', 'Вежа Гельдерліна']
+          }[state.lang]
+        : mode === 'kassel'
+        ? {
+            en: ['Brothers Grimm', '1819 Fairy Tales', 'Kassel Square', 'Karlsaue Park'],
+            de: ['Brüder Grimm', 'Märchen-Ausgabe', 'Friedrichsplatz', 'Karlsaue Park'],
+            ru: ['Братья Гримм', 'Издание сказок', 'Фридрихсплац', 'Парк Карлсауэ'],
+            ua: ['Брати Грімм', 'Видання казок', 'Фрідріхсплац', 'Парк Карлсауе']
+          }[state.lang]
+        : mode === 'baiersbronn'
+        ? {
+            en: ['Wilhelm Hauff', 'Cold Heart', 'Black Forest', 'Murg Valley'],
+            de: ['Wilhelm Hauff', 'Das kalte Herz', 'Schwarzwald', 'Murgtal'],
+            ru: ['Вильгельм Гауф', 'Холодное сердце', 'Шварцвальд Тома', 'Долина Мург'],
+            ua: ['Вільгельм Гауф', 'Холодне серце', 'Шварцвальд Тома', 'Долина Мург']
+          }[state.lang]
+        : mode === 'neuhausen'
+        ? {
+            en: ['E. T. A. Hoffmann', 'Nutcracker', 'Toy & Clock Craft', 'Purschenstein'],
+            de: ['E. T. A. Hoffmann', 'Nussknacker', 'Spielzeug & Uhr', 'Purschenstein'],
+            ru: ['Э. Т. А. Гофман', 'Щелкунчик', 'Рождество', 'Замок Пуршенштайн'],
+            ua: ['Е. Т. А. Гофман', 'Лускунчик', 'Різдвяна майстерня', 'Замок Пуршенштайн']
           }[state.lang]
         : mode === 'berlin'
         ? {
@@ -1151,6 +1397,13 @@
             de: ['Ludwig I. · Polis', 'Cornelius · Fresko', 'Rottmann · Epos', 'Spitzweg · Poet'],
             ru: ['Людвиг I · Полис', 'Корнелиус · Фреска', 'Ротман · Марафон', 'Шпицвег · Поэт'],
             ua: ['Людвіг I · Поліс', 'Корнеліус · Фреска', 'Ротман · Марафон', 'Шпіцвег · Поет']
+          }[state.lang]
+        : mode === 'dresden'
+        ? {
+            en: ['Dahl · Elbe Dusk', 'Friedrich · Fog', 'Kersting · Window', 'Blechen · Sunlight'],
+            de: ['Dahl · Elbe Dusk', 'Friedrich · Nebel', 'Kersting · Fenster', 'Blechen · Licht'],
+            ru: ['Даль · Эльба', 'Фридрих · Туман', 'Керстинг · Окно', 'Блехен · Свет'],
+            ua: ['Даль · Ельба', 'Фрідріх · Туман', 'Керстінг · Вікно', 'Блехен · Світло']
           }[state.lang]
         : DATA.i18n[state.lang].hero.triptych;
 
@@ -1632,6 +1885,55 @@
   }
 
   /* ------------------------------------------------------------------------
+     Dresden Signature Interactive: Four Optical Shifts (Museum -> Nature)
+     ------------------------------------------------------------------------ */
+  function renderDresdenShift(shiftId) {
+    const dr = DATA.dresdenInteractive;
+    if (!dr || !dr.shifts || !document.getElementById('dresden-trial')) return;
+    const shift = dr.shifts.find((s) => s.id === shiftId) || dr.shifts[0];
+    state.dresdenShiftId = shift.id;
+
+    document.querySelectorAll('[data-dr-shift]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-dr-shift') === shift.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('dr-shift-headline');
+    if (headlineEl) headlineEl.textContent = loc(shift, 'headline');
+
+    const mapBtn = document.getElementById('dr-jump-map');
+    if (mapBtn) mapBtn.setAttribute('data-dr-landmark', shift.landmarkId);
+
+    [
+      ['left', shift.left],
+      ['right', shift.right]
+    ].forEach(([side, item]) => {
+      const img = document.getElementById(`dr-${side}-img`);
+      const media = img?.closest('.fr-diptych-card__media');
+      const tag = document.getElementById(`dr-${side}-tag`);
+      const title = document.getElementById(`dr-${side}-title`);
+      const thesis = document.getElementById(`dr-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
+  }
+
+  function stepDresdenShift(delta) {
+    const dr = DATA.dresdenInteractive;
+    if (!dr || !dr.shifts || !dr.shifts.length) return;
+    const idx = dr.shifts.findIndex((s) => s.id === state.dresdenShiftId);
+    const nextIdx = (idx + delta + dr.shifts.length) % dr.shifts.length;
+    renderDresdenShift(dr.shifts[nextIdx].id);
+  }
+
+  /* ------------------------------------------------------------------------
      Hamburg Signature Interactive: Dual-Frame Spotlight 1840 <-> 1843
      ------------------------------------------------------------------------ */
   function updateAutoPlayButtonLabel() {
@@ -1978,14 +2280,29 @@
     const cityEl = document.getElementById('tp-city');
     const datesEl = document.getElementById('tp-dates');
     const fmtEl = document.getElementById('tp-format');
+    const lblGroupEl = document.getElementById('tp-label-group');
+    const groupEl = document.getElementById('tp-group');
     const personEl = document.getElementById('tp-person');
     const serialEl = document.getElementById('tp-serial');
     const stubSeatsEl = document.getElementById('tp-stub-seats');
 
+    const tr = DATA.i18n[state.lang];
+    const hub = tr.hub || {};
+    const tLabels = (tr.tariffs && tr.tariffs.ticketLabels) || {};
     if (issueEl) issueEl.textContent = fmtIssueSpaced(city.issueNo);
     if (cityEl) cityEl.textContent = loc(city, 'name');
     if (datesEl) datesEl.textContent = loc(city, 'dates');
     if (fmtEl) fmtEl.textContent = cityDur;
+    if (lblGroupEl) {
+      lblGroupEl.textContent = city.isFamilyRoute
+        ? (hub.familyMeta && hub.familyMeta.ageLabel) || tLabels.group || ''
+        : tLabels.group || '';
+    }
+    if (groupEl) {
+      groupEl.textContent = city.isFamilyRoute
+        ? loc(city, 'ageRange') || tLabels.groupValue || ''
+        : tLabels.groupValue || '';
+    }
     if (personEl) personEl.textContent = `${name} · ${seats} · ${groupLang}`;
     if (serialEl) serialEl.textContent = `SER. 2027-${city.id.slice(0, 3).toUpperCase()}-${city.issueNo}`;
     if (stubSeatsEl) stubSeatsEl.textContent = `${seats} · ${groupLang}`;
@@ -2234,6 +2551,9 @@
     if (!city) return;
 
     state.activeCityId = cityId;
+    if (state.activeTrack === 'all') {
+      state.allCalScope = city.hasFixedDates === false ? 'undated' : 'dated';
+    }
     setAccentColor(city.accentColor);
 
     const coordsEl = document.getElementById('map-active-coords');
@@ -2363,7 +2683,7 @@
         const nextTile = tiles[nextIdx];
         const nextCityId = nextTile.getAttribute('data-select-city');
         if (state.activeTrack !== 'all' && nextTile.getAttribute('data-city-track') !== state.activeTrack) {
-          setTrackLens('all');
+          setTrackLens('all', 'hub');
         }
         selectCity(nextCityId, { syncForm: true, flyToCity: false, scrollTab: true });
         nextTile.focus();
@@ -2376,10 +2696,47 @@
 
       const lensBtn = e.target.closest('[data-track-lens]');
       if (lensBtn) {
+        let anchorSource = null;
         if (lensBtn.closest('#hub')) {
+          anchorSource = 'hub';
           ensureMapEngineLoaded();
+        } else if (lensBtn.closest('#routes')) {
+          anchorSource = 'routes';
+        } else if (lensBtn.closest('#hero-section')) {
+          e.preventDefault();
+          anchorSource = 'routes';
         }
-        setTrackLens(lensBtn.getAttribute('data-track-lens'));
+        setTrackLens(lensBtn.getAttribute('data-track-lens'), anchorSource);
+        return;
+      }
+
+      const calScopeBtn = e.target.closest('[data-cal-scope]');
+      if (calScopeBtn) {
+        const nextScope = calScopeBtn.getAttribute('data-cal-scope') === 'undated' ? 'undated' : 'dated';
+        if (state.allCalScope !== nextScope) {
+          state.allCalScope = nextScope;
+          const scopeCities = getCalendarCities();
+          if (scopeCities.length && !scopeCities.some((c) => c.id === state.activeCityId)) {
+            selectCity(scopeCities[0].id, { syncForm: true, flyToCity: false, scrollTab: false });
+          } else {
+            renderCalendarRibbon(false);
+          }
+        }
+        return;
+      }
+
+      const spThinkerBtn = e.target.closest('[data-sp-thinker]');
+      if (spThinkerBtn) {
+        renderStuttgartPhilThinker(spThinkerBtn.getAttribute('data-sp-thinker'));
+        return;
+      }
+
+      const spMapBtn = e.target.closest('[data-sp-landmark]');
+      if (spMapBtn) {
+        const lmId = spMapBtn.getAttribute('data-sp-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
         return;
       }
 
@@ -2414,7 +2771,7 @@
         const cid = selectOnly.getAttribute('data-select-city');
         const trkId = selectOnly.getAttribute('data-city-track');
         if (state.activeTrack !== 'all' && trkId && trkId !== state.activeTrack) {
-          setTrackLens('all');
+          setTrackLens('all', 'hub');
         }
         const fromTile = selectOnly.classList.contains('cal-tile');
         selectCity(cid, { syncForm: true, flyToCity: false, scrollTab: fromTile });
@@ -2598,6 +2955,31 @@
         return;
       }
 
+      const drShiftBtn = e.target.closest('[data-dr-shift]');
+      if (drShiftBtn) {
+        renderDresdenShift(drShiftBtn.getAttribute('data-dr-shift'));
+        return;
+      }
+
+      if (e.target.closest('#dr-prev')) {
+        stepDresdenShift(-1);
+        return;
+      }
+
+      if (e.target.closest('#dr-next')) {
+        stepDresdenShift(1);
+        return;
+      }
+
+      const drMapBtn = e.target.closest('[data-dr-landmark]');
+      if (drMapBtn) {
+        const lmId = drMapBtn.getAttribute('data-dr-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
       const lbById = e.target.closest('[data-lightbox-id]');
       if (lbById) {
         openLightboxById(lbById.getAttribute('data-lightbox-id'));
@@ -2675,6 +3057,23 @@
           stopCompareAutoTour();
         }
       }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return;
+      const tablist = e.target.closest('.track-lens-bar[role="tablist"], .cal-scope-pills[role="tablist"], .hub-inspector__group-tabs[role="tablist"], #sp-thinker-tabs[role="tablist"]');
+      if (!tablist) return;
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const curIdx = tabs.indexOf(e.target.closest('[role="tab"]'));
+      if (curIdx === -1 || !tabs.length) return;
+      e.preventDefault();
+      let nextIdx = curIdx;
+      if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = tabs.length - 1;
+      tabs[nextIdx].click();
+      tabs[nextIdx].focus();
     });
 
     const veilRange = document.getElementById('veil-range');
@@ -2758,6 +3157,12 @@
       }
       if (document.getElementById('munich-trial')) {
         renderMunichShift('m1');
+      }
+      if (document.getElementById('dresden-trial')) {
+        renderDresdenShift('d1');
+      }
+      if (document.getElementById('stuttgart-phil-trial')) {
+        renderStuttgartPhilThinker('hegel');
       }
       renderCompareModule();
       updateAutoPlayButtonLabel();
