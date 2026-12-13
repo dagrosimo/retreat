@@ -1490,7 +1490,7 @@
       this.active3DCityId = (this.lockedCityId && CITY_3D_PRESETS[this.lockedCityId])
         ? this.lockedCityId
         : (opts.initialCityId && CITY_3D_PRESETS[opts.initialCityId] ? opts.initialCityId : 'hamburg');
-      this.trackFilter = opts.initialTrack || 'artists'; // 'artists' | 'writers' | 'kids' | 'all'
+      this.trackFilter = opts.initialTrack || 'all'; // 'all' | 'artists' | 'writers' | 'kids'
       this.fireLayerVisible = true;
       this.hoveredStateId = null;
       this.hoveredAustria = false;
@@ -2709,7 +2709,7 @@
       this.countryMarkers = {};
       if (!this.map || this.lockedCityId) return;
 
-      const f = this.trackFilter || 'artists';
+      const f = this.trackFilter || 'all';
       const allCities = this.getCitiesData();
       const visible = f === 'all' ? allCities : allCities.filter((c) => c.trackId === f);
       const isCompactAll = f === 'all';
@@ -2892,7 +2892,7 @@
     }
 
     setTrackFilter(trackId) {
-      this.trackFilter = trackId || 'artists';
+      this.trackFilter = trackId || 'all';
       this.buildCountryCityPins();
       this.updateCountryPinSelection();
       if (this.map && this.mapReady && this.mode === 'country' && !this.lockedCityId) {
@@ -2907,7 +2907,7 @@
     }
 
     applyTrackFilterToMap() {
-      const f = this.trackFilter || 'artists';
+      const f = this.trackFilter || 'all';
       if (this.map && this.mapReady) {
         const showArtists = f === 'all' || f === 'artists';
         const showWriters = f === 'all' || f === 'writers';

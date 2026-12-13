@@ -179,7 +179,7 @@
 }
   </script>
 </head>
-<body data-page="home" data-lang="de" data-url-lang="de" data-root="../" data-city="hamburg" data-track="artists">
+<body data-page="home" data-lang="de" data-url-lang="de" data-root="../" data-city="stuttgart" data-track="all">
   <div class="archival-strip">
     <div class="container archival-strip__inner">
       <span class="mono-label" id="top-strip-text">SERGII GRYGORYSHYN · KURATIERTE EXKURSIONEN · DEUTSCHLAND · 2027</span>
@@ -281,14 +281,14 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" id="routes-eyebrow">ROUTENKATALOG · SAISON 2027</p>
-          <h2 class="section-title" id="routes-title">Maler &amp; Fotografen</h2>
+          <h2 class="section-title" id="routes-title">Alle Routen &amp; Reihen</h2>
           <p class="section-lead" id="routes-lead">Öffnen Sie jedes Ziel direkt: mit 3D-Stadtrundgang, interaktiver Kostprobe, Zeitplan und Bildarchiv.</p>
         </div>
 
         <div class="track-lens-bar" id="routes-lens-bar" role="tablist" aria-label="Curatorial tracks">
-          <button type="button" id="routes-tab-artists" class="track-lens-btn is-active" role="tab" aria-selected="true" tabindex="0" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym" aria-hidden="true">●</span> Maler &amp; Fotografen <span class="cnt">(7)</span></button><button type="button" id="routes-tab-writers" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym" aria-hidden="true">◆</span> Dichter &amp; Denker <span class="cnt">(6)</span></button><button type="button" id="routes-tab-kids" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="kids" style="--lens-accent: #2E5A44"><span class="track-lens-sym" aria-hidden="true">✦</span> Familien &amp; Kinder <span class="cnt">(3)</span></button><button type="button" id="routes-tab-all" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="all">Alle <span class="cnt">(16)</span></button>
+          <button type="button" id="routes-tab-all" class="track-lens-btn is-active" role="tab" aria-selected="true" tabindex="0" data-track-lens="all">Alle <span class="cnt">(16)</span></button><button type="button" id="routes-tab-artists" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym" aria-hidden="true">●</span> Maler &amp; Fotografen <span class="cnt">(7)</span></button><button type="button" id="routes-tab-writers" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym" aria-hidden="true">◆</span> Dichter &amp; Denker <span class="cnt">(6)</span></button><button type="button" id="routes-tab-kids" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="kids" style="--lens-accent: #2E5A44"><span class="track-lens-sym" aria-hidden="true">✦</span> Familien &amp; Kinder <span class="cnt">(3)</span></button>
         </div>
-        <div class="track-manifesto-banner" id="routes-manifesto-banner">
+        <div class="track-manifesto-banner" id="routes-manifesto-banner" hidden>
           <p id="routes-manifesto-text">Wie sich das europäische Sehen wandelte — von der romantischen Lichtmystik über das Biedermeier zur Daguerreotypie und Moderne.</p>
           <span class="mono-label" id="routes-future-note">7 Städte der Reihe: Hamburg, Dresden (5 Tage · 3D), Berlin, Frankfurt am Main, München, Düsseldorf &amp; Wien (in Entwicklung).</span>
         </div>
@@ -296,13 +296,13 @@
         <div class="routes-tier routes-tier--active" id="routes-tier-active">
           <div class="routes-tier__head">
             <span class="mono-label">Aktive Programme &amp; Dossiers</span>
-            <span class="mono-label routes-tier__count" data-tier-count="active">7</span>
+            <span class="mono-label routes-tier__count" data-tier-count="active">13</span>
           </div>
           <div class="routes-grid routes-grid--active" id="routes-grid-active">
 
-            <a href="../de/stuttgart/" class="route-card route-card--active" style="--route-accent: #7A2E3A" data-city-track="writers" data-city-tier="active" data-city-link hidden>
+            <a href="../de/stuttgart/" class="route-card route-card--active" style="--route-accent: #7A2E3A" data-city-track="writers" data-city-tier="active" data-city-link>
               <div class="route-card__media">
-                <img src="../media/stuttgart/st-16-stuttgart-view.jpg" alt="Stuttgart" loading="lazy" />
+                <img src="../media/stuttgart/st-16-stuttgart-view.jpg" alt="Stuttgart" loading="eager" />
                 <span class="mono-label route-card__num">№01</span>
                 <span class="mono-label route-card__badge-3d">3D-Route</span>
               </div>
@@ -433,7 +433,7 @@
                 </div>
               </div>
             </a>
-            <a href="../de/tuebingen/" class="route-card route-card--active" style="--route-accent: #6B2D3E" data-city-track="writers" data-city-tier="active" data-city-link hidden>
+            <a href="../de/tuebingen/" class="route-card route-card--active" style="--route-accent: #6B2D3E" data-city-track="writers" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/stuttgart-philosophy/sp-10-neckarbruecke-baumann.jpg" alt="Tübingen" loading="lazy" />
                 <span class="mono-label route-card__num">Ф1</span>
@@ -452,7 +452,7 @@
                 </div>
               </div>
             </a>
-            <a href="../de/jena/" class="route-card route-card--active" style="--route-accent: #6B3A42" data-city-track="writers" data-city-tier="active" data-city-link hidden>
+            <a href="../de/jena/" class="route-card route-card--active" style="--route-accent: #6B3A42" data-city-track="writers" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/jena/jn-01-jena-view.jpg" alt="Jena" loading="lazy" />
                 <span class="mono-label route-card__num">П4</span>
@@ -471,7 +471,7 @@
                 </div>
               </div>
             </a>
-            <a href="../de/kassel/" class="route-card route-card--active" style="--route-accent: #2E5A44" data-city-track="kids" data-city-tier="active" data-city-link hidden>
+            <a href="../de/kassel/" class="route-card route-card--active" style="--route-accent: #2E5A44" data-city-track="kids" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/kassel/ks-02-maerchen-1819.jpg" alt="Kassel" loading="lazy" />
                 <span class="mono-label route-card__num">Д1</span>
@@ -490,7 +490,7 @@
                 </div>
               </div>
             </a>
-            <a href="../de/baiersbronn/" class="route-card route-card--active" style="--route-accent: #35634C" data-city-track="kids" data-city-tier="active" data-city-link hidden>
+            <a href="../de/baiersbronn/" class="route-card route-card--active" style="--route-accent: #35634C" data-city-track="kids" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/baiersbronn/bb-05-schwarzwald-thoma.jpg" alt="Baiersbronn" loading="lazy" />
                 <span class="mono-label route-card__num">Д2</span>
@@ -509,7 +509,7 @@
                 </div>
               </div>
             </a>
-            <a href="../de/neuhausen/" class="route-card route-card--active" style="--route-accent: #254E42" data-city-track="kids" data-city-tier="active" data-city-link hidden>
+            <a href="../de/neuhausen/" class="route-card route-card--active" style="--route-accent: #254E42" data-city-track="kids" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/neuhausen/nh-08-purschenstein-photo.jpg" alt="Neuhausen" loading="lazy" />
                 <span class="mono-label route-card__num">Д3</span>
@@ -550,14 +550,14 @@
           </div>
         </div>
         
-        <div class="routes-tier routes-tier--upcoming" id="routes-tier-upcoming" hidden>
+        <div class="routes-tier routes-tier--upcoming" id="routes-tier-upcoming">
           <div class="routes-tier__head">
             <span class="mono-label">In Vorbereitung · Warteliste</span>
-            <span class="mono-label routes-tier__count" data-tier-count="upcoming">0</span>
+            <span class="mono-label routes-tier__count" data-tier-count="upcoming">3</span>
           </div>
-          <div class="routes-grid routes-grid--upcoming" id="routes-grid-upcoming">
+          <div class="routes-grid routes-grid--upcoming is-three" id="routes-grid-upcoming">
 
-            <a href="../de/berlin-writers/" class="route-card route-card--upcoming" style="--route-accent: #5E2B3B" data-city-track="writers" data-city-tier="upcoming" data-city-link hidden>
+            <a href="../de/berlin-writers/" class="route-card route-card--upcoming" style="--route-accent: #5E2B3B" data-city-track="writers" data-city-tier="upcoming" data-city-link>
               <div class="route-card__body">
                 <div class="route-card__stub-top">
                   <span class="mono-label route-card__stub-num">П2</span>
@@ -571,7 +571,7 @@
                 </div>
               </div>
             </a>
-            <a href="../de/weimar/" class="route-card route-card--upcoming" style="--route-accent: #7A3B2E" data-city-track="writers" data-city-tier="upcoming" data-city-link hidden>
+            <a href="../de/weimar/" class="route-card route-card--upcoming" style="--route-accent: #7A3B2E" data-city-track="writers" data-city-tier="upcoming" data-city-link>
               <div class="route-card__body">
                 <div class="route-card__stub-top">
                   <span class="mono-label route-card__stub-num">П3</span>
@@ -585,7 +585,7 @@
                 </div>
               </div>
             </a>
-            <a href="../de/frankfurt-oder/" class="route-card route-card--upcoming" style="--route-accent: #6B3A42" data-city-track="writers" data-city-tier="upcoming" data-city-link hidden>
+            <a href="../de/frankfurt-oder/" class="route-card route-card--upcoming" style="--route-accent: #6B3A42" data-city-track="writers" data-city-tier="upcoming" data-city-link>
               <div class="route-card__body">
                 <div class="route-card__stub-top">
                   <span class="mono-label route-card__stub-num">П5</span>
@@ -617,7 +617,7 @@
             <h2 class="section-title" id="hub-title">Routen-Atlas 2027 &amp; 3D-Stadtansichten</h2>
           </div>
           <div class="track-lens-bar track-lens-bar--compact" id="hub-lens-bar" role="tablist" aria-label="Series on map">
-            <button type="button" id="hub-tab-artists" class="track-lens-btn is-active" role="tab" aria-selected="true" tabindex="0" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym" aria-hidden="true">●</span> Maler &amp; Fotografen <span class="cnt">(7)</span></button><button type="button" id="hub-tab-writers" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym" aria-hidden="true">◆</span> Dichter &amp; Denker <span class="cnt">(6)</span></button><button type="button" id="hub-tab-kids" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="kids" style="--lens-accent: #2E5A44"><span class="track-lens-sym" aria-hidden="true">✦</span> Familien &amp; Kinder <span class="cnt">(3)</span></button><button type="button" id="hub-tab-all" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="all">Alle <span class="cnt">(16)</span></button>
+            <button type="button" id="hub-tab-all" class="track-lens-btn is-active" role="tab" aria-selected="true" tabindex="0" data-track-lens="all">Alle <span class="cnt">(16)</span></button><button type="button" id="hub-tab-artists" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym" aria-hidden="true">●</span> Maler &amp; Fotografen <span class="cnt">(7)</span></button><button type="button" id="hub-tab-writers" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym" aria-hidden="true">◆</span> Dichter &amp; Denker <span class="cnt">(6)</span></button><button type="button" id="hub-tab-kids" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="kids" style="--lens-accent: #2E5A44"><span class="track-lens-sym" aria-hidden="true">✦</span> Familien &amp; Kinder <span class="cnt">(3)</span></button>
           </div>
         </div>
 
@@ -626,10 +626,10 @@
             <div class="map-frame__bar">
               <div class="map-frame__bar-info">
                 <span class="mono-label map-frame__bar-title" id="map-meta-label">DEUTSCHLAND &amp; ÖSTERREICH · 2027</span>
-                <span class="mono-label map-frame__bar-coords" id="map-active-coords">53°33′N · 09°59′E</span>
+                <span class="mono-label map-frame__bar-coords" id="map-active-coords">48°46′N · 09°11′E</span>
               </div>
               <div class="map-frame__bar-actions">
-                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">Hamburg · 3D-Ansicht →</button>
+                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">Stuttgart · 3D-Ansicht →</button>
               </div>
             </div>
 
@@ -652,20 +652,36 @@
             <div class="cal-ribbon-wrap">
               <div class="right-cal-head">
                 <span class="mono-label" id="cal-ribbon-title">REISEKALENDER · 2027</span>
-                <div class="cal-scope-pills" id="all-cal-scope-bar" role="tablist" aria-label="Schedule scope" hidden>
+                <div class="cal-scope-pills" id="all-cal-scope-bar" role="tablist" aria-label="Schedule scope">
                   <button type="button" class="cal-scope-btn is-active" id="cal-scope-dated" role="tab" aria-selected="true" data-cal-scope="dated">Termine 2027 (7)</button>
                   <button type="button" class="cal-scope-btn" id="cal-scope-undated" role="tab" aria-selected="false" data-cal-scope="undated">Auf Anfrage &amp; Vorschau (9)</button>
                 </div>
-                <span class="mono-label" id="board-threshold">GRUPPE: 6–12 PERS.</span>
+                <span class="mono-label" id="board-threshold" hidden>GRUPPE: 6–12 PERS.</span>
               </div>
               <div class="cal-ribbon" id="calendar-ribbon" role="tablist" aria-label="Reisekalender 2027">
 
           <button type="button"
-            id="cal-tab-hamburg"
+            id="cal-tab-stuttgart"
             role="tab"
             aria-selected="true"
             tabindex="0"
             class="cal-tile is-active"
+            style="--tile-accent: #7A2E3A"
+            data-select-city="stuttgart"
+            data-city-track="writers">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">JAN</span>
+              <span class="cal-tile__issue">№01</span>
+            </span>
+            <span class="cal-tile__city">Stuttgart</span>
+            <span class="cal-tile__dates">28.–31.</span>
+          </button>
+          <button type="button"
+            id="cal-tab-hamburg"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
             style="--tile-accent: #C23B1A"
             data-select-city="hamburg"
             data-city-track="artists">
@@ -756,40 +772,24 @@
             <span class="cal-tile__city">Düsseldorf</span>
             <span class="cal-tile__dates">27.–29.</span>
           </button>
-          <button type="button"
-            id="cal-tab-vienna"
-            role="tab"
-            aria-selected="false"
-            tabindex="-1"
-            class="cal-tile is-waitlist"
-            style="--tile-accent: #6E2B35"
-            data-select-city="vienna"
-            data-city-track="artists">
-            <span class="cal-tile__top">
-              <span class="cal-tile__mon">LISTE</span>
-              <span class="cal-tile__issue">AT</span>
-            </span>
-            <span class="cal-tile__city">Wien</span>
-            <span class="cal-tile__dates">auf Anfrage</span>
-          </button>
               </div>
             </div>
 
-            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-hamburg" aria-live="polite" style="--card-accent: #C23B1A; --trk-accent: #C23B1A">
+            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-stuttgart" aria-live="polite" style="--card-accent: #7A2E3A; --trk-accent: #7A2E3A">
 
           <div class="hub-inspector__body">
             <div class="hub-inspector__meta">
-              <span class="hub-inspector__issue mono-label">№02 · FEB 2027</span>
+              <span class="hub-inspector__issue mono-label">№01 · JAN 2027</span>
               <span class="city-card__status is-active-status">VORANMELDUNG OFFEN · 6–12 PERS.</span>
             </div>
-            <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Maler &amp; Fotografen</span>
-            <h3 class="hub-inspector__city">Hamburg</h3>
-            <p class="hub-inspector__theme">Runges Licht und die Ruinen des alten Hamburg</p>
-            <p class="hub-inspector__sub">Von der Lichtmystik der Frühromantik über das Biedermeier bis zum Großen Brand 1842 und den ersten Daguerreotypien</p>
+            <span class="track-pill track-pill--sm" style="--pill-accent: #7A2E3A">◆ Dichter &amp; Denker</span>
+            <h3 class="hub-inspector__city">Stuttgart</h3>
+            <p class="hub-inspector__theme">Literarisches Stuttgart: Aufklärung, Romantik &amp; Revolution des Geistes</p>
+            <p class="hub-inspector__sub">Von Joseph Süß Oppenheimer und Schubart über den jungen Schiller, Hauff und 1848 bis zu Hegels Dialektik und Eduard Mörikes Herbstschleife</p>
             <dl class="hub-inspector__facts">
               <div class="hub-fact">
                 <dt class="mono-label">Termine</dt>
-                <dd>25.–28. Februar</dd>
+                <dd>28.–31. Januar</dd>
               </div>
               <div class="hub-fact">
                 <dt class="mono-label">Dauer</dt>
@@ -801,8 +801,8 @@
               </div>
             </dl>
             <div class="hub-inspector__actions">
-              <a href="../de/hamburg/" class="btn btn--primary hub-inspector__primary" data-city-link>Zur Stadtseite →</a>
-              <button type="button" class="btn btn--outline hub-inspector__secondary" data-prefill-city="hamburg">Vormerken</button>
+              <a href="../de/stuttgart/" class="btn btn--primary hub-inspector__primary" data-city-link>Zur Stadtseite →</a>
+              <button type="button" class="btn btn--outline hub-inspector__secondary" data-prefill-city="stuttgart">Vormerken</button>
             </div>
           </div>
             </aside>
@@ -895,7 +895,7 @@
             <form class="fahrkarte-form" id="fahrkarte-form" novalidate>
               <div class="form-row">
                 <label for="f-city" id="lbl-city">Stadt &amp; Termin (2027)</label>
-                <select id="f-city" name="city"><optgroup label="Maler &amp; Fotografen"><option value="hamburg" selected>Hamburg · 25.–28. Februar 2027 (Do–So)</option><option value="dresden">Dresden · 26.–30. März 2027 (Fr–Di · 5 Tage)</option><option value="berlin">Berlin · 23.–27. April 2027 (Fr–Di · 4 Tage + Tag-5-Morgen)</option><option value="frankfurt">Frankfurt am Main · 28. Mai – 1. Juni 2027 (Fr–Di · 5 Tage)</option><option value="munich">München · 25.–29. Juni 2027 (Fr–Di · 5 Tage)</option><option value="dusseldorf">Düsseldorf · 27.–29. August 2027 (Fr–So · 3 Tage)</option><option value="vienna">Wien · Warteliste · Termine auf Anfrage (5 Tage)</option></optgroup><optgroup label="Dichter &amp; Denker"><option value="stuttgart">Stuttgart · 28.–31. Januar 2027 (Do–So)</option><option value="tuebingen">Tübingen · Termine in Planung · 3 Tage (Fr–So)</option><option value="berlin-writers">Berlin · In Vorbereitung · Warteliste</option><option value="weimar">Weimar · In Vorbereitung · Warteliste</option><option value="jena">Jena · Termine in Planung · 3 Tage (Fr–So)</option><option value="frankfurt-oder">Frankfurt (Oder) · In Vorbereitung · Warteliste</option></optgroup><optgroup label="Familien &amp; Kinder"><option value="kassel">Kassel · Termine in Planung · 1 Tag (10:30–16:30)</option><option value="baiersbronn">Baiersbronn · Termine in Planung · 1 Tag (10:30–16:30)</option><option value="neuhausen">Neuhausen · Termine in Planung · 1 Tag (10:30–16:30)</option></optgroup></select>
+                <select id="f-city" name="city"><optgroup label="Maler &amp; Fotografen"><option value="hamburg">Hamburg · 25.–28. Februar 2027 (Do–So)</option><option value="dresden">Dresden · 26.–30. März 2027 (Fr–Di · 5 Tage)</option><option value="berlin">Berlin · 23.–27. April 2027 (Fr–Di · 4 Tage + Tag-5-Morgen)</option><option value="frankfurt">Frankfurt am Main · 28. Mai – 1. Juni 2027 (Fr–Di · 5 Tage)</option><option value="munich">München · 25.–29. Juni 2027 (Fr–Di · 5 Tage)</option><option value="dusseldorf">Düsseldorf · 27.–29. August 2027 (Fr–So · 3 Tage)</option><option value="vienna">Wien · Warteliste · Termine auf Anfrage (5 Tage)</option></optgroup><optgroup label="Dichter &amp; Denker"><option value="stuttgart" selected>Stuttgart · 28.–31. Januar 2027 (Do–So)</option><option value="tuebingen">Tübingen · Termine in Planung · 3 Tage (Fr–So)</option><option value="berlin-writers">Berlin · In Vorbereitung · Warteliste</option><option value="weimar">Weimar · In Vorbereitung · Warteliste</option><option value="jena">Jena · Termine in Planung · 3 Tage (Fr–So)</option><option value="frankfurt-oder">Frankfurt (Oder) · In Vorbereitung · Warteliste</option></optgroup><optgroup label="Familien &amp; Kinder"><option value="kassel">Kassel · Termine in Planung · 1 Tag (10:30–16:30)</option><option value="baiersbronn">Baiersbronn · Termine in Planung · 1 Tag (10:30–16:30)</option><option value="neuhausen">Neuhausen · Termine in Planung · 1 Tag (10:30–16:30)</option></optgroup></select>
               </div>
               <div class="form-row form-row--two">
                 <div>
@@ -947,12 +947,12 @@
               <div class="ticket-preview__body">
                 <div class="ticket-top">
                   <span class="mono-label">FAHRKARTE · SERGII GRYGORYSHYN</span>
-                  <span class="mono-label" id="tp-issue">№ 02</span>
+                  <span class="mono-label" id="tp-issue">№ 01</span>
                 </div>
                 <div class="ticket-route">
                   <span class="mono-label" id="tp-label-route">ZIELORT</span>
-                  <strong id="tp-city">Hamburg</strong>
-                  <span class="mono-label" id="tp-dates">25.–28. Februar 2027 (Do–So)</span>
+                  <strong id="tp-city">Stuttgart</strong>
+                  <span class="mono-label" id="tp-dates">28.–31. Januar 2027 (Do–So)</span>
                 </div>
                 <dl class="ticket-specs">
                   <div>
@@ -974,7 +974,7 @@
                 </dl>
               </div>
               <div class="ticket-stub">
-                <span class="mono-label" id="tp-serial">SER. 2027-HAM-02</span>
+                <span class="mono-label" id="tp-serial">SER. 2027-STU-01</span>
                 <span class="mono-label" id="tp-stub-seats">1 · DE</span>
               </div>
             </aside>
@@ -1023,10 +1023,10 @@
 
   <div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-hidden="true">
     <div class="mobile-sticky-cta__info">
-      <span class="mono-label mobile-sticky-cta__city" id="sticky-city-label">HAMBURG · 25.–28. FEBRUAR</span>
+      <span class="mono-label mobile-sticky-cta__city" id="sticky-city-label">STUTTGART · 28.–31. JANUAR</span>
       <span class="mobile-sticky-cta__sub" id="sticky-sub-label">6–12 Pers. · Unverbindlich</span>
     </div>
-    <button type="button" class="btn btn--primary mobile-sticky-cta__btn" id="sticky-cta-btn" data-prefill-city="hamburg">
+    <button type="button" class="btn btn--primary mobile-sticky-cta__btn" id="sticky-cta-btn" data-prefill-city="stuttgart">
       Vormerken →
     </button>
   </div>

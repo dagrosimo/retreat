@@ -65,7 +65,7 @@ def get_track(data: dict[str, Any], track_id: str) -> dict[str, Any]:
 def render_track_lens_buttons(
     data: dict[str, Any],
     lang: str,
-    active_track: str = "artists",
+    active_track: str = "all",
     btn_prefix: str = "routes",
 ) -> str:
     tr = data["i18n"][lang]
@@ -73,6 +73,15 @@ def render_track_lens_buttons(
     cities = data["cities"]
     tracks = data["tracks"]
     btns: list[str] = []
+    all_sel = active_track == "all"
+    all_cls = " is-active" if all_sel else ""
+    btns.append(
+        f'<button type="button" id="{esc(btn_prefix)}-tab-all" '
+        f'class="track-lens-btn{all_cls}" role="tab" '
+        f'aria-selected="{"true" if all_sel else "false"}" '
+        f'tabindex="{"0" if all_sel else "-1"}" '
+        f'data-track-lens="all">{esc(v3["allTracksBtn"])} <span class="cnt">({len(cities)})</span></button>'
+    )
     for t in tracks:
         tid = t["id"]
         cnt = sum(1 for c in cities if c["trackId"] == tid)
@@ -88,15 +97,6 @@ def render_track_lens_buttons(
             f'<span class="track-lens-sym" aria-hidden="true">{sym}</span> '
             f'{esc(loc(t, "short", lang))} <span class="cnt">({cnt})</span></button>'
         )
-    all_sel = active_track == "all"
-    all_cls = " is-active" if all_sel else ""
-    btns.append(
-        f'<button type="button" id="{esc(btn_prefix)}-tab-all" '
-        f'class="track-lens-btn{all_cls}" role="tab" '
-        f'aria-selected="{"true" if all_sel else "false"}" '
-        f'tabindex="{"0" if all_sel else "-1"}" '
-        f'data-track-lens="all">{esc(v3["allTracksBtn"])} <span class="cnt">({len(cities)})</span></button>'
-    )
     return "".join(btns)
 
 
@@ -504,15 +504,19 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             </a>"""
 
     # Exhibition Catalogue (#routes): All full photo-card routes (Vienna placed last with In-Development note) + Stubs
-    default_track = "artists"
-    track_cities = [c for c in cities if c["trackId"] == default_track]
+    default_track = "all"
+    track_cities = (
+        [c for c in cities if c.get("hasFixedDates", True)]
+        if default_track == "all"
+        else [c for c in cities if c["trackId"] == default_track]
+    )
     active_cities = sorted(
         [c for c in cities if not c.get("isLabStub")],
         key=lambda c: (1 if c.get("status") == "waitlist" else 0),
     )
     upcoming_cities = [c for c in cities if c.get("isLabStub")]
-    vis_active = sum(1 for c in active_cities if c["trackId"] == default_track)
-    vis_upcoming = sum(1 for c in upcoming_cities if c["trackId"] == default_track)
+    vis_active = len(active_cities) if default_track == "all" else sum(1 for c in active_cities if c["trackId"] == default_track)
+    vis_upcoming = len(upcoming_cities) if default_track == "all" else sum(1 for c in upcoming_cities if c["trackId"] == default_track)
 
     active_route_cards_html = ""
     for idx, c in enumerate(active_cities):
@@ -523,7 +527,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         is_dev = bool(c.get("isInDevelopment") or c.get("status") == "waitlist")
         dev_badge = loc(c, "devBadge", lang) if is_dev else ""
         dev_cls = " route-card--dev" if is_dev else ""
-        is_hidden = " hidden" if c["trackId"] != default_track else ""
+        is_hidden = "" if (default_track == "all" or c["trackId"] == default_track) else " hidden"
         img_loading = "eager" if (not is_hidden and idx < 4) else "lazy"
         badge_3d = (
             f'<span class="mono-label route-card__badge-3d">{esc(v3["routesBadge3D"])}</span>'
@@ -560,7 +564,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         days_lbl = _format_days(int(c.get("durationDays", 5)), lang)
         short_dt = _short_date(loc(c, "dates", lang))
         is_full_route = not c.get("isLabStub")
-        is_hidden = " hidden" if c["trackId"] != default_track else ""
+        is_hidden = "" if (default_track == "all" or c["trackId"] == default_track) else " hidden"
         num_label = f"{fmt_issue(c['issueNo'])} · 3D" if (is_full_route and c.get("has3DMap")) else fmt_issue(c["issueNo"])
         cta_label = v3["enterCityBtn"] if is_full_route else v3["routesPreviewCta"]
         upcoming_route_cards_html += f"""
@@ -818,9 +822,9 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         <div class="track-lens-bar" id="routes-lens-bar" role="tablist" aria-label="Curatorial tracks">
           {routes_track_btns}
         </div>
-        <div class="track-manifesto-banner" id="routes-manifesto-banner">
-          <p id="routes-manifesto-text">{esc(loc(get_track(data, default_track), 'manifesto', lang))}</p>
-          <span class="mono-label" id="routes-future-note">{esc(loc(get_track(data, default_track), 'futureNote', lang))}</span>
+        <div class="track-manifesto-banner" id="routes-manifesto-banner"{' hidden' if default_track == 'all' else ''}>
+          <p id="routes-manifesto-text">{esc(loc(get_track(data, 'artists' if default_track == 'all' else default_track), 'manifesto', lang))}</p>
+          <span class="mono-label" id="routes-future-note">{esc(loc(get_track(data, 'artists' if default_track == 'all' else default_track), 'futureNote', lang))}</span>
         </div>
 
         <div class="routes-tier routes-tier--active" id="routes-tier-active">
@@ -893,11 +897,11 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             <div class="cal-ribbon-wrap">
               <div class="right-cal-head">
                 <span class="mono-label" id="cal-ribbon-title">{esc(tr['hub']['calendarTitle'])}</span>
-                <div class="cal-scope-pills" id="all-cal-scope-bar" role="tablist" aria-label="Schedule scope" hidden>
+                <div class="cal-scope-pills" id="all-cal-scope-bar" role="tablist" aria-label="Schedule scope"{' hidden' if default_track != 'all' else ''}>
                   <button type="button" class="cal-scope-btn is-active" id="cal-scope-dated" role="tab" aria-selected="true" data-cal-scope="dated">{esc(tr['hub']['allCalTabs']['dated'])} ({sum(1 for c in cities if c.get('hasFixedDates', True))})</button>
                   <button type="button" class="cal-scope-btn" id="cal-scope-undated" role="tab" aria-selected="false" data-cal-scope="undated">{esc(tr['hub']['allCalTabs']['undated'])} ({sum(1 for c in cities if not c.get('hasFixedDates', True))})</button>
                 </div>
-                <span class="mono-label" id="board-threshold">{esc(tr['hub']['boardThreshold'])}</span>
+                <span class="mono-label" id="board-threshold"{' hidden' if default_track == 'all' else ''}>{esc(tr['hub']['boardThreshold'])}</span>
               </div>
               <div class="cal-ribbon" id="calendar-ribbon" role="tablist" aria-label="{esc(tr['hub']['calendarAria'])}">
 {cal_tiles_html}

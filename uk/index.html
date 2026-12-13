@@ -179,7 +179,7 @@
 }
   </script>
 </head>
-<body data-page="home" data-lang="ua" data-url-lang="uk" data-root="../" data-city="hamburg" data-track="artists">
+<body data-page="home" data-lang="ua" data-url-lang="uk" data-root="../" data-city="stuttgart" data-track="all">
   <div class="archival-strip">
     <div class="container archival-strip__inner">
       <span class="mono-label" id="top-strip-text">СЕРГІЙ ГРИГОРИШИН · АВТОРСЬКІ ЕКСКУРСІЇ · НІМЕЧЧИНА · 2027</span>
@@ -281,14 +281,14 @@
       <div class="container">
         <div class="section-head">
           <p class="eyebrow" id="routes-eyebrow">КАТАЛОГ МАРШРУТІВ · СЕЗОН 2027</p>
-          <h2 class="section-title" id="routes-title">Художники та фотографи</h2>
+          <h2 class="section-title" id="routes-title">Усі маршрути та серії</h2>
           <p class="section-lead" id="routes-lead">Відкрийте будь-який маршрут напряму: всередині 3D-карта по точках, інтерактивний вступ, програма та архів ілюстрацій.</p>
         </div>
 
         <div class="track-lens-bar" id="routes-lens-bar" role="tablist" aria-label="Curatorial tracks">
-          <button type="button" id="routes-tab-artists" class="track-lens-btn is-active" role="tab" aria-selected="true" tabindex="0" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym" aria-hidden="true">●</span> Художники та фотографи <span class="cnt">(7)</span></button><button type="button" id="routes-tab-writers" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym" aria-hidden="true">◆</span> Письменники та філософи <span class="cnt">(6)</span></button><button type="button" id="routes-tab-kids" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="kids" style="--lens-accent: #2E5A44"><span class="track-lens-sym" aria-hidden="true">✦</span> Дитячі та сімейні <span class="cnt">(3)</span></button><button type="button" id="routes-tab-all" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="all">Усі <span class="cnt">(16)</span></button>
+          <button type="button" id="routes-tab-all" class="track-lens-btn is-active" role="tab" aria-selected="true" tabindex="0" data-track-lens="all">Усі <span class="cnt">(16)</span></button><button type="button" id="routes-tab-artists" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym" aria-hidden="true">●</span> Художники та фотографи <span class="cnt">(7)</span></button><button type="button" id="routes-tab-writers" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym" aria-hidden="true">◆</span> Письменники та філософи <span class="cnt">(6)</span></button><button type="button" id="routes-tab-kids" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="kids" style="--lens-accent: #2E5A44"><span class="track-lens-sym" aria-hidden="true">✦</span> Дитячі та сімейні <span class="cnt">(3)</span></button>
         </div>
-        <div class="track-manifesto-banner" id="routes-manifesto-banner">
+        <div class="track-manifesto-banner" id="routes-manifesto-banner" hidden>
           <p id="routes-manifesto-text">Як змінювався зір епохи: від світлової містики романтизму й бідермаєра до перших дагеротипів і модерну.</p>
           <span class="mono-label" id="routes-future-note">7 міст у серії: Гамбург, Дрезден (5 днів · 3D), Берлін, Франкфурт-на-Майні, Мюнхен, Дюссельдорф і Відень (у розробці).</span>
         </div>
@@ -296,13 +296,13 @@
         <div class="routes-tier routes-tier--active" id="routes-tier-active">
           <div class="routes-tier__head">
             <span class="mono-label">Відкриті маршрути та програми</span>
-            <span class="mono-label routes-tier__count" data-tier-count="active">7</span>
+            <span class="mono-label routes-tier__count" data-tier-count="active">13</span>
           </div>
           <div class="routes-grid routes-grid--active" id="routes-grid-active">
 
-            <a href="../uk/stuttgart/" class="route-card route-card--active" style="--route-accent: #7A2E3A" data-city-track="writers" data-city-tier="active" data-city-link hidden>
+            <a href="../uk/stuttgart/" class="route-card route-card--active" style="--route-accent: #7A2E3A" data-city-track="writers" data-city-tier="active" data-city-link>
               <div class="route-card__media">
-                <img src="../media/stuttgart/st-16-stuttgart-view.jpg" alt="Штутгарт" loading="lazy" />
+                <img src="../media/stuttgart/st-16-stuttgart-view.jpg" alt="Штутгарт" loading="eager" />
                 <span class="mono-label route-card__num">№01</span>
                 <span class="mono-label route-card__badge-3d">3D-маршрут</span>
               </div>
@@ -433,7 +433,7 @@
                 </div>
               </div>
             </a>
-            <a href="../uk/tuebingen/" class="route-card route-card--active" style="--route-accent: #6B2D3E" data-city-track="writers" data-city-tier="active" data-city-link hidden>
+            <a href="../uk/tuebingen/" class="route-card route-card--active" style="--route-accent: #6B2D3E" data-city-track="writers" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/stuttgart-philosophy/sp-10-neckarbruecke-baumann.jpg" alt="Тюбінген" loading="lazy" />
                 <span class="mono-label route-card__num">Ф1</span>
@@ -452,7 +452,7 @@
                 </div>
               </div>
             </a>
-            <a href="../uk/jena/" class="route-card route-card--active" style="--route-accent: #6B3A42" data-city-track="writers" data-city-tier="active" data-city-link hidden>
+            <a href="../uk/jena/" class="route-card route-card--active" style="--route-accent: #6B3A42" data-city-track="writers" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/jena/jn-01-jena-view.jpg" alt="Єна" loading="lazy" />
                 <span class="mono-label route-card__num">П4</span>
@@ -471,7 +471,7 @@
                 </div>
               </div>
             </a>
-            <a href="../uk/kassel/" class="route-card route-card--active" style="--route-accent: #2E5A44" data-city-track="kids" data-city-tier="active" data-city-link hidden>
+            <a href="../uk/kassel/" class="route-card route-card--active" style="--route-accent: #2E5A44" data-city-track="kids" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/kassel/ks-02-maerchen-1819.jpg" alt="Кассель" loading="lazy" />
                 <span class="mono-label route-card__num">Д1</span>
@@ -490,7 +490,7 @@
                 </div>
               </div>
             </a>
-            <a href="../uk/baiersbronn/" class="route-card route-card--active" style="--route-accent: #35634C" data-city-track="kids" data-city-tier="active" data-city-link hidden>
+            <a href="../uk/baiersbronn/" class="route-card route-card--active" style="--route-accent: #35634C" data-city-track="kids" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/baiersbronn/bb-05-schwarzwald-thoma.jpg" alt="Байєрсброн" loading="lazy" />
                 <span class="mono-label route-card__num">Д2</span>
@@ -509,7 +509,7 @@
                 </div>
               </div>
             </a>
-            <a href="../uk/neuhausen/" class="route-card route-card--active" style="--route-accent: #254E42" data-city-track="kids" data-city-tier="active" data-city-link hidden>
+            <a href="../uk/neuhausen/" class="route-card route-card--active" style="--route-accent: #254E42" data-city-track="kids" data-city-tier="active" data-city-link>
               <div class="route-card__media">
                 <img src="../media/neuhausen/nh-08-purschenstein-photo.jpg" alt="Нойгаузен" loading="lazy" />
                 <span class="mono-label route-card__num">Д3</span>
@@ -550,14 +550,14 @@
           </div>
         </div>
         
-        <div class="routes-tier routes-tier--upcoming" id="routes-tier-upcoming" hidden>
+        <div class="routes-tier routes-tier--upcoming" id="routes-tier-upcoming">
           <div class="routes-tier__head">
             <span class="mono-label">У розробці · Лист очікування</span>
-            <span class="mono-label routes-tier__count" data-tier-count="upcoming">0</span>
+            <span class="mono-label routes-tier__count" data-tier-count="upcoming">3</span>
           </div>
-          <div class="routes-grid routes-grid--upcoming" id="routes-grid-upcoming">
+          <div class="routes-grid routes-grid--upcoming is-three" id="routes-grid-upcoming">
 
-            <a href="../uk/berlin-writers/" class="route-card route-card--upcoming" style="--route-accent: #5E2B3B" data-city-track="writers" data-city-tier="upcoming" data-city-link hidden>
+            <a href="../uk/berlin-writers/" class="route-card route-card--upcoming" style="--route-accent: #5E2B3B" data-city-track="writers" data-city-tier="upcoming" data-city-link>
               <div class="route-card__body">
                 <div class="route-card__stub-top">
                   <span class="mono-label route-card__stub-num">П2</span>
@@ -571,7 +571,7 @@
                 </div>
               </div>
             </a>
-            <a href="../uk/weimar/" class="route-card route-card--upcoming" style="--route-accent: #7A3B2E" data-city-track="writers" data-city-tier="upcoming" data-city-link hidden>
+            <a href="../uk/weimar/" class="route-card route-card--upcoming" style="--route-accent: #7A3B2E" data-city-track="writers" data-city-tier="upcoming" data-city-link>
               <div class="route-card__body">
                 <div class="route-card__stub-top">
                   <span class="mono-label route-card__stub-num">П3</span>
@@ -585,7 +585,7 @@
                 </div>
               </div>
             </a>
-            <a href="../uk/frankfurt-oder/" class="route-card route-card--upcoming" style="--route-accent: #6B3A42" data-city-track="writers" data-city-tier="upcoming" data-city-link hidden>
+            <a href="../uk/frankfurt-oder/" class="route-card route-card--upcoming" style="--route-accent: #6B3A42" data-city-track="writers" data-city-tier="upcoming" data-city-link>
               <div class="route-card__body">
                 <div class="route-card__stub-top">
                   <span class="mono-label route-card__stub-num">П5</span>
@@ -617,7 +617,7 @@
             <h2 class="section-title" id="hub-title">Атлас маршрутів 2027 і 3D-прев’ю міст</h2>
           </div>
           <div class="track-lens-bar track-lens-bar--compact" id="hub-lens-bar" role="tablist" aria-label="Series on map">
-            <button type="button" id="hub-tab-artists" class="track-lens-btn is-active" role="tab" aria-selected="true" tabindex="0" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym" aria-hidden="true">●</span> Художники та фотографи <span class="cnt">(7)</span></button><button type="button" id="hub-tab-writers" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym" aria-hidden="true">◆</span> Письменники та філософи <span class="cnt">(6)</span></button><button type="button" id="hub-tab-kids" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="kids" style="--lens-accent: #2E5A44"><span class="track-lens-sym" aria-hidden="true">✦</span> Дитячі та сімейні <span class="cnt">(3)</span></button><button type="button" id="hub-tab-all" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="all">Усі <span class="cnt">(16)</span></button>
+            <button type="button" id="hub-tab-all" class="track-lens-btn is-active" role="tab" aria-selected="true" tabindex="0" data-track-lens="all">Усі <span class="cnt">(16)</span></button><button type="button" id="hub-tab-artists" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="artists" style="--lens-accent: #C23B1A"><span class="track-lens-sym" aria-hidden="true">●</span> Художники та фотографи <span class="cnt">(7)</span></button><button type="button" id="hub-tab-writers" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="writers" style="--lens-accent: #7A2E3A"><span class="track-lens-sym" aria-hidden="true">◆</span> Письменники та філософи <span class="cnt">(6)</span></button><button type="button" id="hub-tab-kids" class="track-lens-btn" role="tab" aria-selected="false" tabindex="-1" data-track-lens="kids" style="--lens-accent: #2E5A44"><span class="track-lens-sym" aria-hidden="true">✦</span> Дитячі та сімейні <span class="cnt">(3)</span></button>
           </div>
         </div>
 
@@ -626,10 +626,10 @@
             <div class="map-frame__bar">
               <div class="map-frame__bar-info">
                 <span class="mono-label map-frame__bar-title" id="map-meta-label">НІМЕЧЧИНА ТА АВСТРІЯ · 2027</span>
-                <span class="mono-label map-frame__bar-coords" id="map-active-coords">53°33′N · 09°59′E</span>
+                <span class="mono-label map-frame__bar-coords" id="map-active-coords">48°46′N · 09°11′E</span>
               </div>
               <div class="map-frame__bar-actions">
-                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">Гамбург · 3D-огляд →</button>
+                <button type="button" class="map-bar-btn is-accent" id="btn-home-3d-toggle">Штутгарт · 3D-огляд →</button>
               </div>
             </div>
 
@@ -652,20 +652,36 @@
             <div class="cal-ribbon-wrap">
               <div class="right-cal-head">
                 <span class="mono-label" id="cal-ribbon-title">КАЛЕНДАР ЕКСПЕДИЦІЙ · 2027</span>
-                <div class="cal-scope-pills" id="all-cal-scope-bar" role="tablist" aria-label="Schedule scope" hidden>
+                <div class="cal-scope-pills" id="all-cal-scope-bar" role="tablist" aria-label="Schedule scope">
                   <button type="button" class="cal-scope-btn is-active" id="cal-scope-dated" role="tab" aria-selected="true" data-cal-scope="dated">У розкладі 2027 (7)</button>
                   <button type="button" class="cal-scope-btn" id="cal-scope-undated" role="tab" aria-selected="false" data-cal-scope="undated">За запитом і анонси (9)</button>
                 </div>
-                <span class="mono-label" id="board-threshold">ГРУПА: 6–12 ОСІБ</span>
+                <span class="mono-label" id="board-threshold" hidden>ГРУПА: 6–12 ОСІБ</span>
               </div>
               <div class="cal-ribbon" id="calendar-ribbon" role="tablist" aria-label="Календар експедицій 2027">
 
           <button type="button"
-            id="cal-tab-hamburg"
+            id="cal-tab-stuttgart"
             role="tab"
             aria-selected="true"
             tabindex="0"
             class="cal-tile is-active"
+            style="--tile-accent: #7A2E3A"
+            data-select-city="stuttgart"
+            data-city-track="writers">
+            <span class="cal-tile__top">
+              <span class="cal-tile__mon">СІЧ</span>
+              <span class="cal-tile__issue">№01</span>
+            </span>
+            <span class="cal-tile__city">Штутгарт</span>
+            <span class="cal-tile__dates">28–31</span>
+          </button>
+          <button type="button"
+            id="cal-tab-hamburg"
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+            class="cal-tile"
             style="--tile-accent: #C23B1A"
             data-select-city="hamburg"
             data-city-track="artists">
@@ -756,40 +772,24 @@
             <span class="cal-tile__city">Дюссельдорф</span>
             <span class="cal-tile__dates">27–29</span>
           </button>
-          <button type="button"
-            id="cal-tab-vienna"
-            role="tab"
-            aria-selected="false"
-            tabindex="-1"
-            class="cal-tile is-waitlist"
-            style="--tile-accent: #6E2B35"
-            data-select-city="vienna"
-            data-city-track="artists">
-            <span class="cal-tile__top">
-              <span class="cal-tile__mon">ОЧІК.</span>
-              <span class="cal-tile__issue">AT</span>
-            </span>
-            <span class="cal-tile__city">Відень</span>
-            <span class="cal-tile__dates">за запитом</span>
-          </button>
               </div>
             </div>
 
-            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-hamburg" aria-live="polite" style="--card-accent: #C23B1A; --trk-accent: #C23B1A">
+            <aside class="hub-inspector" id="hub-inspector" role="tabpanel" aria-labelledby="cal-tab-stuttgart" aria-live="polite" style="--card-accent: #7A2E3A; --trk-accent: #7A2E3A">
 
           <div class="hub-inspector__body">
             <div class="hub-inspector__meta">
-              <span class="hub-inspector__issue mono-label">№02 · ЛЮТ 2027</span>
+              <span class="hub-inspector__issue mono-label">№01 · СІЧ 2027</span>
               <span class="city-card__status is-active-status">ПЕРЕДЗАПИС ВІДКРИТО · ГРУПА 6–12</span>
             </div>
-            <span class="track-pill track-pill--sm" style="--pill-accent: #C23B1A">● Художники та фотографи</span>
-            <h3 class="hub-inspector__city">Гамбург</h3>
-            <p class="hub-inspector__theme">Вогонь Рунге і руїни старого Гамбурга</p>
-            <p class="hub-inspector__sub">Від світлової містики раннього романтизму через ілюзію бідермаєра до Великої пожежі 1842 року й перших дагеротипів на сріблі</p>
+            <span class="track-pill track-pill--sm" style="--pill-accent: #7A2E3A">◆ Письменники та філософи</span>
+            <h3 class="hub-inspector__city">Штутгарт</h3>
+            <p class="hub-inspector__theme">Літературний Штутгарт: Просвітництво, романтизм і революція духу</p>
+            <p class="hub-inspector__sub">Від трагедії Зюсса Оппенгеймера й в’язня Шубарта через бунт юного Шиллера, казки Гауфа та барикади 1848 року до діалектики Гегеля й осінньої петлі Едуарда Мьоріке</p>
             <dl class="hub-inspector__facts">
               <div class="hub-fact">
                 <dt class="mono-label">Дати</dt>
-                <dd>25–28 лютого</dd>
+                <dd>28–31 січня</dd>
               </div>
               <div class="hub-fact">
                 <dt class="mono-label">Формат</dt>
@@ -801,8 +801,8 @@
               </div>
             </dl>
             <div class="hub-inspector__actions">
-              <a href="../uk/hamburg/" class="btn btn--primary hub-inspector__primary" data-city-link>Відкрити сторінку міста →</a>
-              <button type="button" class="btn btn--outline hub-inspector__secondary" data-prefill-city="hamburg">Передзапис</button>
+              <a href="../uk/stuttgart/" class="btn btn--primary hub-inspector__primary" data-city-link>Відкрити сторінку міста →</a>
+              <button type="button" class="btn btn--outline hub-inspector__secondary" data-prefill-city="stuttgart">Передзапис</button>
             </div>
           </div>
             </aside>
@@ -895,7 +895,7 @@
             <form class="fahrkarte-form" id="fahrkarte-form" novalidate>
               <div class="form-row">
                 <label for="f-city" id="lbl-city">Місто та дати з графіка (2027)</label>
-                <select id="f-city" name="city"><optgroup label="Художники та фотографи"><option value="hamburg" selected>Гамбург · 25–28 лютого 2027 (Чт–Нд)</option><option value="dresden">Дрезден · 26–30 березня 2027 (Пт–Вт · 5 днів)</option><option value="berlin">Берлін · 23–27 квітня 2027 (Пт–Вт · 4 дні + ранок 5-го)</option><option value="frankfurt">Франкфурт-на-Майні · 28 травня – 1 червня 2027 (Пт–Вт · 5 днів)</option><option value="munich">Мюнхен · 25–29 червня 2027 (Пт–Вт · 5 днів)</option><option value="dusseldorf">Дюссельдорф · 27–29 серпня 2027 (Пт–Нд · 3 дні)</option><option value="vienna">Відень · Лист очікування · Дати за запитом (5 днів)</option></optgroup><optgroup label="Письменники та філософи"><option value="stuttgart">Штутгарт · 28–31 січня 2027 (Чт–Нд)</option><option value="tuebingen">Тюбінген · Дати формуються · 3 дні (Пт–Нд)</option><option value="berlin-writers">Берлін · У розробці · Лист очікування</option><option value="weimar">Веймар · У розробці · Лист очікування</option><option value="jena">Єна · Дати формуються · 3 дні (Пт–Нд)</option><option value="frankfurt-oder">Франкфурт-на-Одері · У розробці · Лист очікування</option></optgroup><optgroup label="Дитячі та сімейні"><option value="kassel">Кассель · Дати формуються · 1 день (10:30–16:30)</option><option value="baiersbronn">Байєрсброн · Дати формуються · 1 день (10:30–16:30)</option><option value="neuhausen">Нойгаузен · Дати формуються · 1 день (10:30–16:30)</option></optgroup></select>
+                <select id="f-city" name="city"><optgroup label="Художники та фотографи"><option value="hamburg">Гамбург · 25–28 лютого 2027 (Чт–Нд)</option><option value="dresden">Дрезден · 26–30 березня 2027 (Пт–Вт · 5 днів)</option><option value="berlin">Берлін · 23–27 квітня 2027 (Пт–Вт · 4 дні + ранок 5-го)</option><option value="frankfurt">Франкфурт-на-Майні · 28 травня – 1 червня 2027 (Пт–Вт · 5 днів)</option><option value="munich">Мюнхен · 25–29 червня 2027 (Пт–Вт · 5 днів)</option><option value="dusseldorf">Дюссельдорф · 27–29 серпня 2027 (Пт–Нд · 3 дні)</option><option value="vienna">Відень · Лист очікування · Дати за запитом (5 днів)</option></optgroup><optgroup label="Письменники та філософи"><option value="stuttgart" selected>Штутгарт · 28–31 січня 2027 (Чт–Нд)</option><option value="tuebingen">Тюбінген · Дати формуються · 3 дні (Пт–Нд)</option><option value="berlin-writers">Берлін · У розробці · Лист очікування</option><option value="weimar">Веймар · У розробці · Лист очікування</option><option value="jena">Єна · Дати формуються · 3 дні (Пт–Нд)</option><option value="frankfurt-oder">Франкфурт-на-Одері · У розробці · Лист очікування</option></optgroup><optgroup label="Дитячі та сімейні"><option value="kassel">Кассель · Дати формуються · 1 день (10:30–16:30)</option><option value="baiersbronn">Байєрсброн · Дати формуються · 1 день (10:30–16:30)</option><option value="neuhausen">Нойгаузен · Дати формуються · 1 день (10:30–16:30)</option></optgroup></select>
               </div>
               <div class="form-row form-row--two">
                 <div>
@@ -947,12 +947,12 @@
               <div class="ticket-preview__body">
                 <div class="ticket-top">
                   <span class="mono-label">FAHRKARTE · SERGII GRYGORYSHYN</span>
-                  <span class="mono-label" id="tp-issue">№ 02</span>
+                  <span class="mono-label" id="tp-issue">№ 01</span>
                 </div>
                 <div class="ticket-route">
                   <span class="mono-label" id="tp-label-route">НАПРЯМОК</span>
-                  <strong id="tp-city">Гамбург</strong>
-                  <span class="mono-label" id="tp-dates">25–28 лютого 2027 (Чт–Нд)</span>
+                  <strong id="tp-city">Штутгарт</strong>
+                  <span class="mono-label" id="tp-dates">28–31 січня 2027 (Чт–Нд)</span>
                 </div>
                 <dl class="ticket-specs">
                   <div>
@@ -974,7 +974,7 @@
                 </dl>
               </div>
               <div class="ticket-stub">
-                <span class="mono-label" id="tp-serial">SER. 2027-HAM-02</span>
+                <span class="mono-label" id="tp-serial">SER. 2027-STU-01</span>
                 <span class="mono-label" id="tp-stub-seats">1 · UA</span>
               </div>
             </aside>
@@ -1023,10 +1023,10 @@
 
   <div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-hidden="true">
     <div class="mobile-sticky-cta__info">
-      <span class="mono-label mobile-sticky-cta__city" id="sticky-city-label">ГАМБУРГ · 25–28 ЛЮТОГО</span>
+      <span class="mono-label mobile-sticky-cta__city" id="sticky-city-label">ШТУТГАРТ · 28–31 СІЧНЯ</span>
       <span class="mobile-sticky-cta__sub" id="sticky-sub-label">6–12 осіб · Без оплати зараз</span>
     </div>
-    <button type="button" class="btn btn--primary mobile-sticky-cta__btn" id="sticky-cta-btn" data-prefill-city="hamburg">
+    <button type="button" class="btn btn--primary mobile-sticky-cta__btn" id="sticky-cta-btn" data-prefill-city="stuttgart">
       Передзапис →
     </button>
   </div>

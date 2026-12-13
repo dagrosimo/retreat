@@ -24,7 +24,7 @@
     lang: PAGE_LANG,
     activeCityId: INITIAL_CITY,
     active3DCityId: DATA.cities.some((c) => c.id === INITIAL_CITY && c.has3DMap) ? INITIAL_CITY : 'hamburg',
-    activeTrack: BODY.dataset.track || 'artists', // 'artists' | 'writers' | 'kids' | 'all'
+    activeTrack: BODY.dataset.track || 'all', // 'all' | 'artists' | 'writers' | 'kids'
     allCalScope: 'dated', // 'dated' | 'undated' when activeTrack === 'all'
     mapView: PAGE_TYPE === 'home' ? 'country' : 'city',
     activeLandmarkId: null,
@@ -574,7 +574,7 @@
       }
     });
     state.mapLoaded = true;
-    if (PAGE_TYPE === 'home' && state.activeTrack !== 'all' && state.dioramaStage && state.dioramaStage.setTrackFilter) {
+    if (PAGE_TYPE === 'home' && state.dioramaStage && state.dioramaStage.setTrackFilter) {
       state.dioramaStage.setTrackFilter(state.activeTrack);
     }
     syncMapToolbarUI(initialMode, state.active3DCityId);
@@ -718,7 +718,7 @@
     const hubEl = document.getElementById('hub');
     const hubBeforeTop = anchorSource === 'hub' && hubEl ? hubEl.getBoundingClientRect().top : null;
 
-    state.activeTrack = trackId || 'artists';
+    state.activeTrack = trackId || 'all';
     document.querySelectorAll('[data-track-lens].track-lens-btn').forEach((btn) => {
       const isActive = btn.getAttribute('data-track-lens') === state.activeTrack;
       btn.classList.toggle('is-active', isActive);
