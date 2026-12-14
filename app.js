@@ -1320,11 +1320,11 @@
         : mode === 'tuebingen'
         ? ['1835', '1790', '1792', '1831']
         : mode === 'kassel'
-        ? ['1812', '1819', '1814', '1805']
+        ? ['1852', '1812', '1814', '1805']
         : mode === 'baiersbronn'
         ? ['1826', '1827', '1878', '1820']
         : mode === 'neuhausen'
-        ? ['1816', '1816', '1840', '1856']
+        ? ['1840', '1816', '1840', '1856']
         : mode === 'berlin'
         ? ['1813', '1831', '1834', '1846']
         : mode === 'frankfurt'
@@ -1336,7 +1336,7 @@
         : mode === 'munich'
         ? ['1839', '1826', '1840', '1849']
         : mode === 'dresden'
-        ? ['1839', '1818', '1812', '1830']
+        ? ['1835', '1839', '1818', '1812']
         : mode === 'jena'
         ? ['1800', '1798', '1798', '1799']
         : ['1840', '1842', '1843'];
@@ -1357,24 +1357,24 @@
           }[state.lang]
         : mode === 'kassel'
         ? {
-            en: ['Brothers Grimm', '1819 Fairy Tales', 'Kassel Square', 'Karlsaue Park'],
-            de: ['Brüder Grimm', 'Märchen-Ausgabe', 'Friedrichsplatz', 'Karlsaue Park'],
-            ru: ['Братья Гримм', 'Издание сказок', 'Фридрихсплац', 'Парк Карлсауэ'],
-            ua: ['Брати Грімм', 'Видання казок', 'Фрідріхсплац', 'Парк Карлсауе']
+            en: ['Snow White', 'Brothers Grimm', 'Kassel Square', 'Karlsaue Park'],
+            de: ['Schneewittchen', 'Brüder Grimm', 'Friedrichsplatz', 'Karlsaue Park'],
+            ru: ['Белоснежка', 'Братья Гримм', 'Фридрихсплац', 'Парк Карлсауэ'],
+            ua: ['Білосніжка', 'Брати Грімм', 'Фрідріхсплац', 'Парк Карлсауе']
           }[state.lang]
         : mode === 'baiersbronn'
         ? {
-            en: ['Wilhelm Hauff', 'Cold Heart', 'Black Forest', 'Murg Valley'],
-            de: ['Wilhelm Hauff', 'Das kalte Herz', 'Schwarzwald', 'Murgtal'],
-            ru: ['Вильгельм Гауф', 'Холодное сердце', 'Шварцвальд Тома', 'Долина Мург'],
-            ua: ['Вільгельм Гауф', 'Холодне серце', 'Шварцвальд Тома', 'Долина Мург']
+            en: ['Caliph Stork', 'Cold Heart', 'Black Forest', 'Murg Valley'],
+            de: ['Kalif Storch', 'Das kalte Herz', 'Schwarzwald', 'Murgtal'],
+            ru: ['Калиф-аист', 'Холодное сердце', 'Шварцвальд Тома', 'Долина Мург'],
+            ua: ['Каліф-лелека', 'Холодне серце', 'Шварцвальд Тома', 'Долина Мург']
           }[state.lang]
         : mode === 'neuhausen'
         ? {
-            en: ['E. T. A. Hoffmann', 'Nutcracker', 'Toy & Clock Craft', 'Purschenstein'],
-            de: ['E. T. A. Hoffmann', 'Nussknacker', 'Spielzeug & Uhr', 'Purschenstein'],
-            ru: ['Э. Т. А. Гофман', 'Щелкунчик', 'Рождество', 'Замок Пуршенштайн'],
-            ua: ['Е. Т. А. Гофман', 'Лускунчик', 'Різдвяна майстерня', 'Замок Пуршенштайн']
+            en: ['Nutcracker Battle', 'E. T. A. Hoffmann', 'Toy & Clock Craft', 'Purschenstein'],
+            de: ['Nussknacker-Schlacht', 'E. T. A. Hoffmann', 'Spielzeug & Uhr', 'Purschenstein'],
+            ru: ['Битва Щелкунчика', 'Э. Т. А. Гофман', 'Рождество', 'Замок Пуршенштайн'],
+            ua: ['Битва Лускунчика', 'Е. Т. А. Гофман', 'Різдвяна майстерня', 'Замок Пуршенштайн']
           }[state.lang]
         : mode === 'berlin'
         ? {
@@ -1413,10 +1413,10 @@
           }[state.lang]
         : mode === 'dresden'
         ? {
-            en: ['Dahl · Elbe Dusk', 'Friedrich · Fog', 'Kersting · Window', 'Blechen · Sunlight'],
-            de: ['Dahl · Elbe Dusk', 'Friedrich · Nebel', 'Kersting · Fenster', 'Blechen · Licht'],
-            ru: ['Даль · Эльба', 'Фридрих · Туман', 'Керстинг · Окно', 'Блехен · Свет'],
-            ua: ['Даль · Ельба', 'Фрідріх · Туман', 'Керстінг · Вікно', 'Блехен · Світло']
+            en: ['Stages of Life', 'Dahl · Elbe Dusk', 'Friedrich · Fog', 'Kersting · Window'],
+            de: ['Die Lebensstufen', 'Dahl · Elbe Dusk', 'Friedrich · Nebel', 'Kersting · Fenster'],
+            ru: ['Фридрих · Ступени', 'Даль · Эльба', 'Фридрих · Туман', 'Керстинг · Окно'],
+            ua: ['Фрідріх · Ступені', 'Даль · Ельба', 'Фрідріх · Туман', 'Керстінг · Вікно']
           }[state.lang]
         : mode === 'jena'
         ? {

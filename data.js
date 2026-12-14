@@ -29,7 +29,7 @@ window.EXPEDITIONS_DATA = {
     },
     "publicationsUrl": "https://grygoryshyn.com/publications",
     "groupSize": "6–12",
-    "assetVersion": "48"
+    "assetVersion": "49"
   },
   "i18n": {
     "ru": {
@@ -3400,7 +3400,7 @@ window.EXPEDITIONS_DATA = {
       "durationDe": "5 Tage · 4 Nächte",
       "durationEn": "5 Days · 4 Nights",
       "has3DMap": true,
-      "heroImage": "media/dresden/dr-01-dahl-dresden-moonlight.jpg",
+      "heroImage": "media/dresden/dr-20-friedrich-stages-of-life.jpg",
       "seo": {
         "ru": {
           "title": "Дрезден · 5 дней · Романтическое зрение: Фридрих, Даль, Карус и Керстинг — Сергей Григоришин",
@@ -3428,17 +3428,17 @@ window.EXPEDITIONS_DATA = {
         "scheduleUa": "Розклад 5 днів",
         "scheduleDe": "Tagesplan (5 Tage)",
         "scheduleEn": "5-Day Schedule",
-        "archiveRu": "Архив полотен (19)",
-        "archiveUa": "Архів полотен (19)",
-        "archiveDe": "Bildarchiv (19)",
-        "archiveEn": "Works Archive (19)"
+        "archiveRu": "Архив полотен (20)",
+        "archiveUa": "Архів полотен (20)",
+        "archiveDe": "Bildarchiv (20)",
+        "archiveEn": "Works Archive (20)"
       },
       "archiveFilters": {
         "all": {
-          "ru": "Все работы (19)",
-          "ua": "Усі роботи (19)",
-          "de": "Alle Werke (19)",
-          "en": "All Works (19)"
+          "ru": "Все работы (20)",
+          "ua": "Усі роботи (20)",
+          "de": "Alle Werke (20)",
+          "en": "All Works (20)"
         },
         "masters": {
           "ru": "Даль · Фридрих · Керстинг",
@@ -4019,6 +4019,25 @@ window.EXPEDITIONS_DATA = {
         }
       ],
       "artifacts": [
+        {
+          "id": "dr-art-20",
+          "category": "masters",
+          "dayRef": "День 2",
+          "year": "1835",
+          "src": "media/dresden/dr-20-friedrich-stages-of-life.jpg",
+          "titleRu": "«Ступени жизни» (Die Lebensstufen, ок. 1834–1835)",
+          "titleUa": "«Ступені життя» (Die Lebensstufen, бл. 1834–1835)",
+          "titleDe": "Die Lebensstufen (um 1834–1835)",
+          "titleEn": "The Stages of Life (c. 1834–1835)",
+          "authorRu": "Каспар Давид Фридрих · Музей изобразительных искусств, Лейпциг (Public domain)",
+          "authorUa": "Каспар Давид Фрідріх · бл. 1835",
+          "authorDe": "Caspar David Friedrich · um 1835",
+          "authorEn": "Caspar David Friedrich · c. 1835 (Public domain)",
+          "noteRu": "Поздний шедевр Фридриха: пять фигур разных возрастов на берегу и пять кораблей на разной дистанции к золотому горизонту.",
+          "noteUa": "Пізній шедевр Фрідріха: п’ять постатей різного віку й п’ять кораблів на тлі золотого обрію.",
+          "noteDe": "Spätwerk Friedrichs: fünf Lebensalter am Ufer und fünf Schiffe vor dem goldenen Horizont.",
+          "noteEn": "Friedrich's late masterpiece aligning five generations on shore with five ships sailing into golden dusk."
+        },
         {
           "id": "dr-art-1",
           "category": "masters",
@@ -11514,7 +11533,7 @@ window.EXPEDITIONS_DATA = {
       "durationDe": "1 Tag · 10:30–16:30 Uhr",
       "durationEn": "1 Day · 10:30–16:30",
       "has3DMap": true,
-      "heroImage": "media/kassel/ks-02-maerchen-1819.jpg",
+      "heroImage": "media/kassel/ks-09-grimm-snow-white.jpg",
       "heroHookRu": "«Братья Гримм не придумывали истории с нуля, а были настоящими охотниками за словами и сюжетами — ходили, слушали людей и бережно записывали услышанное в Касселе».",
       "heroHookUa": "«Брати Грімм не вигадували історії з нуля, а були справжніми мисливцями за словами й сюжетами — слухали людей та дбайливо записували почуте».",
       "heroHookDe": "„Die Brüder Grimm erfanden ihre Geschichten nicht am Schreibtisch — sie waren Jäger der Wörter und Erzählungen, sammelten Stimmen und hielten sie hier in Kassel fest.“",
@@ -11546,23 +11565,23 @@ window.EXPEDITIONS_DATA = {
         "scheduleUa": "Таймінг 10:30–16:30",
         "scheduleDe": "Zeitplan 10:30–16:30",
         "scheduleEn": "Schedule 10:30–16:30",
-        "archiveRu": "Иллюстрации и виды (8)",
-        "archiveUa": "Ілюстрації та види (8)",
-        "archiveDe": "Illustrationen & Ansichten (8)",
-        "archiveEn": "Plates & Views (8)"
+        "archiveRu": "Иллюстрации и виды (9)",
+        "archiveUa": "Ілюстрації та види (9)",
+        "archiveDe": "Illustrationen & Ansichten (9)",
+        "archiveEn": "Plates & Views (9)"
       },
       "archiveFilters": {
         "all": {
-          "ru": "Все материалы (8)",
-          "ua": "Усі матеріали (8)",
-          "de": "Alle Blätter (8)",
-          "en": "All Plates (8)"
+          "ru": "Все материалы (9)",
+          "ua": "Усі матеріали (9)",
+          "de": "Alle Blätter (9)",
+          "en": "All Plates (9)"
         },
         "tales": {
-          "ru": "Сказки и гравюры (4)",
-          "ua": "Казки й гравюри (4)",
-          "de": "Märchen & Stiche (4)",
-          "en": "Tales & Prints (4)"
+          "ru": "Сказки и гравюры (5)",
+          "ua": "Казки й гравюри (5)",
+          "de": "Märchen & Stiche (5)",
+          "en": "Tales & Prints (5)"
         },
         "kassel": {
           "ru": "Кассель и братья Гримм (4)",
@@ -12035,6 +12054,25 @@ window.EXPEDITIONS_DATA = {
       ],
       "artifacts": [
         {
+          "id": "ks-art-9",
+          "category": "tales",
+          "dayRef": "1 день",
+          "year": "1852",
+          "src": "media/kassel/ks-09-grimm-snow-white.jpg",
+          "titleRu": "«Белоснежка и семь гномов» — раскрашенная гравюра XIX века",
+          "titleUa": "«Білосніжка і семеро гномів» — розфарбована гравюра XIX ст.",
+          "titleDe": "Schneewittchen und die sieben Zwerge (kolorierter Holzschnitt, 1852)",
+          "titleEn": "Snow White and the Seven Dwarfs (1852 hand-colored woodcut)",
+          "authorRu": "Иллюстрация к сказкам братьев Гримм · 1852 (Wikimedia · Public domain)",
+          "authorUa": "Ілюстрація до казок братів Грімм · 1852",
+          "authorDe": "Illustration zu den Grimm’schen Märchen · 1852",
+          "authorEn": "1852 Grimm Fairy Tales illustration (Public domain)",
+          "noteRu": "Живая сказочная сцена с гномами вокруг Белоснежки — образ семейного путешествия по следам братьев Гримм.",
+          "noteUa": "Жива казкова сцена з гномами навколо Білосніжки — обличчя сімейної мандрівки.",
+          "noteDe": "Farbiger Holzschnitt zur wohl berühmtesten Erzählung der Brüder Grimm.",
+          "noteEn": "Classic 19th-century hand-colored woodcut illustrating the Brothers Grimm's Snow White."
+        },
+        {
           "id": "ks-art-1",
           "category": "kassel",
           "dayRef": "Введение",
@@ -12246,7 +12284,7 @@ window.EXPEDITIONS_DATA = {
       "durationDe": "1 Tag · 10:30–16:30 Uhr",
       "durationEn": "1 Day · 10:30–16:30",
       "has3DMap": true,
-      "heroImage": "media/baiersbronn/bb-05-schwarzwald-thoma.jpg",
+      "heroImage": "media/baiersbronn/bb-09-kalif-storch.jpg",
       "heroHookRu": "«В отличие от братьев Гримм, Вильгельм Гауф сам сочинял свои сказки — как захватывающие истории для детей, превратив дремучий Шварцвальд стеклодувов и сплавщиков леса в мир волшебных испытаний».",
       "heroHookUa": "«На відміну від братів Грімм, Вільгельм Гауф сам вигадував свої казки, перетворивши Шварцвальд склодувів і плотогонів на світ чарівних випробувань».",
       "heroHookDe": "„Anders als die Brüder Grimm erfand Wilhelm Hauff seine Märchen selbst — und verwandelte den tiefen Schwarzwald der Glasmacher und Flößer in eine Welt moralischer Prüfungen.“",
@@ -12278,23 +12316,23 @@ window.EXPEDITIONS_DATA = {
         "scheduleUa": "Таймінг 10:30–16:30",
         "scheduleDe": "Zeitplan 10:30–16:30",
         "scheduleEn": "Schedule 10:30–16:30",
-        "archiveRu": "Иллюстрации и Шварцвальд (8)",
-        "archiveUa": "Ілюстрації та Шварцвальд (8)",
-        "archiveDe": "Illustrationen & Schwarzwald (8)",
-        "archiveEn": "Plates & Black Forest (8)"
+        "archiveRu": "Иллюстрации и Шварцвальд (9)",
+        "archiveUa": "Ілюстрації та Шварцвальд (9)",
+        "archiveDe": "Illustrationen & Schwarzwald (9)",
+        "archiveEn": "Plates & Black Forest (9)"
       },
       "archiveFilters": {
         "all": {
-          "ru": "Все материалы (8)",
-          "ua": "Усі матеріали (8)",
-          "de": "Alle Blätter (8)",
-          "en": "All Plates (8)"
+          "ru": "Все материалы (9)",
+          "ua": "Усі матеріали (9)",
+          "de": "Alle Blätter (9)",
+          "en": "All Plates (9)"
         },
         "tales": {
-          "ru": "Сказки и альманахи (5)",
-          "ua": "Казки й альманахи (5)",
-          "de": "Märchen & Almanache (5)",
-          "en": "Tales & Almanacs (5)"
+          "ru": "Сказки и альманахи (6)",
+          "ua": "Казки й альманахи (6)",
+          "de": "Märchen & Almanache (6)",
+          "en": "Tales & Almanacs (6)"
         },
         "forest": {
           "ru": "Шварцвальд и Мург (3)",
@@ -12767,6 +12805,25 @@ window.EXPEDITIONS_DATA = {
       ],
       "artifacts": [
         {
+          "id": "bb-art-9",
+          "category": "tales",
+          "dayRef": "1 день",
+          "year": "1826",
+          "src": "media/baiersbronn/bb-09-kalif-storch.jpg",
+          "titleRu": "«Калиф-аист» Вильгельма Гауфа — раскрашенная иллюстрация XIX века",
+          "titleUa": "«Каліф-лелека» Вільгельма Гауфа — кольорова ілюстрація XIX ст.",
+          "titleDe": "Die Geschichte von Kalif Storch (Wilhelm Hauff · Illustration 19. Jh.)",
+          "titleEn": "Caliph Stork by Wilhelm Hauff (19th-c. color illustration)",
+          "authorRu": "Иллюстрация к сказкам Вильгельма Гауфа (Wikimedia · Public domain)",
+          "authorUa": "Ілюстрація до казок Вільгельма Гауфа",
+          "authorDe": "Illustration zu Wilhelm Hauffs Märchen (Public domain)",
+          "authorEn": "Illustration to Wilhelm Hauff's Fairy Tales (Public domain)",
+          "noteRu": "Восточная сказка о тайном слове «Мутабор» и превращении в аистов из первого альманаха Вильгельма Гауфа.",
+          "noteUa": "Східна казка про таємне слово «Мутабор» із першого альманаху Гауфа.",
+          "noteDe": "Die orientalische Geschichte vom Zauberwort ‚Mutabor‘ aus Hauffs erstem Märchen-Almanach.",
+          "noteEn": "Colorful multi-scene plate depicting Caliph Stork and the magic word 'Mutabor'."
+        },
+        {
           "id": "bb-art-1",
           "category": "tales",
           "dayRef": "Музей",
@@ -12978,7 +13035,7 @@ window.EXPEDITIONS_DATA = {
       "durationDe": "1 Tag · 10:30–16:30 Uhr",
       "durationEn": "1 Day · 10:30–16:30",
       "has3DMap": true,
-      "heroImage": "media/neuhausen/nh-08-purschenstein-photo.jpg",
+      "heroImage": "media/neuhausen/nh-09-nutcracker-battle.jpg",
       "heroHookRu": "«Э. Т. А. Гофман сам был музыкантом, рисовал карикатуры и обожал механические игрушки — поэтому в его сказках шкафы, часы и куклы ведут собственную тайную жизнь».",
       "heroHookUa": "«Е. Т. А. Гофман сам був музикантом, малював і обожнював механічні іграшки — тому в його казках годинники, шафи й ляльки ведуть власне таємне життя».",
       "heroHookDe": "„E. T. A. Hoffmann war selbst Komponist, Zeichner und Liebhaber mechanischer Spielwerke — darum erwachen Uhren, Schränke und Figuren in seinen Märchen zum Leben.“",
@@ -13010,23 +13067,23 @@ window.EXPEDITIONS_DATA = {
         "scheduleUa": "Таймінг 10:30–16:30",
         "scheduleDe": "Zeitplan 10:30–16:30",
         "scheduleEn": "Schedule 10:30–16:30",
-        "archiveRu": "Гравюры и замок (8)",
-        "archiveUa": "Гравюри й замок (8)",
-        "archiveDe": "Stiche & Schloss (8)",
-        "archiveEn": "Prints & Castle (8)"
+        "archiveRu": "Гравюры и замок (9)",
+        "archiveUa": "Гравюри й замок (9)",
+        "archiveDe": "Stiche & Schloss (9)",
+        "archiveEn": "Prints & Castle (9)"
       },
       "archiveFilters": {
         "all": {
-          "ru": "Все материалы (8)",
-          "ua": "Усі матеріали (8)",
-          "de": "Alle Blätter (8)",
-          "en": "All Plates (8)"
+          "ru": "Все материалы (9)",
+          "ua": "Усі матеріали (9)",
+          "de": "Alle Blätter (9)",
+          "en": "All Plates (9)"
         },
         "nutcracker": {
-          "ru": "Щелкунчик и Гофман (5)",
-          "ua": "Лускунчик і Гофман (5)",
-          "de": "Nussknacker & Hoffmann (5)",
-          "en": "Nutcracker & Hoffmann (5)"
+          "ru": "Щелкунчик и Гофман (6)",
+          "ua": "Лускунчик і Гофман (6)",
+          "de": "Nussknacker & Hoffmann (6)",
+          "en": "Nutcracker & Hoffmann (6)"
         },
         "castle": {
           "ru": "Замок Пуршенштайн (3)",
@@ -13498,6 +13555,25 @@ window.EXPEDITIONS_DATA = {
         }
       ],
       "artifacts": [
+        {
+          "id": "nh-art-9",
+          "category": "nutcracker",
+          "dayRef": "1 день",
+          "year": "1840",
+          "src": "media/neuhausen/nh-09-nutcracker-battle.jpg",
+          "titleRu": "«Щелкунчик и Мышиный король»: битва у шкафа с игрушками и совиных часов",
+          "titleUa": "«Лускунчик і Мишачий король»: битва біля шафи з іграшками",
+          "titleDe": "Nussknacker und Mausekönig: Die Schlacht am Spielzeugschrank (ca. 1840)",
+          "titleEn": "The Nutcracker and the Mouse King: Midnight Battle (c. 1840)",
+          "authorRu": "Петер Карл Гайслер · ок. 1840 (Wikimedia · Public domain)",
+          "authorUa": "Петер Карл Гайслер · бл. 1840",
+          "authorDe": "Peter Carl Geissler · ca. 1840",
+          "authorEn": "Peter Carl Geissler · c. 1840 (Public domain)",
+          "noteRu": "Полуночное оживание кукол, солдатиков и часов с совой — главная сцена сказки Э. Т. А. Гофмана.",
+          "noteUa": "Опівнічне оживання іграшок та годинника з совою — головна сцена казки Гофмана.",
+          "noteDe": "Mitternächtliche Schlacht vor dem Glasschrank mit Eulen-Uhr nach E. T. A. Hoffmann.",
+          "noteEn": "Hand-colored lithograph of the midnight toy battle from E. T. A. Hoffmann's Nutcracker."
+        },
         {
           "id": "nh-art-1",
           "category": "nutcracker",

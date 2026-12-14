@@ -1189,14 +1189,14 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
 
     if city["id"] == "kassel":
         caps_ks = {
-            "en": ["1812 · Brothers Grimm", "1819 · Fairy Tales", "1814 · Kassel Square", "1805 · Karlsaue Park"],
-            "de": ["1812 · Brüder Grimm", "1819 · Märchen-Ausgabe", "1814 · Friedrichsplatz", "1805 · Karlsaue Park"],
-            "ru": ["1812 · Братья Гримм", "1819 · Издание сказок", "1814 · Фридрихсплац", "1805 · Парк Карлсауэ"],
-            "ua": ["1812 · Брати Грімм", "1819 · Видання казок", "1814 · Фрідріхсплац", "1805 · Парк Карлсауе"],
+            "en": ["1852 · Snow White", "1812 · Brothers Grimm", "1814 · Kassel Square", "1805 · Karlsaue Park"],
+            "de": ["1852 · Schneewittchen", "1812 · Brüder Grimm", "1814 · Friedrichsplatz", "1805 · Karlsaue Park"],
+            "ru": ["1852 · Белоснежка", "1812 · Братья Гримм", "1814 · Фридрихсплац", "1805 · Парк Карлсауэ"],
+            "ua": ["1852 · Білосніжка", "1812 · Брати Грімм", "1814 · Фрідріхсплац", "1805 · Парк Карлсауе"],
         }[lang]
         imgs_ks = [
+            ("ks-art-9", "media/kassel/ks-09-grimm-snow-white.jpg", "1852"),
             ("ks-art-1", "media/kassel/ks-01-grimm-brothers.jpg", "1812"),
-            ("ks-art-2", "media/kassel/ks-02-maerchen-1819.jpg", "1819"),
             ("ks-art-7", "media/kassel/ks-03-friedrichsplatz.jpg", "1814"),
             ("ks-art-8", "media/kassel/ks-04-orangerie-karlsaue.jpg", "1805"),
         ]
@@ -1204,13 +1204,13 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
 
     if city["id"] == "baiersbronn":
         caps_bb = {
-            "en": ["1826 · Wilhelm Hauff", "1827 · Cold Heart", "1878 · Black Forest", "1820 · Murg Valley"],
-            "de": ["1826 · Wilhelm Hauff", "1827 · Das kalte Herz", "1878 · Schwarzwald", "1820 · Murgtal"],
-            "ru": ["1826 · Вильгельм Гауф", "1827 · Холодное сердце", "1878 · Шварцвальд Тома", "1820 · Долина Мург"],
-            "ua": ["1826 · Вільгельм Гауф", "1827 · Холодне серце", "1878 · Шварцвальд Тома", "1820 · Долина Мург"],
+            "en": ["1826 · Caliph Stork", "1827 · Cold Heart", "1878 · Black Forest", "1820 · Murg Valley"],
+            "de": ["1826 · Kalif Storch", "1827 · Das kalte Herz", "1878 · Schwarzwald", "1820 · Murgtal"],
+            "ru": ["1826 · Калиф-аист", "1827 · Холодное сердце", "1878 · Шварцвальд Тома", "1820 · Долина Мург"],
+            "ua": ["1826 · Каліф-лелека", "1827 · Холодне серце", "1878 · Шварцвальд Тома", "1820 · Долина Мург"],
         }[lang]
         imgs_bb = [
-            ("bb-art-5", "media/baiersbronn/bb-08-hauff-portrait.jpg", "1826"),
+            ("bb-art-9", "media/baiersbronn/bb-09-kalif-storch.jpg", "1826"),
             ("bb-art-1", "media/baiersbronn/bb-01-kalte-herz.jpg", "1827"),
             ("bb-art-6", "media/baiersbronn/bb-05-schwarzwald-thoma.jpg", "1878"),
             ("bb-art-7", "media/baiersbronn/bb-06-murgtal-fohr.jpg", "1820"),
@@ -1219,14 +1219,14 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
 
     if city["id"] == "neuhausen":
         caps_nh = {
-            "en": ["1816 · E. T. A. Hoffmann", "1816 · Nutcracker", "1840 · Toy & Clock Craft", "1856 · Purschenstein"],
-            "de": ["1816 · E. T. A. Hoffmann", "1816 · Nussknacker", "1840 · Spielzeug & Uhr", "1856 · Purschenstein"],
-            "ru": ["1816 · Э. Т. А. Гофман", "1816 · Щелкунчик", "1840 · Рождество", "1856 · Замок Пуршенштайн"],
-            "ua": ["1816 · Е. Т. А. Гофман", "1816 · Лускунчик", "1840 · Різдвяна майстерня", "1856 · Замок Пуршенштайн"],
+            "en": ["1840 · Nutcracker Battle", "1816 · E. T. A. Hoffmann", "1840 · Toy & Clock Craft", "1856 · Purschenstein"],
+            "de": ["1840 · Nussknacker-Schlacht", "1816 · E. T. A. Hoffmann", "1840 · Spielzeug & Uhr", "1856 · Purschenstein"],
+            "ru": ["1840 · Битва Щелкунчика", "1816 · Э. Т. А. Гофман", "1840 · Рождество", "1856 · Замок Пуршенштайн"],
+            "ua": ["1840 · Битва Лускунчика", "1816 · Е. Т. А. Гофман", "1840 · Різдвяна майстерня", "1856 · Замок Пуршенштайн"],
         }[lang]
         imgs_nh = [
+            ("nh-art-9", "media/neuhausen/nh-09-nutcracker-battle.jpg", "1840"),
             ("nh-art-1", "media/neuhausen/nh-01-hoffmann-self.jpg", "1816"),
-            ("nh-art-2", "media/neuhausen/nh-02-nussknacker-1816.jpg", "1816"),
             ("nh-art-3", "media/neuhausen/nh-03-geissler-weihnacht.jpg", "1840"),
             ("nh-art-8", "media/neuhausen/nh-08-purschenstein-photo.jpg", "1856"),
         ]
@@ -1234,16 +1234,16 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
 
     if city["id"] == "dresden":
         caps_dr = {
-            "en": ["1839 · Dahl Elbe Dusk", "1818 · Friedrich Mist", "1812 · Kersting Atelier", "1830 · Blechen Sunlight"],
-            "de": ["1839 · Dahl Elbdämmerung", "1818 · Friedrich Nebel", "1812 · Kersting Atelier", "1830 · Blechen Sonnenlicht"],
-            "ru": ["1839 · Даль Эльба", "1818 · Фридрих Туман", "1812 · Керстинг Окно", "1830 · Блехен Свет"],
-            "ua": ["1839 · Даль Ельба", "1818 · Фрідріх Туман", "1812 · Керстінг Вікно", "1830 · Блехен Світло"],
+            "en": ["1835 · Stages of Life", "1839 · Dahl Elbe Dusk", "1818 · Friedrich Mist", "1812 · Kersting Atelier"],
+            "de": ["1835 · Die Lebensstufen", "1839 · Dahl Elbdämmerung", "1818 · Friedrich Nebel", "1812 · Kersting Atelier"],
+            "ru": ["1835 · Фридрих · Ступени", "1839 · Даль Эльба", "1818 · Фридрих Туман", "1812 · Керстинг Окно"],
+            "ua": ["1835 · Фрідріх · Ступені", "1839 · Даль Ельба", "1818 · Фрідріх Туман", "1812 · Керстінг Вікно"],
         }[lang]
         imgs_dr = [
+            ("dr-art-20", "media/dresden/dr-20-friedrich-stages-of-life.jpg", "1835"),
             ("dr-art-1", "media/dresden/dr-01-dahl-dresden-moonlight.jpg", "1839"),
             ("dr-art-6", "media/dresden/dr-06-friedrich-wanderer.jpg", "1818"),
             ("dr-art-12", "media/dresden/dr-12-kersting-friedrich-atelier.jpg", "1812"),
-            ("dr-art-18", "media/dresden/dr-18-blechen-sunlight.jpg", "1830"),
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_dr, imgs_dr)
 
@@ -2866,7 +2866,7 @@ def build_impressum_page(
             "s7Title": "7. Urheberrecht &amp; Bildnachweise",
             "s7p1": "Alle historischen Gemälde, Fresken, Grafiken, Lithografien, Kupferstiche, Stadtpläne, Daguerreotypien und historischen Fotografien (18. bis frühes 20. Jahrhundert) sind frei von Rechten Dritter (<strong>Public Domain / Public Domain Mark / CC0</strong> gem. § 64 UrhG bzw. Open-Access-Freigaben). Die verwendeten Digitalisate stammen aus Wikimedia Commons sowie den offenen Sammlungen u. a. von Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam) und National Gallery of Art (Washington).",
             "s7p2": f"Die zeitgenössischen Porträt-, Veranstaltungs- und Stadtvergleichsaufnahmen (u. a. <em>Unter den Linden</em> heute sowie Aufnahmen des Veranstalters) stammen aus dem eigenen Archiv des Projektteams. Alle redaktionellen Texte, Routenkonzepte und interaktiven Formate unterliegen dem Urheberrecht von {esc(entity)}.",
-            "s7p3": "Alle 202 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
+            "s7p3": "Alle 206 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
         },
         "en": {
             "headTitle": f"Legal Notice / Impressum (§ 5 DDG) · {entity} — Philosophical Expeditions",
@@ -2891,7 +2891,7 @@ def build_impressum_page(
             "s7Title": "7. Copyright &amp; Image Credits",
             "s7p1": "All historical paintings, frescoes, prints, lithographs, engravings, historical maps, daguerreotypes, and early photographs (18th to early 20th century) are in the <strong>Public Domain / Public Domain Mark / CC0</strong> (statutory term expiry / museum open-access release). Digitized works are sourced from Wikimedia Commons and open-access museum collections including the Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam), and National Gallery of Art (Washington).",
             "s7p2": f"Contemporary portrait, lecture, and architectural comparison photographs (including the modern view of <em>Unter den Linden</em>) belong to the organizer’s own archive. All editorial texts, route concepts, and interactive features are subject to the copyright of {esc(entity)}.",
-            "s7p3": "All 202 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
+            "s7p3": "All 206 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
         },
         "ru": {
             "headTitle": f"Impressum (Реквизиты, § 5 DDG) · {entity} — Философские экспедиции",
@@ -2916,7 +2916,7 @@ def build_impressum_page(
             "s7Title": "7. Авторское право и источники изображений",
             "s7p1": "Все исторические полотна, фрески, графика, литографии, гравюры, архивные планы, дагеротипы и фотографии XVIII — начала XX века свободны от авторских прав (<strong>Public Domain / Public Domain Mark / CC0</strong> согласно § 64 UrhG и открытым музейным публикациям). Использованы оцифрованные материалы Wikimedia Commons и открытых коллекций музеев: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Вена), Alte Nationalgalerie (Берлин), Hamburger Kunsthalle, Rijksmuseum (Амстердам) и National Gallery of Art (Вашингтон).",
             "s7p2": f"Современные портреты, лекционные кадры и актуальный снимок Унтер-ден-Линден в Берлине принадлежат личному архиву команды проекта. Все авторские тексты, концепции маршрутов и интерактивные материалы защищены авторским правом {esc(entity)}.",
-            "s7p3": "Все 202 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
+            "s7p3": "Все 206 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
         },
         "ua": {
             "headTitle": f"Impressum (Реквізити, § 5 DDG) · {entity} — Філософські експедиції",
@@ -2941,7 +2941,7 @@ def build_impressum_page(
             "s7Title": "7. Авторське право та походження зображень",
             "s7p1": "Усі історичні полотна, фрески, графіка, літографії, гравюри, архівні плани, дагеротипи та фотографії XVIII — початку XX століття вільні від авторських прав (<strong>Public Domain / Public Domain Mark / CC0</strong> відповідно до § 64 UrhG та відкритих музейних публікацій). Використано оцифровані матеріали Wikimedia Commons і відкритих колекцій музеїв: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Відень), Alte Nationalgalerie (Берлін), Hamburger Kunsthalle, Rijksmuseum (Амстердам) та National Gallery of Art (Вашингтон).",
             "s7p2": f"Сучасні портрети, лекційні світлини та актуальне фото Унтер-ден-Лінден у Берліні належать особистому архіву команди проєкту. Усі авторські тексти, концепції маршрутів та інтерактивні матеріали захищені авторським правом {esc(entity)}.",
-            "s7p3": "Усі 202 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
+            "s7p3": "Усі 206 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
         },
     }[lang]
 
