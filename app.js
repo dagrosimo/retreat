@@ -61,6 +61,10 @@
     dresdenShiftId: 'd1',
     // Jena 4 Phases of the Early Romantic Circle (1796-1803)
     jenaShiftId: 'j1',
+    // Weimar 4 Classical Phases (1775-1832)
+    weimarShiftId: 'w1',
+    // Frankfurt (Oder) 4 Kleist Phases (1799-1811)
+    frankfurtOderShiftId: 'fo1',
     // City Hero mobile reel
     reelIndex: 0,
     reelTimer: null,
@@ -365,6 +369,10 @@
         ? { ru: 'Терраса и Эльба', ua: 'Тераса і Ельба', de: 'Elbterrasse & Altstadt', en: 'Elbe & Terrace' }
         : cid === 'jena'
         ? { ru: 'Лойтрагассе · 1799', ua: 'Лойтрагассе · 1799', de: 'Leutragasse · 1799', en: 'Leutragasse · 1799' }
+        : cid === 'weimar'
+        ? { ru: 'Классический Веймар', ua: 'Класичний Веймар', de: 'Klassisches Weimar', en: 'Classical Weimar' }
+        : cid === 'frankfurt-oder'
+        ? { ru: 'Виадрина и Одер', ua: 'Віадріна й Одер', de: 'Viadrina & Oder', en: 'Viadrina & Oder' }
         : { ru: 'Пожар 1842', ua: 'Пожежа 1842', de: 'Brand 1842', en: '1842 Fire' };
     const fireBtn = document.getElementById('btn-toggle-fire');
     if (fireBtn) fireBtn.textContent = zoneLabels[state.lang];
@@ -469,6 +477,20 @@
               ua: ['Точки Єни (01–06)', 'Лойтрагассе · Університет · Фюрстенграбен', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen Jena (01–06)', 'Leutragasse · Universität · Fürstengraben', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Jena Stops (01–06)', 'Leutragasse · Old University · Fürstengraben', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'weimar'
+          ? {
+              ru: ['Точки Веймара (01–07)', 'Дворец · Библиотека · Фрауэнплан', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Веймара (01–07)', 'Палац · Бібліотека · Фрауенплан', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Weimar (01–07)', 'Stadtschloss · Bibliothek · Frauenplan', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Weimar Stops (01–07)', 'City Palace · Library · Frauenplan', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'frankfurt-oder'
+          ? {
+              ru: ['Одер · Берлин · Ванзее (01–06)', 'Франкфурт-на-Одере · Ванзее', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Одер · Берлін · Ванзее (01–06)', 'Франкфурт-на-Одері · Ванзее', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Oder · Berlin · Wannsee (01–06)', 'Kleist-Stadt · Friedrichstadt · Wannsee', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Oder · Berlin · Wannsee (01–06)', 'Kleist Quarter · Berlin · Wannsee', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : {
               ru: ['Точки Гамбурга (01–07)', 'Зона пожара 1842 и маршрут', 'ПКМ / Ctrl + мышь — вращение 3D'],
@@ -1339,6 +1361,10 @@
         ? ['1835', '1839', '1818', '1812']
         : mode === 'jena'
         ? ['1800', '1798', '1798', '1799']
+        : mode === 'weimar'
+        ? ['1860', '1857', '1794', '1828']
+        : mode === 'frankfurt-oder'
+        ? ['1862', '1810', '1801', '1806']
         : ['1840', '1842', '1843'];
     const caps =
       mode === 'stuttgart'
@@ -1424,6 +1450,20 @@
             de: ['Jena · Marktplatz', 'Athenäum · 1798', 'Caroline · 1798', 'Novalis · 1799'],
             ru: ['Йена · Рынок', 'Athenäum · 1798', 'Каролина · 1798', 'Новалис · 1799'],
             ua: ['Єна · Ринок', 'Athenäum · 1798', 'Кароліна · 1798', 'Новаліс · 1799']
+          }[state.lang]
+        : mode === 'weimar'
+        ? {
+            en: ['Musenhof · 1860', 'Goethe & Schiller', 'Schiller · 1794', 'Goethe · 1828'],
+            de: ['Musenhof · 1860', 'Goethe & Schiller', 'Schiller · 1794', 'Goethe · 1828'],
+            ru: ['Двор муз · 1860', 'Гёте и Шиллер', 'Шиллер · 1794', 'Гёте · 1828'],
+            ua: ['Двір муз · 1860', 'Ґете і Шиллер', 'Шиллер · 1794', 'Ґете · 1828']
+          }[state.lang]
+        : mode === 'frankfurt-oder'
+        ? {
+            en: ['Oder Panorama', 'Monk by the Sea', 'Kleist · 1801', 'Wunderhorn'],
+            de: ['Oder-Panorama', 'Mönch am Meer', 'Kleist · 1801', 'Wunderhorn'],
+            ru: ['Панорама Одера', 'Монах у моря', 'Клейст · 1801', 'Рог изобилия'],
+            ua: ['Панорама Одеру', 'Монах біля моря', 'Клейст · 1801', 'Ріг достатку']
           }[state.lang]
         : DATA.i18n[state.lang].hero.triptych;
 
@@ -1997,6 +2037,98 @@
     const idx = jn.shifts.findIndex((s) => s.id === state.jenaShiftId);
     const nextIdx = (idx + delta + jn.shifts.length) % jn.shifts.length;
     renderJenaShift(jn.shifts[nextIdx].id);
+  }
+
+  function renderWeimarShift(shiftId) {
+    const wm = DATA.weimarInteractive;
+    if (!wm || !wm.shifts || !document.getElementById('weimar-trial')) return;
+    const shift = wm.shifts.find((s) => s.id === shiftId) || wm.shifts[0];
+    state.weimarShiftId = shift.id;
+
+    document.querySelectorAll('[data-wm-shift]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-wm-shift') === shift.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('wm-shift-headline');
+    if (headlineEl) headlineEl.textContent = loc(shift, 'headline');
+
+    const mapBtn = document.getElementById('wm-jump-map');
+    if (mapBtn) mapBtn.setAttribute('data-wm-landmark', shift.landmarkId);
+
+    [
+      ['left', shift.left],
+      ['right', shift.right]
+    ].forEach(([side, item]) => {
+      const img = document.getElementById(`wm-${side}-img`);
+      const media = img?.closest('.fr-diptych-card__media');
+      const tag = document.getElementById(`wm-${side}-tag`);
+      const title = document.getElementById(`wm-${side}-title`);
+      const thesis = document.getElementById(`wm-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
+  }
+
+  function stepWeimarShift(delta) {
+    const wm = DATA.weimarInteractive;
+    if (!wm || !wm.shifts || !wm.shifts.length) return;
+    const idx = wm.shifts.findIndex((s) => s.id === state.weimarShiftId);
+    const nextIdx = (idx + delta + wm.shifts.length) % wm.shifts.length;
+    renderWeimarShift(wm.shifts[nextIdx].id);
+  }
+
+  function renderFrankfurtOderShift(shiftId) {
+    const fo = DATA.frankfurtOderInteractive;
+    if (!fo || !fo.shifts || !document.getElementById('frankfurt-oder-trial')) return;
+    const shift = fo.shifts.find((s) => s.id === shiftId) || fo.shifts[0];
+    state.frankfurtOderShiftId = shift.id;
+
+    document.querySelectorAll('[data-fo-shift]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-fo-shift') === shift.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('fo-shift-headline');
+    if (headlineEl) headlineEl.textContent = loc(shift, 'headline');
+
+    const mapBtn = document.getElementById('fo-jump-map');
+    if (mapBtn) mapBtn.setAttribute('data-fo-landmark', shift.landmarkId);
+
+    [
+      ['left', shift.left],
+      ['right', shift.right]
+    ].forEach(([side, item]) => {
+      const img = document.getElementById(`fo-${side}-img`);
+      const media = img?.closest('.fr-diptych-card__media');
+      const tag = document.getElementById(`fo-${side}-tag`);
+      const title = document.getElementById(`fo-${side}-title`);
+      const thesis = document.getElementById(`fo-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
+  }
+
+  function stepFrankfurtOderShift(delta) {
+    const fo = DATA.frankfurtOderInteractive;
+    if (!fo || !fo.shifts || !fo.shifts.length) return;
+    const idx = fo.shifts.findIndex((s) => s.id === state.frankfurtOderShiftId);
+    const nextIdx = (idx + delta + fo.shifts.length) % fo.shifts.length;
+    renderFrankfurtOderShift(fo.shifts[nextIdx].id);
   }
 
   /* ------------------------------------------------------------------------
@@ -3071,6 +3203,56 @@
         return;
       }
 
+      const wmShiftBtn = e.target.closest('[data-wm-shift]');
+      if (wmShiftBtn) {
+        renderWeimarShift(wmShiftBtn.getAttribute('data-wm-shift'));
+        return;
+      }
+
+      if (e.target.closest('#wm-prev')) {
+        stepWeimarShift(-1);
+        return;
+      }
+
+      if (e.target.closest('#wm-next')) {
+        stepWeimarShift(1);
+        return;
+      }
+
+      const wmMapBtn = e.target.closest('[data-wm-landmark]');
+      if (wmMapBtn) {
+        const lmId = wmMapBtn.getAttribute('data-wm-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
+      const foShiftBtn = e.target.closest('[data-fo-shift]');
+      if (foShiftBtn) {
+        renderFrankfurtOderShift(foShiftBtn.getAttribute('data-fo-shift'));
+        return;
+      }
+
+      if (e.target.closest('#fo-prev')) {
+        stepFrankfurtOderShift(-1);
+        return;
+      }
+
+      if (e.target.closest('#fo-next')) {
+        stepFrankfurtOderShift(1);
+        return;
+      }
+
+      const foMapBtn = e.target.closest('[data-fo-landmark]');
+      if (foMapBtn) {
+        const lmId = foMapBtn.getAttribute('data-fo-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
       const lbById = e.target.closest('[data-lightbox-id]');
       if (lbById) {
         openLightboxById(lbById.getAttribute('data-lightbox-id'));
@@ -3254,6 +3436,12 @@
       }
       if (document.getElementById('jena-trial')) {
         renderJenaShift('j1');
+      }
+      if (document.getElementById('weimar-trial')) {
+        renderWeimarShift('w1');
+      }
+      if (document.getElementById('frankfurt-oder-trial')) {
+        renderFrankfurtOderShift('fo1');
       }
       if (document.getElementById('stuttgart-phil-trial')) {
         renderStuttgartPhilThinker('hoelderlin');

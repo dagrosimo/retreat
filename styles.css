@@ -82,6 +82,8 @@ section[id],
 #berlin-veil,
 #frankfurt-trial,
 #jena-trial,
+#weimar-trial,
+#frankfurt-oder-trial,
 #compare,
 #dossier {
   scroll-margin-top: calc(var(--header-h) - 44px);
@@ -3248,6 +3250,8 @@ section[id],
   #berlin-veil,
   #frankfurt-trial,
   #jena-trial,
+  #weimar-trial,
+  #frankfurt-oder-trial,
   #compare,
   #dossier {
     scroll-margin-top: calc(var(--header-h) - 22px);
@@ -6492,6 +6496,15 @@ main img[src*="jn-06-dorothea.jpg"] { object-position: 50% 14%; }
 main img[src*="jn-07-novalis.jpg"] { object-position: 50% 14%; }
 main img[src*="jn-10-schelling-young.jpg"] { object-position: 50% 14%; }
 main img[src*="jn-11-athenaeum-1798.jpg"] { object-fit: contain; object-position: 50% 50%; background: #faf8f4; }
+main img[src*="wm-02-goethe-stieler.jpg"] { object-position: 50% 14%; }
+main img[src*="wm-03-schiller-simanowiz.jpg"] { object-position: 50% 14%; }
+main img[src*="wm-04-herder.jpg"] { object-position: 50% 14%; }
+main img[src*="wm-05-wieland.jpg"] { object-position: 50% 14%; }
+main img[src*="wm-11-goethe-john.jpg"] { object-position: 50% 14%; }
+main img[src*="fo-03-kleist-friedel-1801.jpg"] { object-position: 50% 14%; }
+main img[src*="fo-04-arnim-portrait.jpg"] { object-position: 50% 14%; }
+main img[src*="fo-05-brentano-portrait.jpg"] { object-position: 50% 14%; }
+main img[src*="fo-07-abendblaetter-1810.jpg"] { object-fit: contain; object-position: 50% 50%; background: #faf8f4; }
 
 /* ------------------------------------------------------------------------
    All-Mode Calendar Scope Pills & Multi-Route Inspector Switcher

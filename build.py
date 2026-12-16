@@ -1262,6 +1262,36 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_jn, imgs_jn)
 
+    if city["id"] == "weimar":
+        caps_wm = {
+            "en": ["1860 · Musenhof", "1857 · Goethe & Schiller", "1794 · Schiller", "1828 · Goethe"],
+            "de": ["1860 · Musenhof", "1857 · Goethe & Schiller", "1794 · Schiller", "1828 · Goethe"],
+            "ru": ["1860 · Двор муз", "1857 · Гёте и Шиллер", "1794 · Шиллер", "1828 · Гёте"],
+            "ua": ["1860 · Двір муз", "1857 · Ґете і Шиллер", "1794 · Шиллер", "1828 · Ґете"],
+        }[lang]
+        imgs_wm = [
+            ("wm-art-1", "media/weimar/wm-01-weimar-cover.jpg", "1860"),
+            ("wm-art-7", "media/weimar/wm-07-goethe-schiller-monument.jpg", "1857"),
+            ("wm-art-3", "media/weimar/wm-03-schiller-simanowiz.jpg", "1794"),
+            ("wm-art-2", "media/weimar/wm-02-goethe-stieler.jpg", "1828"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_wm, imgs_wm)
+
+    if city["id"] == "frankfurt-oder":
+        caps_fo = {
+            "en": ["1862 · Oder Panorama", "1810 · Monk by the Sea", "1801 · Kleist", "1806 · Wunderhorn"],
+            "de": ["1862 · Oder-Panorama", "1810 · Mönch am Meer", "1801 · Kleist", "1806 · Wunderhorn"],
+            "ru": ["1862 · Панорама Одера", "1810 · Монах у моря", "1801 · Клейст", "1806 · Рог изобилия"],
+            "ua": ["1862 · Панорама Одеру", "1810 · Монах біля моря", "1801 · Клейст", "1806 · Ріг достатку"],
+        }[lang]
+        imgs_fo = [
+            ("fo-art-1", "media/frankfurt-oder/fo-01-frankfurt-oder-1862.jpg", "1862"),
+            ("fo-art-2", "media/frankfurt-oder/fo-02-monk-by-the-sea.jpg", "1810"),
+            ("fo-art-3", "media/frankfurt-oder/fo-03-kleist-friedel-1801.jpg", "1801"),
+            ("fo-art-6", "media/frankfurt-oder/fo-06-wunderhorn.jpg", "1806"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_fo, imgs_fo)
+
     # Upcoming city clean concept showcase
     return f"""
         <aside class="hero-showcase hero-showcase--city hero-showcase--stub">
@@ -1776,6 +1806,144 @@ def render_jena_interactive(data: dict[str, Any], lang: str, root_prefix: str) -
               <button type="button" class="pill-btn" id="jn-next">{esc(next_lbl)}</button>
             </div>
             <button type="button" class="btn btn--outline" id="jn-jump-map" data-jn-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
+def render_weimar_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
+    wm = data.get("weimarInteractive") or {}
+    shifts = wm.get("shifts") or []
+    if not shifts:
+        return ""
+    first_s = shifts[0]
+
+    prev_lbl = {"en": "← Prev Phase", "de": "← Vorherige Phase", "ru": "← Пред. фаза", "ua": "← Попер. фаза"}[lang]
+    next_lbl = {"en": "Next Phase →", "de": "Nächste Phase →", "ru": "След. фаза →", "ua": "Наст. фаза →"}[lang]
+    btn_map = {
+        "en": "Show on 3D Map ↓",
+        "de": "Auf der 3D-Karte zeigen ↓",
+        "ru": "Показать точку на 3D-карте ↓",
+        "ua": "Показати на 3D-карті ↓",
+    }[lang]
+
+    shift_tabs = "".join(
+        f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" class="pill-btn{" is-active" if i == 0 else ""}" data-wm-shift="{esc(s["id"])}">{esc(loc(s, "tab", lang))}</button>'
+        for i, s in enumerate(shifts)
+    )
+
+    return f"""
+    <section class="compare-section dusseldorf-trial-section weimar-trial-section" id="weimar-trial">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{esc(loc(wm, 'eyebrow', lang))}</p>
+          <h2 class="section-title">{esc(loc(wm, 'title', lang))}</h2>
+          <p class="section-lead">{esc(loc(wm, 'lead', lang))}</p>
+        </div>
+
+        <div class="fr-diptych-wrap fr-diptych-wrap--dus" id="wm-diptych" aria-live="polite">
+          <div class="fr-diptych-head">
+            <div class="fr-diptych-tabs dus-shift-tabs" role="tablist" aria-label="Four Weimar Phases">{shift_tabs}</div>
+            <h3 class="fr-diptych__headline" id="wm-shift-headline">{esc(loc(first_s, 'headline', lang))}</h3>
+          </div>
+          <div class="fr-diptych-grid">
+            <article class="fr-diptych-card">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['left']['image'])}">
+                <img id="wm-left-img" src="{esc(root_prefix + first_s['left']['image'])}" alt="{esc(loc(first_s['left'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="wm-left-tag">{esc(loc(first_s['left'], 'tag', lang))}</span>
+                <h4 id="wm-left-title">{esc(loc(first_s['left'], 'title', lang))}</h4>
+                <p id="wm-left-thesis">{esc(loc(first_s['left'], 'thesis', lang))}</p>
+              </div>
+            </article>
+            <article class="fr-diptych-card fr-diptych-card--alt">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['right']['image'])}">
+                <img id="wm-right-img" src="{esc(root_prefix + first_s['right']['image'])}" alt="{esc(loc(first_s['right'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="wm-right-tag">{esc(loc(first_s['right'], 'tag', lang))}</span>
+                <h4 id="wm-right-title">{esc(loc(first_s['right'], 'title', lang))}</h4>
+                <p id="wm-right-thesis">{esc(loc(first_s['right'], 'thesis', lang))}</p>
+              </div>
+            </article>
+          </div>
+          <div class="dus-diptych-foot">
+            <div class="dus-diptych-nav">
+              <button type="button" class="pill-btn" id="wm-prev">{esc(prev_lbl)}</button>
+              <button type="button" class="pill-btn" id="wm-next">{esc(next_lbl)}</button>
+            </div>
+            <button type="button" class="btn btn--outline" id="wm-jump-map" data-wm-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
+def render_frankfurt_oder_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
+    fo = data.get("frankfurtOderInteractive") or {}
+    shifts = fo.get("shifts") or []
+    if not shifts:
+        return ""
+    first_s = shifts[0]
+
+    prev_lbl = {"en": "← Prev Phase", "de": "← Vorherige Phase", "ru": "← Пред. фаза", "ua": "← Попер. фаза"}[lang]
+    next_lbl = {"en": "Next Phase →", "de": "Nächste Phase →", "ru": "След. фаза →", "ua": "Наст. фаза →"}[lang]
+    btn_map = {
+        "en": "Show on 3D Map ↓",
+        "de": "Auf der 3D-Karte zeigen ↓",
+        "ru": "Показать точку на 3D-карте ↓",
+        "ua": "Показати на 3D-карті ↓",
+    }[lang]
+
+    shift_tabs = "".join(
+        f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" class="pill-btn{" is-active" if i == 0 else ""}" data-fo-shift="{esc(s["id"])}">{esc(loc(s, "tab", lang))}</button>'
+        for i, s in enumerate(shifts)
+    )
+
+    return f"""
+    <section class="compare-section dusseldorf-trial-section frankfurt-oder-trial-section" id="frankfurt-oder-trial">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{esc(loc(fo, 'eyebrow', lang))}</p>
+          <h2 class="section-title">{esc(loc(fo, 'title', lang))}</h2>
+          <p class="section-lead">{esc(loc(fo, 'lead', lang))}</p>
+        </div>
+
+        <div class="fr-diptych-wrap fr-diptych-wrap--dus" id="fo-diptych" aria-live="polite">
+          <div class="fr-diptych-head">
+            <div class="fr-diptych-tabs dus-shift-tabs" role="tablist" aria-label="Four Kleist Phases">{shift_tabs}</div>
+            <h3 class="fr-diptych__headline" id="fo-shift-headline">{esc(loc(first_s, 'headline', lang))}</h3>
+          </div>
+          <div class="fr-diptych-grid">
+            <article class="fr-diptych-card">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['left']['image'])}">
+                <img id="fo-left-img" src="{esc(root_prefix + first_s['left']['image'])}" alt="{esc(loc(first_s['left'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="fo-left-tag">{esc(loc(first_s['left'], 'tag', lang))}</span>
+                <h4 id="fo-left-title">{esc(loc(first_s['left'], 'title', lang))}</h4>
+                <p id="fo-left-thesis">{esc(loc(first_s['left'], 'thesis', lang))}</p>
+              </div>
+            </article>
+            <article class="fr-diptych-card fr-diptych-card--alt">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['right']['image'])}">
+                <img id="fo-right-img" src="{esc(root_prefix + first_s['right']['image'])}" alt="{esc(loc(first_s['right'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="fo-right-tag">{esc(loc(first_s['right'], 'tag', lang))}</span>
+                <h4 id="fo-right-title">{esc(loc(first_s['right'], 'title', lang))}</h4>
+                <p id="fo-right-thesis">{esc(loc(first_s['right'], 'thesis', lang))}</p>
+              </div>
+            </article>
+          </div>
+          <div class="dus-diptych-foot">
+            <div class="dus-diptych-nav">
+              <button type="button" class="pill-btn" id="fo-prev">{esc(prev_lbl)}</button>
+              <button type="button" class="pill-btn" id="fo-next">{esc(next_lbl)}</button>
+            </div>
+            <button type="button" class="btn btn--outline" id="fo-jump-map" data-fo-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
           </div>
         </div>
       </div>
@@ -2299,6 +2467,8 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "munich": {"ru": "Кунстареал и Резиденция", "ua": "Кунстареал і Резиденція", "de": "Kunstareal & Residenz", "en": "Kunstareal & Residence"},
             "dresden": {"ru": "Терраса и Эльба", "ua": "Тераса і Ельба", "de": "Elbterrasse & Altstadt", "en": "Elbe & Terrace"},
             "jena": {"ru": "Лойтрагассе · 1799", "ua": "Лойтрагассе · 1799", "de": "Leutragasse · 1799", "en": "Leutragasse · 1799"},
+            "weimar": {"ru": "Классический Веймар", "ua": "Класичний Веймар", "de": "Klassisches Weimar", "en": "Classical Weimar"},
+            "frankfurt-oder": {"ru": "Виадрина и Одер", "ua": "Віадріна й Одер", "de": "Viadrina & Oder", "en": "Viadrina & Oder"},
             "hamburg": {"ru": "Пожар 1842", "ua": "Пожежа 1842", "de": "Brand 1842", "en": "1842 Fire"},
         }
         zone_btn_lbl = zone_labels_map.get(city["id"], zone_labels_map["hamburg"])[lang]
@@ -2418,6 +2588,10 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         interactive_html = render_dresden_interactive(data, lang, root_prefix)
     elif city["id"] == "jena":
         interactive_html = render_jena_interactive(data, lang, root_prefix)
+    elif city["id"] == "weimar":
+        interactive_html = render_weimar_interactive(data, lang, root_prefix)
+    elif city["id"] == "frankfurt-oder":
+        interactive_html = render_frankfurt_oder_interactive(data, lang, root_prefix)
     elif city["id"] == "hamburg":
         interactive_html = render_hamburg_interactive(data, lang, root_prefix)
 
@@ -2448,6 +2622,10 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         nav_trial_link = f'<a href="#dresden-trial">{esc(dr_nav_txt)}</a>'
     elif city["id"] == "jena":
         nav_trial_link = '<a href="#jena-trial">1796 ↺ 1803</a>'
+    elif city["id"] == "weimar":
+        nav_trial_link = '<a href="#weimar-trial">1775 ↺ 1832</a>'
+    elif city["id"] == "frankfurt-oder":
+        nav_trial_link = '<a href="#frankfurt-oder-trial">1799 ↺ 1811</a>'
     elif city["id"] == "hamburg":
         nav_trial_link = '<a href="#compare">1840 ↔ 1843</a>'
 
@@ -2520,6 +2698,18 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "ru": "Дуга кружка 1796 ↺ 1803 ↓",
             "ua": "Дуга гуртка 1796 ↺ 1803 ↓",
         },
+        "weimar": {
+            "en": "Weimar Matrix 1775 ↺ 1832 ↓",
+            "de": "Weimar-Bogen 1775 ↺ 1832 ↓",
+            "ru": "Интерактив: двор и архив ↓",
+            "ua": "Інтерактив: двір і архів ↓",
+        },
+        "frankfurt-oder": {
+            "en": "Oder → Wannsee 1799 ↺ 1811 ↓",
+            "de": "Oder → Wannsee 1799 ↺ 1811 ↓",
+            "ru": "Одер → Ванзее 1799 ↺ 1811 ↓",
+            "ua": "Одер → Ванзее 1799 ↺ 1811 ↓",
+        },
     }
     if city["id"] == "stuttgart":
         cta_primary_href = "#city-trial"
@@ -2554,6 +2744,12 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "jena":
         cta_primary_href = "#jena-trial"
         cta_primary_lbl = trial_cta_labels["jena"][lang]
+    elif city["id"] == "weimar":
+        cta_primary_href = "#weimar-trial"
+        cta_primary_lbl = trial_cta_labels["weimar"][lang]
+    elif city["id"] == "frankfurt-oder":
+        cta_primary_href = "#frankfurt-oder-trial"
+        cta_primary_lbl = trial_cta_labels["frankfurt-oder"][lang]
     else:
         cta_primary_href = "#dossier"
         cta_primary_lbl = tr["nav"]["dossier"] + " ↓"
@@ -2866,7 +3062,7 @@ def build_impressum_page(
             "s7Title": "7. Urheberrecht &amp; Bildnachweise",
             "s7p1": "Alle historischen Gemälde, Fresken, Grafiken, Lithografien, Kupferstiche, Stadtpläne, Daguerreotypien und historischen Fotografien (18. bis frühes 20. Jahrhundert) sind frei von Rechten Dritter (<strong>Public Domain / Public Domain Mark / CC0</strong> gem. § 64 UrhG bzw. Open-Access-Freigaben). Die verwendeten Digitalisate stammen aus Wikimedia Commons sowie den offenen Sammlungen u. a. von Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam) und National Gallery of Art (Washington).",
             "s7p2": f"Die zeitgenössischen Porträt-, Veranstaltungs- und Stadtvergleichsaufnahmen (u. a. <em>Unter den Linden</em> heute sowie Aufnahmen des Veranstalters) stammen aus dem eigenen Archiv des Projektteams. Alle redaktionellen Texte, Routenkonzepte und interaktiven Formate unterliegen dem Urheberrecht von {esc(entity)}.",
-            "s7p3": "Alle 206 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
+            "s7p3": "Alle 227 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
         },
         "en": {
             "headTitle": f"Legal Notice / Impressum (§ 5 DDG) · {entity} — Philosophical Expeditions",
@@ -2891,7 +3087,7 @@ def build_impressum_page(
             "s7Title": "7. Copyright &amp; Image Credits",
             "s7p1": "All historical paintings, frescoes, prints, lithographs, engravings, historical maps, daguerreotypes, and early photographs (18th to early 20th century) are in the <strong>Public Domain / Public Domain Mark / CC0</strong> (statutory term expiry / museum open-access release). Digitized works are sourced from Wikimedia Commons and open-access museum collections including the Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam), and National Gallery of Art (Washington).",
             "s7p2": f"Contemporary portrait, lecture, and architectural comparison photographs (including the modern view of <em>Unter den Linden</em>) belong to the organizer’s own archive. All editorial texts, route concepts, and interactive features are subject to the copyright of {esc(entity)}.",
-            "s7p3": "All 206 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
+            "s7p3": "All 227 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
         },
         "ru": {
             "headTitle": f"Impressum (Реквизиты, § 5 DDG) · {entity} — Философские экспедиции",
@@ -2916,7 +3112,7 @@ def build_impressum_page(
             "s7Title": "7. Авторское право и источники изображений",
             "s7p1": "Все исторические полотна, фрески, графика, литографии, гравюры, архивные планы, дагеротипы и фотографии XVIII — начала XX века свободны от авторских прав (<strong>Public Domain / Public Domain Mark / CC0</strong> согласно § 64 UrhG и открытым музейным публикациям). Использованы оцифрованные материалы Wikimedia Commons и открытых коллекций музеев: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Вена), Alte Nationalgalerie (Берлин), Hamburger Kunsthalle, Rijksmuseum (Амстердам) и National Gallery of Art (Вашингтон).",
             "s7p2": f"Современные портреты, лекционные кадры и актуальный снимок Унтер-ден-Линден в Берлине принадлежат личному архиву команды проекта. Все авторские тексты, концепции маршрутов и интерактивные материалы защищены авторским правом {esc(entity)}.",
-            "s7p3": "Все 206 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
+            "s7p3": "Все 227 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
         },
         "ua": {
             "headTitle": f"Impressum (Реквізити, § 5 DDG) · {entity} — Філософські експедиції",
@@ -2941,7 +3137,7 @@ def build_impressum_page(
             "s7Title": "7. Авторське право та походження зображень",
             "s7p1": "Усі історичні полотна, фрески, графіка, літографії, гравюри, архівні плани, дагеротипи та фотографії XVIII — початку XX століття вільні від авторських прав (<strong>Public Domain / Public Domain Mark / CC0</strong> відповідно до § 64 UrhG та відкритих музейних публікацій). Використано оцифровані матеріали Wikimedia Commons і відкритих колекцій музеїв: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Відень), Alte Nationalgalerie (Берлін), Hamburger Kunsthalle, Rijksmuseum (Амстердам) та National Gallery of Art (Вашингтон).",
             "s7p2": f"Сучасні портрети, лекційні світлини та актуальне фото Унтер-ден-Лінден у Берліні належать особистому архіву команди проєкту. Усі авторські тексти, концепції маршрутів та інтерактивні матеріали захищені авторським правом {esc(entity)}.",
-            "s7p3": "Усі 206 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
+            "s7p3": "Усі 227 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
         },
     }[lang]
 

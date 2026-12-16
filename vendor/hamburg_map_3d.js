@@ -185,6 +185,20 @@
     bearing: -14
   };
 
+  const WEIMAR_VIEW = {
+    center: [11.3305, 50.9772],
+    zoom: 15.0,
+    pitch: 52,
+    bearing: -14
+  };
+
+  const FRANKFURT_ODER_VIEW = {
+    center: [14.5548, 52.3438],
+    zoom: 15.0,
+    pitch: 52,
+    bearing: -14
+  };
+
   const GERMANY_BOUNDS = [
     [0.5, 44.8],
     [22.5, 56.6]
@@ -266,6 +280,18 @@
   const JENA_BOUNDS = [
     [11.552, 50.910],
     [11.622, 50.946]
+  ];
+
+  // Tight bounds covering Weimar Schloss, Theaterplatz, Schillerhaus, Frauenplan & Park an der Ilm
+  const WEIMAR_BOUNDS = [
+    [11.295, 50.958],
+    [11.370, 51.002]
+  ];
+
+  // Corridor bounds covering Frankfurt (Oder) core + Berlin Friedrichstadt & Kleiner/Großer Wannsee
+  const FRANKFURT_ODER_BOUNDS = [
+    [13.110, 52.300],
+    [14.610, 52.570]
   ];
 
   const CITY_3D_PRESETS = {
@@ -385,6 +411,24 @@
       bounds: JENA_BOUNDS,
       accent: '#6B3A42',
       zoneLayers: ['jena-zone-fill', 'jena-zone-outline', 'jena-zone-label']
+    },
+    weimar: {
+      view: WEIMAR_VIEW,
+      homeZoom: 14.8,
+      mobileZoom: 14.2,
+      minZoom: 12.2,
+      bounds: WEIMAR_BOUNDS,
+      accent: '#6B3A42',
+      zoneLayers: ['weimar-zone-fill', 'weimar-zone-outline', 'weimar-zone-label']
+    },
+    'frankfurt-oder': {
+      view: FRANKFURT_ODER_VIEW,
+      homeZoom: 14.8,
+      mobileZoom: 14.2,
+      minZoom: 8.6,
+      bounds: FRANKFURT_ODER_BOUNDS,
+      accent: '#6B3A42',
+      zoneLayers: ['frankfurt-oder-zone-fill', 'frankfurt-oder-zone-outline', 'frankfurt-oder-zone-label']
     }
   };
 
@@ -768,7 +812,20 @@
     'jn-3': { ru: 'Рыночная площадь', ua: 'Ринкова площа', de: 'Marktplatz & Rathaus', en: 'Marktplatz & Rathaus' },
     'jn-4': { ru: 'Сад Фроммана · 1800', ua: 'Сад Фроммана · 1800', de: 'Frommannsches Anwesen', en: 'Frommann Estate · 1800' },
     'jn-5': { ru: 'Садовый дом · Лойтра', ua: 'Садовий будинок · Лойтра', de: 'Schillers Gartenhaus', en: 'Schiller’s Garden House' },
-    'jn-6': { ru: 'Фюрстенграбен · 1803', ua: 'Фюрстенграбен · 1803', de: 'Fürstengraben · 1803', en: 'Fürstengraben · 1803' }
+    'jn-6': { ru: 'Фюрстенграбен · 1803', ua: 'Фюрстенграбен · 1803', de: 'Fürstengraben · 1803', en: 'Fürstengraben · 1803' },
+    'wm-1': { ru: 'Городской дворец', ua: 'Міський палац', de: 'Stadtschloss', en: 'City Palace' },
+    'wm-2': { ru: 'Библиотека Анны Амалии', ua: 'Бібліотека Анни Амалії', de: 'Anna Amalia Bibliothek', en: 'Anna Amalia Library' },
+    'wm-3': { ru: 'Театр и памятник', ua: 'Театр і пам’ятник', de: 'Nationaltheater & Denkmal', en: 'Nationaltheater & Monument' },
+    'wm-4': { ru: 'Дом и музей Шиллера', ua: 'Дім і музей Шиллера', de: 'Schillerhaus & Museum', en: 'Schiller House & Museum' },
+    'wm-5': { ru: 'Княжеская усыпальница', ua: 'Князівська усипальниця', de: 'Fürstengruft', en: 'Fürstengruft Vault' },
+    'wm-6': { ru: 'Парк на Ильме · Домик Гёте', ua: 'Парк на Ільмі · Будиночок Ґете', de: 'Park an der Ilm · Gartenhaus', en: 'Park an der Ilm · Garden House' },
+    'wm-7': { ru: 'Фрауэнплан · Музей Гёте', ua: 'Фрауенплан · Музей Ґете', de: 'Frauenplan · Goethe-Museum', en: 'Frauenplan · Goethe Museum' },
+    'fo-1': { ru: 'Музей Генриха Клейста', ua: 'Музей Генріха Клейста', de: 'Kleist-Museum', en: 'Kleist Museum' },
+    'fo-2': { ru: 'Мариенкирхе · Виадрина', ua: 'Марієнкірхе · Віадріна', de: 'St. Marienkirche · Viadrina', en: 'St. Mary’s · Viadrina' },
+    'fo-3': { ru: 'Набережная Одера · Мост', ua: 'Набережна Одеру · Міст', de: 'Oderufer & Stadtbrücke', en: 'Oder Bank & Bridge' },
+    'fo-4': { ru: 'Берлин · Унтер-ден-Лиден', ua: 'Берлін · Унтер-ден-Лінден', de: 'Berlin · Unter den Linden', en: 'Berlin · Unter den Linden' },
+    'fo-5': { ru: 'Малый Ванзее · Могила', ua: 'Малий Ванзее · Могила', de: 'Kleiner Wannsee · Kleistgrab', en: 'Kleiner Wannsee · Grave' },
+    'fo-6': { ru: 'Большой Ванзее · Эпилог', ua: 'Великий Ванзее · Епілог', de: 'Großer Wannsee · Epilog', en: 'Großer Wannsee · Epilogue' }
   };
 
   // Historical May 5-8, 1842 Great Fire of Hamburg footprint (real geographic coordinates)
@@ -1056,6 +1113,48 @@
             [11.5884, 50.9252],
             [11.5846, 50.9254],
             [11.5844, 50.9319]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Weimar Classical Zone: Stadtschloss, Anna Amalia Bibliothek, Theaterplatz, Schillerhaus & Frauenplan
+  const WEIMAR_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'KLASSISCHES WEIMAR · 1775–1832' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [11.3230, 50.9809],
+            [11.3342, 50.9808],
+            [11.3340, 50.9756],
+            [11.3232, 50.9756],
+            [11.3230, 50.9809]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Frankfurt (Oder) Kleist Zone: Garnisonschule / Kleist-Museum, St. Marienkirche, Viadrina & Oderufer
+  const FRANKFURT_ODER_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'KLEIST-STADT · VIADRINA & ODER' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [14.5508, 52.3468],
+            [14.5588, 52.3466],
+            [14.5586, 52.3412],
+            [14.5506, 52.3414],
+            [14.5508, 52.3468]
           ]]
         }
       }
@@ -1954,6 +2053,8 @@
       const wantNeuhausen = !locked || locked === 'neuhausen';
       const wantDresden = !locked || locked === 'dresden';
       const wantJena = !locked || locked === 'jena';
+      const wantWeimar = !locked || locked === 'weimar';
+      const wantFrankfurtOder = !locked || locked === 'frankfurt-oder';
 
       if (wantHamburg) {
         map.addSource('great-fire-1842', { type: 'geojson', data: GREAT_FIRE_1842_GEOJSON });
@@ -2306,6 +2407,60 @@
         });
       }
 
+      if (wantWeimar) {
+        map.addSource('weimar-classical-zone', { type: 'geojson', data: WEIMAR_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'weimar-zone-fill',
+          type: 'fill',
+          source: 'weimar-classical-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#6B3A42', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'weimar-zone-outline',
+          type: 'line',
+          source: 'weimar-classical-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#6B3A42', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'weimar-zone-label',
+          type: 'symbol',
+          source: 'weimar-classical-zone',
+          minzoom: 13.0,
+          maxzoom: 16.5,
+          layout: { 'text-field': 'KLASSISCHES WEIMAR · 1775–1832', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#4F242D', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
+      if (wantFrankfurtOder) {
+        map.addSource('frankfurt-oder-kleist-zone', { type: 'geojson', data: FRANKFURT_ODER_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'frankfurt-oder-zone-fill',
+          type: 'fill',
+          source: 'frankfurt-oder-kleist-zone',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#6B3A42', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.14] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'frankfurt-oder-zone-outline',
+          type: 'line',
+          source: 'frankfurt-oder-kleist-zone',
+          minzoom: 11.2,
+          paint: { 'line-color': '#6B3A42', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'frankfurt-oder-zone-label',
+          type: 'symbol',
+          source: 'frankfurt-oder-kleist-zone',
+          minzoom: 13.0,
+          maxzoom: 16.5,
+          layout: { 'text-field': 'KLEIST-STADT · VIADRINA & ODER', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#4F242D', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
       // 5. EXPEDITION WALKING ROUTES (scoped cleanly to active/requested cities)
       const allCities = this.getCitiesData();
       const getLm = (cid) => {
@@ -2325,6 +2480,8 @@
       const nhLandmarks = wantNeuhausen ? getLm('neuhausen') : [];
       const drLandmarks = wantDresden ? getLm('dresden') : [];
       const jnLandmarks = wantJena ? getLm('jena') : [];
+      const wmLandmarks = wantWeimar ? getLm('weimar') : [];
+      const foLandmarks = wantFrankfurtOder ? getLm('frankfurt-oder') : [];
 
       if (wantHamburg) {
         const hhCoreCoords = hhLandmarks.filter((l) => l.id !== 'hm-7' && Array.isArray(l.lngLat)).map((l) => l.lngLat);
@@ -2594,6 +2751,59 @@
         }
       }
 
+      if (wantWeimar) {
+        const wmCoords = wmLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        if (wmCoords.length >= 2) {
+          map.addSource('weimar-route', {
+            type: 'geojson',
+            data: { type: 'Feature', geometry: { type: 'LineString', coordinates: wmCoords } }
+          });
+          map.addLayer({
+            id: 'weimar-route-core',
+            type: 'line',
+            source: 'weimar-route',
+            minzoom: 11.2,
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#6B3A42', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.82] }
+          }, beforeBuildings);
+        }
+      }
+
+      if (wantFrankfurtOder) {
+        const foCoreCoords = foLandmarks.filter((l) => !l.distant && Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        const foDistant = foLandmarks.filter((l) => l.distant && Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        const foAnchor = foLandmarks.find((l) => l.id === 'fo-3');
+        const foExtCoords = foAnchor && foDistant.length ? [foAnchor.lngLat, ...foDistant] : foDistant;
+        map.addSource('frankfurt-oder-route', {
+          type: 'geojson',
+          data: {
+            type: 'FeatureCollection',
+            features: [
+              ...(foCoreCoords.length >= 2 ? [{ type: 'Feature', properties: { kind: 'core' }, geometry: { type: 'LineString', coordinates: foCoreCoords } }] : []),
+              ...(foExtCoords.length >= 2 ? [{ type: 'Feature', properties: { kind: 'ext' }, geometry: { type: 'LineString', coordinates: foExtCoords } }] : [])
+            ]
+          }
+        });
+        map.addLayer({
+          id: 'frankfurt-oder-route-core',
+          type: 'line',
+          source: 'frankfurt-oder-route',
+          filter: ['==', ['get', 'kind'], 'core'],
+          minzoom: 10.5,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#6B3A42', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0, 12.2, 0.82] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'frankfurt-oder-route-ext',
+          type: 'line',
+          source: 'frankfurt-oder-route',
+          filter: ['==', ['get', 'kind'], 'ext'],
+          minzoom: 8.4,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#6B3A42', 'line-width': 2, 'line-dasharray': [2, 4], 'line-opacity': 0.72 }
+        }, beforeBuildings);
+      }
+
       // 6. GROUND HALO ANCHORS UNDER LANDMARKS
       const allGeoLandmarks = [
         ...stLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#7A2E3A' })),
@@ -2608,7 +2818,9 @@
         ...bbLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#35634C' })),
         ...nhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#254E42' })),
         ...drLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3B5B6D' })),
-        ...jnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6B3A42' }))
+        ...jnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6B3A42' })),
+        ...wmLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6B3A42' })),
+        ...foLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6B3A42' }))
       ];
 
       map.addSource('landmark-halos', {
@@ -3053,7 +3265,9 @@
         'baiersbronn-zone-fill', 'baiersbronn-zone-outline', 'baiersbronn-zone-label',
         'neuhausen-zone-fill', 'neuhausen-zone-outline', 'neuhausen-zone-label',
         'dresden-zone-fill', 'dresden-zone-outline', 'dresden-zone-label',
-        'jena-zone-fill', 'jena-zone-outline', 'jena-zone-label'
+        'jena-zone-fill', 'jena-zone-outline', 'jena-zone-label',
+        'weimar-zone-fill', 'weimar-zone-outline', 'weimar-zone-label',
+        'frankfurt-oder-zone-fill', 'frankfurt-oder-zone-outline', 'frankfurt-oder-zone-label'
       ];
       layers.forEach((layerId) => {
         if (this.map.getLayer(layerId)) {
