@@ -36,7 +36,7 @@ window.EXPEDITIONS_DATA = {
       "topStrip": "СЕРГЕЙ ГРИГОРИШИН · АВТОРСКИЕ ЭКСКУРСИИ · ГЕРМАНИЯ · 2027",
       "topStripRight": "ГРУППА 6–12 ЧЕЛ. · КОНФЕРЕНЦ-ЗАЛ И МУЗЕИ · ПРЕДЗАПИСЬ",
       "nav": {
-        "map": "Карта и зум",
+        "map": "Атлас",
         "dossier": "Программа",
         "compare": "1840 ↔ 1843",
         "how": "Формат",
@@ -62,7 +62,7 @@ window.EXPEDITIONS_DATA = {
       },
       "principles": {
         "eyebrow": "АРХИТЕКТУРА ЭКСПЕДИЦИИ · 4 ОПОРЫ",
-        "title": "Цельный 4–5-дневный формат без суеты",
+        "title": "Камерный формат без спешки",
         "items": [
           {
             "num": "01",
@@ -77,7 +77,7 @@ window.EXPEDITIONS_DATA = {
           {
             "num": "03",
             "head": "Группа 6–12 чел. и письма в музеи",
-            "body": "Формат расширяется до полноценной уютной группы от 6 до 12 участников с официальным направлением писем и аккредитацией экскурсии в музеях."
+            "body": "Камерная группа от 6 до 12 человек. Все посещения музеев официально согласованы и аккредитованы."
           },
           {
             "num": "04",
@@ -386,7 +386,7 @@ window.EXPEDITIONS_DATA = {
       "topStrip": "СЕРГІЙ ГРИГОРИШИН · АВТОРСЬКІ ЕКСКУРСІЇ · НІМЕЧЧИНА · 2027",
       "topStripRight": "ГРУПА 6–12 ОСІБ · КОНФЕРЕНЦ-ЗАЛ І МУЗЕЇ · ПЕРЕДЗАПИС",
       "nav": {
-        "map": "Карта і зум",
+        "map": "Атлас",
         "dossier": "Програма",
         "compare": "1840 ↔ 1843",
         "how": "Формат",
@@ -412,7 +412,7 @@ window.EXPEDITIONS_DATA = {
       },
       "principles": {
         "eyebrow": "АРХІТЕКТУРА ЕКСПЕДИЦІЇ · 4 ОПОРИ",
-        "title": "Цілісний 4–5-денний формат без метушні",
+        "title": "Камерний формат без поспіху",
         "items": [
           {
             "num": "01",
@@ -427,7 +427,7 @@ window.EXPEDITIONS_DATA = {
           {
             "num": "03",
             "head": "Група 6–12 осіб і листи до музеїв",
-            "body": "Формат розширюється до повноцінної затишної групи від 6 до 12 учасників із офіційним зверненням та акредитацією екскурсії в музеях."
+            "body": "Камерна група від 6 до 12 учасників. Усі відвідування музеїв офіційно узгоджені й акредитовані."
           },
           {
             "num": "04",
@@ -736,7 +736,7 @@ window.EXPEDITIONS_DATA = {
       "topStrip": "SERGII GRYGORYSHYN · KURATIERTE EXKURSIONEN · DEUTSCHLAND · 2027",
       "topStripRight": "GRUPPE 6–12 PERS. · KONFERENZRAUM & MUSEEN · VORANMELDUNG",
       "nav": {
-        "map": "Karte & Zoom",
+        "map": "Atlas",
         "dossier": "Programm",
         "compare": "1840 ↔ 1843",
         "how": "Format",
@@ -762,7 +762,7 @@ window.EXPEDITIONS_DATA = {
       },
       "principles": {
         "eyebrow": "KONZEPT & STRUKTUR · 4 SÄULEN",
-        "title": "Ein geschlossener 4–5-tägiger Denkraum",
+        "title": "Ruhiger Rhythmus im kleinen Kreis",
         "items": [
           {
             "num": "01",
@@ -1086,7 +1086,7 @@ window.EXPEDITIONS_DATA = {
       "topStrip": "SERGII GRYGORYSHYN · CURATED EXCURSIONS · GERMANY · 2027",
       "topStripRight": "GROUP 6–12 GUESTS · CONFERENCE HALL & MUSEUMS · PRE-REGISTRATION",
       "nav": {
-        "map": "Map & Zoom",
+        "map": "Atlas",
         "dossier": "Program",
         "compare": "1840 ↔ 1843",
         "how": "Format",
@@ -1112,7 +1112,7 @@ window.EXPEDITIONS_DATA = {
       },
       "principles": {
         "eyebrow": "EXPEDITION ARCHITECTURE · 4 PILLARS",
-        "title": "An indivisible 4–5 day intellectual immersion",
+        "title": "Small groups, unhurried pace",
         "items": [
           {
             "num": "01",
@@ -1127,7 +1127,7 @@ window.EXPEDITIONS_DATA = {
           {
             "num": "03",
             "head": "Group of 6–12 & Museum Letters",
-            "body": "Groups range from 6 to 12 participants, with formal museum excursion notifications sent ahead to ensure seamless gallery access."
+            "body": "Intimate groups of 6 to 12 participants. All museum visits are officially arranged and accredited in advance."
           },
           {
             "num": "04",
@@ -1436,7 +1436,7 @@ window.EXPEDITIONS_DATA = {
   "cities": [
     {
       "id": "stuttgart",
-      "issueNo": "01",
+      "issueNo": "W01",
       "nameRu": "Штутгарт",
       "nameUa": "Штутгарт",
       "nameDe": "Stuttgart",
@@ -2439,7 +2439,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "hamburg",
-      "issueNo": "02",
+      "issueNo": "A01",
       "nameRu": "Гамбург",
       "nameUa": "Гамбург",
       "nameDe": "Hamburg",
@@ -3345,7 +3345,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "dresden",
-      "issueNo": "03",
+      "issueNo": "A02",
       "trackId": "artists",
       "mapGroup": "dresden",
       "nameRu": "Дрезден",
@@ -4403,7 +4403,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "berlin",
-      "issueNo": "04",
+      "issueNo": "A03",
       "nameRu": "Берлин",
       "nameUa": "Берлін",
       "nameDe": "Berlin",
@@ -5352,7 +5352,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "frankfurt",
-      "issueNo": "05",
+      "issueNo": "A04",
       "trackId": "artists",
       "nameRu": "Франкфурт-на-Майне",
       "nameUa": "Франкфурт-на-Майні",
@@ -6438,7 +6438,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "munich",
-      "issueNo": "06",
+      "issueNo": "A05",
       "nameRu": "Мюнхен",
       "nameUa": "Мюнхен",
       "nameDe": "München",
@@ -7497,7 +7497,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "dusseldorf",
-      "issueNo": "07",
+      "issueNo": "A06",
       "trackId": "artists",
       "nameRu": "Дюссельдорф",
       "nameUa": "Дюссельдорф",
@@ -8466,7 +8466,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "vienna",
-      "issueNo": "AT",
+      "issueNo": "A07",
       "trackId": "artists",
       "nameRu": "Вена",
       "nameUa": "Відень",
@@ -9497,16 +9497,11 @@ window.EXPEDITIONS_DATA = {
       "calDatesUa": "за запитом",
       "calDatesDe": "auf Anfrage",
       "calDatesEn": "on request",
-      "hasFixedDates": false,
-      "isInDevelopment": true,
-      "devBadgeRu": "В разработке",
-      "devBadgeUa": "У розробці",
-      "devBadgeDe": "In Vorbereitung",
-      "devBadgeEn": "In Development"
+      "hasFixedDates": false
     },
     {
       "id": "tuebingen",
-      "issueNo": "Ф1",
+      "issueNo": "W02",
       "trackId": "writers",
       "nameRu": "Тюбинген",
       "nameUa": "Тюбінген",
@@ -9541,10 +9536,10 @@ window.EXPEDITIONS_DATA = {
       "statusLabelUa": "ПЕРЕДЗАПИС · ДАТИ ФОРМУЮТЬСЯ",
       "statusLabelDe": "VORANMELDUNG · TERMINE OFFEN",
       "statusLabelEn": "PRE-REG · DATES FORMING",
-      "titleRu": "Тюбинген: три немецких гения — Гёльдерлин, Шеллинг, Гегель",
-      "titleUa": "Тюбінген: три німецькі генії — Гельдерлін, Шеллінг, Гегель",
-      "titleDe": "Tübingen: Drei deutsche Genies — Hölderlin, Schelling, Hegel",
-      "titleEn": "Tübingen: Three German Geniuses — Hölderlin, Schelling, Hegel",
+      "titleRu": "Три немецких гения — Гёльдерлин, Шеллинг, Гегель",
+      "titleUa": "Три німецькі генії — Гельдерлін, Шеллінг, Гегель",
+      "titleDe": "Drei deutsche Genies — Hölderlin, Schelling, Hegel",
+      "titleEn": "Three German Geniuses — Hölderlin, Schelling, Hegel",
       "subtitleRu": "Университетский Тюбинген — колыбель немецкого идеализма: комната №10 Тюбингенского штифта, Башня Гёльдерлина и Неккарский мост, с выездами к истокам Шеллинга в Леонберге и Гегеля в Штутгарте",
       "subtitleUa": "Університетський Тюбінген — колиска німецького ідеалізму: кімната №10 Тюбінгенського штіфту, Вежа Гельдерліна й Неккарський міст, із виїздами до Леонберга та Штутгарта",
       "subtitleDe": "Das geistige Herz Tübingens: Zimmer 10 im Tübinger Stift, Hölderlinturm und Neckarbrücke — samt Exkursionen nach Leonberg (Schelling) und Stuttgart (Hegel)",
@@ -10244,7 +10239,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "berlin-writers",
-      "issueNo": "П2",
+      "issueNo": "W03",
       "trackId": "writers",
       "mapGroup": "berlin",
       "mapTabRu": "Писатели · анонс",
@@ -10369,7 +10364,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "weimar",
-      "issueNo": "П3",
+      "issueNo": "W04",
       "trackId": "writers",
       "nameRu": "Веймар",
       "nameUa": "Веймар",
@@ -10404,10 +10399,10 @@ window.EXPEDITIONS_DATA = {
       "statusLabelUa": "ПЕРЕДЗАПИС · ДАТИ ФОРМУЮТЬСЯ",
       "statusLabelDe": "VORANMELDUNG · TERMINE IN PLANUNG",
       "statusLabelEn": "PRE-REG OPEN · DATES FORMING",
-      "titleRu": "Веймар: соперничество за величие между Шиллером и Гёте",
-      "titleUa": "Веймар: суперництво за велич між Шиллером і Ґете",
-      "titleDe": "Weimar: Das Ringen um Größe zwischen Schiller und Goethe",
-      "titleEn": "Weimar Tandem: Rivalry for Greatness Between Schiller and Goethe",
+      "titleRu": "Соперничество за величие между Шиллером и Гёте",
+      "titleUa": "Суперництво за велич між Шиллером і Ґете",
+      "titleDe": "Das Ringen um Größe zwischen Schiller und Goethe",
+      "titleEn": "Rivalry for Greatness Between Schiller and Goethe",
       "subtitleRu": "От бунтарства «Бури и натиска» Гердера и Виланда — через скрытый спор созерцания Гёте и нравственной воли Шиллера (1794–1805) — к долгим десятилетиям позднего Гёте.",
       "subtitleUa": "Від бунту «Бурі й натиску» Гердера та Віланда — крізь приховане суперництво споглядання Ґете й волі Шиллера — до пізніх десятиліть Ґете.",
       "subtitleDe": "Vom Sturm und Drang um Herder und Wieland über das produktive Spannungsfeld zwischen Goethe und Schiller (1794–1805) bis zu Goethes späten Jahrzehnten.",
@@ -11218,7 +11213,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "jena",
-      "issueNo": "П4",
+      "issueNo": "W05",
       "trackId": "writers",
       "nameRu": "Йена",
       "nameUa": "Єна",
@@ -11253,10 +11248,10 @@ window.EXPEDITIONS_DATA = {
       "statusLabelUa": "ПЕРЕДЗАПИС · ДАТИ ФОРМУЮТЬСЯ",
       "statusLabelDe": "VORANMELDUNG · TERMINE IN PLANUNG",
       "statusLabelEn": "PRE-REG OPEN · DATES FORMING",
-      "titleRu": "Йена: молодые гении — когда мысль отказалась быть послушной",
-      "titleUa": "Єна: молоді генії — коли думка відмовилася бути слухняною",
-      "titleDe": "Die jungen Genies von Jena: Als das Denken ungehorsam wurde",
-      "titleEn": "Young Geniuses of Jena: When Thought Refused to Obey",
+      "titleRu": "Молодые гении — когда мысль отказалась быть послушной",
+      "titleUa": "Молоді генії — коли думка відмовилася бути слухняною",
+      "titleDe": "Die jungen Genies: Als das Denken ungehorsam wurde",
+      "titleEn": "Young Geniuses: When Thought Refused to Obey",
       "subtitleRu": "Йенский кружок 1796–1803 годов: Фихте, братья Шлегели, Каролина, Доротея, Новалис, Тик, Вакенродер и Шеллинг — путь от тесных рамок к короткому полному совпадению умов и неизбежному распаду.",
       "subtitleUa": "Єнський гурток 1796–1803 років: Фіхте, брати Шлегелі, Кароліна, Доротея, Новаліс, Тік, Вакенродер і Шеллінг — шлях від тісних рамок до короткого збігу думок і неминучого розпаду.",
       "subtitleDe": "Der Jenaer Frühromantikerkreis (1796–1803): Fichte, die Brüder Schlegel, Caroline, Dorothea, Novalis, Tieck, Wackenroder und Schelling — vom gemeinsamen Aufbruch bis zur Zerstreuung.",
@@ -12086,7 +12081,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "frankfurt-oder",
-      "issueNo": "П5",
+      "issueNo": "W06",
       "trackId": "writers",
       "nameRu": "Франкфурт-на-Одере",
       "nameUa": "Франкфурт-на-Одері",
@@ -12121,10 +12116,10 @@ window.EXPEDITIONS_DATA = {
       "statusLabelUa": "ПЕРЕДЗАПИС · ДАТИ ФОРМУЮТЬСЯ",
       "statusLabelDe": "VORANMELDUNG · TERMINE IN PLANUNG",
       "statusLabelEn": "PRE-REG OPEN · DATES FORMING",
-      "titleRu": "Франкфурт-на-Одере: неудобный гений — Арним, Брентано и Клейст",
-      "titleUa": "Франкфурт-на-Одері: незручний геній — Арнім, Брентано й Клейст",
-      "titleDe": "Frankfurt (Oder) & Berlin: Der unbequeme Kleist gegen Arnim & Brentano",
-      "titleEn": "Frankfurt (Oder) & Berlin: Unruly Genius — Kleist, Arnim & Brentano",
+      "titleRu": "Неудобный гений — Арним, Брентано и Клейст",
+      "titleUa": "Незручний геній — Арнім, Брентано й Клейст",
+      "titleDe": "Der unbequeme Kleist gegen Arnim & Brentano",
+      "titleEn": "Unruly Genius — Kleist, Arnim & Brentano",
       "subtitleRu": "Тяжба между кружковым талантом Ахима фон Арнима и Клеменса Брентано («Волшебный рог мальчика») и неуступчивым гением Генриха фон Клейста — по памятным местам Берлина, Франкфурта-на-Одере и Ванзее.",
       "subtitleUa": "Суперечка між талантом Арніма й Брентано та незручним генієм Генріха фон Клейста — у Берліні, Франкфурті-на-Одері та на берегах Ванзее.",
       "subtitleDe": "Eine dreitägige Spurensuche zwischen Berlins Romantikerkreis (Arnim & Brentano), Heinrich von Kleists Heimatstadt Frankfurt (Oder) und dem Wannsee.",
@@ -12881,7 +12876,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "kassel",
-      "issueNo": "Д1",
+      "issueNo": "F01",
       "trackId": "kids",
       "isFamilyRoute": true,
       "nameRu": "Кассель",
@@ -13632,7 +13627,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "baiersbronn",
-      "issueNo": "Д2",
+      "issueNo": "F02",
       "trackId": "kids",
       "isFamilyRoute": true,
       "nameRu": "Байерсброн",
@@ -14383,7 +14378,7 @@ window.EXPEDITIONS_DATA = {
     },
     {
       "id": "neuhausen",
-      "issueNo": "Д3",
+      "issueNo": "F03",
       "trackId": "kids",
       "isFamilyRoute": true,
       "nameRu": "Нойхаузен",

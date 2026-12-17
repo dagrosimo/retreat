@@ -473,6 +473,18 @@ def _short_date(raw_date: str) -> str:
     return base.replace(", 2027", "").replace(" 2027", "").strip()
 
 
+def _format_card_dates(short_dt: str, days_lbl: str, dev_badge: str = "") -> str:
+    """Combine short date/status with duration without duplicating day counts."""
+    days_head = days_lbl.split(" · ")[0].strip().lower()
+    if days_lbl.lower() in short_dt.lower():
+        base = short_dt
+    elif days_head and short_dt.lower().endswith(days_head) and " · " in short_dt:
+        base = f"{short_dt.rsplit(' · ', 1)[0]} · {days_lbl}"
+    else:
+        base = f"{short_dt} · {days_lbl}"
+    return f"{base} · {dev_badge}" if dev_badge else base
+
+
 def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix: str, is_root_alias: bool = False) -> str:
     tr = data["i18n"][lang]
     v3 = tr["v3"]
@@ -524,7 +536,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         c_href = f"{root_prefix}{url_lang}/{c['id']}/"
         days_lbl = tr["hub"]["familyMeta"]["format"] if c.get("isFamilyRoute") else _format_days(int(c.get("durationDays", 4)), lang)
         short_dt = _short_date(loc(c, "dates", lang))
-        is_dev = bool(c.get("isInDevelopment") or c.get("status") == "waitlist")
+        is_dev = bool(c.get("isInDevelopment"))
         dev_badge = loc(c, "devBadge", lang) if is_dev else ""
         dev_cls = " route-card--dev" if is_dev else ""
         is_hidden = "" if (default_track == "all" or c["trackId"] == default_track) else " hidden"
@@ -535,7 +547,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
             else ""
         )
         dev_pill = f'<span class="mono-label route-card__dev-pill">{esc(dev_badge)}</span>' if dev_badge else ""
-        dates_line = f"{short_dt} · {days_lbl}" + (f" · {dev_badge}" if dev_badge else "")
+        dates_line = _format_card_dates(short_dt, days_lbl, dev_badge)
         active_route_cards_html += f"""
             <a href="{esc(c_href)}" class="route-card route-card--active{dev_cls}" style="--route-accent: {esc(c['accentColor'])}" data-city-track="{esc(c['trackId'])}" data-city-tier="active" data-city-link{is_hidden}>
               <div class="route-card__media">
@@ -572,7 +584,7 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
               <div class="route-card__body">
                 <div class="route-card__stub-top">
                   <span class="mono-label route-card__stub-num">{esc(num_label)}</span>
-                  <span class="mono-label route-card__days">{esc(short_dt)} · {esc(days_lbl)}</span>
+                  <span class="mono-label route-card__days">{esc(_format_card_dates(short_dt, days_lbl))}</span>
                 </div>
                 <span class="track-pill track-pill--sm" style="--pill-accent: {esc(trk['accentColor'])}">{esc(trk['symbol'])} {esc(loc(trk, 'name', lang))}</span>
                 <h3 class="route-card__city">{esc(loc(c, 'name', lang))}</h3>
