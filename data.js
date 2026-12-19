@@ -29,7 +29,7 @@ window.EXPEDITIONS_DATA = {
     },
     "publicationsUrl": "https://grygoryshyn.com/publications",
     "groupSize": "6–12",
-    "assetVersion": "50"
+    "assetVersion": "51"
   },
   "i18n": {
     "ru": {
@@ -8508,7 +8508,7 @@ window.EXPEDITIONS_DATA = {
       "heroHookEn": "Seven German cities form our 2027 calendar, while Vienna’s complete 5-day dossier, Upper Belvedere route, and 3D map are ready on Waitlist.",
       "isLabStub": false,
       "has3DMap": true,
-      "heroImage": "media/vienna/vie-19-waldmueller-prater-1849.jpg",
+      "heroImage": "media/vienna/vie-21-danhauser-liszt-1840.jpg",
       "dossierTabs": {
         "storyRu": "История · IV акта",
         "storyUa": "Історія · IV акти",
@@ -9237,6 +9237,25 @@ window.EXPEDITIONS_DATA = {
           "noteUa": "Фінальний стрибок у світло: діти й сліпуче сонце розривають гіпнотичний сон імперії.",
           "noteDe": "Schlusspunkt des Erwachens: Armutskinder im gleißenden Waldlicht zersprengen den Schlaf des Reiches.",
           "noteEn": "Final awakening: poor children in dazzling woodland sunlight shatter the empire’s hypnotic dream."
+        },
+        {
+          "id": "vie-art-21",
+          "category": "salon",
+          "dayRef": "День 3 · Акт II",
+          "year": "1840",
+          "src": "media/vienna/vie-21-danhauser-liszt-1840.jpg",
+          "titleRu": "Лист за роялем (Фантазия)",
+          "titleUa": "Ліст за роялем (Фантазія)",
+          "titleDe": "Liszt am Flügel (Fantasie, 1840)",
+          "titleEn": "Liszt at the Piano (Fantasy, 1840)",
+          "authorRu": "Йозеф Данхаузер · Старая национальная галерея, Берлин",
+          "authorUa": "Йозеф Данхаузер · Стара національна галерея, Берлін",
+          "authorDe": "Josef Danhauser · Alte Nationalgalerie, Berlin",
+          "authorEn": "Josef Danhauser · Alte Nationalgalerie, Berlin",
+          "noteRu": "Романтический салон как зеркало эпохи: Дюма, Жорж Санд, Гюго, Паганини, Россини, Мари д’Агу и бюст Бетховена вокруг рояля.",
+          "noteUa": "Романтичний салон як дзеркало епохи: Дюма, Жорж Санд, Гюго, Паганіні, Россіні, Марі д’Агу і бюст Бетховена навколо рояля.",
+          "noteDe": "Der romantische Salon als Spiegel der Epoche: Dumas, George Sand, Hugo, Paganini, Rossini, Marie d’Agoult und Beethovens Büste am Flügel.",
+          "noteEn": "The Romantic salon as mirror of the era: Dumas, George Sand, Hugo, Paganini, Rossini, Marie d’Agoult, and Beethoven’s bust around the piano."
         }
       ],
       "cityMap": {

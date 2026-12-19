@@ -1156,16 +1156,16 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
 
     if city["id"] == "vienna":
         caps_vie = {
-            "en": ["1832 · Amerling Glory", "1839 · Danhauser Revolt", "1838 · Schindler Draft", "1849 · Waldmüller Light"],
-            "de": ["1832 · Amerlings Glanz", "1839 · Danhausers Revolte", "1838 · Rekrutierung", "1849 · Waldmüllers Licht"],
-            "ru": ["1832 · Лоск Амерлинга", "1839 · Бунт Данхаузера", "1838 · Рекруты Шиндлера", "1849 · Свет Вальдмюллера"],
-            "ua": ["1832 · Блиск Амерлінга", "1839 · Бунт Данхаузера", "1838 · Рекрути Шиндлера", "1849 · Світло Вальдмюллера"],
+            "en": ["1840 · Liszt at the Piano", "1832 · Amerling Glory", "1839 · Danhauser Revolt", "1838 · Schindler Draft"],
+            "de": ["1840 · Liszt am Flügel", "1832 · Amerlings Glanz", "1839 · Danhausers Revolte", "1838 · Rekrutierung"],
+            "ru": ["1840 · Лист за роялем", "1832 · Лоск Амерлинга", "1839 · Бунт Данхаузера", "1838 · Рекруты Шиндлера"],
+            "ua": ["1840 · Ліст за роялем", "1832 · Блиск Амерлінга", "1839 · Бунт Данхаузера", "1838 · Рекрути Шиндлера"],
         }[lang]
         imgs_vie = [
+            ("vie-art-21", "media/vienna/vie-21-danhauser-liszt-1840.jpg", "1840"),
             ("vie-art-3", "media/vienna/vie-03-amerling-franz-1832.jpg", "1832"),
             ("vie-art-14", "media/vienna/vie-14-danhauser-testament-1839.jpg", "1839"),
             ("vie-art-9", "media/vienna/vie-09-schindler-rekrutierung.jpg", "1838"),
-            ("vie-art-19", "media/vienna/vie-19-waldmueller-prater-1849.jpg", "1849"),
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_vie, imgs_vie)
 
@@ -3074,7 +3074,7 @@ def build_impressum_page(
             "s7Title": "7. Urheberrecht &amp; Bildnachweise",
             "s7p1": "Alle historischen Gemälde, Fresken, Grafiken, Lithografien, Kupferstiche, Stadtpläne, Daguerreotypien und historischen Fotografien (18. bis frühes 20. Jahrhundert) sind frei von Rechten Dritter (<strong>Public Domain / Public Domain Mark / CC0</strong> gem. § 64 UrhG bzw. Open-Access-Freigaben). Die verwendeten Digitalisate stammen aus Wikimedia Commons sowie den offenen Sammlungen u. a. von Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam) und National Gallery of Art (Washington).",
             "s7p2": f"Die zeitgenössischen Porträt-, Veranstaltungs- und Stadtvergleichsaufnahmen (u. a. <em>Unter den Linden</em> heute sowie Aufnahmen des Veranstalters) stammen aus dem eigenen Archiv des Projektteams. Alle redaktionellen Texte, Routenkonzepte und interaktiven Formate unterliegen dem Urheberrecht von {esc(entity)}.",
-            "s7p3": "Alle 227 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
+            "s7p3": "Alle 228 Bilddateien sind lokal auf dem Server dieses Projekts gespeichert (ohne Abruf von Drittservern). Ein vollständiges Einzelverzeichnis mit den geprüften Quellen- und Lizenzangaben zu jeder Datei liegt dem Anbieter vor und wird auf Anfrage bereitgestellt.",
         },
         "en": {
             "headTitle": f"Legal Notice / Impressum (§ 5 DDG) · {entity} — Philosophical Expeditions",
@@ -3099,7 +3099,7 @@ def build_impressum_page(
             "s7Title": "7. Copyright &amp; Image Credits",
             "s7p1": "All historical paintings, frescoes, prints, lithographs, engravings, historical maps, daguerreotypes, and early photographs (18th to early 20th century) are in the <strong>Public Domain / Public Domain Mark / CC0</strong> (statutory term expiry / museum open-access release). Digitized works are sourced from Wikimedia Commons and open-access museum collections including the Städel Museum (Frankfurt), Österreichische Galerie Belvedere, Kunsthistorisches Museum Wien, Alte Nationalgalerie (Berlin), Hamburger Kunsthalle, Rijksmuseum (Amsterdam), and National Gallery of Art (Washington).",
             "s7p2": f"Contemporary portrait, lecture, and architectural comparison photographs (including the modern view of <em>Unter den Linden</em>) belong to the organizer’s own archive. All editorial texts, route concepts, and interactive features are subject to the copyright of {esc(entity)}.",
-            "s7p3": "All 227 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
+            "s7p3": "All 228 image files are self-hosted locally within this site with zero third-party image requests at runtime. A complete file-by-file source and license register is maintained by the provider and available upon request.",
         },
         "ru": {
             "headTitle": f"Impressum (Реквизиты, § 5 DDG) · {entity} — Философские экспедиции",
@@ -3124,7 +3124,7 @@ def build_impressum_page(
             "s7Title": "7. Авторское право и источники изображений",
             "s7p1": "Все исторические полотна, фрески, графика, литографии, гравюры, архивные планы, дагеротипы и фотографии XVIII — начала XX века свободны от авторских прав (<strong>Public Domain / Public Domain Mark / CC0</strong> согласно § 64 UrhG и открытым музейным публикациям). Использованы оцифрованные материалы Wikimedia Commons и открытых коллекций музеев: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Вена), Alte Nationalgalerie (Берлин), Hamburger Kunsthalle, Rijksmuseum (Амстердам) и National Gallery of Art (Вашингтон).",
             "s7p2": f"Современные портреты, лекционные кадры и актуальный снимок Унтер-ден-Линден в Берлине принадлежат личному архиву команды проекта. Все авторские тексты, концепции маршрутов и интерактивные материалы защищены авторским правом {esc(entity)}.",
-            "s7p3": "Все 227 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
+            "s7p3": "Все 228 изображений размещены локально на сервере проекта без обращений к внешним хостингам. Полный пофайловый реестр с прямыми ссылками на архивные карточки и лицензии хранится у организатора и предоставляется по запросу.",
         },
         "ua": {
             "headTitle": f"Impressum (Реквізити, § 5 DDG) · {entity} — Філософські експедиції",
@@ -3149,7 +3149,7 @@ def build_impressum_page(
             "s7Title": "7. Авторське право та походження зображень",
             "s7p1": "Усі історичні полотна, фрески, графіка, літографії, гравюри, архівні плани, дагеротипи та фотографії XVIII — початку XX століття вільні від авторських прав (<strong>Public Domain / Public Domain Mark / CC0</strong> відповідно до § 64 UrhG та відкритих музейних публікацій). Використано оцифровані матеріали Wikimedia Commons і відкритих колекцій музеїв: Städel Museum (Франкфурт), Österreichische Galerie Belvedere, Kunsthistorisches Museum (Відень), Alte Nationalgalerie (Берлін), Hamburger Kunsthalle, Rijksmuseum (Амстердам) та National Gallery of Art (Вашингтон).",
             "s7p2": f"Сучасні портрети, лекційні світлини та актуальне фото Унтер-ден-Лінден у Берліні належать особистому архіву команди проєкту. Усі авторські тексти, концепції маршрутів та інтерактивні матеріали захищені авторським правом {esc(entity)}.",
-            "s7p3": "Усі 227 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
+            "s7p3": "Усі 228 файлів зображень розміщено локально на сервері проєкту без звернень до сторонніх хостингів. Повний пофайловий реєстр із прямими посиланнями на архівні картки та ліцензії зберігається в організатора й надається за запитом.",
         },
     }[lang]
 

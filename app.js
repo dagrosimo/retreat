@@ -1354,7 +1354,7 @@
         : mode === 'dusseldorf'
         ? ['1844', '1844', '1842', '1853']
         : mode === 'vienna'
-        ? ['1832', '1839', '1838', '1849']
+        ? ['1840', '1832', '1839', '1838']
         : mode === 'munich'
         ? ['1839', '1826', '1840', '1849']
         : mode === 'dresden'
@@ -1425,10 +1425,10 @@
           }[state.lang]
         : mode === 'vienna'
         ? {
-            en: ['Amerling · Glory', 'Danhauser · Revolt', 'Schindler · Draft', 'Waldmüller · Light'],
-            de: ['Amerling · Glanz', 'Danhauser · Revolte', 'Schindler · Rekruten', 'Waldmüller · Licht'],
-            ru: ['Амерлинг · Лоск', 'Данхаузер · Бунт', 'Шиндлер · Рекруты', 'Вальдмюллер · Свет'],
-            ua: ['Амерлінг · Блиск', 'Данхаузер · Бунт', 'Шиндлер · Рекрути', 'Вальдмюллер · Світло']
+            en: ['Liszt at the Piano', 'Amerling · Glory', 'Danhauser · Revolt', 'Schindler · Draft'],
+            de: ['Liszt am Flügel', 'Amerling · Glanz', 'Danhauser · Revolte', 'Schindler · Rekruten'],
+            ru: ['Лист за роялем', 'Амерлинг · Лоск', 'Данхаузер · Бунт', 'Шиндлер · Рекруты'],
+            ua: ['Ліст за роялем', 'Амерлінг · Блиск', 'Данхаузер · Бунт', 'Шиндлер · Рекрути']
           }[state.lang]
         : mode === 'munich'
         ? {
