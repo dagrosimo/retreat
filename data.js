@@ -29,7 +29,7 @@ window.EXPEDITIONS_DATA = {
     },
     "publicationsUrl": "https://grygoryshyn.com/publications",
     "groupSize": "6–12",
-    "assetVersion": "51"
+    "assetVersion": "52"
   },
   "i18n": {
     "ru": {
@@ -346,9 +346,9 @@ window.EXPEDITIONS_DATA = {
       },
       "v3": {
         "seoTitle": "Авторские экскурсии и экспедиции по Германии и Австрии — Сергей Григоришин",
-        "seoDescription": "Три авторские серии маршрутов с к.ф.н. Сергеем Григоришиным: «Художники и фотографы» (7 городов), «Писатели и философы» (Штутгарт, Тюбинген, Берлин, Веймар, Йена) и семейные однодневные прогулки «Детские и семейные» (Кассель, Байерсброн, Нойхаузен).",
+        "seoDescription": "Четыре авторские серии маршрутов с к.ф.н. Сергеем Григоришиным: «Художники и фотографы», «Писатели и философы», «Архитекторы и скульпторы» и однодневные семейные прогулки «Детские и семейные».",
         "homeHeroEyebrow": "АТЛАС ЭКСПЕДИЦИЙ ПО ГЕРМАНИИ · 2027",
-        "homeHeroLead": "Три авторские серии: «Художники и фотографы», «Писатели и философы» и однодневные семейные маршруты «Детские и семейные». Выбирайте серию в каталоге или на карте ниже.",
+        "homeHeroLead": "Четыре авторские серии: «Художники и фотографы», «Писатели и философы», «Архитекторы и скульпторы» и однодневные семейные маршруты «Детские и семейные». Выбирайте серию в каталоге или на карте ниже.",
         "homeCtaPrimary": "Выбрать маршрут 2027",
         "homeCtaSecondary": "Быстрая предзапись",
         "nextDeparturesLabel": "БЛИЖАЙШИЕ ДВА ВЫЕЗДА · 2027",
@@ -373,13 +373,19 @@ window.EXPEDITIONS_DATA = {
         "routesPreviewCta": "Открыть анонс →",
         "routesStubCoverNote": "Досье готовится · Лист ожидания",
         "routesToMapLink": "Смотреть всю географию серий на интерактивной карте ↓",
-        "heroAllRoutesLink": "Ко всем 3 сериям ↓",
+        "heroAllRoutesLink": "Ко всем 4 сериям ↓",
         "routesTitleByTrack": {
           "artists": "Художники и фотографы",
           "writers": "Писатели и философы",
           "kids": "Детские и семейные маршруты",
-          "all": "Все маршруты и серии"
-        }
+          "all": "Все маршруты и серии",
+          "architects": "Архитекторы и скульпторы"
+        },
+        "routesShowcaseHeading": "Витрина сезона · Все 4 серии",
+        "routesAllExpandedHeading": "Полный каталог сезона · Все 4 серии",
+        "routesExpandBtn": "Показать весь каталог сезона (ещё {n}) ↓",
+        "routesCollapseBtn": "Свернуть до избранной витрины (6) ↑",
+        "otherRoutesInCity": "Другие серии в этом городе"
       }
     },
     "ua": {
@@ -696,9 +702,9 @@ window.EXPEDITIONS_DATA = {
       },
       "v3": {
         "seoTitle": "Авторські екскурсії та експедиції Німеччиною й Австрією — Сергій Григоришин",
-        "seoDescription": "Три авторські серії маршрутів із к.ф.н. Сергієм Григоришиним: «Художники та фотографи», «Письменники та філософи» й одноденні родинні екскурсії для дітей.",
+        "seoDescription": "Чотири авторські серії маршрутів із к.ф.н. Сергієм Григоришиним: «Художники та фотографи», «Письменники та філософи», «Архітектори та скульптори» й одноденні родинні екскурсії для дітей.",
         "homeHeroEyebrow": "АТЛАС ЕКСПЕДИЦІЙ НІМЕЧЧИНОЮ · 2027",
-        "homeHeroLead": "Три авторські серії: «Художники та фотографи», «Письменники та філософи» та одноденні сімейні маршрути «Дитячі та сімейні». Обирайте серію в каталозі або на карті нижче.",
+        "homeHeroLead": "Чотири авторські серії: «Художники та фотографи», «Письменники та філософи», «Архітектори та скульптори» та одноденні сімейні маршрути «Дитячі та сімейні». Обирайте серію в каталозі або на карті нижче.",
         "homeCtaPrimary": "Обрати маршрут 2027",
         "homeCtaSecondary": "Швидкий передзапис",
         "nextDeparturesLabel": "НАЙБЛИЖЧІ ДВА ВИЇЗДИ · 2027",
@@ -723,13 +729,19 @@ window.EXPEDITIONS_DATA = {
         "routesPreviewCta": "Відкрити анонс →",
         "routesStubCoverNote": "Досьє готується · Лист очікування",
         "routesToMapLink": "Дивитися всю географію серій на інтерактивній карті ↓",
-        "heroAllRoutesLink": "До всіх 3 серій ↓",
+        "heroAllRoutesLink": "До всіх 4 серій ↓",
         "routesTitleByTrack": {
           "artists": "Художники та фотографи",
           "writers": "Письменники та філософи",
           "kids": "Дитячі та сімейні маршрути",
-          "all": "Усі маршрути та серії"
-        }
+          "all": "Усі маршрути та серії",
+          "architects": "Архітектори та скульптори"
+        },
+        "routesShowcaseHeading": "Вітрина сезону · Усі 4 серії",
+        "routesAllExpandedHeading": "Повний каталог сезону · Усі 4 серії",
+        "routesExpandBtn": "Показати весь каталог сезону (ще {n}) ↓",
+        "routesCollapseBtn": "Згорнути до обраної вітрини (6) ↑",
+        "otherRoutesInCity": "Інші серії в цьому місті"
       }
     },
     "de": {
@@ -1046,9 +1058,9 @@ window.EXPEDITIONS_DATA = {
       },
       "v3": {
         "seoTitle": "Philosophische & Kunsthistorische Exkursionen in Deutschland — Sergii Grygoryshyn",
-        "seoDescription": "Drei kuratierte Reihen mit Dr. Sergii Grygoryshyn: Maler & Fotografen, Dichter & Denker sowie eintägige Familienexkursionen (6–13 Jahre).",
+        "seoDescription": "Vier kuratierte Reihen mit Dr. Sergii Grygoryshyn: Maler & Fotografen, Dichter & Denker, Architekten & Bildhauer sowie eintägige Familienexkursionen (6–13 Jahre).",
         "homeHeroEyebrow": "EXPEDITIONS-ATLAS DEUTSCHLAND · 2027",
-        "homeHeroLead": "Drei eigenständige Reihen: „Maler & Fotografen“, „Dichter & Denker“ sowie eintägige Familienreisen „Familien & Kinder“. Wählen Sie eine Reihe im Katalog oder auf der Karte.",
+        "homeHeroLead": "Vier eigenständige Reihen: „Maler & Fotografen“, „Dichter & Denker“, „Architekten & Bildhauer“ sowie eintägige Familienreisen „Familien & Kinder“. Wählen Sie eine Reihe im Katalog oder auf der Karte.",
         "homeCtaPrimary": "Route 2027 wählen",
         "homeCtaSecondary": "Direkt unverbindlich vormerken",
         "nextDeparturesLabel": "ERSTE ZWEI TERMINE · 2027",
@@ -1073,13 +1085,19 @@ window.EXPEDITIONS_DATA = {
         "routesPreviewCta": "Ankündigung öffnen →",
         "routesStubCoverNote": "Dossier in Vorbereitung · Warteliste offen",
         "routesToMapLink": "Alle Ziele auf der interaktiven Karte ansehen ↓",
-        "heroAllRoutesLink": "Zu allen 3 Reihen ↓",
+        "heroAllRoutesLink": "Zu allen 4 Reihen ↓",
         "routesTitleByTrack": {
           "artists": "Maler & Fotografen",
           "writers": "Dichter & Denker",
           "kids": "Familien & Kinder",
-          "all": "Alle Routen & Reihen"
-        }
+          "all": "Alle Routen & Reihen",
+          "architects": "Architekten & Bildhauer"
+        },
+        "routesShowcaseHeading": "Saison-Auswahl · Alle 4 Reihen",
+        "routesAllExpandedHeading": "Gesamter Saisonkatalog · Alle 4 Reihen",
+        "routesExpandBtn": "Gesamten Katalog öffnen (+{n} Routen) ↓",
+        "routesCollapseBtn": "Zur Auswahl (6 Routen) einklappen ↑",
+        "otherRoutesInCity": "Weitere Reihen in dieser Stadt"
       }
     },
     "en": {
@@ -1396,9 +1414,9 @@ window.EXPEDITIONS_DATA = {
       },
       "v3": {
         "seoTitle": "Philosophical & Cultural Expeditions Across Germany — Sergii Grygoryshyn",
-        "seoDescription": "Three curated series with PhD philosopher Sergii Grygoryshyn: Artists & Photographers, Writers & Philosophers, and 1-day Family & Kids museum journeys.",
+        "seoDescription": "Four curated series with PhD philosopher Sergii Grygoryshyn: Artists & Photographers, Writers & Philosophers, Architects & Sculptors, and 1-day Family & Kids museum journeys.",
         "homeHeroEyebrow": "GERMANY EXPEDITION ATLAS · 2027",
-        "homeHeroLead": "Three distinct series: Artists & Photographers, Writers & Philosophers, and single-day Family & Kids journeys. Switch series in the catalogue or on the atlas below.",
+        "homeHeroLead": "Four distinct series: Artists & Photographers, Writers & Philosophers, Architects & Sculptors, and single-day Family & Kids journeys. Switch series in the catalogue or on the atlas below.",
         "homeCtaPrimary": "Choose Your 2027 Route",
         "homeCtaSecondary": "Quick Pre-Registration",
         "nextDeparturesLabel": "FIRST TWO DEPARTURES · 2027",
@@ -1423,13 +1441,19 @@ window.EXPEDITIONS_DATA = {
         "routesPreviewCta": "Open announcement →",
         "routesStubCoverNote": "Dossier in preparation · Waitlist open",
         "routesToMapLink": "View all series on the interactive atlas ↓",
-        "heroAllRoutesLink": "Explore all 3 series ↓",
+        "heroAllRoutesLink": "Explore all 4 series ↓",
         "routesTitleByTrack": {
           "artists": "Artists & Photographers",
           "writers": "Writers & Philosophers",
           "kids": "Family & Kids Journeys",
-          "all": "All Routes & Series"
-        }
+          "all": "All Routes & Series",
+          "architects": "Architects & Sculptors"
+        },
+        "routesShowcaseHeading": "Season Showcase · All 4 Series",
+        "routesAllExpandedHeading": "Full Season Catalogue · All 4 Series",
+        "routesExpandBtn": "Show full season catalogue (+{n} routes) ↓",
+        "routesCollapseBtn": "Collapse to 6-route showcase ↑",
+        "otherRoutesInCity": "Other series in this city"
       }
     }
   },
@@ -2435,7 +2459,8 @@ window.EXPEDITIONS_DATA = {
       "calDatesUa": "28–31",
       "calDatesDe": "28.–31.",
       "calDatesEn": "28–31",
-      "hasFixedDates": true
+      "hasFixedDates": true,
+      "featuredOnAll": true
     },
     {
       "id": "hamburg",
@@ -3341,7 +3366,8 @@ window.EXPEDITIONS_DATA = {
       "calDatesUa": "25–28",
       "calDatesDe": "25.–28.",
       "calDatesEn": "25–28",
-      "hasFixedDates": true
+      "hasFixedDates": true,
+      "featuredOnAll": true
     },
     {
       "id": "dresden",
@@ -3383,7 +3409,7 @@ window.EXPEDITIONS_DATA = {
       "statusLabelEn": "PRE-REG OPEN · 6–12 GUESTS",
       "titleRu": "Обретая мистическое зрение: путешествие вслед дрезденским романтикам",
       "titleUa": "Знаходячи містичний зір: подорож слідом за дрезденськими романтиками",
-      "titleDe": "Mystisches Sehen lernen: Auf den Spuren der Dresdner Romantik",
+      "titleDe": "Dresden — Mystisches Sehen lernen auf den Spuren der Romantik",
       "titleEn": "Acquiring Mystical Vision: In the Footsteps of Dresden Romanticism",
       "subtitleRu": "От залов Альбертинума — к набережной Эльбы, туманам Кайзеркроне, ущелью Утенвальдер-Грунд и тихим окнам Керстинга. Даль, Фридрих, Карус, Керстинг и шесть мастеров школы.",
       "subtitleUa": "Від залів Альбертинуму — до набережної Ельби, туманів Кайзеркроне, ущелини Утенвальдер-Грунд і тихих вікон Керстінга. Даль, Фрідріх, Карус, Керстінг і шість майстрів школи.",
@@ -4399,7 +4425,8 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Лейпольд: один из последних хранителей зимних руин и поэтики Фридриха.",
           "noteEn": "Лейпольд: один из последних хранителей зимних руин и поэтики Фридриха."
         }
-      ]
+      ],
+      "featuredOnAll": true
     },
     {
       "id": "berlin",
@@ -5348,7 +5375,8 @@ window.EXPEDITIONS_DATA = {
       "mapTabRu": "Художники · апр",
       "mapTabUa": "Художники · кві",
       "mapTabDe": "Maler · April",
-      "mapTabEn": "Artists · Apr"
+      "mapTabEn": "Artists · Apr",
+      "featuredOnAll": false
     },
     {
       "id": "frankfurt",
@@ -6434,7 +6462,8 @@ window.EXPEDITIONS_DATA = {
       "calDatesUa": "28–1 чер",
       "calDatesDe": "28.–1. Jun",
       "calDatesEn": "28–Jun 1",
-      "hasFixedDates": true
+      "hasFixedDates": true,
+      "featuredOnAll": false
     },
     {
       "id": "munich",
@@ -7493,7 +7522,8 @@ window.EXPEDITIONS_DATA = {
       "calDatesUa": "25–29",
       "calDatesDe": "25.–29.",
       "calDatesEn": "25–29",
-      "hasFixedDates": true
+      "hasFixedDates": true,
+      "featuredOnAll": false
     },
     {
       "id": "dusseldorf",
@@ -8462,7 +8492,8 @@ window.EXPEDITIONS_DATA = {
       "calDatesUa": "27–29",
       "calDatesDe": "27.–29.",
       "calDatesEn": "27–29",
-      "hasFixedDates": true
+      "hasFixedDates": true,
+      "featuredOnAll": false
     },
     {
       "id": "vienna",
@@ -8494,10 +8525,10 @@ window.EXPEDITIONS_DATA = {
       "statusLabelUa": "ЛИСТ ОЧІКУВАННЯ · БЕЗ ДАТ У 2027 · ГРУПА 6–12",
       "statusLabelDe": "WARTELISTE · OHNE 2027-TERMIN · 6–12 PERS.",
       "statusLabelEn": "WAITLIST ONLY · NO 2027 DATES · 6–12 GUESTS",
-      "titleRu": "Гипноз и порядок — тайны венского бидермайера",
-      "titleUa": "Гіпноз і порядок — таємниці віденського бідермаєра",
-      "titleDe": "Hypnose und Ordnung — Geheimnisse des Wiener Biedermeier",
-      "titleEn": "Hypnosis & Order — Secrets of Viennese Biedermeier",
+      "titleRu": "Вена: Гипноз и порядок — тайны бидермайера",
+      "titleUa": "Відень: Гіпноз і порядок — таємниці бідермаєра",
+      "titleDe": "Wien: Hypnose und Ordnung — Geheimnisse des Biedermeier",
+      "titleEn": "Vienna: Hypnosis & Order — Secrets of Biedermeier",
       "subtitleRu": "Империя Меттерниха, покупка вечности в портрете, скрытый бунт бытового жанра и натурный прорыв Вальдмюллера.",
       "subtitleUa": "Імперія Меттерніха, купівля вічності в портреті, прихований бунт побутового жанру й натурний прорив Вальдмюллера.",
       "subtitleDe": "Metternichs Wien zwischen Repräsentationsporträt, stillem Genrerebellentum, Biopolitik der Wärme und Waldmüllers Sonnenlicht.",
@@ -8525,10 +8556,10 @@ window.EXPEDITIONS_DATA = {
       },
       "archiveFilters": {
         "all": {
-          "ru": "Все экспонаты (20)",
-          "ua": "Усі експонати (20)",
-          "de": "Alle Exponate (20)",
-          "en": "All Plates (20)"
+          "ru": "Все экспонаты (21)",
+          "ua": "Усі експонати (21)",
+          "de": "Alle Exponate (21)",
+          "en": "All Plates (21)"
         },
         "portrait": {
           "ru": "Драма портрета (8)",
@@ -8553,6 +8584,12 @@ window.EXPEDITIONS_DATA = {
           "ua": "Пленер Вальдмюллера (2)",
           "de": "Waldmüller · Freilicht (2)",
           "en": "Waldmüller Plein-Air (2)"
+        },
+        "salon": {
+          "ru": "Венский салон (1)",
+          "ua": "Віденський салон (1)",
+          "de": "Wiener Salon (1)",
+          "en": "Viennese Salon (1)"
         }
       },
       "acts": [
@@ -9516,7 +9553,8 @@ window.EXPEDITIONS_DATA = {
       "calDatesUa": "за запитом",
       "calDatesDe": "auf Anfrage",
       "calDatesEn": "on request",
-      "hasFixedDates": false
+      "hasFixedDates": false,
+      "featuredOnAll": false
     },
     {
       "id": "tuebingen",
@@ -10254,7 +10292,8 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Titelmotiv der Tübinger Route: Zugang zu Stift und Hölderlinturm.",
           "noteEn": "Route cover view: historic approach across the Neckar toward the Stift and Hölderlin Tower."
         }
-      ]
+      ],
+      "featuredOnAll": false
     },
     {
       "id": "berlin-writers",
@@ -10379,7 +10418,882 @@ window.EXPEDITIONS_DATA = {
           "title": "Berlin: Philosophers & Romantics (Preview) — Sergii Grygoryshyn",
           "description": "Upcoming Berlin route in the Writers & Philosophers series: Fichte, Hegel, E. T. A. Hoffmann, Kleist, and salons."
         }
-      }
+      },
+      "featuredOnAll": false
+    },
+    {
+      "id": "berlin-architects",
+      "issueNo": "AR01",
+      "trackId": "architects",
+      "mapGroup": "berlin",
+      "mapTabRu": "Архитекторы · 3 дня",
+      "mapTabUa": "Архітектори · 3 дні",
+      "mapTabDe": "Architekten · 3 Tage",
+      "mapTabEn": "Architects · 3 days",
+      "nameRu": "Берлин",
+      "nameUa": "Берлін",
+      "nameDe": "Berlin",
+      "nameEn": "Berlin",
+      "regionRu": "Берлин · Тиргартен и Музейный остров",
+      "regionUa": "Берлін · Тіргартен і Музейний острів",
+      "regionDe": "Berlin · Tiergarten & Museumsinsel",
+      "regionEn": "Berlin · Tiergarten & Museum Island",
+      "coords": "52.5163° N, 13.3777° E",
+      "svgPos": {
+        "x": 388,
+        "y": 196
+      },
+      "monthId": "bar27",
+      "hasFixedDates": false,
+      "durationDays": 3,
+      "durationRu": "3 дня (Пт–Вс)",
+      "durationUa": "3 дні (Пт–Нд)",
+      "durationDe": "3 Tage (Fr–So)",
+      "durationEn": "3 days (Fri–Sun)",
+      "datesRu": "Даты формируются · 3 дня (Пт–Вс)",
+      "datesUa": "Дати формуються · 3 дні (Пт–Нд)",
+      "datesDe": "Termine in Planung · 3 Tage (Fr–So)",
+      "datesEn": "Dates forming · 3 days (Fri–Sun)",
+      "calMonthRu": "Формируется",
+      "calMonthUa": "Формується",
+      "calMonthDe": "In Planung",
+      "calMonthEn": "Forming",
+      "calDatesRu": "3 дня · Пт–Вс",
+      "calDatesUa": "3 дні · Пт–Нд",
+      "calDatesDe": "3 Tage · Fr–So",
+      "calDatesEn": "3 days · Fri–Sun",
+      "accentColor": "#1D4D6B",
+      "status": "active",
+      "statusLabelRu": "Идёт предзапись · 3 дня",
+      "statusLabelUa": "Триває передзапис · 3 дні",
+      "statusLabelDe": "Voranmeldung offen · 3 Tage",
+      "statusLabelEn": "Pre-registration open · 3 days",
+      "featuredOnAll": true,
+      "titleRu": "Берлин: От порога к небесной вертикали — сакральная география старого Берлина",
+      "titleUa": "Берлін: Від порога до небесної вертикалі — сакральна географія старого Берліна",
+      "titleDe": "Berlin: Von der Schwelle zur himmlischen Vertikale — Sakrale Geografie",
+      "titleEn": "Berlin: From Threshold to Celestial Vertical — Sacred Geography of Old Berlin",
+      "subtitleRu": "Трёхдневная экспедиция по градостроительной дуге Лангганса, Шинкеля, Шадова, Рауха, Ленне и Штрака — от Бранденбургских ворот и Люстгартена до Колонны победы в Тиргартене.",
+      "subtitleUa": "Триденна експедиція містобудівною дугою Лангганса, Шинкеля, Шадова, Рауха, Ленне та Штрака — від Бранденбурзьких воріт і Люстгартена до Колони перемоги в Тіргартені.",
+      "subtitleDe": "Dreitägige Exkursion entlang der Achse von Langhans, Schinkel, Schadow, Rauch, Lenné und Strack — vom Brandenburger Tor über den Lustgarten bis zur Siegessäule.",
+      "subtitleEn": "A three-day expedition along the civic axis of Langhans, Schinkel, Schadow, Rauch, Lenné, and Strack—from the Brandenburg Gate and Lustgarten to the Victory Column in Tiergarten.",
+      "heroHookRu": "Зодчие и ваятели Берлина вынесли идею посвящения из закрытых лож под открытое небо — превратив саму столицу в зримый космос духовного освобождения.",
+      "heroHookUa": "Зодчі й скульптори Берліна винесли ідею посвячення із закритих лож під відкрите небо — перетворивши саму столицю на зримий космос духовного визволення.",
+      "heroHookDe": "Die Baumeister und Bildhauer Berlins trugen die Idee der Einweihung aus den Logen unter den offenen Himmel — und formten die Stadt zum sichtbaren Kosmos geistiger Freiheit.",
+      "heroHookEn": "Berlin’s architects and sculptors carried initiation out of closed lodges beneath the open sky, turning the capital itself into a visible cosmos of spiritual freedom.",
+      "isLabStub": false,
+      "has3DMap": true,
+      "heroImage": "media/berlin-architects/ba-01-brandenburg-gate-cover.jpg",
+      "seo": {
+        "ru": {
+          "title": "Берлин: Архитекторы и скульпторы — Шинкель, Шадов, Раух (3 дня, 3D-карта)",
+          "description": "Трёхдневная философско-архитектурная экспедиция по сакральной оси Берлина: Бранденбургские ворота, Люстгартен, Старый музей, Старая национальная галерея, Фридрих II и Колонна победы."
+        },
+        "ua": {
+          "title": "Берлін: Архітектори та скульптори — Шинкель, Шадов, Раух (3 дні, 3D-карта)",
+          "description": "Триденна філософсько-архітектурна експедиція сакральною віссю Берліна: Бранденбурзькі ворота, Люстгартен, Старий музей, Стара національна галерея і Колона перемоги."
+        },
+        "de": {
+          "title": "Berlin: Architekten & Bildhauer — Schinkel, Schadow, Rauch (3 Tage, 3D-Karte)",
+          "description": "Dreitägige Exkursion entlang der sakralen Achse Berlins: Brandenburger Tor, Lustgarten, Altes Museum, Alte Nationalgalerie, Reiterstandbild Friedrichs II. und Siegessäule."
+        },
+        "en": {
+          "title": "Berlin: Architects & Sculptors — Schinkel, Schadow, Rauch (3 Days, 3D Map)",
+          "description": "Three-day architectural and philosophical expedition along Old Berlin’s sacred axis: Brandenburg Gate, Lustgarten, Altes Museum, Alte Nationalgalerie, and Victory Column."
+        }
+      },
+      "dossierTabs": {
+        "storyRu": "История оси (4 акта)",
+        "storyUa": "Історія осі (4 акти)",
+        "storyDe": "Geschichte der Achse (4 Akte)",
+        "storyEn": "Axis Story (4 Acts)",
+        "scheduleRu": "Программа (3 дня)",
+        "scheduleUa": "Програма (3 дні)",
+        "scheduleDe": "Zeitplan (3 Tage)",
+        "scheduleEn": "Schedule (3 Days)",
+        "archiveRu": "Архив (12)",
+        "archiveUa": "Архів (12)",
+        "archiveDe": "Archiv (12)",
+        "archiveEn": "Archive (12)"
+      },
+      "archiveFilters": {
+        "all": {
+          "ru": "Все работы (12)",
+          "ua": "Усі роботи (12)",
+          "de": "Alle Werke (12)",
+          "en": "All Plates (12)"
+        },
+        "architecture": {
+          "ru": "Архитектура оси (6)",
+          "ua": "Архітектура осі (6)",
+          "de": "Architektur (6)",
+          "en": "Architecture (6)"
+        },
+        "sculpture": {
+          "ru": "Пластика и монументы (4)",
+          "ua": "Пластика й монументи (4)",
+          "de": "Bildhauerkunst (4)",
+          "en": "Sculpture (4)"
+        },
+        "vertical": {
+          "ru": "Порог и вертикаль (2)",
+          "ua": "Поріг і вертикаль (2)",
+          "de": "Schwelle & Vertikale (2)",
+          "en": "Threshold & Vertical (2)"
+        }
+      },
+      "acts": [
+        {
+          "id": "ba-act-1",
+          "tone": "ember",
+          "num": "АКТ I",
+          "numRu": "АКТ I · ПРОЛОГ И ДЕНЬ 1",
+          "numUa": "АКТ I · ПРОЛОГ І ДЕНЬ 1",
+          "numDe": "AKT I · PROLOG & TAG 1",
+          "numEn": "ACT I · PROLOGUE & DAY 1",
+          "titleRu": "Архитектура свободы: Бранденбургские ворота как открытый порог",
+          "titleUa": "Архітектура свободи: Бранденбурзькі ворота як відкритий поріг",
+          "titleDe": "Architektur der Freiheit: Das Brandenburger Tor als offene Schwelle",
+          "titleEn": "Architecture of Freedom: The Brandenburg Gate as Open Threshold",
+          "image": "media/berlin-architects/ba-01-brandenburg-gate-cover.jpg",
+          "imageCaptionRu": "Бранденбургские ворота в Берлине (арх. К. Г. Лангганс, 1788–1791; квадрига И. Г. Шадова, 1793). Исторический вид.",
+          "imageCaptionUa": "Бранденбурзькі ворота в Берліні (арх. К. Г. Лангганс, 1788–1791; квадрига І. Г. Шадова, 1793).",
+          "imageCaptionDe": "Brandenburger Tor in Berlin (C. G. Langhans, 1788–1791; Quadriga von J. G. Schadow, 1793).",
+          "imageCaptionEn": "Brandenburg Gate in Berlin (C. G. Langhans, 1788–1791; Quadriga by J. G. Schadow, 1793).",
+          "museumPlateRu": "Порог и мера · 12 дорических колонн, 5 пролётов и подвиги Геракла",
+          "museumPlateUa": "Поріг і міра · 12 доричних колон, 5 прольотів і подвиги Геракла",
+          "museumPlateDe": "Schwelle & Maß · 12 dorische Säulen, 5 Durchgänge & Herakles-Reliefs",
+          "museumPlateEn": "Threshold & Measure · 12 Doric columns, 5 portals & Heracles reliefs",
+          "paragraphsRu": [
+            "Берлин рубежа XVIII–XIX веков и эпохи Карла Фридриха Шинкеля, Иоганна Готфрида Шадова и Кристиана Даниэля Рауха возводился как пространство свободы для аристократов духа — людей, для которых благородство измерялось высотой мысли, внутренней мерой и творческим дерзновением.",
+            "Масонская символика порога, колонны, света и геометрического порядка послужила для этого круга исходной азбукой. Лангганс состоял в бреславльской ложе «Zur Säule», Шадов был связан с берлинской ложей «Royal York de l’Amitié». Но зодчие пошли дальше: идею посвящения они вынесли из закрытых лож под открытое небо столицы.",
+            "Возведённые в 1788–1791 годах по образу афинских Пропилей, Бранденбургские ворота задают ритм вступления на ось Унтер-ден-Лиден. Над портиком квадрига Виктории Шадова (1793, воссоздана в 1958 г.) и рельефы подвигов Геракла утверждают закон гармонии: триумф обретает полноту лишь когда открывает пространство мира."
+          ],
+          "paragraphsUa": [
+            "Берлін межі XVIII–XIX століть та доби Карла Фрідріха Шинкеля, Йоганна Ґотфріда Шадова й Крістіана Даніеля Рауха зводився як простір свободи для аристократів духу.",
+            "Масонська символіка порога, колони, світла й геометричного порядку стала вихідною абеткою для цього кола, але митці винесли ідею посвячення із закритих лож під відкрите небо.",
+            "Споруджені в 1788–1791 роках за взірцем афінських Пропілей, Бранденбурзькі ворота відкривають шлях на вісь Унтер-ден-Лінден, а квадрига Вікторії Шадова та рельефи Геракла втілюють перемогу розуму над сліпою стихією."
+          ],
+          "paragraphsDe": [
+            "Das Berlin um 1800 — geprägt von Karl Friedrich Schinkel, Johann Gottfried Schadow und Christian Daniel Rauch — entstand als Freiheitsraum für Aristokraten des Geistes, die Adel an Gedankenhöhe und innerem Maß maßen.",
+            "Freimaurerische Motive von Schwelle, Säule, Licht und Geometrie dienten als Alphabet; doch die Baumeister gingen weiter und trugen die Idee der Einweihung aus den Logen in den offenen Stadtraum.",
+            "Nach dem Vorbild der Athener Propyläen 1788–1791 von Carl Gotthard Langhans errichtet, lenkt das Brandenburger Tor den Schritt auf Unter den Linden, gekrönt von Schadows Quadriga und Herakles-Reliefs."
+          ],
+          "paragraphsEn": [
+            "Turn-of-the-century Berlin—shaped by Karl Friedrich Schinkel, Johann Gottfried Schadow, and Christian Daniel Rauch—was built as a space of freedom for aristocrats of the spirit, who measured nobility by elevation of thought and inner proportion.",
+            "Masonic emblems of threshold, column, light, and geometry served as a starting alphabet. Yet Berlin’s architects went further, bringing initiation out of closed lodges into the open civic sky.",
+            "Modeled on the Athenian Propylaea in 1788–1791 by Carl Gotthard Langhans, the Brandenburg Gate frames entry onto Unter den Linden; above it, Schadow’s Quadriga (1793; recast 1958) and Heracles reliefs celebrate mastery over chaos as the dawn of peace."
+          ]
+        },
+        {
+          "id": "ba-act-2",
+          "tone": "silver",
+          "num": "АКТ II",
+          "numRu": "АКТ II · ДЕНЬ 2 (ЧАСТЬ I)",
+          "numUa": "АКТ II · ДЕНЬ 2 (ЧАСТИНА I)",
+          "numDe": "AKT II · TAG 2 (TEIL I)",
+          "numEn": "ACT II · DAY 2 (PART I)",
+          "titleRu": "Люстгартен и агора Шинкеля: храм искусства и Гранитная чаша",
+          "titleUa": "Люстгартен і агора Шинкеля: храм мистецтва і Гранітна чаша",
+          "titleDe": "Lustgarten & Schinkels Agora: Altes Museum und Granitschale",
+          "titleEn": "Lustgarten & Schinkel’s Agora: Altes Museum and the Granite Bowl",
+          "image": "media/berlin-architects/ba-03-lustgarten-altes-museum.jpg",
+          "imageCaptionRu": "Старый музей Шинкеля, сад Ленне, Гранитная чаша Кантиана и Диоскуры Тика (фото до 1854 г.).",
+          "imageCaptionUa": "Старий музей Шинкеля, сад Ленне, Гранітна чаша Кантіана і Діоскури Тіка (фото до 1854 р.).",
+          "imageCaptionDe": "Schinkels Altes Museum, Lennés Garten, Cantiáns Granitschale und Tiecks Rossebändiger (vor 1854).",
+          "imageCaptionEn": "Schinkel’s Altes Museum, Lenné’s garden, Cantian’s Granite Bowl, and Tieck’s Dioscuri (photo before 1854).",
+          "museumPlateRu": "Сакральный центр · Люстгартен, Старый музей, Дворцовый мост, Строительная академия",
+          "museumPlateUa": "Сакральний центр · Люстгартен, Старий музей, Палацовий міст, Будівельна академія",
+          "museumPlateDe": "Sakrales Zentrum · Lustgarten, Altes Museum, Schloßbrücke & Bauakademie",
+          "museumPlateEn": "Sacred Center · Lustgarten, Altes Museum, Schloßbrücke & Bauakademie",
+          "paragraphsRu": [
+            "В Люстгартене Шинкель и его круг создают открытую агору духа. В конце 1820-х Петер Йозеф Ленне соединяет строгую геометрию площади с живым дыханием сада, а монолитная Гранитная чаша Кантиана (1831–1834) сводит первозданную тяжесть камня с текучестью воды.",
+            "Северную границу площади держит Старый музей (1823–1830): восемнадцать ионических колонн и внутренняя ротонда превращают созерцание античной формы в школу возвышения. Вход охраняют бронзовые «Укротители коней» Тика по проекту Шинкеля.",
+            "Линию Люстгартена продолжают перестроенный Шинкелем Дворцовый мост (1821–1824) с мраморными группами Фридриха Драке, дорическая Новая вахта (1816–1818) с фризом Шадова и новаторская кирпичная Строительная академия (1832–1836), оставшаяся в памяти манифестом конструктивной честности."
+          ],
+          "paragraphsUa": [
+            "У Люстгартені Шинкель та його коло творять відкриту агору духу: садове планування Ленне й монолітна Гранітна чаша Кантіана врівноважують архітектуру, воду і камінь.",
+            "Північний край площі тримає Старий музей (1823–1830) із вісімнадцятьма іонічними колонами, ротондою та «Приборкувачами коней» Тіка.",
+            "Вісь продовжують Палацовий міст із пластикою Фрідріха Драке, Нова вахта з фризом Шадова та цегляна Будівельна академія Шинкеля (1832–1836)."
+          ],
+          "paragraphsDe": [
+            "Im Lustgarten erschaffen Schinkel und sein Kreis eine offene Agora des Geistes. Peter Joseph Lennés Gartengeometrie und Christian Gottlieb Cantiáns monolithische Granitschale (1831–1834) versöhnen Stein, Wasser und freie Natur.",
+            "Die Nordseite fasst das Alte Museum (1823–1830) mit 18 ionischen Säulen, Pantheons-Rotunde und Friedrich Tiecks Rossebändigern.",
+            "Schloßbrücke (mit Friedrich Drakes Marmorgruppe), Neue Wache (mit Schadows Giebelfries) und die 1962 abgebrochene Backstein-Bauakademie vollenden das Bekenntnis zu konstruktiver Klarheit."
+          ],
+          "paragraphsEn": [
+            "Around the Lustgarten, Schinkel and his circle built an open agora of the spirit. Peter Joseph Lenné’s garden plan (late 1820s) and Christian Gottlieb Cantian’s monolithic Granite Bowl (1831–1834) unite stone, water, and living geometry.",
+            "The north edge is anchored by the Altes Museum (1823–1830): eighteen Ionic columns and a vaulted rotunda frame classical contemplation as inner ascent, guarded by Christian Friedrich Tieck’s bronze Horse Tamers.",
+            "Nearby, Schinkel’s Schloßbrücke (1821–1824) with Friedrich Drake’s marble Victory, the Doric Neue Wache (1816–1818) with Schadow’s frieze, and the red-brick Bauakademie (1832–1836, demolished 1962) articulate structural honesty."
+          ]
+        },
+        {
+          "id": "ba-act-3",
+          "tone": "ember",
+          "num": "АКТ III",
+          "numRu": "АКТ III · ДЕНЬ 2 (ЧАСТЬ II)",
+          "numUa": "АКТ III · ДЕНЬ 2 (ЧАСТИНА II)",
+          "numDe": "AKT III · TAG 2 (TEIL II)",
+          "numEn": "ACT III · DAY 2 (PART II)",
+          "titleRu": "Мраморная мера и собор разума: Национальная галерея и Фридрих II",
+          "titleUa": "Мармурова міра й собор розуму: Національна галерея та Фрідріх II",
+          "titleDe": "Marmorne Stille & Pantheon der Vernunft: Nationalgalerie und Friedrich II.",
+          "titleEn": "Marble Measure & Pantheon of Reason: National Gallery and Frederick II",
+          "image": "media/berlin-architects/ba-09-schadow-prinzessinnengruppe.jpg",
+          "imageCaptionRu": "И. Г. Шадов. «Группа принцесс» (1795–1797). Мрамор, Старая национальная галерея, Берлин.",
+          "imageCaptionUa": "І. Г. Шадов. «Група принцес» (1795–1797). Мармур, Стара національна галерея, Берлін.",
+          "imageCaptionDe": "J. G. Schadow, Prinzessinnengruppe (1795–1797), Marmor, Alte Nationalgalerie Berlin.",
+          "imageCaptionEn": "J. G. Schadow, Princesses Group (1795–1797), marble, Alte Nationalgalerie, Berlin.",
+          "museumPlateRu": "Пороговый бой и внутренняя тишина · Кисс, Вольф, Шадов, Раух",
+          "museumPlateUa": "Пороговий бій і внутрішня тиша · Кісс, Вольф, Шадов, Раух",
+          "museumPlateDe": "Schwellenkampf & stille Mitte · Kiss, Wolff, Schadow & Rauch",
+          "museumPlateEn": "Threshold Struggle & Quiet Center · Kiss, Wolff, Schadow & Rauch",
+          "paragraphsRu": [
+            "Старая национальная галерея (1862–1876, Ф. А. Штюлер и И. Г. Штрак) завершает Музейный остров в форме античного храма-периптера. На лестницах музея и Старого музея звучит драматический пролог: «Амазонка с пантерой» Августа Кисса (1839–1842) и «Борец со львом» Альберта Вольфа по модели Рауха (1854–1861).",
+            "На главной оси Унтер-ден-Лиден музейному форуму отвечает конный памятник Фридриху II Великому работы К. Д. Рауха (1851): фигура монарха опирается на собор мыслителей, учёных, поэтов и художников, показывая, что власть оправдана аристократией разума.",
+            "Внутри залов мрамор Шадова («Группа принцесс», 1795–1797; «Спящая девушка», 1826) и «Виктория, бросающая венок» Рауха (1838–1845) раскрывают свободу духа через внутреннюю тишину, достоинство и мирное увенчание подвига."
+          ],
+          "paragraphsUa": [
+            "Стара національна галерея (1862–1876, Штюлер і Штрак) увінчує Музейний острів формою античного периптера. Біля парадних сходів — «Амазонка» Кісса й «Борець із левом» Вольфа за моделлю Рауха.",
+            "На осі Унтер-ден-Лінден відповідає кінний пам’ятник Фрідріху II роботи Рауха (1851), де влада спирається на постамент мислителів і поетів.",
+            "Усередині залів мармурова «Група принцес» Шадова та «Вікторія, що кидає вінок» Рауха розкривають свободу духу через тишу й гідність."
+          ],
+          "paragraphsDe": [
+            "Die Alte Nationalgalerie (1862–1876, Stüler & Strack) krönt die Museumsinsel als Tempel auf hohem Podium. Außen bewachen August Kiss’ Amazone und Albert Wolffs Löwenkämpfer nach Rauchs Modell den Zugang.",
+            "Auf Unter den Linden antwortet Rauchs Reiterstandbild Friedrichs II. (1851): Der Monarch ruht auf einem Sockel der Dichter, Gelehrten und Künstler — Macht gerechtfertigt durch Geist.",
+            "Im Inneren offenbaren Schadows Prinzessinnengruppe (1795–1797) und Rauchs Kranzwerfende Viktoria (1838–1845) Freiheit als stille Würde."
+          ],
+          "paragraphsEn": [
+            "The Alte Nationalgalerie (1862–1876, Stüler & Strack) crowns Museum Island as a classical peripteral temple. Outside, August Kiss’s Amazon (1839–1842) and Albert Wolff’s Lion Fighter after Rauch’s model dramatize the struggle against chaos at the sanctuary threshold.",
+            "Along Unter den Linden, Rauch’s 1851 equestrian monument to Frederick II sets royal authority upon a pantheon of thinkers, poets, scholars, and artists—power balanced by enlightened reason.",
+            "Inside, Schadow’s Princesses Group (1795–1797) and Sleeping Girl (1826) dialogue with Rauch’s Wreath-Throwing Victoria (1838–1845), revealing inner freedom through marble stillness and noble measure."
+          ]
+        },
+        {
+          "id": "ba-act-4",
+          "tone": "silver",
+          "num": "АКТ IV",
+          "numRu": "АКТ IV · ДЕНЬ 3 И ЭПИЛОГ",
+          "numUa": "АКТ IV · ДЕНЬ 3 ТА ЕПІЛОГ",
+          "numDe": "AKT IV · TAG 3 & EPILOG",
+          "numEn": "ACT IV · DAY 3 & EPILOGUE",
+          "titleRu": "Небесная вертикаль: Тиргартен, Колонна победы и сакральная формула",
+          "titleUa": "Небесна вертикаль: Тіргартен, Колона перемоги і сакральна формула",
+          "titleDe": "Die himmlische Vertikale: Tiergarten, Siegessäule & sakrale Formel",
+          "titleEn": "The Celestial Vertical: Tiergarten, Victory Column & Sacred Formula",
+          "image": "media/berlin-architects/ba-12-siegessaeule-tiergarten.jpg",
+          "imageCaptionRu": "Колонна победы (арх. И. Г. Штрак, позолоченная Виктория Ф. Драке, 1873) и Тиргартен. Фотохром ок. 1900 г.",
+          "imageCaptionUa": "Колона перемоги (арх. І. Г. Штрак, позолочена Вікторія Ф. Драке, 1873) і Тіргартен. Фотохром бл. 1900 р.",
+          "imageCaptionDe": "Siegessäule (J. H. Strack, Viktoria von F. Drake, 1873) und Tiergarten, Fotochrom um 1900.",
+          "imageCaptionEn": "Victory Column (J. H. Strack; gilded Victoria by F. Drake, 1873) and Tiergarten, photochrom c. 1900.",
+          "museumPlateRu": "Эпилог · Резонанс камерной мраморной и золотой небесной Виктории",
+          "museumPlateUa": "Епілог · Резонанс камерної мармурової і золотої небесної Вікторії",
+          "museumPlateDe": "Epilog · Resonanz von Rauchs Marmor- und Drakes Gold-Viktoria",
+          "museumPlateEn": "Epilogue · Resonance of Rauch’s Marble and Drake’s Gilded Victoria",
+          "paragraphsRu": [
+            "После смерти Шинкеля в 1841 году маршрут выходит из каменного форума в зелёный космос Тиргартена — свободную природную стихию, пронизанную лучевой геометрией Ленне и сходящуюся к площади Большая Звезда (Großer Stern).",
+            "Над центром аллей поднимается Колонна победы (1869–1873) ученика Шинкеля Иоганна Генриха Штрака, увенчанная позолоченной Викторией Фридриха Драке (1873). Её сияющий силуэт вступает в прямой резонанс с камерной мраморной «Викторией, бросающей венок» Рауха в Старой национальной галерее.",
+            "От Старого музея и Национальной галереи через Люстгартен, памятник Фридриху II, Унтер-ден-Лиден и Бранденбургские ворота к Колонне победы в Тиргартене выстраивается единая концептуальная дуга — сакральная формула Берлина вне власти времени."
+          ],
+          "paragraphsUa": [
+            "Після смерті Шинкеля 1841 року маршрут виходить у зелений космос Тіргартена — до променевої геометрії Ленне і площі Велика Зірка.",
+            "Колона перемоги Штрака (1869–1873) із позолоченою Вікторією Фрідріха Драке резонує з мармуровою «Вікторією» Рауха в залах Національної галереї.",
+            "Від Люстгартена й Унтер-ден-Лінден через Бранденбурзькі ворота до Тіргартена збирається цілісна сакральна формула Берліна."
+          ],
+          "paragraphsDe": [
+            "Nach Schinkels Tod 1841 führt der Weg aus dem steinernen Forum in den grünen Kosmos des Tiergartens — entlang der strahlenförmigen Geometrie Lennés bis zum Großen Stern.",
+            "Hier erhebt sich Johann Heinrich Stracks Siegessäule (1869–1873), bekrönt von Friedrich Drakes vergoldeter Viktoria — im geistigen Gleichklang mit Rauchs marmorner Viktoria in der Nationalgalerie.",
+            "Vom Alten Museum über Lustgarten, Friedrich II., Unter den Linden und Brandenburger Tor bis zur Siegessäule spannt sich Berlins zeitlose sakrale Formel."
+          ],
+          "paragraphsEn": [
+            "After Schinkel’s death in 1841, the route steps beyond the stone forum into the green cosmos of Tiergarten—Lenné’s radiating avenues converging on Großer Stern.",
+            "Strack’s Victory Column (1869–1873) and Friedrich Drake’s gilded Victoria (1873) rise above the treetops, resonating directly with Rauch’s intimate marble Victoria inside the Alte Nationalgalerie.",
+            "From the Altes Museum and National Gallery through Lustgarten, Frederick II, Unter den Linden, and the Brandenburg Gate to the Victory Column, Berlin reveals a single conceptual arc outside the reach of time."
+          ]
+        }
+      ],
+      "days": [
+        {
+          "dayNum": 1,
+          "weekdayRu": "Пятница · Порог свободы",
+          "weekdayUa": "П’ятниця · Поріг свободи",
+          "weekdayDe": "Freitag · Schwelle der Freiheit",
+          "weekdayEn": "Friday · Threshold of Freedom",
+          "titleRu": "День 1. Бранденбургские ворота: порог свободы и вход в мир гармонии",
+          "titleUa": "День 1. Бранденбурзькі ворота: поріг свободи і вхід у світ гармонії",
+          "titleDe": "Tag 1. Brandenburger Tor: Schwelle der Freiheit und Tor zur Harmonie",
+          "titleEn": "Day 1. Brandenburg Gate: Threshold of Freedom & Entry to Harmony",
+          "leadRu": "Вступительный контекст о масонской азбуке формы и открытом космосе Берлина, затем медленное всматривание у портика Лангганса и квадриги Шадова.",
+          "leadUa": "Вступний контекст про масонську абетку форми та відкритий космос Берліна, а потім уважний розбір портика Лангганса й квадриги Шадова.",
+          "leadDe": "Einführung in das Symbolalphabet von Säule, Licht und Schwelle, gefolgt von der genauen Betrachtung von Langhans’ Portikus und Schadows Quadriga.",
+          "leadEn": "Opening seminar on the symbolic grammar of column, light, and threshold, followed by close reading of Langhans’s portico and Schadow’s Quadriga.",
+          "morningRu": "10:00–12:00 · Пролог в зале: «Архитектура свободы для аристократов духа» — как Шинкель, Шадов и Раух вынесли посвящение из закрытых лож под открытое небо столицы.",
+          "morningUa": "10:00–12:00 · Пролог у залі: «Архітектура свободи для аристократів духу» — як Шинкель, Шадов і Раух винесли посвячення під відкрите небо.",
+          "morningDe": "10:00–12:00 · Auftaktvortrag: „Architektur der Freiheit für Aristokraten des Geistes“ — von geschlossenen Logen in den offenen Stadtraum.",
+          "morningEn": "10:00–12:00 · Opening lecture: ‘Architecture of Freedom for Aristocrats of the Spirit’—bringing initiation into open civic space.",
+          "afternoonRu": "14:00–17:00 · Бранденбургские ворота и Парижская площадь: афинские Пропилеи Лангганса, 12 дорических колонн, 5 пролётов, павильоны Штрака (1867–1868), квадрига Виктории и рельефы подвигов Геракла.",
+          "afternoonUa": "14:00–17:00 · Бранденбурзькі ворота: афінські Пропілеї Лангганса, 12 доричних колон, павільйони Штрака, квадрига Вікторії та рельєфи Геракла.",
+          "afternoonDe": "14:00–17:00 · Brandenburger Tor & Pariser Platz: Athener Propyläen, 12 dorische Säulen, Stracks Pavillons (1867–1868), Quadriga und Herakles-Reliefs.",
+          "afternoonEn": "14:00–17:00 · Brandenburg Gate & Pariser Platz: Athenian Propylaea, 12 Doric columns, Strack’s side pavilions (1867–1868), Quadriga, and Heracles reliefs.",
+          "eveningRu": "18:00–19:30 · Вечерняя рефлексия: как триумф преображается в пространство гармонического устроения; подготовка к переходу по оси Унтер-ден-Лиден.",
+          "eveningUa": "18:00–19:30 · Вечірня рефлексія: як тріумф перетворюється на простір гармонії.",
+          "eveningDe": "18:00–19:30 · Abendreflexion: Wie Triumph sich in friedliche Ordnung verwandelt.",
+          "eveningEn": "18:00–19:30 · Evening reflection: How triumph becomes the architecture of peaceful order."
+        },
+        {
+          "dayNum": 2,
+          "weekdayRu": "Суббота · Сакральный центр",
+          "weekdayUa": "Субота · Сакральний центр",
+          "weekdayDe": "Samstag · Sakrales Zentrum",
+          "weekdayEn": "Saturday · The Sacred Center",
+          "titleRu": "День 2. Люстгартен, Музейный остров и ось Унтер-ден-Лиден",
+          "titleUa": "День 2. Люстгартен, Музейний острів і вісь Унтер-ден-Лінден",
+          "titleDe": "Tag 2. Lustgarten, Museumsinsel und Unter den Linden",
+          "titleEn": "Day 2. Lustgarten, Museum Island & Unter den Linden",
+          "leadRu": "Кульминация маршрута: ансамбль Шинкеля, ротонда Старого музея, утраченные оболочки собора и Строительной академии, а затем залы мраморной пластики Шадова и Рауха.",
+          "leadUa": "Кульмінація маршруту: ансамбль Шинкеля, ротонда Старого музею, втрачені оболонки собору й Будівельної академії та зали мармурової пластики.",
+          "leadDe": "Höhepunkt der Route: Schinkels Forum, die Rotunde des Alten Museums, Schloßbrücke, Neue Wache, Bauakademie und die Marmorsäle der Alten Nationalgalerie.",
+          "leadEn": "The heart of the route: Schinkel’s forum, the Altes Museum rotunda, Schloßbrücke, Neue Wache, lost Bauakademie, and the marble galleries of the Alte Nationalgalerie.",
+          "morningRu": "09:30–13:00 · Люстгартен (сад Ленне и Гранитная чаша Кантиана), Старый музей (18 ионических колонн, ротонда, «Укротители коней» Тика), диалог утрат (собор Шинкеля / дворец), Дворцовый мост с Никой Драке, Новая вахта и место Строительной академии.",
+          "morningUa": "09:30–13:00 · Люстгартен (сад Ленне й Гранітна чаша), Старий музей (ротонда, Діоскури), Палацовий міст, Нова вахта і місце Будівельної академії.",
+          "morningDe": "09:30–13:00 · Lustgarten (Lenné & Granitschale), Altes Museum (Rotunde, Rossebändiger), Schloßbrücke (Drake), Neue Wache (Schadow-Fries) und Standort der Bauakademie.",
+          "morningEn": "09:30–13:00 · Lustgarten (Lenné & Granite Bowl), Altes Museum (rotunda, Horse Tamers), Schloßbrücke (Drake), Neue Wache (Schadow frieze), and Bauakademie site.",
+          "afternoonRu": "14:30–17:30 · Старая национальная галерея (Штюлер, Штрак): «Амазонка» Кисса и «Борец со львом» Рауха/Вольфа у лестниц; внутри — «Группа принцесс» и «Спящая девушка» Шадова, «Виктория, бросающая венок» Рауха; затем конный памятник Фридриху II (1851) и Опера Кнобельсдорфа.",
+          "afternoonUa": "14:30–17:30 · Стара національна галерея: «Амазонка» Кісса, «Борець із левом», «Група принцес» Шадова та «Вікторія» Рауха; пам’ятник Фрідріху II і Опера.",
+          "afternoonDe": "14:30–17:30 · Alte Nationalgalerie: Amazone (Kiss), Löwenkämpfer (Wolff/Rauch), Prinzessinnengruppe, Ruhendes Mädchen und Kranzwerfende Viktoria; danach Friedrich II. (1851) und Staatsoper.",
+          "afternoonEn": "14:30–17:30 · Alte Nationalgalerie: Amazon (Kiss), Lion Fighter (Wolff/Rauch), Princesses Group, Sleeping Girl, and Wreath-Throwing Victoria; then Frederick II (1851) and Royal Opera.",
+          "eveningRu": "18:30–20:00 · Семинар-синтез: как архитектура и скульптура удерживают мир между силой и мерой.",
+          "eveningUa": "18:30–20:00 · Семінар-синтез: як архітектура і скульптура втримують світ між силою і мірою.",
+          "eveningDe": "18:30–20:00 · Abendseminar: Wie Form und Marmor Kraft und Maß ins Gleichgewicht bringen.",
+          "eveningEn": "18:30–20:00 · Evening synthesis: How stone and marble hold power and measure in balance."
+        },
+        {
+          "dayNum": 3,
+          "weekdayRu": "Воскресенье · Небесная вертикаль",
+          "weekdayUa": "Неділя · Небесна вертикаль",
+          "weekdayDe": "Sonntag · Himmlische Vertikale",
+          "weekdayEn": "Sunday · Celestial Vertical",
+          "titleRu": "День 3. Колонна победы, Тиргартен и сакральная формула Берлина",
+          "titleUa": "День 3. Колона перемоги, Тіргартен і сакральна формула Берліна",
+          "titleDe": "Tag 3. Siegessäule, Tiergarten und die sakrale Formel Berlins",
+          "titleEn": "Day 3. Victory Column, Tiergarten & Berlin’s Sacred Formula",
+          "leadRu": "Выход за пределы каменного форума в зелёный космос Тиргартена: преемники Шинкеля (Штюлер, Штрак), вертикаль Драке и итоговая сборка всей оси.",
+          "leadUa": "Вихід у зелений космос Тіргартена: спадкоємці Шинкеля (Штюлер, Штрак), вертикаль Драке та підсумкова збірка всієї осі.",
+          "leadDe": "Aufbruch aus dem steinernen Forum in den Tiergarten: Schinkels Nachfolger Stüler und Strack, Drakes vergoldete Viktoria und Zusammenschau der gesamten Achse.",
+          "leadEn": "Stepping beyond the stone forum into Tiergarten: Schinkel’s heirs Stüler and Strack, Drake’s gilded Victoria, and the synthesis of the entire axis.",
+          "morningRu": "10:00–13:00 · Прогулка сквозь лучевую геометрию Тиргартена (Ленне), церковь Св. Матфея (Штюлер, 1844–1846) и выход к площади Большая Звезда (Großer Stern).",
+          "morningUa": "10:00–13:00 · Прогулянка крізь променеву геометрію Тіргартена (Ленне), церква Св. Матвія (Штюлер) і площа Велика Зірка.",
+          "morningDe": "10:00–13:00 · Spaziergang durch Lennés strahlenförmige Tiergarten-Alleen, St. Matthäus (Stüler, 1844–1846) und Großer Stern.",
+          "morningEn": "10:00–13:00 · Walk through Lenné’s radiating Tiergarten avenues, St. Matthew’s Church (Stüler, 1844–1846), and Großer Stern.",
+          "afternoonRu": "14:00–16:00 · Колонна победы (Штрак, 1869–1873) и золотая Виктория Фридриха Драке (1873); разговор об Эрнсте Ритшеле, Штюлере и завершении градостроительной дуги Шинкеля.",
+          "afternoonUa": "14:00–16:00 · Колона перемоги (Штрак, 1869–1873) і золота Вікторія Фрідріха Драке; спадщина Рітшеля і Штюлера.",
+          "afternoonDe": "14:00–16:00 · Siegessäule (Strack, 1869–1873) und vergoldete Viktoria (Drake, 1873); Nachfolge von Ernst Rietschel und Stüler.",
+          "afternoonEn": "14:00–16:00 · Victory Column (Strack, 1869–1873) and gilded Victoria (Drake, 1873); legacy of Ernst Rietschel and Stüler.",
+          "eveningRu": "16:00–17:30 · Эпилог маршрута: духовный резонанс мраморной Виктории Рауха и небесной Виктории Драке — сакральная формула Берлина.",
+          "eveningUa": "16:00–17:30 · Епілог: резонанс мармурової Вікторії Рауха та золотої Вікторії Драке.",
+          "eveningDe": "16:00–17:30 · Epilog: Einklang von Rauchs marmorner und Drakes goldener Viktoria.",
+          "eveningEn": "16:00–17:30 · Epilogue: The resonance between Rauch’s marble Victoria and Drake’s gilded Victoria—Berlin’s sacred formula."
+        }
+      ],
+      "cityMap": {
+        "landmarks": [
+          {
+            "id": "ba-1",
+            "num": "01",
+            "lngLat": [
+              13.3777,
+              52.5163
+            ],
+            "zoom": 15.8,
+            "pitch": 54,
+            "bearing": -82,
+            "modelType": "gate",
+            "address": "Pariser Platz · Berlin-Mitte",
+            "dayRu": "День 1 · Порог свободы",
+            "dayUa": "День 1 · Поріг свободи",
+            "dayDe": "Tag 1 · Schwelle der Freiheit",
+            "dayEn": "Day 1 · Threshold of Freedom",
+            "nameRu": "Бранденбургские ворота и Парижская площадь",
+            "nameUa": "Бранденбурзькі ворота і Паризька площа",
+            "nameDe": "Brandenburger Tor & Pariser Platz",
+            "nameEn": "Brandenburg Gate & Pariser Platz",
+            "conceptRu": "Первый рубеж духовного освобождения: 12 дорических колонн Лангганса и квадрига Виктории Шадова.",
+            "conceptUa": "Перший рубіж духовного визволення: 12 доричних колон Лангганса і квадрига Вікторії Шадова.",
+            "conceptDe": "Erste Schwelle geistiger Freiheit: 12 dorische Säulen (Langhans) und Schadows Quadriga.",
+            "conceptEn": "First threshold of spiritual freedom: Langhans’s 12 Doric columns and Schadow’s Quadriga.",
+            "historyRu": "Возведены в 1788–1791 годах по заказу Фридриха Вильгельма II по образу афинских Пропилей. В 1867–1868 гг. И. Г. Штрак дополнил ворота боковыми павильонами, замкнув всю городскую дугу.",
+            "historyUa": "Зведені 1788–1791 років за взірцем афінських Пропілей; у 1867–1868 рр. Штрак добудував бічні павільйони.",
+            "historyDe": "1788–1791 nach den Athener Propyläen errichtet; 1867–1868 durch Johann Heinrich Stracks Torpavillons ergänzt.",
+            "historyEn": "Built in 1788–1791 after the Athenian Propylaea; in 1867–1868 Strack added the flanking pavilions.",
+            "practiceRu": "Читаем пять пролётов ворот как градацию собранности и разбираем рельефы подвигов Геракла под сенью квадриги.",
+            "practiceUa": "Читаємо п’ять прольотів брами та рельєфи подвигів Геракла під квадригою.",
+            "practiceDe": "Wir lesen die fünf Durchgänge und die Herakles-Reliefs unter der Quadriga.",
+            "practiceEn": "Reading the five portals as degrees of composure alongside the Heracles reliefs beneath the Quadriga.",
+            "artifactsRu": "Квадрига Виктории (Шадов, 1793 / 1958) · Рельефы подвигов Геракла · Боковые павильоны (Штрак)",
+            "artifactsUa": "Квадрига Вікторії (Шадов) · Рельєфи Геракла · Павільйони Штрака",
+            "artifactsDe": "Quadriga (Schadow, 1793 / 1958) · Herakles-Reliefs · Pavillons (Strack)",
+            "artifactsEn": "Quadriga (Schadow, 1793 / 1958) · Heracles reliefs · Flanking pavilions (Strack)",
+            "img": "media/berlin-architects/ba-01-brandenburg-gate-cover.jpg"
+          },
+          {
+            "id": "ba-2",
+            "num": "02",
+            "lngLat": [
+              13.3991,
+              52.5186
+            ],
+            "zoom": 15.8,
+            "pitch": 52,
+            "bearing": -18,
+            "modelType": "plaza",
+            "address": "Lustgarten · Museumsinsel",
+            "dayRu": "День 2 · Сакральный центр",
+            "dayUa": "День 2 · Сакральний центр",
+            "dayDe": "Tag 2 · Sakrales Zentrum",
+            "dayEn": "Day 2 · Sacred Center",
+            "nameRu": "Люстгартен и Гранитная чаша",
+            "nameUa": "Люстгартен і Гранітна чаша",
+            "nameDe": "Lustgarten & Granitschale",
+            "nameEn": "Lustgarten & Granite Bowl",
+            "conceptRu": "Открытая агора равновесия между искусством, верой, властью, камнем и водой.",
+            "conceptUa": "Відкрита агора рівноваги між мистецтвом, вірою, владою, каменем і водою.",
+            "conceptDe": "Offene Agora des Gleichgewichts zwischen Kunst, Glaube, Macht, Stein und Wasser.",
+            "conceptEn": "An open agora balancing art, faith, power, stone, and water.",
+            "historyRu": "Садовая планировка Петера Йозефа Ленне (конец 1820-х) и монолитная Гранитная чаша Кантиана при участии Шинкеля (1831–1834). Напротив — утраченные оболочки Берлинского дворца (1950) и классицистического собора Шинкеля (1893).",
+            "historyUa": "Садове планування Ленне й Гранітна чаша Кантіана за участі Шинкеля (1831–1834).",
+            "historyDe": "Lennés Gartenplan (späte 1820er) und Cantiáns monolithische Granitschale (1831–1834).",
+            "historyEn": "Lenné’s late-1820s garden layout and Cantian’s monolithic Granite Bowl (1831–1834) with Schinkel’s guidance.",
+            "practiceRu": "Стоя у чаши, соотносим оси Старого музея, собора и бывшего дворца как треугольник эпох.",
+            "practiceUa": "Стоячи біля чаші, співвідносимо осі музею, собору та колишнього палацу.",
+            "practiceDe": "An der Schale vermessen wir die Achsen von Museum, Dom und ehemaligem Schloss.",
+            "practiceEn": "Standing by the bowl, we map the triangle connecting museum, cathedral, and former palace.",
+            "artifactsRu": "Гранитная чаша (Кантиан, 1831–1834) · Планировка сада (Ленне)",
+            "artifactsUa": "Гранітна чаша (Кантіан) · Сад (Ленне)",
+            "artifactsDe": "Granitschale (Cantian, 1831–1834) · Gartenachse (Lenné)",
+            "artifactsEn": "Granite Bowl (Cantian, 1831–1834) · Garden geometry (Lenné)",
+            "img": "media/berlin-architects/ba-03-lustgarten-altes-museum.jpg"
+          },
+          {
+            "id": "ba-3",
+            "num": "03",
+            "lngLat": [
+              13.3988,
+              52.5195
+            ],
+            "zoom": 16.0,
+            "pitch": 55,
+            "bearing": -14,
+            "modelType": "museum",
+            "address": "Am Lustgarten · 10178 Berlin",
+            "dayRu": "День 2 · Храм искусства",
+            "dayUa": "День 2 · Храм мистецтва",
+            "dayDe": "Tag 2 · Tempel der Kunst",
+            "dayEn": "Day 2 · Temple of Art",
+            "nameRu": "Старый музей (Altes Museum) и Ротонда",
+            "nameUa": "Старий музей (Altes Museum) і Ротонда",
+            "nameDe": "Altes Museum & Rotunde",
+            "nameEn": "Altes Museum & Rotunda",
+            "conceptRu": "Шинкель превращает созерцание античной формы в школу духовного возвышения.",
+            "conceptUa": "Шинкель перетворює споглядання античної форми на школу духовного піднесення.",
+            "conceptDe": "Schinkel formt das Sehen der Antike zur Schule geistiger Erhebung.",
+            "conceptEn": "Schinkel turns the contemplation of classical form into a school of inner ascent.",
+            "historyRu": "Возведён в 1823–1830 гг. с восемнадцатиколонным ионическим портиком и купольной ротондой. Подъём охраняют «Укротители коней» (Диоскуры) К. Ф. Тика по замыслу Шинкеля.",
+            "historyUa": "Зведений 1823–1830 рр. із 18 іонічними колонами й ротондою; сходи охороняють Діоскури Тіка.",
+            "historyDe": "1823–1830 errichtet mit 18 ionischen Säulen, Rotunde und Tiecks bronzenen Rossebändigern.",
+            "historyEn": "Built 1823–1830 with eighteen Ionic columns, Pantheon-like rotunda, and Tieck’s Horse Tamers.",
+            "practiceRu": "Переход от уличного света через колоннаду внутрь круглой ротонды как пространственное посвящение.",
+            "practiceUa": "Перехід від вуличного світла крізь колонаду всередину круглої ротонди.",
+            "practiceDe": "Vom Tageslicht durch die Säulenhalle in die Stille der Rotunde.",
+            "practiceEn": "Crossing from daylight through the colonnade into the acoustic stillness of the rotunda.",
+            "artifactsRu": "18-колонный портик и ротонда Шинкеля · Диоскуры (Тик)",
+            "artifactsUa": "Портик і ротонда Шинкеля · Діоскури (Тік)",
+            "artifactsDe": "Portikus & Rotunde (Schinkel) · Rossebändiger (Tieck)",
+            "artifactsEn": "Ionic portico & rotunda (Schinkel) · Horse Tamers (Tieck)",
+            "img": "media/berlin-architects/ba-04-altes-museum-rotunda.jpg"
+          },
+          {
+            "id": "ba-4",
+            "num": "04",
+            "lngLat": [
+              13.3976,
+              52.5173
+            ],
+            "zoom": 15.8,
+            "pitch": 52,
+            "bearing": -45,
+            "modelType": "bridge",
+            "address": "Schloßbrücke · Schinkelplatz · Unter den Linden 4",
+            "dayRu": "День 2 · Мост и память",
+            "dayUa": "День 2 · Міст і пам’ять",
+            "dayDe": "Tag 2 · Brücke & Erinnerung",
+            "dayEn": "Day 2 · Bridge & Memory",
+            "nameRu": "Дворцовый мост, Строительная академия и Новая вахта",
+            "nameUa": "Палацовий міст, Будівельна академія і Нова вахта",
+            "nameDe": "Schloßbrücke, Bauakademie & Neue Wache",
+            "nameEn": "Schloßbrücke, Bauakademie & Neue Wache",
+            "conceptRu": "От инженерной ясности моста и кирпичной честности академии — к трезвой памяти о мире.",
+            "conceptUa": "Від інженерної ясності мосту й цегли академії — до тверезої пам’яті про мир.",
+            "conceptDe": "Von der Klarheit der Brücke und des Backsteins zur stillen Erinnerung an den Frieden.",
+            "conceptEn": "From the bridge’s clarity and honest brickwork to sober remembrance and peace.",
+            "historyRu": "Дворцовый мост Шинкеля (1821–1824) со скульптурой Фридриха Драке; утраченная в 1962 г. кирпичная Строительная академия (1832–1836); дорический павильон Новой вахты (1816–1818) с фризом Шадова.",
+            "historyUa": "Палацовий міст Шинкеля (1821–1824), втрачена Будівельна академія (1832–1836) та Нова вахта (1816–1818).",
+            "historyDe": "Schloßbrücke (1821–1824, Skulpturen u. a. von Drake), Bauakademie (1832–1836, 1962 abgerissen) und Neue Wache (1816–1818).",
+            "historyEn": "Schinkel’s Schloßbrücke (1821–1824) with Drake’s Victory, the lost brick Bauakademie (1832–1836), and the Doric Neue Wache (1816–1818) with Schadow’s frieze.",
+            "practiceRu": "Сопоставляем сохранённый камень Новой вахты и «призрачную» память о Строительной академии на Шинкельплац.",
+            "practiceUa": "Зіставляємо збережений камінь Нової вахти й пам’ять про Будівельну академію.",
+            "practiceDe": "Wir vergleichen die erhaltene Neue Wache mit der fehlenden Bauakademie am Schinkelplatz.",
+            "practiceEn": "Comparing the enduring stone of Neue Wache with the absent brick volume of the Bauakademie.",
+            "artifactsRu": "«Ника, венчающая героя» (Драке) · Фриз Новой вахты (Шадов) · Ведута Гертнера",
+            "artifactsUa": "«Ніка» (Драке) · Фриз Нової вахти (Шадов) · Ведута Гертнера",
+            "artifactsDe": "Nike (Drake) · Fries der Neuen Wache (Schadow) · Gemälde Gaertners",
+            "artifactsEn": "Nike crowning the hero (Drake) · Neue Wache frieze (Schadow) · Gaertner views",
+            "img": "media/berlin-architects/ba-05-schlossbruecke-bauakademie.jpg"
+          },
+          {
+            "id": "ba-5",
+            "num": "05",
+            "lngLat": [
+              13.3982,
+              52.5208
+            ],
+            "zoom": 16.0,
+            "pitch": 55,
+            "bearing": -16,
+            "modelType": "museum",
+            "address": "Bodestraße 1–3 · Museumsinsel",
+            "dayRu": "День 2 · Мраморная тишина",
+            "dayUa": "День 2 · Мармурова тиша",
+            "dayDe": "Tag 2 · Marmorne Stille",
+            "dayEn": "Day 2 · Marble Stillness",
+            "nameRu": "Старая национальная галерея и Колоннадный двор",
+            "nameUa": "Стара національна галерея і Колоннадний двір",
+            "nameDe": "Alte Nationalgalerie & Kolonnadenhof",
+            "nameEn": "Alte Nationalgalerie & Colonnade Court",
+            "conceptRu": "Античный периптер Штюлера и Штрака, где внешний бой у лестниц переходит в тишину мрамора внутри.",
+            "conceptUa": "Античний периптер Штюлера й Штрака, де зовнішній бій переходить у тишу мармуру.",
+            "conceptDe": "Antiker Peripteros von Stüler und Strack: Dramatik an den Stufen, Stille im Marmor.",
+            "conceptEn": "A peripteral temple by Stüler and Strack where dramatic combat outside yields to serene marble inside.",
+            "historyRu": "Возведена в 1862–1876 гг. У входа — «Амазонка» Кисса (1839–1842) и «Борец со львом» Вольфа по модели Рауха (1854–1861). В залах — «Группа принцесс» и «Спящая девушка» Шадова и «Виктория, бросающая венок» Рауха.",
+            "historyUa": "Зведена 1862–1876 рр. У залах — «Група принцес» Шадова та «Вікторія, що кидає вінок» Рауха.",
+            "historyDe": "1862–1876 errichtet. Innen stehen Schadows Prinzessinnengruppe und Rauchs Kranzwerfende Viktoria.",
+            "historyEn": "Built 1862–1876, guarded by Kiss’s Amazon and Wolff’s Lion Fighter; inside stand Schadow’s Princesses Group and Rauch’s Wreath-Throwing Victoria.",
+            "practiceRu": "Прослеживаем внутреннюю связь камерной мраморной Виктории Рауха с золотой Викторией Тиргартена.",
+            "practiceUa": "Простежуємо зв’язок мармурової Вікторії Рауха із золотою Вікторією Тіргартена.",
+            "practiceDe": "Wir verbinden Rauchs Marmor-Viktoria gedanklich mit Drakes vergoldeter Viktoria.",
+            "practiceEn": "Tracing the visual echo between Rauch’s marble Victoria and Drake’s gilded summit figure.",
+            "artifactsRu": "«Группа принцесс» (Шадов) · «Виктория» (Раух) · «Амазонка» (Кисс)",
+            "artifactsUa": "«Група принцес» (Шадов) · «Вікторія» (Раух) · «Амазонка» (Кісс)",
+            "artifactsDe": "Prinzessinnengruppe (Schadow) · Viktoria (Rauch) · Amazone (Kiss)",
+            "artifactsEn": "Princesses Group (Schadow) · Victoria (Rauch) · Amazon (Kiss)",
+            "img": "media/berlin-architects/ba-07-alte-nationalgalerie.jpg"
+          },
+          {
+            "id": "ba-6",
+            "num": "06",
+            "lngLat": [
+              13.3926,
+              52.5173
+            ],
+            "zoom": 16.0,
+            "pitch": 54,
+            "bearing": -88,
+            "modelType": "monument",
+            "address": "Unter den Linden · Bebelplatz",
+            "dayRu": "День 2 · Собор разума",
+            "dayUa": "День 2 · Собор розуму",
+            "dayDe": "Tag 2 · Rat der Vernunft",
+            "dayEn": "Day 2 · Council of Reason",
+            "nameRu": "Конный памятник Фридриху II Великому и Опера",
+            "nameUa": "Кінний пам’ятник Фрідріху II Великому і Опера",
+            "nameDe": "Reiterstandbild Friedrichs II. & Staatsoper",
+            "nameEn": "Equestrian Statue of Frederick II & Royal Opera",
+            "conceptRu": "Власть оправдана лишь тем, что окружена и уравновешена аристократией ума и культуры.",
+            "conceptUa": "Влада виправдана лише тим, що оточена аристократією розуму й культури.",
+            "conceptDe": "Herrschaft wird gerechtfertigt durch den Kreis von Denkern, Dichtern und Künstlern.",
+            "conceptEn": "Power is justified only when balanced and upheld by a pantheon of intellect and culture.",
+            "historyRu": "Открыт в 1851 г. работой Кристиана Даниэля Рауха на главной оси Унтер-ден-Лиден напротив Королевской оперы Кнобельсдорфа (1741–1743).",
+            "historyUa": "Відкритий 1851 р. роботи К. Д. Рауха навпроти Королівської опери Кнобельсдорфа.",
+            "historyDe": "1851 von Christian Daniel Rauch enthüllt, gegenüber Knobelsdorffs Oper (1741–1743).",
+            "historyEn": "Unveiled in 1851 by Christian Daniel Rauch along Unter den Linden opposite Knobelsdorff’s Royal Opera (1741–1743).",
+            "practiceRu": "Обходим постамент Рауха, считывая имена учёных, поэтов и художников, несущих фигуру монарха.",
+            "practiceUa": "Обходимо постамент Рауха, зчитуючи постаті вчених, поетів і художників.",
+            "practiceDe": "Rundgang um den Sockel mit den Gelehrten, Dichtern und Künstlern.",
+            "practiceEn": "Walking the pedestal to read the thinkers, poets, and artists upholding the monarch’s figure.",
+            "artifactsRu": "Постамент Фридриха II (Раух, 1851) · Фасад Королевской оперы",
+            "artifactsUa": "Постамент Фрідріха II (Раух) · Королівська опера",
+            "artifactsDe": "Sockel Friedrichs II. (Rauch, 1851) · Staatsoper",
+            "artifactsEn": "Frederick II pedestal (Rauch, 1851) · Royal Opera façade",
+            "img": "media/berlin-architects/ba-11-friedrich-ii-denkmal.jpg"
+          },
+          {
+            "id": "ba-7",
+            "num": "07",
+            "lngLat": [
+              13.3501,
+              52.5145
+            ],
+            "zoom": 15.2,
+            "pitch": 54,
+            "bearing": 88,
+            "modelType": "column",
+            "address": "Großer Stern · Tiergarten",
+            "dayRu": "День 3 · Небесная вертикаль",
+            "dayUa": "День 3 · Небесна вертикаль",
+            "dayDe": "Tag 3 · Himmlische Vertikale",
+            "dayEn": "Day 3 · Celestial Vertical",
+            "nameRu": "Колонна победы (Siegessäule) и Тиргартен",
+            "nameUa": "Колона перемоги (Siegessäule) і Тіргартен",
+            "nameDe": "Siegessäule & Großer Stern (Tiergarten)",
+            "nameEn": "Victory Column & Tiergarten",
+            "conceptRu": "Кульминация пути: лучевая геометрия парка Ленне стягивается к сияющей вертикали Штрака и Драке.",
+            "conceptUa": "Кульмінація шляху: променева геометрія парку Ленне сходиться до вертикалі Штрака й Драке.",
+            "conceptDe": "Höhepunkt der Achse: Lennés Alleen bündeln sich in Stracks Säule und Drakes goldener Viktoria.",
+            "practiceRu": "Смотрим вдоль прямой оси на восток к Бранденбургским воротам — собираем сакральную формулу Берлина в единый горизонт.",
+            "practiceUa": "Дивимося прямою віссю на схід до Бранденбурзьких воріт.",
+            "practiceDe": "Blick entlang der Ostachse zurück zum Brandenburger Tor — Zusammenschau der Formel.",
+            "practiceEn": "Looking straight east back toward the Brandenburg Gate to hold Berlin’s entire sacred arc in one view.",
+            "historyRu": "Возведена в 1869–1873 гг. учеником Шинкеля Иоганном Генрихом Штраком и увенчана позолоченной статуей Виктории работы Фридриха Драке (1873). В Тиргартене линию преемников завершает церковь Св. Матфея (Штюлер, 1844–1846).",
+            "historyUa": "Зведена 1869–1873 рр. І. Г. Штраком із позолоченою Вікторією Ф. Драке (1873).",
+            "historyDe": "1869–1873 von J. H. Strack errichtet, bekrönt von F. Drakes vergoldeter Viktoria (1873).",
+            "historyEn": "Erected 1869–1873 by Schinkel’s pupil Johann Heinrich Strack, crowned by Friedrich Drake’s gilded Victoria (1873).",
+            "artifactsRu": "Золотая Виктория (Драке, 1873) · Каннелированная колонна (Штрак) · Лучи Тиргартена (Ленне)",
+            "artifactsUa": "Золота Вікторія (Драке) · Колона (Штрак) · Промені Тіргартена (Ленне)",
+            "artifactsDe": "Goldene Viktoria (Drake, 1873) · Säule (Strack) · Alleen (Lenné)",
+            "artifactsEn": "Gilded Victoria (Drake, 1873) · Column (Strack) · Tiergarten axes (Lenné)",
+            "img": "media/berlin-architects/ba-12-siegessaeule-tiergarten.jpg"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": "ba-art-1",
+          "category": "vertical",
+          "dayRef": "День 1",
+          "year": "1791",
+          "src": "media/berlin-architects/ba-01-brandenburg-gate-cover.jpg",
+          "titleRu": "Бранденбургские ворота и Парижская площадь",
+          "titleUa": "Бранденбурзькі ворота і Паризька площа",
+          "titleDe": "Brandenburger Tor & Pariser Platz",
+          "titleEn": "Brandenburg Gate & Pariser Platz",
+          "authorRu": "Архивное издание нач. XX в. (Public domain)",
+          "authorUa": "Архівне видання поч. XX ст.",
+          "authorDe": "Historische Ansicht, um 1900",
+          "authorEn": "Historic painted view, c. 1900",
+          "noteRu": "Портик Карла Готтхарда Лангганса (1788–1791) по образцу афинских Пропилей открывает сакральную ось Берлина.",
+          "noteUa": "Портик Карла Готтхарда Лангганса (1788–1791) відкриває сакральну вісь Берліна.",
+          "noteDe": "Langhans’ Portikus (1788–1791) nach den Athener Propyläen eröffnet die Berliner Achse.",
+          "noteEn": "Carl Gotthard Langhans’s portico (1788–1791), inspired by the Athenian Propylaea, opens Berlin’s sacred axis."
+        },
+        {
+          "id": "ba-art-2",
+          "category": "architecture",
+          "dayRef": "День 1",
+          "year": "1793",
+          "src": "media/berlin-architects/ba-02-quadriga-schadow.jpg",
+          "titleRu": "Бранденбургские ворота, боковые крылья и квадрига",
+          "titleUa": "Бранденбурзькі ворота, бічні крила і квадрига",
+          "titleDe": "Brandenburger Tor, Seitenflügel & Quadriga",
+          "titleEn": "Brandenburg Gate, Side Wings & Quadriga",
+          "authorRu": "Историческая цветная открытка (Public domain)",
+          "authorUa": "Історична кольорова листівка",
+          "authorDe": "Historische Künstlerpostkarte",
+          "authorEn": "Historic color lithograph postcard",
+          "noteRu": "Квадрига Виктории Иоганна Готфрида Шадова (1793) над пятью пролётами и дорическими колоннами.",
+          "noteUa": "Квадрига Вікторії І. Г. Шадова (1793) над п’ятьма прольотами.",
+          "noteDe": "Schadows Quadriga der Viktoria (1793) über den fünf Durchgängen.",
+          "noteEn": "Schadow’s Quadriga of Victory (1793) crowning the five portals and Doric colonnade."
+        },
+        {
+          "id": "ba-art-3",
+          "category": "architecture",
+          "dayRef": "День 2",
+          "year": "1854",
+          "src": "media/berlin-architects/ba-03-lustgarten-altes-museum.jpg",
+          "titleRu": "Старый музей, Люстгартен и Гранитная чаша",
+          "titleUa": "Старий музей, Люстгартен і Гранітна чаша",
+          "titleDe": "Altes Museum, Lustgarten & Granitschale",
+          "titleEn": "Altes Museum, Lustgarten & Granite Bowl",
+          "authorRu": "Раннее фото до 1854 г. (Public domain)",
+          "authorUa": "Раннє фото до 1854 р.",
+          "authorDe": "Frühe Aufnahme vor 1854",
+          "authorEn": "Early photograph before 1854",
+          "noteRu": "18 ионических колонн Шинкеля, сад Ленне, Гранитная чаша Кантиана и бронзовые Диоскуры Тика.",
+          "noteUa": "18 іонічних колон Шинкеля, сад Ленне, Гранітна чаша та Діоскури Тіка.",
+          "noteDe": "Schinkels 18 ionische Säulen, Lennés Garten, Cantiáns Granitschale und Tiecks Rossebändiger.",
+          "noteEn": "Schinkel’s 18 Ionic columns, Lenné’s garden, Cantian’s Granite Bowl, and Tieck’s Horse Tamers."
+        },
+        {
+          "id": "ba-art-4",
+          "category": "architecture",
+          "dayRef": "День 2",
+          "year": "1830",
+          "src": "media/berlin-architects/ba-04-altes-museum-rotunda.jpg",
+          "titleRu": "Внутренняя ротонда Старого музея",
+          "titleUa": "Внутрішня ротонда Старого музею",
+          "titleDe": "Rotunde des Alten Museums",
+          "titleEn": "Rotunda of the Altes Museum",
+          "authorRu": "Архитектурный вид (CC0)",
+          "authorUa": "Архітектурний вид (CC0)",
+          "authorDe": "Architekturaufnahme (CC0)",
+          "authorEn": "Architectural view (CC0)",
+          "noteRu": "Круглый зал-святилище Шинкеля, задающий тишину и меру перед встречей с античной пластикой.",
+          "noteUa": "Кругла зала-святилище Шинкеля для споглядання античної форми.",
+          "noteDe": "Schinkels Pantheon-Raum als Schule ruhigen Sehens.",
+          "noteEn": "Schinkel’s circular sanctuary framing classical sculpture in quiet proportion."
+        },
+        {
+          "id": "ba-art-5",
+          "category": "architecture",
+          "dayRef": "День 2",
+          "year": "1836",
+          "src": "media/berlin-architects/ba-05-schlossbruecke-bauakademie.jpg",
+          "titleRu": "Дворцовый мост и Строительная академия Шинкеля",
+          "titleUa": "Палацовий міст і Будівельна академія Шинкеля",
+          "titleDe": "Schloßbrücke & Königliche Bauakademie",
+          "titleEn": "Schloßbrücke & Schinkel’s Bauakademie",
+          "authorRu": "Живописный вид XIX в. (Public domain)",
+          "authorUa": "Живописний вид XIX ст.",
+          "authorDe": "Gemälde des 19. Jh.",
+          "authorEn": "19th-century painting",
+          "noteRu": "Новаторское здание из открытого красного кирпича (1832–1836, снесено в 1962 г.) и мост через Шпрее (1821–1824).",
+          "noteUa": "Новаторська цегляна будівля Шинкеля (1832–1836) і міст через Шпрее.",
+          "noteDe": "Schinkels Backstein-Manifest (1832–1836, 1962 abgerissen) neben der Schloßbrücke.",
+          "noteEn": "Schinkel’s pioneering red-brick Bauakademie (1832–1836, demolished 1962) beside the Schloßbrücke."
+        },
+        {
+          "id": "ba-art-6",
+          "category": "architecture",
+          "dayRef": "День 2",
+          "year": "1833",
+          "src": "media/berlin-architects/ba-06-neue-wache-schinkel.jpg",
+          "titleRu": "Новая вахта (Neue Wache) и вид на Оперу",
+          "titleUa": "Нова вахта (Neue Wache) і вид на Оперу",
+          "titleDe": "Neue Wache & Blick auf die Oper",
+          "titleEn": "Neue Wache & View Toward the Royal Opera",
+          "authorRu": "Эдуард Гертнер, 1833 (Public domain)",
+          "authorUa": "Едуард Гертнер, 1833",
+          "authorDe": "Eduard Gaertner, 1833",
+          "authorEn": "Eduard Gaertner, 1833",
+          "noteRu": "Дорический павильон Шинкеля (1816–1818) с фризом работы Шадова на Унтер-ден-Лиден.",
+          "noteUa": "Доричний павільйон Шинкеля (1816–1818) із фризом Шадова.",
+          "noteDe": "Schinkels dorischer Bau (1816–1818) mit Schadows Giebelfries.",
+          "noteEn": "Schinkel’s Doric pavilion (1816–1818) with Schadow’s frieze along Unter den Linden."
+        },
+        {
+          "id": "ba-art-7",
+          "category": "architecture",
+          "dayRef": "День 2",
+          "year": "1876",
+          "src": "media/berlin-architects/ba-07-alte-nationalgalerie.jpg",
+          "titleRu": "Старая национальная галерея и колоннада",
+          "titleUa": "Стара національна галерея і колонада",
+          "titleDe": "Alte Nationalgalerie & Kolonnaden",
+          "titleEn": "Alte Nationalgalerie & Colonnade",
+          "authorRu": "Архивный снимок, DPLA (Public domain)",
+          "authorUa": "Архівний знімок, DPLA",
+          "authorDe": "Historische Aufnahme, DPLA",
+          "authorEn": "Historic photograph, DPLA",
+          "noteRu": "Храм-периптер Ф. А. Штюлера и И. Г. Штрака (1862–1876) на высоком подиуме Музейного острова.",
+          "noteUa": "Храм-периптер Штюлера і Штрака (1862–1876) на Музейному острові.",
+          "noteDe": "Stülers und Stracks Tempel-Podium auf der Museumsinsel (1862–1876).",
+          "noteEn": "Stüler and Strack’s peripteral temple on its raised podium (1862–1876)."
+        },
+        {
+          "id": "ba-art-8",
+          "category": "sculpture",
+          "dayRef": "День 2",
+          "year": "1842",
+          "src": "media/berlin-architects/ba-08-kiss-amazone.jpg",
+          "titleRu": "«Амазонка, сражающаяся с пантерой»",
+          "titleUa": "«Амазонка, що бореться з пантерою»",
+          "titleDe": "Amazone im Kampf mit einem Panther",
+          "titleEn": "Amazon Fighting a Panther",
+          "authorRu": "Август Кисс, 1839–1842 (Public domain)",
+          "authorUa": "Август Кісс, 1839–1842",
+          "authorDe": "August Kiss, 1839–1842",
+          "authorEn": "August Kiss, 1839–1842",
+          "noteRu": "Ученик Рауха воплощает драматическое обуздание хаоса у порога музейного святилища.",
+          "noteUa": "Учень Рауха втілює приборкання хаосу біля порога музею.",
+          "noteDe": "Rauch-Schüler August Kiss setzt die Bändigung des Chaos an die Museumstreppe.",
+          "noteEn": "Rauch’s pupil August Kiss stages the conquest of chaos at the sanctuary steps."
+        },
+        {
+          "id": "ba-art-9",
+          "category": "sculpture",
+          "dayRef": "День 2",
+          "year": "1797",
+          "src": "media/berlin-architects/ba-09-schadow-prinzessinnengruppe.jpg",
+          "titleRu": "«Группа принцесс» (Луиза и Фридерика)",
+          "titleUa": "«Група принцес» (Луїза і Фрідеріка)",
+          "titleDe": "Prinzessinnengruppe (Luise & Friederike)",
+          "titleEn": "Princesses Group (Luise & Friederike)",
+          "authorRu": "Иоганн Готфрид Шадов, 1795–1797 (Public domain)",
+          "authorUa": "Йоганн Ґотфрід Шадов, 1795–1797",
+          "authorDe": "Johann Gottfried Schadow, 1795–1797",
+          "authorEn": "Johann Gottfried Schadow, 1795–1797",
+          "noteRu": "Освобождение двойного портрета от придворной скованности — естественная близость и античная ясность формы.",
+          "noteUa": "Природна близькість і антична ясність форми у мармурі Шадова.",
+          "noteDe": "Natürliche Nähe und antike Klarheit jenseits höfischer Starre.",
+          "noteEn": "Freeing royal portraiture from courtly stiffness through natural tenderness and classical form."
+        },
+        {
+          "id": "ba-art-10",
+          "category": "sculpture",
+          "dayRef": "День 2",
+          "year": "1845",
+          "src": "media/berlin-architects/ba-10-rauch-viktoria.jpg",
+          "titleRu": "«Виктория, бросающая венок»",
+          "titleUa": "«Вікторія, що кидає вінок»",
+          "titleDe": "Kranzwerfende Viktoria",
+          "titleEn": "Wreath-Throwing Victoria",
+          "authorRu": "Кристиан Даниэль Раух, 1838–1845 (Public domain)",
+          "authorUa": "Крістіан Даніель Раух, 1838–1845",
+          "authorDe": "Christian Daniel Rauch, 1838–1845",
+          "authorEn": "Christian Daniel Rauch, 1838–1845",
+          "noteRu": "Камерный мраморный идеал мирного увенчания духовного подвига — прямой отголосок золотой Виктории Драке.",
+          "noteUa": "Камерний мармуровий ідеал, що відгукується в золотій Вікторії Драке.",
+          "noteDe": "Kammermäßiges Marmorideal im direkten Resonanzraum von Drakes Gold-Viktoria.",
+          "noteEn": "An intimate marble ideal of peaceful crowning, echoed high above Tiergarten by Drake’s golden Victoria."
+        },
+        {
+          "id": "ba-art-11",
+          "category": "sculpture",
+          "dayRef": "День 2",
+          "year": "1851",
+          "src": "media/berlin-architects/ba-11-friedrich-ii-denkmal.jpg",
+          "titleRu": "Конный памятник Фридриху II Великому",
+          "titleUa": "Кінний пам’ятник Фрідріху II Великому",
+          "titleDe": "Reiterstandbild Friedrichs des Großen",
+          "titleEn": "Equestrian Statue of Frederick II",
+          "authorRu": "Кристиан Даниэль Раух, 1851 (Public domain)",
+          "authorUa": "Крістіан Даніель Раух, 1851",
+          "authorDe": "Christian Daniel Rauch, 1851",
+          "authorEn": "Christian Daniel Rauch, 1851",
+          "noteRu": "На оси Унтер-ден-Лиден фигура короля опирается на собор мыслителей, поэтов и учёных.",
+          "noteUa": "На осі Унтер-ден-Лінден монарх спирається на собор мислителів і поетів.",
+          "noteDe": "Auf Unter den Linden ruht der Monarch auf einem Sockel von Denkern und Dichtern.",
+          "noteEn": "On Unter den Linden, the king stands atop a pantheon of philosophers, scientists, and poets."
+        },
+        {
+          "id": "ba-art-12",
+          "category": "vertical",
+          "dayRef": "День 3",
+          "year": "1873",
+          "src": "media/berlin-architects/ba-12-siegessaeule-tiergarten.jpg",
+          "titleRu": "Колонна победы и Тиргартен",
+          "titleUa": "Колона перемоги і Тіргартен",
+          "titleDe": "Siegessäule & Tiergarten",
+          "titleEn": "Victory Column & Tiergarten",
+          "authorRu": "Фотохром ок. 1900 г. (Public domain)",
+          "authorUa": "Фотохром бл. 1900 р.",
+          "authorDe": "Fotochrom um 1900",
+          "authorEn": "Photochrom c. 1900",
+          "noteRu": "Каннелированная вертикаль Иоганна Генриха Штрака и позолоченная Виктория Фридриха Драке замыкают дугу оси.",
+          "noteUa": "Вертикаль Штрака й позолочена Вікторія Драке замикають дугу осі.",
+          "noteDe": "Stracks Säule und Drakes vergoldete Viktoria vollenden die Berliner Achse.",
+          "noteEn": "Strack’s fluted column and Drake’s gilded Victoria crown the eastern axis over Tiergarten."
+        }
+      ]
     },
     {
       "id": "weimar",
@@ -11228,7 +12142,8 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Auftakt des 3. Tages im Ilmpark.",
           "noteEn": "Morning start of Day 3 before walking across to Frauenplan."
         }
-      ]
+      ],
+      "featuredOnAll": true
     },
     {
       "id": "jena",
@@ -11269,8 +12184,8 @@ window.EXPEDITIONS_DATA = {
       "statusLabelEn": "PRE-REG OPEN · DATES FORMING",
       "titleRu": "Молодые гении — когда мысль отказалась быть послушной",
       "titleUa": "Молоді генії — коли думка відмовилася бути слухняною",
-      "titleDe": "Die jungen Genies: Als das Denken ungehorsam wurde",
-      "titleEn": "Young Geniuses: When Thought Refused to Obey",
+      "titleDe": "Jena: Die jungen Genies — Als das Denken ungehorsam wurde",
+      "titleEn": "Jena: Young Geniuses — When Thought Refused to Obey",
       "subtitleRu": "Йенский кружок 1796–1803 годов: Фихте, братья Шлегели, Каролина, Доротея, Новалис, Тик, Вакенродер и Шеллинг — путь от тесных рамок к короткому полному совпадению умов и неизбежному распаду.",
       "subtitleUa": "Єнський гурток 1796–1803 років: Фіхте, брати Шлегелі, Кароліна, Доротея, Новаліс, Тік, Вакенродер і Шеллінг — шлях від тісних рамок до короткого збігу думок і неминучого розпаду.",
       "subtitleDe": "Der Jenaer Frühromantikerkreis (1796–1803): Fichte, die Brüder Schlegel, Caroline, Dorothea, Novalis, Tieck, Wackenroder und Schelling — vom gemeinsamen Aufbruch bis zur Zerstreuung.",
@@ -12096,7 +13011,8 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Das originale Stadtbild der Jahre vor dem großen Abschied 1803.",
           "noteEn": "Jena precisely as it stood around 1800—before the final departures of 1803."
         }
-      ]
+      ],
+      "featuredOnAll": false
     },
     {
       "id": "frankfurt-oder",
@@ -12891,7 +13807,8 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Weites Wasser des Großen Wannsees als Schlussbild der drei Tage.",
           "noteEn": "Broad horizon of Großer Wannsee echoing how Kleist outgrew his century."
         }
-      ]
+      ],
+      "featuredOnAll": false
     },
     {
       "id": "kassel",
@@ -13642,7 +14559,8 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Ruhiger Abschluss des Tages an der barocken Orangerie.",
           "noteEn": "Calm afternoon finale along the Orangerie promenade."
         }
-      ]
+      ],
+      "featuredOnAll": true
     },
     {
       "id": "baiersbronn",
@@ -14393,7 +15311,8 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Grüne Täler und Tannenwälder rund um Baiersbronn.",
           "noteEn": "Lush green valleys and pine forests surrounding Baiersbronn."
         }
-      ]
+      ],
+      "featuredOnAll": false
     },
     {
       "id": "neuhausen",
@@ -15144,7 +16063,8 @@ window.EXPEDITIONS_DATA = {
           "noteDe": "Abschlussort unseres Familienrundgangs.",
           "noteEn": "Final setting for our closing family game before heading home."
         }
-      ]
+      ],
+      "featuredOnAll": false
     }
   ],
   "faceComparison": {
@@ -15498,7 +16418,7 @@ window.EXPEDITIONS_DATA = {
   },
   "siteConfig": {
     "baseUrl": "https://dagrosimo.github.io/retreat",
-    "assetVersion": "45",
+    "assetVersion": "52",
     "formEndpoint": "",
     "hideClientBotToken": true,
     "analytics": {
@@ -15552,6 +16472,28 @@ window.EXPEDITIONS_DATA = {
       "futureNoteRu": "6 городов серии: Штутгарт, Тюбинген (3D), Веймар (3D), Йена (3D), Франкфурт-на-Одере (3D) и Берлин (литературный анонс).",
       "futureNoteUa": "6 міст серії: Штутгарт, Тюбінген (3D), Веймар (3D), Єна (3D), Франкфурт-на-Одері (3D) та Берлін (анонс).",
       "accentColorSoft": "rgba(122, 46, 58, 0.10)"
+    },
+    {
+      "id": "architects",
+      "symbol": "▲",
+      "accentColor": "#1D4D6B",
+      "accentColorSoft": "rgba(29, 77, 107, 0.10)",
+      "nameEn": "Architects & Sculptors",
+      "nameDe": "Architekten & Bildhauer",
+      "nameRu": "Архитекторы и скульпторы",
+      "nameUa": "Архітектори та скульптори",
+      "shortEn": "Architects",
+      "shortDe": "Architekten",
+      "shortRu": "Архитекторы",
+      "shortUa": "Архітектори",
+      "manifestoEn": "How the European city became a visible cosmos of thought—from classical porticos, proportion, and civic axes to marble sculpture and garden geometry.",
+      "manifestoDe": "Wie die europäische Stadt zum sichtbaren Kosmos des Geistes wurde — von Portikus, Proportion und Achse bis zu Bildhauerkunst und Gartengeometrie.",
+      "manifestoRu": "Как европейский город превращался в зримый космос мысли: от античного портика, пропорции и городской оси к скульптурной пластике и садово-парковой геометрии.",
+      "manifestoUa": "Як європейське місто перетворювалося на зримий космос думки: від античного портика, пропорції й міської осі до скульптурної пластики та садово-паркової геометрії.",
+      "futureNoteEn": "Opening the series: Berlin (AR01 · 3 days · 3D) — from Brandenburg Gate and Lustgarten to the Victory Column.",
+      "futureNoteDe": "Auftakt der Reihe: Berlin (AR01 · 3 Tage · 3D) — vom Brandenburger Tor über den Lustgarten bis zur Siegessäule.",
+      "futureNoteRu": "Открывает серию Берлин (AR01 · 3 дня · 3D) — от Бранденбургских ворот и Люстгартена до Колонны победы.",
+      "futureNoteUa": "Відкриває серію Берлін (AR01 · 3 дні · 3D) — від Бранденбурзьких воріт і Люстгартена до Колони перемоги."
     },
     {
       "id": "kids",
@@ -17710,6 +18652,198 @@ window.EXPEDITIONS_DATA = {
           "thesisUa": "Арнім і Брентано залишилися в епосі; Клейст же став голосом для театру й кіно майбутнього.",
           "thesisDe": "Während Arnim und Brentano in ihrer Epoche leuchten, wuchs Kleist weit über sie hinaus.",
           "thesisEn": "Arnim and Brentano stayed dear to their own period; Kleist outgrew his century onto modern stage and screen."
+        }
+      }
+    ]
+  },
+  "berlinArchitectsInteractive": {
+    "eyebrowRu": "САКРАЛЬНАЯ ОСЬ · 1788–1873",
+    "eyebrowUa": "САКРАЛЬНА ВІСЬ · 1788–1873",
+    "eyebrowDe": "SAKRALE ACHSE · 1788–1873",
+    "eyebrowEn": "SACRED AXIS · 1788–1873",
+    "titleRu": "От порога к небесной вертикали: 4 ступени архитектуры свободы",
+    "titleUa": "Від порога до небесної вертикалі: 4 щаблі архітектури свободи",
+    "titleDe": "Von der Schwelle zur Vertikale: 4 Stufen der Freiheit",
+    "titleEn": "From Threshold to Celestial Vertical: 4 Steps of Freedom",
+    "leadRu": "Переключайте четыре смысловых сопоставления берлинской оси: от Пропилей и квадриги у ворот — к храму Шинкеля, мраморной тишине Национальной галереи и золотой Виктории над Тиргартеном.",
+    "leadUa": "Перемикайте чотири зіставлення берлінської осі: від Пропілей і квадриги до храму Шинкеля, мармуру й золотої Вікторії.",
+    "leadDe": "Wechseln Sie zwischen vier zentralen Bildpaaren: von Tor und Quadriga über Schinkels Agora bis zu Marmor- und Gold-Viktoria.",
+    "leadEn": "Explore four visual pairings along Berlin’s sacred axis—from the Gate and Quadriga to Schinkel’s agora, marble stillness, and the gilded summit.",
+    "shifts": [
+      {
+        "id": "ba1",
+        "num": "01",
+        "year": "1788–1793",
+        "landmarkId": "ba-1",
+        "tabRu": "01 · Порог",
+        "tabUa": "01 · Поріг",
+        "tabDe": "01 · Schwelle",
+        "tabEn": "01 · Threshold",
+        "headlineRu": "Ступень 1: афинские Пропилеи Лангганса и квадрига свободы Шадова",
+        "headlineUa": "Щабель 1: афінські Пропілеї Лангганса і квадрига свободи Шадова",
+        "headlineDe": "Stufe 1: Langhans’ Propyläen und Schadows Quadriga",
+        "headlineEn": "Step 1: Langhans’s Propylaea and Schadow’s Quadriga",
+        "left": {
+          "image": "media/berlin-architects/ba-01-brandenburg-gate-cover.jpg",
+          "tagRu": "АРХИТЕКТУРА · 1788–1791",
+          "tagUa": "АРХІТЕКТУРА · 1788–1791",
+          "tagDe": "ARCHITEKTUR · 1788–1791",
+          "tagEn": "ARCHITECTURE · 1788–1791",
+          "titleRu": "Бранденбургские ворота: 12 дорических колонн",
+          "titleUa": "Бранденбурзькі ворота: 12 доричних колон",
+          "titleDe": "Brandenburger Tor: 12 dorische Säulen",
+          "titleEn": "Brandenburg Gate: 12 Doric Columns",
+          "thesisRu": "Строгая греческая пропорция выверяет шаг и отделяет поток повседневности от оси Унтер-ден-Лиден.",
+          "thesisUa": "Сувора грецька пропорція відокремлює буденність від осі Унтер-ден-Лінден.",
+          "thesisDe": "Strenge griechische Proportion trennt den Alltag vom Eintritt in Unter den Linden.",
+          "thesisEn": "Doric proportion sets a calm cadence, separating everyday bustle from the civic axis."
+        },
+        "right": {
+          "image": "media/berlin-architects/ba-02-quadriga-schadow.jpg",
+          "tagRu": "ПЛАСТИКА · 1793",
+          "tagUa": "ПЛАСТИКА · 1793",
+          "tagDe": "PLASTIK · 1793",
+          "tagEn": "SCULPTURE · 1793",
+          "titleRu": "Квадрига Виктории и павильоны Штрака",
+          "titleUa": "Квадрига Вікторії і павільйони Штрака",
+          "titleDe": "Quadriga der Viktoria & Stracks Flügel",
+          "titleEn": "Quadriga of Victory & Strack’s Wings",
+          "thesisRu": "Над порогом хаос обуздан волей — и триумф открывает пространство гармонического мира.",
+          "thesisUa": "Над порогом хаос приборкується волею заради гармонійного миру.",
+          "thesisDe": "Über dem Tor bändigt der Wille das Chaos zugunsten einer friedlichen Ordnung.",
+          "thesisEn": "Above the threshold, raw force is mastered by reason so peace may unfold."
+        }
+      },
+      {
+        "id": "ba2",
+        "num": "02",
+        "year": "1816–1836",
+        "landmarkId": "ba-3",
+        "tabRu": "02 · Агора",
+        "tabUa": "02 · Агора",
+        "tabDe": "02 · Agora",
+        "tabEn": "02 · Agora",
+        "headlineRu": "Ступень 2: храм искусства Шинкеля и честность кирпичной академии",
+        "headlineUa": "Щабель 2: храм мистецтва Шинкеля і чесність цегляної академії",
+        "headlineDe": "Stufe 2: Schinkels Kunsttempel & Bauakademie",
+        "headlineEn": "Step 2: Schinkel’s Temple of Art & Bauakademie",
+        "left": {
+          "image": "media/berlin-architects/ba-03-lustgarten-altes-museum.jpg",
+          "tagRu": "ЛЮСТГАРТЕН · 1823–1834",
+          "tagUa": "ЛЮСТГАРТЕН · 1823–1834",
+          "tagDe": "LUSTGARTEN · 1823–1834",
+          "tagEn": "LUSTGARTEN · 1823–1834",
+          "titleRu": "Старый музей, сад Ленне и Гранитная чаша",
+          "titleUa": "Старий музей, сад Ленне і Гранітна чаша",
+          "titleDe": "Altes Museum, Lenné & Granitschale",
+          "titleEn": "Altes Museum, Lenné & Granite Bowl",
+          "thesisRu": "Созерцание античной формы и живая геометрия площади уравновешивают власть, природу и камень.",
+          "thesisUa": "Споглядання античної форми та геометрія площі врівноважують владу й камінь.",
+          "thesisDe": "Antike Form und Gartengeometrie gleichen Macht, Natur und Stein aus.",
+          "thesisEn": "Classical order and living garden geometry balance power, nature, and stone."
+        },
+        "right": {
+          "image": "media/berlin-architects/ba-05-schlossbruecke-bauakademie.jpg",
+          "tagRu": "ШПРЕЕ · 1821–1836",
+          "tagUa": "ШПРЕЕ · 1821–1836",
+          "tagDe": "SPREE · 1821–1836",
+          "tagEn": "SPREE · 1821–1836",
+          "titleRu": "Дворцовый мост и Строительная академия",
+          "titleUa": "Палацовий міст і Будівельна академія",
+          "titleDe": "Schloßbrücke & Bauakademie",
+          "titleEn": "Schloßbrücke & Bauakademie",
+          "thesisRu": "Ясная конструкция моста и открытый красный кирпич академии — манифест созидающего логоса.",
+          "thesisUa": "Ясна конструкція мосту й червона цегла академії — маніфест творчого логосу.",
+          "thesisDe": "Klare Brückentektonik und unverputzter Backstein als Manifest konstruktiver Ehrlichkeit.",
+          "thesisEn": "Clean bridge tectonics and honest exposed brick as a manifesto of constructive reason."
+        }
+      },
+      {
+        "id": "ba3",
+        "num": "03",
+        "year": "1795–1851",
+        "landmarkId": "ba-5",
+        "tabRu": "03 · Мрамор и Мера",
+        "tabUa": "03 · Мармур і Міра",
+        "tabDe": "03 · Marmor & Maß",
+        "tabEn": "03 · Marble & Measure",
+        "headlineRu": "Ступень 3: борьба у порога, тишина мрамора и собор мыслителей Рауха",
+        "headlineUa": "Щабель 3: бій біля порога, тиша мармуру і собор мислителів Рауха",
+        "headlineDe": "Stufe 3: Schwellenkampf, Marmorstille & Rat der Geister",
+        "headlineEn": "Step 3: Threshold Combat, Marble Stillness & Council of Minds",
+        "left": {
+          "image": "media/berlin-architects/ba-09-schadow-prinzessinnengruppe.jpg",
+          "tagRu": "НАЦИОНАЛЬНАЯ ГАЛЕРЕЯ · 1797",
+          "tagUa": "НАЦІОНАЛЬНА ГАЛЕРЕЯ · 1797",
+          "tagDe": "NATIONALGALERIE · 1797",
+          "tagEn": "NATIONAL GALLERY · 1797",
+          "titleRu": "«Группа принцесс» Иоганна Готфрида Шадова",
+          "titleUa": "«Група принцес» І. Г. Шадова",
+          "titleDe": "Prinzessinnengruppe von Schadow",
+          "titleEn": "Schadow’s Princesses Group",
+          "thesisRu": "Живая близость и античное достоинство без придворной скованности внутри храма искусства.",
+          "thesisUa": "Жива близькість і антична гідність усередині храму мистецтва.",
+          "thesisDe": "Natürliche Nähe und antike Würde im stillen Kern des Museums.",
+          "thesisEn": "Tender human presence and classical clarity freed from courtly stiffness."
+        },
+        "right": {
+          "image": "media/berlin-architects/ba-11-friedrich-ii-denkmal.jpg",
+          "tagRu": "УНТЕР-ДЕН-ЛИНДЕН · 1851",
+          "tagUa": "УНТЕР-ДЕН-ЛІНДЕН · 1851",
+          "tagDe": "UNTER DEN LINDEN · 1851",
+          "tagEn": "UNTER DEN LINDEN · 1851",
+          "titleRu": "Памятник Фридриху II Великому (Раух)",
+          "titleUa": "Пам’ятник Фрідріху II Великому (Раух)",
+          "titleDe": "Reiterstandbild Friedrichs II. (Rauch)",
+          "titleEn": "Frederick II Monument (Rauch)",
+          "thesisRu": "Власть опирается на собор мыслителей, учёных и поэтов, ведущих к просвещённому миру.",
+          "thesisUa": "Влада спирається на собор мислителів, учених і поетів.",
+          "thesisDe": "Macht wird getragen von einem ganzen Rat der Dichter, Gelehrten und Künstler.",
+          "thesisEn": "The monarch rests upon a pantheon of scholars, poets, and artists."
+        }
+      },
+      {
+        "id": "ba4",
+        "num": "04",
+        "year": "1845–1873",
+        "landmarkId": "ba-7",
+        "tabRu": "04 · Вертикаль",
+        "tabUa": "04 · Вертикаль",
+        "tabDe": "04 · Vertikale",
+        "tabEn": "04 · Vertical",
+        "headlineRu": "Ступень 4: диалог двух Викторий — мрамор Рауха и золото Драке",
+        "headlineUa": "Щабель 4: діалог двох Вікторій — мармур Рауха і золото Драке",
+        "headlineDe": "Stufe 4: Zwei Viktorien — Rauchs Marmor und Drakes Gold",
+        "headlineEn": "Step 4: Two Victorias — Rauch’s Marble and Drake’s Gold",
+        "left": {
+          "image": "media/berlin-architects/ba-10-rauch-viktoria.jpg",
+          "tagRu": "КАМЕРНЫЙ МРАМОР · 1845",
+          "tagUa": "КАМЕРНИЙ МАРМУР · 1845",
+          "tagDe": "MARMOR · 1845",
+          "tagEn": "MARBLE · 1845",
+          "titleRu": "«Виктория, бросающая венок» (Раух)",
+          "titleUa": "«Вікторія, що кидає вінок» (Раух)",
+          "titleDe": "Kranzwerfende Viktoria (Rauch)",
+          "titleEn": "Wreath-Throwing Victoria (Rauch)",
+          "thesisRu": "В тишине зала рождается благородный идеал мирного увенчания внутреннего подвига.",
+          "thesisUa": "У тиші зали народжується ідеал мирного увінчання подвигу.",
+          "thesisDe": "Im stillen Saal entsteht das Ideal friedlicher Krönung des Geistes.",
+          "thesisEn": "Inside the gallery emerges the calm ideal of crowning inner nobility."
+        },
+        "right": {
+          "image": "media/berlin-architects/ba-12-siegessaeule-tiergarten.jpg",
+          "tagRu": "ТИРГАРТЕН · 1873",
+          "tagUa": "ТІРГАРТЕН · 1873",
+          "tagDe": "TIERGARTEN · 1873",
+          "tagEn": "TIERGARTEN · 1873",
+          "titleRu": "Колонна победы и Виктория (Штрак и Драке)",
+          "titleUa": "Колона перемоги і Вікторія (Штрак і Драке)",
+          "titleDe": "Siegessäule & Viktoria (Strack & Drake)",
+          "titleEn": "Victory Column & Victoria (Strack & Drake)",
+          "thesisRu": "Над зелёным космосом Тиргартена идеал возносится сияющей вертикалью над всем городом.",
+          "thesisUa": "Над зеленим космосом Тіргартена ідеал здіймається вертикаллю над містом.",
+          "thesisDe": "Über den Alleen des Tiergartens steigt das Ideal als leuchtende Vertikale auf.",
+          "thesisEn": "Above Tiergarten’s green geometry, the ideal rises as a golden vertical over the city."
         }
       }
     ]

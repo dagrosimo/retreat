@@ -1,6 +1,6 @@
 # Sergii Grygoryshyn — Philosophical & Cultural Expeditions in Germany & Vienna (2027)
 
-> Three curatorial series across Germany and Vienna led by PhD philosopher Sergii Grygoryshyn: multi-day expeditions on Artists & Photographers and Writers & Philosophers, plus 1-day Family & Kids storytelling walks (10:30–16:30). Available in English, German, Russian, and Ukrainian.
+> Four curatorial series across Germany and Vienna led by PhD philosopher Sergii Grygoryshyn: multi-day expeditions on Artists & Photographers, Writers & Philosophers, and Architects & Sculptors, plus 1-day Family & Kids storytelling walks (10:30–16:30). Available in English, German, Russian, and Ukrainian.
 
 - Author & Scholar: Sergii Grygoryshyn, PhD (https://grygoryshyn.com/publications)
 - Format: 3–5 days for adult expeditions (group of 6–12 guests) and 1-day family walks 10:30–16:30 with games and field notebooks; pre-registration without upfront payment
@@ -9,6 +9,7 @@
 ## Curatorial Lines (Series)
 - **Artists & Photographers** (Maler & Fotografen / Художники и фотографы): How the European eye transformed—from Romantic light mysticism and Biedermeier studios to the first silver daguerreotypes and modern rupture.
 - **Writers & Philosophers** (Dichter & Denker / Писатели и философы): Cities where literature and philosophy clashed with tyranny—from 18th-century Enlightenment and Romantic longing to Hegel’s dialectic and 1848.
+- **Architects & Sculptors** (Architekten & Bildhauer / Архитекторы и скульпторы): How the European city became a visible cosmos of thought—from classical porticos, proportion, and civic axes to marble sculpture and garden geometry.
 - **Family & Kids** (Familien & Kinder / Детские и семейные): Calm, story-led one-day museum & park journeys (10:30–16:30, ages 6–13 with parents) through the real German worlds of the Brothers Grimm, Wilhelm Hauff, and E. T. A. Hoffmann.
 
 ## 2027 Expedition Cities & Direct Pages
@@ -63,7 +64,7 @@
 
 ### A07 Vienna (Вена / Wien) — Waitlist · Dates on Request (5 days)
 - Track: Artists & Photographers
-- Theme: Hypnosis & Order — Secrets of Viennese Biedermeier / Гипноз и порядок — тайны венского бидермайера
+- Theme: Vienna: Hypnosis & Order — Secrets of Biedermeier / Вена: Гипноз и порядок — тайны бидермайера
 - Summary: Metternich’s Vienna between imperial portraiture, hidden domestic revolt, biopolitics of warmth, and Waldmüller’s plein-air light.
 - URLs: [EN](https://dagrosimo.github.io/retreat/en/vienna/) · [DE](https://dagrosimo.github.io/retreat/de/vienna/) · [RU](https://dagrosimo.github.io/retreat/ru/vienna/) · [UK](https://dagrosimo.github.io/retreat/uk/vienna/)
 - Key Landmarks & Museums: Upper Belvedere · Biedermeier Core; Hofburg · Imperial Audience Halls; Albertina & Academy of Fine Arts; Kunsthistorisches Museum · Imperial Vault; Peterskirche & St. Stephen’s · Alt’s Panorama; Prater & Stadtpark · Waldmüller’s Sunlight
@@ -81,6 +82,13 @@
 - Summary: Humboldt University, Fichte and mature Hegel’s lecture halls, Hoffmann’s uncanny Berlin, Kleist, and Rahel Varnhagen’s salons
 - URLs: [EN](https://dagrosimo.github.io/retreat/en/berlin-writers/) · [DE](https://dagrosimo.github.io/retreat/de/berlin-writers/) · [RU](https://dagrosimo.github.io/retreat/ru/berlin-writers/) · [UK](https://dagrosimo.github.io/retreat/uk/berlin-writers/)
 
+### AR01 Berlin (Берлин / Berlin) — Dates forming · 3 days (Fri–Sun)
+- Track: Architects & Sculptors
+- Theme: Berlin: From Threshold to Celestial Vertical — Sacred Geography of Old Berlin / Берлин: От порога к небесной вертикали — сакральная география старого Берлина
+- Summary: A three-day expedition along the civic axis of Langhans, Schinkel, Schadow, Rauch, Lenné, and Strack—from the Brandenburg Gate and Lustgarten to the Victory Column in Tiergarten.
+- URLs: [EN](https://dagrosimo.github.io/retreat/en/berlin-architects/) · [DE](https://dagrosimo.github.io/retreat/de/berlin-architects/) · [RU](https://dagrosimo.github.io/retreat/ru/berlin-architects/) · [UK](https://dagrosimo.github.io/retreat/uk/berlin-architects/)
+- Key Landmarks & Museums: Brandenburg Gate & Pariser Platz; Lustgarten & Granite Bowl; Altes Museum & Rotunda; Schloßbrücke, Bauakademie & Neue Wache; Alte Nationalgalerie & Colonnade Court; Equestrian Statue of Frederick II & Royal Opera; Victory Column & Tiergarten
+
 ### W04 Weimar (Веймар / Weimar) — Dates Forming · 3 Days (Fri–Sun)
 - Track: Writers & Philosophers
 - Theme: Rivalry for Greatness Between Schiller and Goethe / Соперничество за величие между Шиллером и Гёте
@@ -90,7 +98,7 @@
 
 ### W05 Jena (Йена / Jena) — Dates Forming · 3 Days (Fri–Sun)
 - Track: Writers & Philosophers
-- Theme: Young Geniuses: When Thought Refused to Obey / Молодые гении — когда мысль отказалась быть послушной
+- Theme: Jena: Young Geniuses — When Thought Refused to Obey / Молодые гении — когда мысль отказалась быть послушной
 - Summary: The Jena Circle (1796–1803): Fichte, the Schlegel brothers, Caroline, Dorothea, Novalis, Tieck, Wackenroder & Schelling — from rebellious convergence on Leutragasse to fracture and departure.
 - URLs: [EN](https://dagrosimo.github.io/retreat/en/jena/) · [DE](https://dagrosimo.github.io/retreat/de/jena/) · [RU](https://dagrosimo.github.io/retreat/ru/jena/) · [UK](https://dagrosimo.github.io/retreat/uk/jena/)
 - Key Landmarks & Museums: Romantikerhaus (Leutragasse); Old University (Collegium Jenense); Marktplatz & Historic Town Hall; Frommann House & Garden; Schiller’s Garden House on the Leutra; Fürstengraben Promenade & 1803 Departure

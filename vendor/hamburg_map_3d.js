@@ -115,6 +115,13 @@
     bearing: -14
   };
 
+  const BERLIN_ARCHITECTS_VIEW = {
+    center: [13.379, 52.5175],
+    zoom: 13.6,
+    pitch: 50,
+    bearing: -12
+  };
+
   const FRANKFURT_VIEW = {
     center: [8.6815, 50.1082],
     zoom: 14.3,
@@ -222,6 +229,12 @@
     [13.432, 52.532]
   ];
 
+  // Bounds covering Tiergarten / Großer Stern, Brandenburg Gate, Unter den Linden & Museum Island
+  const BERLIN_ARCHITECTS_BOUNDS = [
+    [13.335, 52.502],
+    [13.422, 52.532]
+  ];
+
   // Tight invisible walls covering Frankfurt Altstadt, Rothschild-Palais, Judengasse & Städel Museumsufer
   const FRANKFURT_BOUNDS = [
     [8.652, 50.094],
@@ -321,6 +334,15 @@
       bounds: BERLIN_BOUNDS,
       accent: '#2C4A52',
       zoneLayers: ['berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label']
+    },
+    'berlin-architects': {
+      view: BERLIN_ARCHITECTS_VIEW,
+      homeZoom: 13.3,
+      mobileZoom: 12.9,
+      minZoom: 12.2,
+      bounds: BERLIN_ARCHITECTS_BOUNDS,
+      accent: '#1D4D6B',
+      zoneLayers: ['berlin-architects-zone-fill', 'berlin-architects-zone-outline', 'berlin-architects-zone-label']
     },
     frankfurt: {
       view: FRANKFURT_VIEW,
@@ -432,12 +454,25 @@
     }
   };
 
+  const TRACK_META = {
+    artists: { sym: '●', col: '#C23B1A', cls: 'is-track-artists' },
+    writers: { sym: '◆', col: '#7A2E3A', cls: 'is-track-writers' },
+    architects: { sym: '▲', col: '#1D4D6B', cls: 'is-track-architects' },
+    kids: { sym: '✦', col: '#2E5A44', cls: 'is-track-kids' }
+  };
+
+  function fmtIssue(issueNo) {
+    const s = String(issueNo || '').trim();
+    return /^\d+$/.test(s) ? `№${s}` : s;
+  }
+
   const CITY_COORDS = {
     stuttgart: [9.1829, 48.7758],
     tuebingen: [9.0576, 48.5216],
     hamburg: [9.9937, 53.5511],
     dresden: [13.7373, 51.0504],
     berlin: [13.405, 52.52],
+    'berlin-architects': [13.405, 52.52],
     'berlin-writers': [13.405, 52.52],
     frankfurt: [8.6821, 50.1109],
     'frankfurt-oder': [14.5506, 52.3471],
@@ -457,6 +492,7 @@
     hamburg: 'hamburg',
     dresden: 'sachsen',
     berlin: 'berlin',
+    'berlin-architects': 'berlin',
     'berlin-writers': 'berlin',
     frankfurt: 'hessen',
     'frankfurt-oder': 'brandenburg',
@@ -602,6 +638,48 @@
       ua: 'Parochialstraße · Гертнер',
       de: 'Parochialstraße · Gaertner',
       en: 'Parochialstraße · Gaertner'
+    },
+    'ba-1': {
+      ru: 'Бранденбургские ворота',
+      ua: 'Бранденбурзькі ворота',
+      de: 'Brandenburger Tor',
+      en: 'Brandenburg Gate'
+    },
+    'ba-2': {
+      ru: 'Люстгартен · Чаша',
+      ua: 'Люстгартен · Чаша',
+      de: 'Lustgarten · Granitschale',
+      en: 'Lustgarten · Granite Bowl'
+    },
+    'ba-3': {
+      ru: 'Старый музей · Ротонда',
+      ua: 'Старий музей · Ротонда',
+      de: 'Altes Museum · Rotunde',
+      en: 'Altes Museum · Rotunda'
+    },
+    'ba-4': {
+      ru: 'Мост · Академия · Новая вахта',
+      ua: 'Міст · Академія · Нова вахта',
+      de: 'Schloßbrücke · Neue Wache',
+      en: 'Schloßbrücke · Neue Wache'
+    },
+    'ba-5': {
+      ru: 'Старая нац. галерея',
+      ua: 'Стара нац. галерея',
+      de: 'Alte Nationalgalerie',
+      en: 'Alte Nationalgalerie'
+    },
+    'ba-6': {
+      ru: 'Фридрих II · Опера',
+      ua: 'Фрідріх II · Опера',
+      de: 'Friedrich II. · Oper',
+      en: 'Frederick II · Opera'
+    },
+    'ba-7': {
+      ru: 'Тиргартен · Колонна победы',
+      ua: 'Тіргартен · Колона перемоги',
+      de: 'Tiergarten · Siegessäule',
+      en: 'Tiergarten · Victory Column'
     },
     'fr-1': {
       ru: 'Майнуфер · Eiserner Steg',
@@ -897,6 +975,29 @@
             [13.4138, 52.5154],
             [13.3915, 52.5146],
             [13.3915, 52.5225]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Historical Berlin Sacred Axis: Tiergarten / Großer Stern -> Brandenburg Gate -> Unter den Linden -> Lustgarten
+  const BERLIN_ARCHITECTS_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'BRANDENBURGER TOR · LUSTGARTEN · TIERGARTEN' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [13.3460, 52.5192],
+            [13.3775, 52.5194],
+            [13.4035, 52.5224],
+            [13.4050, 52.5148],
+            [13.3765, 52.5138],
+            [13.3465, 52.5105],
+            [13.3460, 52.5192]
           ]]
         }
       }
@@ -1651,6 +1752,18 @@
       return full.split('(')[0].trim();
     }
 
+    resolveCityForState(stateKey) {
+      if (!stateKey) return null;
+      const allCities = this.getCitiesData();
+      const f = this.trackFilter || 'all';
+      if (f !== 'all') {
+        const scoped = allCities.find((c) => c.trackId === f && CITY_TO_STATE[c.id] === stateKey);
+        if (scoped) return scoped.id;
+      }
+      const fallback = allCities.find((c) => CITY_TO_STATE[c.id] === stateKey);
+      return fallback ? fallback.id : null;
+    }
+
     initMap() {
       if (!window.maplibregl) return;
       ensureLocalProtocol();
@@ -1735,19 +1848,15 @@
             const isBY = normName.includes('bayern') || normName.includes('bavaria');
             const isTH = normName.includes('thür') || normName.includes('thuer') || normName.includes('thur');
             const isNRW = normName.includes('nordrhein') || normName.includes('westfalen') || normName.includes('westphalia');
+            const isBB = normName.includes('brandenburg');
+            const stateKey = isBW ? 'baden' : isHH ? 'hamburg' : isSN ? 'sachsen' : isBLN ? 'berlin' : isHE ? 'hessen' : isBY ? 'bayern' : isTH ? 'thueringen' : isNRW ? 'nrw' : isBB ? 'brandenburg' : '';
             f.properties._isHamburg = isHH;
             f.properties._isBaden = isBW;
             f.properties._isBerlin = isBLN;
-            f.properties._cityId = isBW ? 'stuttgart' : isHH ? 'hamburg' : isSN ? 'dresden' : isBLN ? 'berlin' : isHE ? 'frankfurt' : isBY ? 'munich' : isTH ? 'weimar' : isNRW ? 'dusseldorf' : '';
+            f.properties._stateKey = stateKey;
+            f.properties._cityId = isBW ? 'stuttgart' : isHH ? 'hamburg' : isSN ? 'dresden' : isBLN ? 'berlin' : isHE ? 'frankfurt' : isBY ? 'munich' : isTH ? 'weimar' : isNRW ? 'dusseldorf' : isBB ? 'frankfurt-oder' : '';
             f.properties._baseColor = isBW ? '#D9C2C6' : isHH ? '#C23B1A' : isBLN ? '#C5D1D4' : palette[idx % palette.length];
-            if (isBW) this.stateFeatureIds.baden = f.id;
-            else if (isHH) this.stateFeatureIds.hamburg = f.id;
-            else if (isSN) this.stateFeatureIds.sachsen = f.id;
-            else if (isBLN) this.stateFeatureIds.berlin = f.id;
-            else if (isHE) this.stateFeatureIds.hessen = f.id;
-            else if (isBY) this.stateFeatureIds.bayern = f.id;
-            else if (isTH) this.stateFeatureIds.thueringen = f.id;
-            else if (isNRW) this.stateFeatureIds.nrw = f.id;
+            if (stateKey) this.stateFeatureIds[stateKey] = f.id;
           });
 
           map.addSource('bundeslaender', { type: 'geojson', data: geo });
@@ -1798,7 +1907,8 @@
             }
             this.hoveredStateId = fid;
             map.setFeatureState({ source: 'bundeslaender', id: fid }, { hover: true });
-            const cid = (feat.properties && feat.properties._cityId) || null;
+            const stateKey = feat.properties && feat.properties._stateKey;
+            const cid = this.resolveCityForState(stateKey) || (feat.properties && feat.properties._cityId) || null;
             map.getCanvas().style.cursor = cid ? 'pointer' : '';
             if (cid !== this.hoveredCityId) {
               this.hoveredCityId = cid;
@@ -1820,10 +1930,11 @@
             }
           });
 
-          // Calm click: highlight/select city in overview atlas (never ambush user with sudden 3D zoom)
+          // Calm click: highlight/select city in overview atlas (respect active track filter)
           map.on('click', 'bundeslaender-fill', (e) => {
             if (this.mode !== 'country' || !e.features || !e.features.length) return;
-            const cid = e.features[0].properties && e.features[0].properties._cityId;
+            const stateKey = e.features[0].properties && e.features[0].properties._stateKey;
+            const cid = this.resolveCityForState(stateKey) || (e.features[0].properties && e.features[0].properties._cityId);
             if (cid) {
               this.onSelectCityFromCountry(cid, false);
             }
@@ -1929,7 +2040,47 @@
           CITY_COORDS['berlin-writers'],
           CITY_COORDS['frankfurt-oder']
         ].filter(Boolean);
+        const archCoords = citiesList.filter((c) => c.trackId === 'architects' && CITY_COORDS[c.id]).map((c) => CITY_COORDS[c.id]);
         const kidsCoords = citiesList.filter((c) => c.trackId === 'kids' && CITY_COORDS[c.id]).map((c) => CITY_COORDS[c.id]);
+
+        map.addSource('country-route-architects', {
+          type: 'geojson',
+          data: {
+            type: 'FeatureCollection',
+            features: [
+              ...(archCoords.length >= 2 ? [{ type: 'Feature', geometry: { type: 'LineString', coordinates: archCoords } }] : []),
+              ...archCoords.map((pt) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: pt } }))
+            ]
+          }
+        });
+        map.addLayer({
+          id: 'country-route-architects-line',
+          type: 'line',
+          source: 'country-route-architects',
+          maxzoom: 9.0,
+          filter: ['==', '$type', 'LineString'],
+          paint: {
+            'line-color': '#1D4D6B',
+            'line-width': 2.3,
+            'line-dasharray': [5, 3],
+            'line-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.78, 8.8, 0]
+          }
+        });
+        map.addLayer({
+          id: 'country-route-architects-halo',
+          type: 'circle',
+          source: 'country-route-architects',
+          maxzoom: 9.0,
+          filter: ['==', '$type', 'Point'],
+          paint: {
+            'circle-radius': 20,
+            'circle-color': '#1D4D6B',
+            'circle-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.16, 8.8, 0],
+            'circle-stroke-color': '#1D4D6B',
+            'circle-stroke-width': 1.4,
+            'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 7.0, 0.62, 8.8, 0]
+          }
+        });
 
         map.addSource('country-route-artists', {
           type: 'geojson',
@@ -2015,7 +2166,7 @@
             type: 'Feature',
             properties: {
               groupKey: gk,
-              color: c.trackId === 'kids' ? '#2E5A44' : (c.trackId === 'writers' ? '#7A2E3A' : '#C23B1A')
+              color: (TRACK_META[c.trackId] && TRACK_META[c.trackId].col) || '#C23B1A'
             },
             geometry: { type: 'Point', coordinates: CITY_COORDS[c.id] }
           });
@@ -2043,6 +2194,7 @@
       const wantHamburg = !locked || locked === 'hamburg';
       const wantStuttgart = !locked || locked === 'stuttgart';
       const wantBerlin = !locked || locked === 'berlin';
+      const wantBerlinArchitects = !locked || locked === 'berlin-architects';
       const wantFrankfurt = !locked || locked === 'frankfurt';
       const wantDusseldorf = !locked || locked === 'dusseldorf';
       const wantVienna = !locked || locked === 'vienna';
@@ -2134,6 +2286,33 @@
           maxzoom: 15.8,
           layout: { 'text-field': 'MUSEUMSINSEL · SCHINKEL-ACHSE', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
           paint: { 'text-color': '#213B42', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
+      if (wantBerlinArchitects) {
+        map.addSource('berlin-architects-axis', { type: 'geojson', data: BERLIN_ARCHITECTS_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'berlin-architects-zone-fill',
+          type: 'fill',
+          source: 'berlin-architects-axis',
+          minzoom: 11.0,
+          paint: { 'fill-color': '#1D4D6B', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.0, 0, 12.4, 0.13] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'berlin-architects-zone-outline',
+          type: 'line',
+          source: 'berlin-architects-axis',
+          minzoom: 11.0,
+          paint: { 'line-color': '#1D4D6B', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.0, 0, 12.4, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'berlin-architects-zone-label',
+          type: 'symbol',
+          source: 'berlin-architects-axis',
+          minzoom: 12.2,
+          maxzoom: 15.8,
+          layout: { 'text-field': 'TOR · LUSTGARTEN · TIERGARTEN', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#153950', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
         });
       }
 
@@ -2470,6 +2649,7 @@
       const hhLandmarks = wantHamburg ? getLm('hamburg') : [];
       const stLandmarks = wantStuttgart ? getLm('stuttgart') : [];
       const blnLandmarks = wantBerlin ? getLm('berlin') : [];
+      const baLandmarks = wantBerlinArchitects ? getLm('berlin-architects') : [];
       const frLandmarks = wantFrankfurt ? getLm('frankfurt') : [];
       const dusLandmarks = wantDusseldorf ? getLm('dusseldorf') : [];
       const vieLandmarks = wantVienna ? getLm('vienna') : [];
@@ -2549,6 +2729,24 @@
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: { 'line-color': '#2C4A52', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
         }, beforeBuildings);
+      }
+
+      if (wantBerlinArchitects) {
+        const baCoreCoords = baLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        if (baCoreCoords.length >= 2) {
+          map.addSource('berlin-architects-route', {
+            type: 'geojson',
+            data: { type: 'Feature', geometry: { type: 'LineString', coordinates: baCoreCoords } }
+          });
+          map.addLayer({
+            id: 'berlin-architects-route-core',
+            type: 'line',
+            source: 'berlin-architects-route',
+            minzoom: 11.0,
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: { 'line-color': '#1D4D6B', 'line-width': 2.5, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.0, 0, 12.4, 0.84] }
+          }, beforeBuildings);
+        }
       }
 
       if (wantFrankfurt) {
@@ -2809,6 +3007,7 @@
         ...stLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#7A2E3A' })),
         ...hhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#C23B1A' })),
         ...blnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2C4A52' })),
+        ...baLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#1D4D6B' })),
         ...frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
         ...dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3C5A4B' })),
         ...vieLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
@@ -2960,6 +3159,7 @@
         stuttgart: { anchor: 'bottom', offset: [0, -8] },
         tuebingen: { anchor: 'top', offset: [0, 10] },
         'berlin-writers': { anchor: 'bottom-right', offset: [14, -2] },
+        'berlin-architects': { anchor: 'bottom-right', offset: [14, -2] },
         berlin: { anchor: 'bottom-right', offset: [14, -2] },
         'frankfurt-oder': { anchor: 'top-right', offset: [28, 10] }
       };
@@ -2979,13 +3179,9 @@
 
         const hasMulti = groupCities.length > 1;
         const has3D = !hasMulti && Boolean(CITY_3D_PRESETS[activeInGroup.id]);
-        const trackSym = activeInGroup.trackId === 'writers' ? '◆' : activeInGroup.trackId === 'kids' ? '✦' : '●';
-        const trackCls =
-          activeInGroup.trackId === 'writers'
-            ? 'is-track-writers'
-            : activeInGroup.trackId === 'kids'
-            ? 'is-track-kids'
-            : 'is-track-artists';
+        const tMeta = TRACK_META[activeInGroup.trackId] || TRACK_META.artists;
+        const trackSym = tMeta.sym;
+        const trackCls = tMeta.cls;
 
         const root = document.createElement('div');
         root.className = 'map-marker-root';
@@ -2996,13 +3192,14 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         const isGroupSelected = groupCities.some((c) => c.id === this.activeCityId);
+        const multiBadge = hasMulti ? `<span class="country-pin-multi">×${groupCities.length}</span>` : '';
 
         if (isCompactAll) {
           const dotsHtml = groupCities
             .map((gc) => gc.trackId)
             .filter((t, i, arr) => arr.indexOf(t) === i)
             .map((t) => {
-              const col = t === 'kids' ? '#2E5A44' : t === 'writers' ? '#7A2E3A' : '#C23B1A';
+              const col = (TRACK_META[t] && TRACK_META[t].col) || '#C23B1A';
               return `<i class="compact-pin-dot" style="background:${col}"></i>`;
             })
             .join('');
@@ -3010,14 +3207,14 @@
           btn.innerHTML = `
             <span class="compact-pin-dots">${dotsHtml}</span>
             <span>${displayName}</span>
-            ${hasMulti ? '<span class="country-pin-multi">×2</span>' : ''}
+            ${multiBadge}
           `;
         } else {
           btn.className = `country-city-pin ${trackCls} ${has3D ? 'is-hamburg-hero' : ''} ${isGroupSelected ? 'is-selected' : ''}`;
           btn.innerHTML = `
-            <span class="map3d-pin__num">${trackSym} №${activeInGroup.issueNo}</span>
+            <span class="map3d-pin__num">${trackSym} ${fmtIssue(activeInGroup.issueNo)}</span>
             <span>${displayName}</span>
-            ${hasMulti ? '<span class="country-pin-multi">×2</span>' : (has3D ? '<span class="country-pin-cta">3D →</span>' : '')}
+            ${hasMulti ? multiBadge : (has3D ? '<span class="country-pin-cta">3D →</span>' : '')}
           `;
         }
 
@@ -3123,6 +3320,7 @@
       if (this.map && this.mapReady) {
         const showArtists = f === 'all' || f === 'artists';
         const showWriters = f === 'all' || f === 'writers';
+        const showArchitects = f === 'all' || f === 'architects';
         const showKids = f === 'all' || f === 'kids';
         if (this.map.getLayer('country-route-artists-line')) {
           this.map.setLayoutProperty('country-route-artists-line', 'visibility', showArtists ? 'visible' : 'none');
@@ -3130,6 +3328,11 @@
         ['country-route-writers-line', 'country-route-writers-halo'].forEach((lid) => {
           if (this.map.getLayer(lid)) {
             this.map.setLayoutProperty(lid, 'visibility', showWriters ? 'visible' : 'none');
+          }
+        });
+        ['country-route-architects-line', 'country-route-architects-halo'].forEach((lid) => {
+          if (this.map.getLayer(lid)) {
+            this.map.setLayoutProperty(lid, 'visibility', showArchitects ? 'visible' : 'none');
           }
         });
         if (this.map.getLayer('country-route-kids-line')) {
@@ -3257,6 +3460,7 @@
         'stuttgart-zone-fill', 'stuttgart-zone-outline', 'stuttgart-zone-label',
         'tuebingen-zone-fill', 'tuebingen-zone-outline', 'tuebingen-zone-label',
         'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label',
+        'berlin-architects-zone-fill', 'berlin-architects-zone-outline', 'berlin-architects-zone-label',
         'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label',
         'dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label',
         'vienna-zone-fill', 'vienna-zone-outline', 'vienna-zone-label',

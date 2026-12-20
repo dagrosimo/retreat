@@ -70,7 +70,7 @@ textarea {
   color: inherit;
 }
 
-[hidden] {
+[hidden]:not([hidden="until-found"]) {
   display: none !important;
 }
 
@@ -80,6 +80,7 @@ section[id],
 #city-map,
 #city-trial,
 #berlin-veil,
+#berlin-architects-trial,
 #frankfurt-trial,
 #jena-trial,
 #weimar-trial,
@@ -3248,6 +3249,7 @@ section[id],
   #city-map,
   #city-trial,
   #berlin-veil,
+  #berlin-architects-trial,
   #frankfurt-trial,
   #jena-trial,
   #weimar-trial,
@@ -3852,8 +3854,55 @@ section[id],
   margin-top: 18px;
 }
 
-.routes-tier[hidden] {
+.routes-tier[hidden]:not([hidden="until-found"]) {
   display: none !important;
+}
+
+.routes-extra-inner {
+  margin-top: 14px;
+}
+
+.routes-grid--extra[hidden] {
+  display: none !important;
+}
+
+.routes-expand-wrap {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.routes-expand-wrap[hidden] {
+  display: none !important;
+}
+
+.routes-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--ink);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.routes-expand-btn:hover,
+.routes-expand-btn:focus-visible,
+.routes-expand-btn.is-expanded {
+  background: var(--ink);
+  color: var(--bg-paper);
+  outline: none;
+}
+
+.routes-expand-btn:focus-visible {
+  outline: 2px solid var(--city-accent);
+  outline-offset: 2px;
 }
 
 .routes-tier--upcoming {
@@ -3914,7 +3963,7 @@ section[id],
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.route-card[hidden] {
+.route-card[hidden]:not([hidden="until-found"]) {
   display: none !important;
 }
 
@@ -4225,6 +4274,22 @@ section[id],
 
 .country-city-pin.is-track-writers.is-hamburg-hero .map3d-pin__num,
 .country-city-pin.is-track-writers.is-selected .map3d-pin__num {
+  background: #141311;
+}
+
+/* Architects & Sculptors Series Pin Palette (Prussian Slate) */
+.country-city-pin.is-track-architects.is-hamburg-hero,
+.country-city-pin.is-track-architects.is-selected {
+  background: #1D4D6B;
+}
+
+.country-city-pin.is-track-architects .map3d-pin__num {
+  background: #1D4D6B;
+  border-radius: 2px;
+}
+
+.country-city-pin.is-track-architects.is-hamburg-hero .map3d-pin__num,
+.country-city-pin.is-track-architects.is-selected .map3d-pin__num {
   background: #141311;
 }
 
@@ -6505,6 +6570,8 @@ main img[src*="fo-03-kleist-friedel-1801.jpg"] { object-position: 50% 14%; }
 main img[src*="fo-04-arnim-portrait.jpg"] { object-position: 50% 14%; }
 main img[src*="fo-05-brentano-portrait.jpg"] { object-position: 50% 14%; }
 main img[src*="fo-07-abendblaetter-1810.jpg"] { object-fit: contain; object-position: 50% 50%; background: #faf8f4; }
+main img[src*="ba-09-schadow-prinzessinnengruppe.jpg"] { object-position: 50% 62%; }
+main img[src*="ba-10-rauch-viktoria.jpg"] { object-position: 50% 18%; }
 
 /* ------------------------------------------------------------------------
    All-Mode Calendar Scope Pills & Multi-Route Inspector Switcher
@@ -6862,4 +6929,56 @@ main img[src*="fo-07-abendblaetter-1810.jpg"] { object-fit: contain; object-posi
   .routes-grid--active.is-two {
     grid-template-columns: 1fr;
   }
+
+  .routes-expand-btn {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 10px;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   Multi-Series City Siblings Cross-Link Strip (e.g. Berlin: A03 / AR01 / W03)
+   ------------------------------------------------------------------------ */
+.city-siblings-section {
+  padding: 18px 0 0;
+}
+
+.city-siblings-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+}
+
+.city-siblings-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.city-sibling-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border: 1px solid var(--pill-accent, var(--line-strong));
+  background: var(--bg-paper);
+  color: var(--pill-accent, var(--ink));
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.city-sibling-chip:hover,
+.city-sibling-chip.is-current {
+  background: var(--pill-accent, var(--ink));
+  color: #FAF6EC;
 }

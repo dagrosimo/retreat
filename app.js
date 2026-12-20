@@ -24,7 +24,8 @@
     lang: PAGE_LANG,
     activeCityId: INITIAL_CITY,
     active3DCityId: DATA.cities.some((c) => c.id === INITIAL_CITY && c.has3DMap) ? INITIAL_CITY : 'hamburg',
-    activeTrack: BODY.dataset.track || 'all', // 'all' | 'artists' | 'writers' | 'kids'
+    activeTrack: BODY.dataset.track || 'all', // 'all' | 'artists' | 'writers' | 'architects' | 'kids'
+    routesExpanded: false,
     allCalScope: 'dated', // 'dated' | 'undated' when activeTrack === 'all'
     mapView: PAGE_TYPE === 'home' ? 'country' : 'city',
     activeLandmarkId: null,
@@ -65,6 +66,8 @@
     weimarShiftId: 'w1',
     // Frankfurt (Oder) 4 Kleist Phases (1799-1811)
     frankfurtOderShiftId: 'fo1',
+    // Berlin Architects 4 Sacred Axis Phases (1788-1873)
+    berlinArchitectsShiftId: 'ba1',
     // City Hero mobile reel
     reelIndex: 0,
     reelTimer: null,
@@ -159,6 +162,9 @@
   }
 
   function getCityShortMonth(cityId) {
+    const city = DATA.cities.find((c) => c.id === cityId);
+    const cm = city && loc(city, 'calMonth');
+    if (cm) return cm;
     const months = {
       stuttgart: { en: 'Jan', de: 'Jan', ru: 'Янв', ua: 'Січ' },
       hamburg: { en: 'Feb', de: 'Feb', ru: 'Фев', ua: 'Лют' },
@@ -357,6 +363,8 @@
         ? { ru: 'Замок и музей', ua: 'Замок і музей', de: 'Schloss & Museum', en: 'Castle & Museum' }
         : cid === 'berlin'
         ? { ru: 'Ось Шинкеля', ua: 'Вісь Шинкеля', de: 'Schinkel-Achse', en: 'Schinkel Axis' }
+        : cid === 'berlin-architects'
+        ? { ru: 'Сакральная ось', ua: 'Сакральна вісь', de: 'Sakrale Achse', en: 'Sacred Axis' }
         : cid === 'frankfurt'
         ? { ru: 'Ось 1848 · Штедель', ua: 'Вісь 1848 · Штедель', de: 'Altstadt & Städel 1848', en: '1848 & Städel Axis' }
         : cid === 'dusseldorf'
@@ -379,19 +387,25 @@
 
     const la = document.getElementById('legend-active');
     const lf = document.getElementById('legend-forming');
+    const larchWrap = document.getElementById('legend-architects-wrap');
+    const larch = document.getElementById('legend-architects');
     const lkWrap = document.getElementById('legend-kids-wrap');
     const lk = document.getElementById('legend-kids');
     const lw = document.getElementById('legend-wait');
     if (state.mapView === 'country' && PAGE_TYPE === 'home') {
       const tA = getTrack('artists');
       const tW = getTrack('writers');
+      const tArch = getTrack('architects');
       const tK = getTrack('kids');
+      if (larchWrap) larchWrap.hidden = false;
       if (lkWrap) lkWrap.hidden = false;
       if (la) la.textContent = loc(tA, 'short') || loc(tA, 'name');
       if (lf) lf.textContent = loc(tW, 'short') || loc(tW, 'name');
+      if (larch) larch.textContent = loc(tArch, 'short') || loc(tArch, 'name');
       if (lk) lk.textContent = loc(tK, 'short') || loc(tK, 'name');
       if (lw) lw.textContent = DATA.i18n[state.lang].hub.legend[2];
     } else {
+      if (larchWrap) larchWrap.hidden = true;
       if (lkWrap) lkWrap.hidden = true;
       const legendLabels =
         cid === 'stuttgart'
@@ -435,6 +449,13 @@
               ua: ['Точки Берліна (01–07)', 'Музейний острів і Вісь Шинкеля', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen Berlin (01–07)', 'Museumsinsel & Schinkel-Achse', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Berlin Stops (01–07)', 'Museum Island & Schinkel Axis', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'berlin-architects'
+          ? {
+              ru: ['Точки Берлина (01–07)', 'Ворота · Люстгартен · Тиргартен', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Берліна (01–07)', 'Ворота · Люстгартен · Тіргартен', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Berlin (01–07)', 'Tor · Lustgarten · Tiergarten', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Berlin Stops (01–07)', 'Gate · Lustgarten · Tiergarten', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : cid === 'frankfurt'
           ? {
@@ -736,6 +757,142 @@
     }
   }
 
+  let allActiveRouteCards = [];
+
+  function initRoutesCatalogueOrder() {
+    const routesSection = document.getElementById('routes');
+    if (!routesSection) return;
+    const featured = Array.from(routesSection.querySelectorAll('#routes-grid-active .route-card[data-city-tier="active"]'));
+    const extra = Array.from(routesSection.querySelectorAll('#routes-grid-extra .route-card[data-city-tier="active"]'));
+    allActiveRouteCards = [...featured, ...extra];
+
+    const extraWrap = document.getElementById('routes-extra-wrap');
+    if (extraWrap) {
+      extraWrap.addEventListener('beforematch', () => {
+        if (state.activeTrack === 'all' && !state.routesExpanded) {
+          state.routesExpanded = true;
+          syncRoutesCatalogue();
+        }
+      });
+    }
+  }
+
+  function syncRoutesCatalogue() {
+    const routesSection = document.getElementById('routes');
+    if (!routesSection) return;
+    if (!allActiveRouteCards.length) initRoutesCatalogueOrder();
+
+    const v3 = DATA.i18n[state.lang].v3 || {};
+    const activeGrid = document.getElementById('routes-grid-active');
+    const extraGrid = document.getElementById('routes-grid-extra');
+    const extraWrap = document.getElementById('routes-extra-wrap');
+    const expandWrap = document.getElementById('routes-expand-wrap');
+    const expandBtn = document.getElementById('btn-routes-expand');
+    const activeHeadEl = document.getElementById('routes-active-heading');
+    const upcomingTier = document.getElementById('routes-tier-upcoming');
+    const upcomingGrid = document.getElementById('routes-grid-upcoming');
+    const activeCountEl = routesSection.querySelector('[data-tier-count="active"]');
+    const upcomingCountEl = routesSection.querySelector('[data-tier-count="upcoming"]');
+
+    const upcomingCards = Array.from(routesSection.querySelectorAll('.route-card[data-city-tier="upcoming"]'));
+    const hasExtraPool = allActiveRouteCards.some((c) => c.getAttribute('data-featured') === '0') || upcomingCards.length > 0;
+
+    if (state.activeTrack === 'all' && hasExtraPool) {
+      if (!state.routesExpanded) {
+        let featCount = 0;
+        let extraActCount = 0;
+        allActiveRouteCards.forEach((card) => {
+          card.hidden = false;
+          if (card.getAttribute('data-featured') === '1') {
+            if (activeGrid) activeGrid.appendChild(card);
+            featCount += 1;
+          } else {
+            if (extraGrid) extraGrid.appendChild(card);
+            extraActCount += 1;
+          }
+        });
+        upcomingCards.forEach((c) => { c.hidden = false; });
+        if (activeGrid) {
+          activeGrid.classList.toggle('is-single', featCount === 1);
+          activeGrid.classList.toggle('is-two', featCount === 2);
+        }
+        if (extraGrid) extraGrid.hidden = extraActCount === 0;
+        if (upcomingTier) upcomingTier.hidden = upcomingCards.length === 0;
+        if (upcomingCountEl) upcomingCountEl.textContent = String(upcomingCards.length);
+        if (extraWrap) extraWrap.setAttribute('hidden', 'until-found');
+        if (expandWrap) expandWrap.hidden = false;
+        if (expandBtn) {
+          const tpl = v3.routesExpandBtn || 'Show all (+{n}) ↓';
+          expandBtn.textContent = tpl.replace('{n}', String(extraActCount + upcomingCards.length));
+          expandBtn.setAttribute('aria-expanded', 'false');
+          expandBtn.classList.remove('is-expanded');
+        }
+        if (activeHeadEl) activeHeadEl.textContent = v3.routesShowcaseHeading || v3.routesActiveHeading || '';
+        if (activeCountEl) activeCountEl.textContent = `${featCount} / ${DATA.cities.length}`;
+      } else {
+        allActiveRouteCards.forEach((card) => {
+          card.hidden = false;
+          if (activeGrid) activeGrid.appendChild(card);
+        });
+        upcomingCards.forEach((c) => { c.hidden = false; });
+        if (activeGrid) {
+          activeGrid.classList.toggle('is-single', allActiveRouteCards.length === 1);
+          activeGrid.classList.toggle('is-two', allActiveRouteCards.length === 2);
+        }
+        if (extraGrid) extraGrid.hidden = true;
+        if (upcomingTier) upcomingTier.hidden = upcomingCards.length === 0;
+        if (upcomingCountEl) upcomingCountEl.textContent = String(upcomingCards.length);
+        if (extraWrap) {
+          if (upcomingCards.length) extraWrap.removeAttribute('hidden');
+          else extraWrap.hidden = true;
+        }
+        if (expandWrap) expandWrap.hidden = false;
+        if (expandBtn) {
+          expandBtn.textContent = v3.routesCollapseBtn || 'Collapse ↑';
+          expandBtn.setAttribute('aria-expanded', 'true');
+          expandBtn.classList.add('is-expanded');
+        }
+        if (activeHeadEl) activeHeadEl.textContent = v3.routesAllExpandedHeading || v3.routesActiveHeading || '';
+        if (activeCountEl) activeCountEl.textContent = String(allActiveRouteCards.length);
+      }
+      return;
+    }
+
+    // Track-specific filter: show all cards for the selected series immediately
+    let visActive = 0;
+    allActiveRouteCards.forEach((card) => {
+      if (activeGrid) activeGrid.appendChild(card);
+      const matches = state.activeTrack === 'all' || card.getAttribute('data-city-track') === state.activeTrack;
+      card.hidden = !matches;
+      if (matches) visActive += 1;
+    });
+    let visUpcoming = 0;
+    upcomingCards.forEach((card) => {
+      const matches = state.activeTrack === 'all' || card.getAttribute('data-city-track') === state.activeTrack;
+      card.hidden = !matches;
+      if (matches) visUpcoming += 1;
+    });
+
+    if (activeGrid) {
+      activeGrid.classList.toggle('is-single', visActive === 1);
+      activeGrid.classList.toggle('is-two', visActive === 2);
+    }
+    if (extraGrid) extraGrid.hidden = true;
+    if (upcomingTier) upcomingTier.hidden = visUpcoming === 0;
+    if (upcomingGrid) {
+      upcomingGrid.classList.toggle('is-two', visUpcoming === 2);
+      upcomingGrid.classList.toggle('is-three', visUpcoming === 3);
+    }
+    if (extraWrap) {
+      if (visUpcoming > 0) extraWrap.removeAttribute('hidden');
+      else extraWrap.hidden = true;
+    }
+    if (expandWrap) expandWrap.hidden = true;
+    if (activeHeadEl) activeHeadEl.textContent = v3.routesActiveHeading || '';
+    if (activeCountEl) activeCountEl.textContent = String(visActive);
+    if (upcomingCountEl) upcomingCountEl.textContent = String(visUpcoming);
+  }
+
   function setTrackLens(trackId, anchorSource = null) {
     const hubEl = document.getElementById('hub');
     const hubBeforeTop = anchorSource === 'hub' && hubEl ? hubEl.getBoundingClientRect().top : null;
@@ -782,37 +939,9 @@
       }
     });
 
-    // Filter Exhibition Catalogue (#routes) cards & keep tier headers/counts accurate
+    // Filter Exhibition Catalogue (#routes) with Variant A showcase/expand support
     const routesSection = document.getElementById('routes');
-    if (routesSection) {
-      const counts = { active: 0, upcoming: 0 };
-      routesSection.querySelectorAll('.route-card[data-city-track]').forEach((card) => {
-        const matches = state.activeTrack === 'all' || card.getAttribute('data-city-track') === state.activeTrack;
-        card.hidden = !matches;
-        if (matches) {
-          const tier = card.getAttribute('data-city-tier') || 'active';
-          counts[tier] = (counts[tier] || 0) + 1;
-        }
-      });
-
-      ['active', 'upcoming'].forEach((tier) => {
-        const tierEl = document.getElementById(`routes-tier-${tier}`);
-        if (tierEl) tierEl.hidden = counts[tier] === 0;
-        const countEl = routesSection.querySelector(`[data-tier-count="${tier}"]`);
-        if (countEl) countEl.textContent = String(counts[tier]);
-      });
-
-      const activeGrid = document.getElementById('routes-grid-active');
-      if (activeGrid) {
-        activeGrid.classList.toggle('is-single', counts.active === 1);
-        activeGrid.classList.toggle('is-two', counts.active === 2);
-      }
-      const upcomingGrid = document.getElementById('routes-grid-upcoming');
-      if (upcomingGrid) {
-        upcomingGrid.classList.toggle('is-two', counts.upcoming === 2);
-        upcomingGrid.classList.toggle('is-three', counts.upcoming === 3);
-      }
-    }
+    syncRoutesCatalogue();
 
     const scopeBar = document.getElementById('all-cal-scope-bar');
     const boardThresh = document.getElementById('board-threshold');
@@ -1349,6 +1478,8 @@
         ? ['1840', '1816', '1840', '1856']
         : mode === 'berlin'
         ? ['1813', '1831', '1834', '1846']
+        : mode === 'berlin-architects'
+        ? ['1791', '1830', '1797', '1873']
         : mode === 'frankfurt'
         ? ['1815', '1859', '1836', '1848']
         : mode === 'dusseldorf'
@@ -1408,6 +1539,13 @@
             de: ['Schinkel · Akropolis', 'Hummel · Granitschale', 'Gaertner · Panorama', 'Foto-Inventur'],
             ru: ['Шинкель · Собор', 'Хуммель · Гранитная чаша', 'Гертнер · Панорама', 'Срыв покрова'],
             ua: ['Шинкель · Собор', 'Хуммель · Гранітна чаша', 'Гертнер · Панорама', 'Десакралізація']
+          }[state.lang]
+        : mode === 'berlin-architects'
+        ? {
+            en: ['Brandenburg Gate', 'Lustgarten & Museum', 'Schadow Princesses', 'Victory Column'],
+            de: ['Brandenburger Tor', 'Lustgarten & Museum', 'Prinzessinnengruppe', 'Siegessäule'],
+            ru: ['Бранденбургские ворота', 'Люстгартен и музей', 'Группа принцесс', 'Колонна победы'],
+            ua: ['Бранденбурзькі ворота', 'Люстгартен і музей', 'Група принцес', 'Колона перемоги']
           }[state.lang]
         : mode === 'frankfurt'
         ? {
@@ -2131,6 +2269,52 @@
     renderFrankfurtOderShift(fo.shifts[nextIdx].id);
   }
 
+  function renderBerlinArchitectsShift(shiftId) {
+    const ba = DATA.berlinArchitectsInteractive;
+    if (!ba || !ba.shifts || !document.getElementById('berlin-architects-trial')) return;
+    const shift = ba.shifts.find((s) => s.id === shiftId) || ba.shifts[0];
+    state.berlinArchitectsShiftId = shift.id;
+
+    document.querySelectorAll('[data-ba-shift]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-ba-shift') === shift.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('ba-shift-headline');
+    if (headlineEl) headlineEl.textContent = loc(shift, 'headline');
+
+    const mapBtn = document.getElementById('ba-jump-map');
+    if (mapBtn) mapBtn.setAttribute('data-ba-landmark', shift.landmarkId);
+
+    [
+      ['left', shift.left],
+      ['right', shift.right]
+    ].forEach(([side, item]) => {
+      const img = document.getElementById(`ba-${side}-img`);
+      const media = img?.closest('.fr-diptych-card__media');
+      const tag = document.getElementById(`ba-${side}-tag`);
+      const title = document.getElementById(`ba-${side}-title`);
+      const thesis = document.getElementById(`ba-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
+  }
+
+  function stepBerlinArchitectsShift(delta) {
+    const ba = DATA.berlinArchitectsInteractive;
+    if (!ba || !ba.shifts || !ba.shifts.length) return;
+    const idx = ba.shifts.findIndex((s) => s.id === state.berlinArchitectsShiftId);
+    const nextIdx = (idx + delta + ba.shifts.length) % ba.shifts.length;
+    renderBerlinArchitectsShift(ba.shifts[nextIdx].id);
+  }
+
   /* ------------------------------------------------------------------------
      Hamburg Signature Interactive: Dual-Frame Spotlight 1840 <-> 1843
      ------------------------------------------------------------------------ */
@@ -2803,13 +2987,6 @@
       });
     }
 
-    const heroPrimaryCta = document.getElementById('hero-cta-primary');
-    if (heroPrimaryCta && PAGE_TYPE === 'home') {
-      heroPrimaryCta.addEventListener('click', () => {
-        ensureMapEngineLoaded().then(() => flyToGermanyMacro());
-      });
-    }
-
     const home3dToggle = document.getElementById('btn-home-3d-toggle');
     if (home3dToggle) {
       home3dToggle.addEventListener('click', () => {
@@ -2905,6 +3082,12 @@
           anchorSource = 'routes';
         }
         setTrackLens(lensBtn.getAttribute('data-track-lens'), anchorSource);
+        return;
+      }
+
+      if (e.target.closest('#btn-routes-expand')) {
+        state.routesExpanded = !state.routesExpanded;
+        syncRoutesCatalogue();
         return;
       }
 
@@ -3253,6 +3436,31 @@
         return;
       }
 
+      const baShiftBtn = e.target.closest('[data-ba-shift]');
+      if (baShiftBtn) {
+        renderBerlinArchitectsShift(baShiftBtn.getAttribute('data-ba-shift'));
+        return;
+      }
+
+      if (e.target.closest('#ba-prev')) {
+        stepBerlinArchitectsShift(-1);
+        return;
+      }
+
+      if (e.target.closest('#ba-next')) {
+        stepBerlinArchitectsShift(1);
+        return;
+      }
+
+      const baMapBtn = e.target.closest('[data-ba-landmark]');
+      if (baMapBtn) {
+        const lmId = baMapBtn.getAttribute('data-ba-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
       const lbById = e.target.closest('[data-lightbox-id]');
       if (lbById) {
         openLightboxById(lbById.getAttribute('data-lightbox-id'));
@@ -3410,6 +3618,8 @@
     setAccentColor(getActiveCity().accentColor);
     initLazyMapObserver();
     if (PAGE_TYPE === 'home') {
+      initRoutesCatalogueOrder();
+      syncRoutesCatalogue();
       renderHomeHub();
       updateMap3DButtonsText();
     } else {
@@ -3442,6 +3652,9 @@
       }
       if (document.getElementById('frankfurt-oder-trial')) {
         renderFrankfurtOderShift('fo1');
+      }
+      if (document.getElementById('berlin-architects-trial')) {
+        renderBerlinArchitectsShift('ba1');
       }
       if (document.getElementById('stuttgart-phil-trial')) {
         renderStuttgartPhilThinker('hoelderlin');
