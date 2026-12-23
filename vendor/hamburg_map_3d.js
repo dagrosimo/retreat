@@ -122,6 +122,13 @@
     bearing: -12
   };
 
+  const BERLIN_WRITERS_VIEW = {
+    center: [13.3925, 52.5162],
+    zoom: 14.5,
+    pitch: 52,
+    bearing: -14
+  };
+
   const FRANKFURT_VIEW = {
     center: [8.6815, 50.1082],
     zoom: 14.3,
@@ -235,6 +242,12 @@
     [13.422, 52.532]
   ];
 
+  // Bounds covering Berlin Mitte (Salons, Gendarmenmarkt, Humboldt Univ., Hippel's) through Friedrichshain (Märzgefallene)
+  const BERLIN_WRITERS_BOUNDS = [
+    [13.360, 52.500],
+    [13.462, 52.542]
+  ];
+
   // Tight invisible walls covering Frankfurt Altstadt, Rothschild-Palais, Judengasse & Städel Museumsufer
   const FRANKFURT_BOUNDS = [
     [8.652, 50.094],
@@ -343,6 +356,15 @@
       bounds: BERLIN_ARCHITECTS_BOUNDS,
       accent: '#1D4D6B',
       zoneLayers: ['berlin-architects-zone-fill', 'berlin-architects-zone-outline', 'berlin-architects-zone-label']
+    },
+    'berlin-writers': {
+      view: BERLIN_WRITERS_VIEW,
+      homeZoom: 14.4,
+      mobileZoom: 13.7,
+      minZoom: 11.4,
+      bounds: BERLIN_WRITERS_BOUNDS,
+      accent: '#5E2B3B',
+      zoneLayers: ['berlin-writers-zone-fill', 'berlin-writers-zone-outline', 'berlin-writers-zone-label']
     },
     frankfurt: {
       view: FRANKFURT_VIEW,
@@ -681,6 +703,13 @@
       de: 'Tiergarten · Siegessäule',
       en: 'Tiergarten · Victory Column'
     },
+    'bw-1': { ru: 'Фридрихсвердер · Остров', ua: 'Фрідріхсвердер · Острів', de: 'Friedrichswerder', en: 'Friedrichswerder' },
+    'bw-2': { ru: 'Салон Рахель Левин', ua: 'Салон Рахель Левін', de: 'Salon Rahel Levin', en: 'Rahel Levin Salon' },
+    'bw-3': { ru: 'Lutter & Wegner · Гофман', ua: 'Lutter & Wegner · Гофман', de: 'Gendarmenmarkt · Lutter', en: 'Gendarmenmarkt · Lutter' },
+    'bw-4': { ru: 'Университет Гумбольдта', ua: 'Університет Гумбольдта', de: 'Humboldt-Universität', en: 'Humboldt University' },
+    'bw-5': { ru: 'Троицкая ц. · Шлейермахер', ua: 'Троїцька ц. · Шляєрмахер', de: 'Dreifaltigkeitsquartier', en: 'Trinity Church Quarter' },
+    'bw-6': { ru: 'Дом Хиппеля · «Свободные»', ua: 'Дім Хіппеля · «Вільні»', de: 'Hippels Weinstube', en: 'Hippel’s Weinstube' },
+    'bw-7': { ru: 'Кладбище 1848 · Фридрихсхайн', ua: 'Кладовище 1848 · Фрідріхсхайн', de: 'Friedhof Märzgefallene', en: 'March Fallen Cemetery' },
     'fr-1': {
       ru: 'Майнуфер · Eiserner Steg',
       ua: 'Майнуфер · Eiserner Steg',
@@ -998,6 +1027,27 @@
             [13.3765, 52.5138],
             [13.3465, 52.5105],
             [13.3460, 52.5192]
+          ]]
+        }
+      }
+    ]
+  };
+
+  // Literary & Philosophical Berlin Quarter (1797–1848): Unter den Linden, Gendarmenmarkt, Salons & Friedrichstraße
+  const BERLIN_WRITERS_ZONE_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { name: 'SALONS · GENDARMENMARKT · UNIVERSITÄT' },
+        geometry: {
+          type: 'Polygon',
+          coordinates: [[
+            [13.3842, 52.5225],
+            [13.4002, 52.5222],
+            [13.4000, 52.5105],
+            [13.3840, 52.5108],
+            [13.3842, 52.5225]
           ]]
         }
       }
@@ -2195,6 +2245,7 @@
       const wantStuttgart = !locked || locked === 'stuttgart';
       const wantBerlin = !locked || locked === 'berlin';
       const wantBerlinArchitects = !locked || locked === 'berlin-architects';
+      const wantBerlinWriters = !locked || locked === 'berlin-writers';
       const wantFrankfurt = !locked || locked === 'frankfurt';
       const wantDusseldorf = !locked || locked === 'dusseldorf';
       const wantVienna = !locked || locked === 'vienna';
@@ -2313,6 +2364,33 @@
           maxzoom: 15.8,
           layout: { 'text-field': 'TOR · LUSTGARTEN · TIERGARTEN', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
           paint: { 'text-color': '#153950', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
+        });
+      }
+
+      if (wantBerlinWriters) {
+        map.addSource('berlin-writers-quarter', { type: 'geojson', data: BERLIN_WRITERS_ZONE_GEOJSON });
+        map.addLayer({
+          id: 'berlin-writers-zone-fill',
+          type: 'fill',
+          source: 'berlin-writers-quarter',
+          minzoom: 11.2,
+          paint: { 'fill-color': '#5E2B3B', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.13] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'berlin-writers-zone-outline',
+          type: 'line',
+          source: 'berlin-writers-quarter',
+          minzoom: 11.2,
+          paint: { 'line-color': '#5E2B3B', 'line-width': 2, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.2, 0, 12.6, 0.78] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'berlin-writers-zone-label',
+          type: 'symbol',
+          source: 'berlin-writers-quarter',
+          minzoom: 12.6,
+          maxzoom: 16.2,
+          layout: { 'text-field': 'SALONS · GENDARMENMARKT · UNIVERSITÄT', 'text-font': ['Noto Sans Bold'], 'text-size': 9.5, 'text-letter-spacing': 0.16 },
+          paint: { 'text-color': '#421C28', 'text-halo-color': 'rgba(243, 239, 230, 0.92)', 'text-halo-width': 1.6 }
         });
       }
 
@@ -2650,6 +2728,7 @@
       const stLandmarks = wantStuttgart ? getLm('stuttgart') : [];
       const blnLandmarks = wantBerlin ? getLm('berlin') : [];
       const baLandmarks = wantBerlinArchitects ? getLm('berlin-architects') : [];
+      const bwLandmarks = wantBerlinWriters ? getLm('berlin-writers') : [];
       const frLandmarks = wantFrankfurt ? getLm('frankfurt') : [];
       const dusLandmarks = wantDusseldorf ? getLm('dusseldorf') : [];
       const vieLandmarks = wantVienna ? getLm('vienna') : [];
@@ -2747,6 +2826,41 @@
             paint: { 'line-color': '#1D4D6B', 'line-width': 2.5, 'line-dasharray': [4, 2.5], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.0, 0, 12.4, 0.84] }
           }, beforeBuildings);
         }
+      }
+
+      if (wantBerlinWriters) {
+        const bwCoreCoords = bwLandmarks.filter((l) => !l.distant && Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        const bwDistant = bwLandmarks.filter((l) => l.distant && Array.isArray(l.lngLat)).map((l) => l.lngLat);
+        const bwAnchor = bwLandmarks.find((l) => l.id === 'bw-6');
+        const bwExtCoords = bwAnchor && bwDistant.length ? [bwAnchor.lngLat, ...bwDistant] : bwDistant;
+        map.addSource('berlin-writers-route', {
+          type: 'geojson',
+          data: {
+            type: 'FeatureCollection',
+            features: [
+              ...(bwCoreCoords.length >= 2 ? [{ type: 'Feature', properties: { kind: 'core' }, geometry: { type: 'LineString', coordinates: bwCoreCoords } }] : []),
+              ...(bwExtCoords.length >= 2 ? [{ type: 'Feature', properties: { kind: 'ext' }, geometry: { type: 'LineString', coordinates: bwExtCoords } }] : [])
+            ]
+          }
+        });
+        map.addLayer({
+          id: 'berlin-writers-route-core',
+          type: 'line',
+          source: 'berlin-writers-route',
+          filter: ['==', ['get', 'kind'], 'core'],
+          minzoom: 11.0,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#5E2B3B', 'line-width': 2.4, 'line-dasharray': [3, 3], 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11.0, 0, 12.4, 0.82] }
+        }, beforeBuildings);
+        map.addLayer({
+          id: 'berlin-writers-route-ext',
+          type: 'line',
+          source: 'berlin-writers-route',
+          filter: ['==', ['get', 'kind'], 'ext'],
+          minzoom: 10.6,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#5E2B3B', 'line-width': 2, 'line-dasharray': [2, 4], 'line-opacity': 0.72 }
+        }, beforeBuildings);
       }
 
       if (wantFrankfurt) {
@@ -3008,6 +3122,7 @@
         ...hhLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#C23B1A' })),
         ...blnLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#2C4A52' })),
         ...baLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#1D4D6B' })),
+        ...bwLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#5E2B3B' })),
         ...frLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
         ...dusLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#3C5A4B' })),
         ...vieLandmarks.filter((l) => Array.isArray(l.lngLat)).map((l) => ({ ...l, _accent: '#6E2B35' })),
@@ -3461,6 +3576,7 @@
         'tuebingen-zone-fill', 'tuebingen-zone-outline', 'tuebingen-zone-label',
         'berlin-zone-fill', 'berlin-zone-outline', 'berlin-zone-label',
         'berlin-architects-zone-fill', 'berlin-architects-zone-outline', 'berlin-architects-zone-label',
+        'berlin-writers-zone-fill', 'berlin-writers-zone-outline', 'berlin-writers-zone-label',
         'frankfurt-zone-fill', 'frankfurt-zone-outline', 'frankfurt-zone-label',
         'dusseldorf-zone-fill', 'dusseldorf-zone-outline', 'dusseldorf-zone-label',
         'vienna-zone-fill', 'vienna-zone-outline', 'vienna-zone-label',

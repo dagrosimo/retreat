@@ -68,6 +68,8 @@
     frankfurtOderShiftId: 'fo1',
     // Berlin Architects 4 Sacred Axis Phases (1788-1873)
     berlinArchitectsShiftId: 'ba1',
+    // Berlin Writers 4 Pivotal Shifts (1797-1848)
+    berlinWritersShiftId: 'bw1',
     // City Hero mobile reel
     reelIndex: 0,
     reelTimer: null,
@@ -365,6 +367,8 @@
         ? { ru: 'Ось Шинкеля', ua: 'Вісь Шинкеля', de: 'Schinkel-Achse', en: 'Schinkel Axis' }
         : cid === 'berlin-architects'
         ? { ru: 'Сакральная ось', ua: 'Сакральна вісь', de: 'Sakrale Achse', en: 'Sacred Axis' }
+        : cid === 'berlin-writers'
+        ? { ru: 'Салоны · 1848', ua: 'Салони · 1848', de: 'Salons · 1848', en: 'Salons · 1848' }
         : cid === 'frankfurt'
         ? { ru: 'Ось 1848 · Штедель', ua: 'Вісь 1848 · Штедель', de: 'Altstadt & Städel 1848', en: '1848 & Städel Axis' }
         : cid === 'dusseldorf'
@@ -456,6 +460,13 @@
               ua: ['Точки Берліна (01–07)', 'Ворота · Люстгартен · Тіргартен', 'ПКМ / Ctrl + миша — обертання 3D'],
               de: ['Stationen Berlin (01–07)', 'Tor · Lustgarten · Tiergarten', 'Rechtsklick / Strg — 3D drehen'],
               en: ['Berlin Stops (01–07)', 'Gate · Lustgarten · Tiergarten', 'Right-drag / Ctrl — Orbit 3D']
+            }[state.lang]
+          : cid === 'berlin-writers'
+          ? {
+              ru: ['Точки Берлина (01–07)', 'Салоны · Университет · 1848', 'ПКМ / Ctrl + мышь — вращение 3D'],
+              ua: ['Точки Берліна (01–07)', 'Салони · Університет · 1848', 'ПКМ / Ctrl + миша — обертання 3D'],
+              de: ['Stationen Berlin (01–07)', 'Salons · Universität · 1848', 'Rechtsklick / Strg — 3D drehen'],
+              en: ['Berlin Stops (01–07)', 'Salons · University · 1848', 'Right-drag / Ctrl — Orbit 3D']
             }[state.lang]
           : cid === 'frankfurt'
           ? {
@@ -1480,6 +1491,8 @@
         ? ['1813', '1831', '1834', '1846']
         : mode === 'berlin-architects'
         ? ['1791', '1830', '1797', '1873']
+        : mode === 'berlin-writers'
+        ? ['1820-е', '1831', '1831', '1848']
         : mode === 'frankfurt'
         ? ['1815', '1859', '1836', '1848']
         : mode === 'dusseldorf'
@@ -1546,6 +1559,13 @@
             de: ['Brandenburger Tor', 'Lustgarten & Museum', 'Prinzessinnengruppe', 'Siegessäule'],
             ru: ['Бранденбургские ворота', 'Люстгартен и музей', 'Группа принцесс', 'Колонна победы'],
             ua: ['Бранденбурзькі ворота', 'Люстгартен і музей', 'Група принцес', 'Колона перемоги']
+          }[state.lang]
+        : mode === 'berlin-writers'
+        ? {
+            en: ['Unter den Linden', 'Heine · 1831', 'Hegel · 1831', 'Barricades · 1848'],
+            de: ['Unter den Linden', 'Heine · 1831', 'Hegel · 1831', 'Barrikaden · 1848'],
+            ru: ['Унтер-ден-Линден', 'Гейне · 1831', 'Гегель · 1831', 'Баррикады · 1848'],
+            ua: ['Унтер-ден-Лінден', 'Гейне · 1831', 'Гегель · 1831', 'Барикади · 1848']
           }[state.lang]
         : mode === 'frankfurt'
         ? {
@@ -2313,6 +2333,52 @@
     const idx = ba.shifts.findIndex((s) => s.id === state.berlinArchitectsShiftId);
     const nextIdx = (idx + delta + ba.shifts.length) % ba.shifts.length;
     renderBerlinArchitectsShift(ba.shifts[nextIdx].id);
+  }
+
+  function renderBerlinWritersShift(shiftId) {
+    const bw = DATA.berlinWritersInteractive;
+    if (!bw || !bw.shifts || !document.getElementById('berlin-writers-trial')) return;
+    const shift = bw.shifts.find((s) => s.id === shiftId) || bw.shifts[0];
+    state.berlinWritersShiftId = shift.id;
+
+    document.querySelectorAll('[data-bw-shift]').forEach((btn) => {
+      const isMatch = btn.getAttribute('data-bw-shift') === shift.id;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+
+    const headlineEl = document.getElementById('bw-shift-headline');
+    if (headlineEl) headlineEl.textContent = loc(shift, 'headline');
+
+    const mapBtn = document.getElementById('bw-jump-map');
+    if (mapBtn) mapBtn.setAttribute('data-bw-landmark', shift.landmarkId);
+
+    [
+      ['left', shift.left],
+      ['right', shift.right]
+    ].forEach(([side, item]) => {
+      const img = document.getElementById(`bw-${side}-img`);
+      const media = img?.closest('.fr-diptych-card__media');
+      const tag = document.getElementById(`bw-${side}-tag`);
+      const title = document.getElementById(`bw-${side}-title`);
+      const thesis = document.getElementById(`bw-${side}-thesis`);
+      if (media) media.setAttribute('data-lightbox-src', item.image);
+      if (img) {
+        img.src = asset(item.image);
+        img.alt = loc(item, 'title');
+      }
+      if (tag) tag.textContent = loc(item, 'tag');
+      if (title) title.textContent = loc(item, 'title');
+      if (thesis) thesis.textContent = loc(item, 'thesis');
+    });
+  }
+
+  function stepBerlinWritersShift(delta) {
+    const bw = DATA.berlinWritersInteractive;
+    if (!bw || !bw.shifts || !bw.shifts.length) return;
+    const idx = bw.shifts.findIndex((s) => s.id === state.berlinWritersShiftId);
+    const nextIdx = (idx + delta + bw.shifts.length) % bw.shifts.length;
+    renderBerlinWritersShift(bw.shifts[nextIdx].id);
   }
 
   /* ------------------------------------------------------------------------
@@ -3461,6 +3527,31 @@
         return;
       }
 
+      const bwShiftBtn = e.target.closest('[data-bw-shift]');
+      if (bwShiftBtn) {
+        renderBerlinWritersShift(bwShiftBtn.getAttribute('data-bw-shift'));
+        return;
+      }
+
+      if (e.target.closest('#bw-prev')) {
+        stepBerlinWritersShift(-1);
+        return;
+      }
+
+      if (e.target.closest('#bw-next')) {
+        stepBerlinWritersShift(1);
+        return;
+      }
+
+      const bwMapBtn = e.target.closest('[data-bw-landmark]');
+      if (bwMapBtn) {
+        const lmId = bwMapBtn.getAttribute('data-bw-landmark');
+        const mapSec = document.getElementById('city-map');
+        if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => focusLandmark3D(lmId), 260);
+        return;
+      }
+
       const lbById = e.target.closest('[data-lightbox-id]');
       if (lbById) {
         openLightboxById(lbById.getAttribute('data-lightbox-id'));
@@ -3655,6 +3746,9 @@
       }
       if (document.getElementById('berlin-architects-trial')) {
         renderBerlinArchitectsShift('ba1');
+      }
+      if (document.getElementById('berlin-writers-trial')) {
+        renderBerlinWritersShift('bw1');
       }
       if (document.getElementById('stuttgart-phil-trial')) {
         renderStuttgartPhilThinker('hoelderlin');

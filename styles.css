@@ -81,6 +81,7 @@ section[id],
 #city-trial,
 #berlin-veil,
 #berlin-architects-trial,
+#berlin-writers-trial,
 #frankfurt-trial,
 #jena-trial,
 #weimar-trial,
@@ -3250,6 +3251,7 @@ section[id],
   #city-trial,
   #berlin-veil,
   #berlin-architects-trial,
+  #berlin-writers-trial,
   #frankfurt-trial,
   #jena-trial,
   #weimar-trial,
@@ -4115,34 +4117,6 @@ section[id],
 
 .route-card:hover .route-card__cta {
   transform: translateX(3px);
-}
-
-.routes-map-bridge {
-  margin-top: 24px;
-  display: flex;
-  justify-content: center;
-}
-
-.routes-map-bridge__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border: 1px solid var(--line-strong);
-  background: var(--bg-card);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 10.5px;
-  letter-spacing: 0.07em;
-  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-}
-
-.routes-map-bridge__link:hover,
-.routes-map-bridge__link:focus-visible {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--bg-paper);
-  outline: none;
 }
 
 .dus-diptych-foot {
@@ -6561,6 +6535,18 @@ main img[src*="jn-06-dorothea.jpg"] { object-position: 50% 14%; }
 main img[src*="jn-07-novalis.jpg"] { object-position: 50% 14%; }
 main img[src*="jn-10-schelling-young.jpg"] { object-position: 50% 14%; }
 main img[src*="jn-11-athenaeum-1798.jpg"] { object-fit: contain; object-position: 50% 50%; background: #faf8f4; }
+main img[src*="bw-03-novalis-portrait.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-04-rahel-varnhagen.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-05-schleiermacher.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-06-schlemihl-shadow.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-08-hoffmann-kater-murr.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-09-heine-oppenheim.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-10-fichte-berlin.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-11-hegel-lecture-1828.jpg"] { object-fit: contain; object-position: 50% 50%; background: #140b09; }
+main img[src*="bw-12-schopenhauer-1815.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-13-schelling-stieler-1835.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-14-feuerbach-portrait.jpg"] { object-position: 50% 14%; }
+main img[src*="bw-15-die-freien-engels.jpg"] { object-fit: contain; object-position: 50% 50%; background: #faf8f4; }
 main img[src*="wm-02-goethe-stieler.jpg"] { object-position: 50% 14%; }
 main img[src*="wm-03-schiller-simanowiz.jpg"] { object-position: 50% 14%; }
 main img[src*="wm-04-herder.jpg"] { object-position: 50% 14%; }

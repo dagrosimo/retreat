@@ -887,10 +887,6 @@ def build_home_page(data: dict[str, Any], lang: str, url_lang: str, root_prefix:
         <div class="routes-expand-wrap" id="routes-expand-wrap">
           <button type="button" class="routes-expand-btn mono-label" id="btn-routes-expand" aria-expanded="false">{esc(expand_btn_lbl)}</button>
         </div>''' if extra_total else ''}
-
-        <div class="routes-map-bridge">
-          <a href="#hub" class="routes-map-bridge__link mono-label">{esc(v3['routesToMapLink'])}</a>
-        </div>
       </div>
     </section>
 
@@ -1348,6 +1344,21 @@ def render_city_hero_visual(data: dict[str, Any], city: dict[str, Any], lang: st
             ("ba-art-12", "media/berlin-architects/ba-12-siegessaeule-tiergarten.jpg", "1873"),
         ]
         return _render_quad_hero(city, lang, root_prefix, caps_ba, imgs_ba)
+
+    if city["id"] == "berlin-writers":
+        caps_bw = {
+            "en": ["1820s · Unter den Linden", "1831 · Heine", "1831 · Hegel", "1848 · Barricades"],
+            "de": ["1820er · Unter den Linden", "1831 · Heine", "1831 · Hegel", "1848 · Barrikaden"],
+            "ru": ["1820-е · Унтер-ден-Линден", "1831 · Гейне", "1831 · Гегель", "1848 · Баррикады"],
+            "ua": ["1820-ті · Унтер-ден-Лінден", "1831 · Гейне", "1831 · Гегель", "1848 · Барикади"],
+        }[lang]
+        imgs_bw = [
+            ("bw-art-1", "media/berlin-writers/bw-01-berlin-university-cover.jpg", "1820-е"),
+            ("bw-art-9", "media/berlin-writers/bw-09-heine-oppenheim.jpg", "1831"),
+            ("bw-art-11", "media/berlin-writers/bw-11-hegel-lecture-1828.jpg", "1831"),
+            ("bw-art-16", "media/berlin-writers/bw-16-barricades-1848.jpg", "1848"),
+        ]
+        return _render_quad_hero(city, lang, root_prefix, caps_bw, imgs_bw)
 
     # Upcoming city clean concept showcase
     return f"""
@@ -2076,6 +2087,75 @@ def render_berlin_architects_interactive(data: dict[str, Any], lang: str, root_p
     </section>"""
 
 
+def render_berlin_writers_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
+    bw = data.get("berlinWritersInteractive") or {}
+    shifts = bw.get("shifts") or []
+    if not shifts:
+        return ""
+    first_s = shifts[0]
+
+    prev_lbl = {"en": "← Prev Phase", "de": "← Vorherige Phase", "ru": "← Пред. фаза", "ua": "← Попер. фаза"}[lang]
+    next_lbl = {"en": "Next Phase →", "de": "Nächste Phase →", "ru": "След. фаза →", "ua": "Наст. фаза →"}[lang]
+    btn_map = {
+        "en": "Show on 3D Map ↓",
+        "de": "Auf der 3D-Karte zeigen ↓",
+        "ru": "Показать точку на 3D-карте ↓",
+        "ua": "Показати на 3D-карті ↓",
+    }[lang]
+
+    shift_tabs = "".join(
+        f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" class="pill-btn{" is-active" if i == 0 else ""}" data-bw-shift="{esc(s["id"])}">{esc(loc(s, "tab", lang))}</button>'
+        for i, s in enumerate(shifts)
+    )
+
+    return f"""
+    <section class="compare-section dusseldorf-trial-section berlin-writers-trial-section" id="berlin-writers-trial">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">{esc(loc(bw, 'eyebrow', lang))}</p>
+          <h2 class="section-title">{esc(loc(bw, 'title', lang))}</h2>
+          <p class="section-lead">{esc(loc(bw, 'lead', lang))}</p>
+        </div>
+
+        <div class="fr-diptych-wrap fr-diptych-wrap--dus" id="bw-diptych" aria-live="polite">
+          <div class="fr-diptych-head">
+            <div class="fr-diptych-tabs dus-shift-tabs" role="tablist" aria-label="Four Berlin Writers Phases">{shift_tabs}</div>
+            <h3 class="fr-diptych__headline" id="bw-shift-headline">{esc(loc(first_s, 'headline', lang))}</h3>
+          </div>
+          <div class="fr-diptych-grid">
+            <article class="fr-diptych-card">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['left']['image'])}">
+                <img id="bw-left-img" src="{esc(root_prefix + first_s['left']['image'])}" alt="{esc(loc(first_s['left'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="bw-left-tag">{esc(loc(first_s['left'], 'tag', lang))}</span>
+                <h4 id="bw-left-title">{esc(loc(first_s['left'], 'title', lang))}</h4>
+                <p id="bw-left-thesis">{esc(loc(first_s['left'], 'thesis', lang))}</p>
+              </div>
+            </article>
+            <article class="fr-diptych-card fr-diptych-card--alt">
+              <figure class="fr-diptych-card__media" data-lightbox-src="{esc(first_s['right']['image'])}">
+                <img id="bw-right-img" src="{esc(root_prefix + first_s['right']['image'])}" alt="{esc(loc(first_s['right'], 'title', lang))}" loading="lazy" />
+              </figure>
+              <div class="fr-diptych-card__body">
+                <span class="mono-label fr-diptych-card__tag" id="bw-right-tag">{esc(loc(first_s['right'], 'tag', lang))}</span>
+                <h4 id="bw-right-title">{esc(loc(first_s['right'], 'title', lang))}</h4>
+                <p id="bw-right-thesis">{esc(loc(first_s['right'], 'thesis', lang))}</p>
+              </div>
+            </article>
+          </div>
+          <div class="dus-diptych-foot">
+            <div class="dus-diptych-nav">
+              <button type="button" class="pill-btn" id="bw-prev">{esc(prev_lbl)}</button>
+              <button type="button" class="pill-btn" id="bw-next">{esc(next_lbl)}</button>
+            </div>
+            <button type="button" class="btn btn--outline" id="bw-jump-map" data-bw-landmark="{esc(first_s['landmarkId'])}">{esc(btn_map)}</button>
+          </div>
+        </div>
+      </div>
+    </section>"""
+
+
 def render_berlin_interactive(data: dict[str, Any], lang: str, root_prefix: str) -> str:
     bi = data["berlinInteractive"]
     layers = bi["layers"]
@@ -2621,6 +2701,7 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "neuhausen": {"ru": "Замок и музей", "ua": "Замок і музей", "de": "Schloss & Museum", "en": "Castle & Museum"},
             "berlin": {"ru": "Ось Шинкеля", "ua": "Вісь Шинкеля", "de": "Schinkel-Achse", "en": "Schinkel Axis"},
             "berlin-architects": {"ru": "Сакральная ось", "ua": "Сакральна вісь", "de": "Sakrale Achse", "en": "Sacred Axis"},
+            "berlin-writers": {"ru": "Салоны · 1848", "ua": "Салони · 1848", "de": "Salons · 1848", "en": "Salons · 1848"},
             "frankfurt": {"ru": "Ось 1848 · Штедель", "ua": "Вісь 1848 · Штедель", "de": "Altstadt & Städel 1848", "en": "1848 & Städel Axis"},
             "dusseldorf": {"ru": "Академия и Альтштадт", "ua": "Академія й Альтштадт", "de": "Akademie & Altstadt", "en": "Academy & Altstadt"},
             "vienna": {"ru": "Бельведер и Хофбург", "ua": "Бельведер і Гофбург", "de": "Belvedere & Hofburg", "en": "Belvedere & Hofburg"},
@@ -2738,6 +2819,8 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         interactive_html = render_berlin_interactive(data, lang, root_prefix)
     elif city["id"] == "berlin-architects":
         interactive_html = render_berlin_architects_interactive(data, lang, root_prefix)
+    elif city["id"] == "berlin-writers":
+        interactive_html = render_berlin_writers_interactive(data, lang, root_prefix)
     elif city["id"] == "frankfurt":
         interactive_html = render_frankfurt_interactive(data, lang, root_prefix)
     elif city["id"] == "dusseldorf":
@@ -2770,6 +2853,8 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
         nav_trial_link = '<a href="#berlin-veil">1831 ↔ 1900</a>'
     elif city["id"] == "berlin-architects":
         nav_trial_link = '<a href="#berlin-architects-trial">1788 ↺ 1873</a>'
+    elif city["id"] == "berlin-writers":
+        nav_trial_link = '<a href="#berlin-writers-trial">1797 ↺ 1848</a>'
     elif city["id"] == "frankfurt":
         nav_trial_link = '<a href="#frankfurt-trial">1848 · Totentanz</a>'
     elif city["id"] == "dusseldorf":
@@ -2831,6 +2916,12 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
             "de": "Sakrale Achse 1788 ↺ 1873 ↓",
             "ru": "Ось Берлина 1788 ↺ 1873 ↓",
             "ua": "Вісь Берліна 1788 ↺ 1873 ↓",
+        },
+        "berlin-writers": {
+            "en": "Two Arcs 1797 ↺ 1848 ↓",
+            "de": "Zwei Bögen 1797 ↺ 1848 ↓",
+            "ru": "Две дуги 1797 ↺ 1848 ↓",
+            "ua": "Дві дуги 1797 ↺ 1848 ↓",
         },
         "frankfurt": {
             "en": "Try 1848 Totentanz ↓",
@@ -2899,6 +2990,9 @@ def build_city_page(data: dict[str, Any], city: dict[str, Any], lang: str, url_l
     elif city["id"] == "berlin-architects":
         cta_primary_href = "#berlin-architects-trial"
         cta_primary_lbl = trial_cta_labels["berlin-architects"][lang]
+    elif city["id"] == "berlin-writers":
+        cta_primary_href = "#berlin-writers-trial"
+        cta_primary_lbl = trial_cta_labels["berlin-writers"][lang]
     elif city["id"] == "frankfurt":
         cta_primary_href = "#frankfurt-trial"
         cta_primary_lbl = trial_cta_labels["frankfurt"][lang]
